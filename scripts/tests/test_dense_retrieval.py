@@ -316,6 +316,37 @@ class InputTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     dense.read_json(fifo)
 
+    def test_package_byte_budget_preserves_both_views(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = make_repo(root)
+            payload = source.read_bytes().ljust(1024 * 1024)
+            source.write_bytes(payload)
+            for advisory in (False, True):
+                corpus = dense.build_corpus(root, advisory=advisory)
+                doc = corpus["documents"][0]
+                self.assertEqual(doc["source_sha256"], hashlib.sha256(payload).hexdigest())
+                self.assertEqual(doc["text"], "needle objective\nverified outcome")
+            source.write_bytes(payload + b" ")
+            with self.assertRaisesRegex(ValueError, "exceeds byte bound"):
+                dense.build_corpus(root)
+            source.write_bytes(payload.rstrip()[:-1])
+            with self.assertRaises(json.JSONDecodeError):
+                dense.build_corpus(root)
+
+    def test_package_total_precedes_parsing_the_excess_record(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = make_repo(root)
+            extra = source.with_name("WP-B-01.json")
+            other = source.read_bytes().replace(b"WP-A-01", b"WP-B-01")
+            extra.write_bytes(other)
+            with patch.object(dense, "MAX_JSON_BYTES", source.stat().st_size + len(other)):
+                self.assertEqual(len(dense.build_corpus(root)["documents"]), 2)
+                extra.write_bytes(other + b"x")
+                with self.assertRaisesRegex(ValueError, "package bytes exceed the total bound"):
+                    dense.build_corpus(root)
+
     def test_split_and_monolithic_corpus_bind_actual_source(self) -> None:
         for split in (True, False):
             with self.subTest(split=split), tempfile.TemporaryDirectory() as directory:

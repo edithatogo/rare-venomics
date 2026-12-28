@@ -57,14 +57,30 @@ The dependency graph remains the sole mutable readiness authority.
 
 ## Phase 3: independent retrieval evaluation
 
-- [ ] Freeze and independently adjudicate a rights-cleared biomedical
-  corpus and queries, grouped by study, source lineage and phenotype.
-- [ ] Compare lexical, MiniLM, BGE, generic EmbeddingGemma 2 when
-  qualified, and the biomedical challenger on identical eligible inputs.
-- [ ] Report per-stream performance, hard negatives and paired uncertainty.
-  Compare biomedical and repository triage evaluation separately.
-- [ ] Retain source identifiers and evidence spans; use embeddings only
-  to nominate candidates for independent original-source review.
+- [x] Freeze and independently judge a public metadata panel with
+  study, source and phenotype groups. The [dated panel][panel] has
+  36 candidates, 30 questions and two agent reviews per pair.
+- [x] Compare lexical, MiniLM, BGE-small, MedEmbed INT8 and their
+  lexical combinations on the same inputs. Verify cold and offline
+  orders separately from model-reference qualification.
+- [ ] Compare generic EmbeddingGemma 2 when qualified and the biomedical
+  challenger on identical eligible inputs. Preserve this first comparison.
+  Require fresh external judgments before a confirmatory decision.
+- [x] Report per-stream performance, hard alternatives, no-match returns
+  and paired uncertainty. Keep the [repository results][historical]
+  separate from public biomedical reference and concept retrieval.
+- [x] Retain source identifiers and evidence locations for each card.
+  The rankings nominate candidates only. The original work or ontology
+  entry still requires review before use.
+
+The prespecified BGE and lexical comparison improved nDCG@10 by 0.0169,
+below the 0.05 target. Its interval includes zero. Every method offered
+candidates on all four absent targets. Keep the lexical control and
+withhold automated decisions, scientific use and model selection.
+No biomedical model comparison on repository tasks is claimed.
+
+[panel]: ../../../research/qualification/biomed-relevance-2026-12-28/README.md
+[historical]: ../../../research/qualification/biomed-relevance-2026-12-28/repository.json
 
 ## Phase 4: conditional research consumers
 

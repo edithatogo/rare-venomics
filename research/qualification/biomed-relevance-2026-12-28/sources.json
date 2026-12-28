@@ -1,0 +1,814 @@
+{
+  "schema_version": 1,
+  "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+  "rights_record": "research/dataset-rights.md",
+  "terms": "Original factual descriptions only. No paper text, ontology definitions, annotations or participant records.",
+  "acknowledgement": "This project uses the Human Phenotype Ontology, release 2026-09-01, provided by the Human Phenotype Ontology Consortium.",
+  "license": "https://human-phenotype-ontology.github.io/license.html",
+  "evidence_paths": {
+    "study": {
+      "path": "research/literature/2026-11-22-study-dataset-edges.json",
+      "sha256": "85a2e2e88203dd42fd8a86f8f33095176ae34b6b70e0ca9bd61a752043635be3",
+      "array": "studies"
+    },
+    "clinical": {
+      "path": "research/literature/2026-11-26-v01-reconciliation.json",
+      "sha256": "63e8bbf87dbbef2197ccc26da5d559659ccf682e2b971627ece6bce85ced4c59",
+      "array": "publications"
+    },
+    "animal": {
+      "path": "research/registries/v02-source-feasibility.json",
+      "sha256": "bdfaf861d5aa8db357bed910ac3f5d4261733cd296b1c61d5a9eacf5e382ce0f",
+      "array": "sources"
+    },
+    "catalogue": {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "array": "records"
+    },
+    "hpo": {
+      "path": "research/qualification/ontology-source-receipt.json",
+      "sha256": "1d23d0de1e20c137aa753db4a66fb9fdbcff484474ebff27b8aa51a738515fd5",
+      "array": "downloads"
+    }
+  },
+  "documents": [
+    {
+      "id": "d06e47",
+      "stream": "HP",
+      "group": "tone",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0001252",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 580067,
+      "byte_end_exclusive": 581927,
+      "stanza_sha256": "5bdee8f8d4fe1ca745a56c2dc939e54798d227dda52544619cf2944719eb57f3"
+    },
+    {
+      "id": "d0b8e4",
+      "stream": "HP",
+      "group": "head",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0000256",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 124411,
+      "byte_end_exclusive": 126658,
+      "stanza_sha256": "496a6598ea246d2aae2981645c5def23de9318980e3346c1a9f86c5961e7dcc4"
+    },
+    {
+      "id": "d1f32e",
+      "stream": "RD",
+      "group": "kabuki",
+      "source": "study",
+      "row": 18,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/36705342/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "36705342",
+      "doi": "10.1111/cge.14304",
+      "checked_on": "2026-12-28",
+      "title_sha256": "f5d364cfb4050b4daf1b4410280af057f0889a50fa943921721769a14abddcf5",
+      "date": "2023 Jun"
+    },
+    {
+      "id": "d1f3ae",
+      "stream": "V01",
+      "group": "thailand",
+      "source": "clinical",
+      "row": 5,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/32604451/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "32604451",
+      "doi": "10.5603/IMH.2020.0017",
+      "checked_on": "2026-12-28",
+      "title_sha256": "47d1d0cc360809200ce7f2e7b30e82adb351ee406b7bcbfa3b5f0491a3eeff66",
+      "date": "2020"
+    },
+    {
+      "id": "d2df33",
+      "stream": "V02",
+      "group": "daboia",
+      "source": "catalogue",
+      "row": 11,
+      "link": "https://api.crossref.org/works/10.1371/journal.pntd.0009247",
+      "fields": [
+        "source_id",
+        "title",
+        "doi"
+      ],
+      "pmid": null,
+      "doi": "10.1371/journal.pntd.0009247",
+      "checked_on": "2026-12-28",
+      "title_sha256": "aed00a23056015943b5505468e43e150ffc51916a5895647af7676bdf6a97e2c",
+      "date": [
+        2021,
+        3,
+        25
+      ],
+      "declaration": "PXD021060",
+      "event": "journal-article",
+      "response_sha256": "993a30ef024ac43787576ee161a83cab76296194aadedb1296a1a39af545a04b"
+    },
+    {
+      "id": "d353a6",
+      "stream": "HP",
+      "group": "head",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0000252",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 121048,
+      "byte_end_exclusive": 123641,
+      "stanza_sha256": "e07bdee89951365eac3dc73815767095fdb3140ded11aa50038aae67b890d923"
+    },
+    {
+      "id": "d37b55",
+      "stream": "HP",
+      "group": "hearing",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0000407",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 202813,
+      "byte_end_exclusive": 203623,
+      "stanza_sha256": "7e7638755afd5e415afd010ef79e0866d624dc02535bc7e0a5674203789f67a7"
+    },
+    {
+      "id": "d39e1f",
+      "stream": "HP",
+      "group": "hearing",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0000405",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 202189,
+      "byte_end_exclusive": 202811,
+      "stanza_sha256": "1d483be3b8feeefea6d8eeda8c81cc66b4ff4f223725110777779f6ed0b3ac91"
+    },
+    {
+      "id": "d45a16",
+      "stream": "V02",
+      "group": "alatina",
+      "source": "animal",
+      "row": 6,
+      "link": "https://api.crossref.org/works/10.1186/s12864-016-2944-3",
+      "fields": [
+        "identifiers",
+        "evidence"
+      ],
+      "pmid": null,
+      "doi": "10.1186/s12864-016-2944-3",
+      "checked_on": "2026-12-28",
+      "title_sha256": "496d6ab177d22d9e18dcb4b970b5c3d57c6eb68d767774779d26a088ab0d4182",
+      "date": [
+        2016,
+        8,
+        17
+      ],
+      "event": "journal-article",
+      "response_sha256": "9a78938b91eb66a50dd53a9348b0d15159d7389a7747a7199723d264833c8025"
+    },
+    {
+      "id": "d5fd70",
+      "stream": "RD",
+      "group": "sotos",
+      "source": "study",
+      "row": 21,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/26690673/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "26690673",
+      "doi": "10.1038/ncomms10207",
+      "checked_on": "2026-12-28",
+      "title_sha256": "7956496add746176007604d55fdb0f7638306b71e504981807419494bcdaecda",
+      "date": "2015 Dec 22"
+    },
+    {
+      "id": "d64c01",
+      "stream": "V01",
+      "group": "west",
+      "source": "clinical",
+      "row": 4,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/15588216/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "15588216",
+      "doi": "10.5694/j.1326-5377.2004.tb06527.x",
+      "checked_on": "2026-12-28",
+      "title_sha256": "4dc9ec53d6777b53b582ee2c61c70708f77ac9f5374ca5275a1ab506c923c80b",
+      "date": "2004 Dec 6-20"
+    },
+    {
+      "id": "d675a9",
+      "stream": "V02",
+      "group": "bumblebee",
+      "source": "catalogue",
+      "row": 14,
+      "link": "https://api.crossref.org/works/10.1002/ece3.74629",
+      "fields": [
+        "source_id",
+        "title",
+        "doi"
+      ],
+      "pmid": null,
+      "doi": "10.1002/ece3.74629",
+      "checked_on": "2026-12-28",
+      "title_sha256": "b1913432f104092fa954d5ba0bd592d25b5bf0aa2d610ac519e6f983b62cc4e0",
+      "date": [
+        2026,
+        11
+      ],
+      "declaration": "PXD066016",
+      "event": "journal-article",
+      "response_sha256": "3de48b6dcc8ce6714d6d8a662f2e49302a77d5f9c0aca9bb66d00e17e6960c82"
+    },
+    {
+      "id": "d6930e",
+      "stream": "HP",
+      "group": "onset",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0003577",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 1416882,
+      "byte_end_exclusive": 1417904,
+      "stanza_sha256": "d8d96051497158638f44dd4c4f531e846428a7a98df1d5a1a607f165fae71c1a"
+    },
+    {
+      "id": "d788b9",
+      "stream": "V02",
+      "group": "bothrops",
+      "source": "animal",
+      "row": 7,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/32511239/",
+      "fields": [
+        "identifiers",
+        "evidence"
+      ],
+      "pmid": "32511239",
+      "doi": "10.1371/journal.pntd.0008299",
+      "checked_on": "2026-12-28",
+      "title_sha256": "b8673305e4cc2285896d383037be0d2fe2e6a86c9fe4c7b5d3d412eac07d832b",
+      "date": "2020 Jun"
+    },
+    {
+      "id": "d7d9ff",
+      "stream": "V01",
+      "group": "territory",
+      "source": "clinical",
+      "row": 3,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/19409658/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "19409658",
+      "doi": "10.1016/j.annemergmed.2009.03.022",
+      "checked_on": "2026-12-28",
+      "title_sha256": "9a5b9f8cb6bb8c9d0705b236dc79afd54832ab70f65c162ab1991232589e217c",
+      "date": "2009 Sep"
+    },
+    {
+      "id": "d81533",
+      "stream": "RD",
+      "group": "arrays",
+      "source": "study",
+      "row": 5,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/31250700/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "31250700",
+      "doi": "10.1080/15592294.2019.1634975",
+      "checked_on": "2026-12-28",
+      "title_sha256": "31e5a2c0ba23c951fd9532b5d054cd18698a44d8550db821ab48f09400dbd4d4",
+      "date": "2019 Dec"
+    },
+    {
+      "id": "d82122",
+      "stream": "HP",
+      "group": "onset",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0011463",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 4008789,
+      "byte_end_exclusive": 4009331,
+      "stanza_sha256": "d53ba50ba40ca1bb5f5421eb0d80bfc92bbb8d3a5df4504e496a801e2701702d"
+    },
+    {
+      "id": "d875ed",
+      "stream": "V01",
+      "group": "queensland",
+      "source": "clinical",
+      "row": 0,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/9887916/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "9887916",
+      "doi": "10.5694/j.1326-5377.1998.tb123443.x",
+      "checked_on": "2026-12-28",
+      "title_sha256": "abe97acfc7c3759592f1a4bc999ab3ada4e3f2480edb1023d54fdde7db871117",
+      "date": "1998 Dec 7-21"
+    },
+    {
+      "id": "d8b114",
+      "stream": "RD",
+      "group": "kabuki",
+      "source": "study",
+      "row": 17,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/29255178/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "29255178",
+      "doi": "10.1038/s41431-017-0023-0",
+      "checked_on": "2026-12-28",
+      "title_sha256": "49a137ccb628ef26e4a45d60cce1db63d990e27a60c7dce5289a33cbb8d84764",
+      "date": "2017 Dec"
+    },
+    {
+      "id": "d8b524",
+      "stream": "HP",
+      "group": "height",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0000098",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 44305,
+      "byte_end_exclusive": 44884,
+      "stanza_sha256": "846bc17ae7138425b86e90646c46b0e118fb2e51f08f2f328c18b3ae236d6b63"
+    },
+    {
+      "id": "d8f14d",
+      "stream": "V01",
+      "group": "queensland",
+      "source": "clinical",
+      "row": 1,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/12492390/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "12492390",
+      "doi": "10.5694/j.1326-5377.2003.tb05041.x",
+      "checked_on": "2026-12-28",
+      "title_sha256": "9f6b6ba697f347cd052fbf83c633f04e0727f0b1f555817e53f762cdb36c88c0",
+      "date": "2003 Jan 06"
+    },
+    {
+      "id": "d92dd8",
+      "stream": "RD",
+      "group": "kabuki",
+      "source": "study",
+      "row": 16,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/28475860/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "28475860",
+      "doi": "10.1016/j.ajhg.2017.04.004",
+      "checked_on": "2026-12-28",
+      "title_sha256": "e3487f0f0f0ec25363fdc00adc775499bfa4e2a6a4d1c1231fc2b282f79b1706",
+      "date": "2017 May 04"
+    },
+    {
+      "id": "d9523b",
+      "stream": "RD",
+      "group": "kabuki",
+      "source": "study",
+      "row": 19,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/38528056/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "38528056",
+      "doi": "10.1038/s41431-024-01597-9",
+      "checked_on": "2026-12-28",
+      "title_sha256": "80a9cec1dea165dc88e35d983663bcaf5cd37df49c6da92f36228041e176c105",
+      "date": "2024 Jul"
+    },
+    {
+      "id": "d99fa4",
+      "stream": "HP",
+      "group": "height",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0004322",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 1582677,
+      "byte_end_exclusive": 1583723,
+      "stanza_sha256": "ee8bd2ef73461666137b6ff69445704819bbc29e68e4ddb3bddb9a936135f9a6"
+    },
+    {
+      "id": "d9f24b",
+      "stream": "HP",
+      "group": "tone",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0001276",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 595456,
+      "byte_end_exclusive": 596238,
+      "stanza_sha256": "685020893d67ef599122b018231eb65050c10bb2f91c1c3c1d08f13ac24ebd00"
+    },
+    {
+      "id": "da1f86",
+      "stream": "V01",
+      "group": "malaysia",
+      "source": "clinical",
+      "row": 6,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/27770113/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "27770113",
+      "doi": null,
+      "checked_on": "2026-12-28",
+      "title_sha256": "f29f468ad09ecd5b3374be4d4b5001f962b527864660f6d8a281c554aca345ac",
+      "date": "2016 Aug"
+    },
+    {
+      "id": "da51ad",
+      "stream": "V02",
+      "group": "carukia",
+      "source": "animal",
+      "row": 3,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/42731606/",
+      "fields": [
+        "identifiers",
+        "evidence"
+      ],
+      "pmid": "42731606",
+      "doi": "10.1016/j.toxicon.2026.109305",
+      "checked_on": "2026-12-28",
+      "title_sha256": "9f913712ec1fa4a78bfb0bf845f94e75fb9f00ba18c257a7ca6e6b40b9e652e5",
+      "date": "2026 Dec 15"
+    },
+    {
+      "id": "dbcfd8",
+      "stream": "HP",
+      "group": "onset",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0003593",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 1418802,
+      "byte_end_exclusive": 1419445,
+      "stanza_sha256": "22db3d6c1275e5b693126465d4bba3db92ed1e27fe59b49af55ccb67a5d654ea"
+    },
+    {
+      "id": "dcde48",
+      "stream": "V02",
+      "group": "bothrops",
+      "source": "catalogue",
+      "row": 10,
+      "link": "https://api.crossref.org/works/10.1021/acs.jproteome.0c00737",
+      "fields": [
+        "source_id",
+        "title",
+        "doi"
+      ],
+      "pmid": null,
+      "doi": "10.1021/acs.jproteome.0c00737",
+      "checked_on": "2026-12-28",
+      "title_sha256": "81fbc3752b3cece94d28a9f3550f8237b0a92b5b839db1ba77c004432d0d3f96",
+      "date": [
+        2021,
+        1,
+        6
+      ],
+      "declaration": "PXD021561",
+      "event": "journal-article",
+      "response_sha256": "1461afdd4397472dacb44691858e67c8217b8b7630cc173196d602a361dc379e"
+    },
+    {
+      "id": "de11a8",
+      "stream": "V02",
+      "group": "naja",
+      "source": "catalogue",
+      "row": 16,
+      "link": "https://api.crossref.org/works/10.1016/j.actatropica.2026.108065",
+      "fields": [
+        "source_id",
+        "title",
+        "doi"
+      ],
+      "pmid": null,
+      "doi": "10.1016/j.actatropica.2026.108065",
+      "checked_on": "2026-12-28",
+      "title_sha256": "8c3be6ce49fea462e610e1b24ae7c890b6b1703e09b66a2f75e970930303b1e7",
+      "date": [
+        2026,
+        6
+      ],
+      "declaration": "PXD073641",
+      "event": "journal-article",
+      "response_sha256": "87d5ba209f7ec7da820d88e1ae4dd5be67981b9e18155378dc5f13f07ea7f961"
+    },
+    {
+      "id": "de8220",
+      "stream": "V01",
+      "group": "guadeloupe",
+      "source": "clinical",
+      "row": 7,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/28711467/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "28711467",
+      "doi": "10.1016/j.toxicon.2017.07.011",
+      "checked_on": "2026-12-28",
+      "title_sha256": "80f120c18aaca60b02de0621106de6fb9cf6c030653b21c88454546670ff3ea7",
+      "date": "2017 Oct"
+    },
+    {
+      "id": "deb15e",
+      "stream": "V02",
+      "group": "carukia",
+      "source": "animal",
+      "row": 4,
+      "link": "https://api.crossref.org/works/10.14264/89cc2ac",
+      "fields": [
+        "identifiers",
+        "evidence"
+      ],
+      "pmid": null,
+      "doi": "10.14264/89cc2ac",
+      "checked_on": "2026-12-28",
+      "title_sha256": "302cf0c3c67a053aedcd0d95b29359c24c14b82554ec0a70af40caeface79378",
+      "date": null,
+      "approved_date": [
+        2025,
+        5,
+        2
+      ],
+      "event": "dissertation",
+      "response_sha256": "fb674ae34e0268ce80fbbea223931b3f390b46d4a2b3c08ccbabae9c43bbe030"
+    },
+    {
+      "id": "df1967",
+      "stream": "HP",
+      "group": "onset",
+      "source": "hpo",
+      "row": 4,
+      "accession": "HP:0003623",
+      "link": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo",
+      "checked_on": "2026-12-28",
+      "byte_start": 1424651,
+      "byte_end_exclusive": 1424995,
+      "stanza_sha256": "947921d07ea291fbfd2e4efc10b8011afd8f6ca0f84b72ab23d4e0fd9ee3f9d7"
+    },
+    {
+      "id": "df6a81",
+      "stream": "V01",
+      "group": "queensland",
+      "source": "clinical",
+      "row": 2,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/23508658/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "23508658",
+      "doi": null,
+      "checked_on": "2026-12-28",
+      "title_sha256": "a4709aeb0c0e0777fdde94859b2067ea6090a9f0a746fad3f3346fb7ed8c78ad",
+      "date": "2013 Mar"
+    },
+    {
+      "id": "dfaf3b",
+      "stream": "RD",
+      "group": "sotos",
+      "source": "study",
+      "row": 26,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/35094088/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "35094088",
+      "doi": "10.1093/hmg/ddac026",
+      "checked_on": "2026-12-28",
+      "title_sha256": "1c68d30005044110bb84083e2f02bb69f8691bfd28888e95a5ec7451554a20a9",
+      "date": "2022 Jul 07"
+    },
+    {
+      "id": "dfcf26",
+      "stream": "RD",
+      "group": "arrays",
+      "source": "study",
+      "row": 6,
+      "link": "https://pubmed.ncbi.nlm.nih.gov/39578866/",
+      "fields": [
+        "pmid",
+        "doi",
+        "title"
+      ],
+      "pmid": "39578866",
+      "doi": "10.1186/s13148-024-01761-4",
+      "checked_on": "2026-12-28",
+      "title_sha256": "c55b061f5bf96496a11ce68e81e51c3e0e1d5cbc48b615c4b82cb5c63f14040c",
+      "date": "2024 Nov 22"
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1618c",
+      "stream": "RD",
+      "group": "absent-rd"
+    },
+    {
+      "id": "q25105",
+      "stream": "V01",
+      "group": "territory"
+    },
+    {
+      "id": "q2eb60",
+      "stream": "HP",
+      "group": "onset"
+    },
+    {
+      "id": "q331ad",
+      "stream": "RD",
+      "group": "arrays"
+    },
+    {
+      "id": "q3f3d4",
+      "stream": "V02",
+      "group": "bothrops"
+    },
+    {
+      "id": "q49ed3",
+      "stream": "V02",
+      "group": "absent-v02"
+    },
+    {
+      "id": "q4ba6b",
+      "stream": "V01",
+      "group": "queensland"
+    },
+    {
+      "id": "q5823a",
+      "stream": "V01",
+      "group": "guadeloupe"
+    },
+    {
+      "id": "q5a7d8",
+      "stream": "RD",
+      "group": "sotos"
+    },
+    {
+      "id": "q5fc07",
+      "stream": "V02",
+      "group": "alatina"
+    },
+    {
+      "id": "q61e37",
+      "stream": "HP",
+      "group": "onset"
+    },
+    {
+      "id": "q633ea",
+      "stream": "HP",
+      "group": "onset"
+    },
+    {
+      "id": "q7581e",
+      "stream": "RD",
+      "group": "arrays"
+    },
+    {
+      "id": "q799c3",
+      "stream": "V02",
+      "group": "carukia"
+    },
+    {
+      "id": "q81255",
+      "stream": "HP",
+      "group": "onset"
+    },
+    {
+      "id": "q84b31",
+      "stream": "V02",
+      "group": "naja"
+    },
+    {
+      "id": "q9180f",
+      "stream": "V01",
+      "group": "absent-v01"
+    },
+    {
+      "id": "qab8e1",
+      "stream": "HP",
+      "group": "tone"
+    },
+    {
+      "id": "qba7ec",
+      "stream": "RD",
+      "group": "sotos"
+    },
+    {
+      "id": "qc0a44",
+      "stream": "V01",
+      "group": "queensland"
+    },
+    {
+      "id": "qc32f5",
+      "stream": "V01",
+      "group": "thailand"
+    },
+    {
+      "id": "qc6ed1",
+      "stream": "V02",
+      "group": "carukia"
+    },
+    {
+      "id": "qc783e",
+      "stream": "V02",
+      "group": "bothrops"
+    },
+    {
+      "id": "qd8c46",
+      "stream": "V01",
+      "group": "queensland"
+    },
+    {
+      "id": "qdb71b",
+      "stream": "HP",
+      "group": "absent-hp"
+    },
+    {
+      "id": "qe2fd9",
+      "stream": "HP",
+      "group": "height"
+    },
+    {
+      "id": "qebb6b",
+      "stream": "RD",
+      "group": "kabuki"
+    },
+    {
+      "id": "qf871d",
+      "stream": "HP",
+      "group": "hearing"
+    },
+    {
+      "id": "qfa5d1",
+      "stream": "RD",
+      "group": "kabuki"
+    },
+    {
+      "id": "qfd4ac",
+      "stream": "HP",
+      "group": "head"
+    }
+  ],
+  "scientific_admission": false,
+  "publication": false
+}

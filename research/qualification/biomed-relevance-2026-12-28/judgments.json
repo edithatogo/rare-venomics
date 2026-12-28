@@ -1,0 +1,404 @@
+{
+  "schema_version": 1,
+  "panel_sha256": "d8eb3acd557c66bf6f3e00dd918807983b17de9718d7b6c7984c2b70762da4b8",
+  "rules_sha256": "03c5ad0af5dec8437436887a4820ff26e8e0c907bb28e269ecf4d6e2c1be62a9",
+  "source_map_sha256": "af9e8d5442e28f0074e92ed7c982765680b0557fa870bfa4e3b5ed02292b995a",
+  "first_review": "2026-12-28T06:59Z",
+  "confirmed": "2026-12-28T07:05Z",
+  "clarification": {
+    "role": "R06",
+    "time": "2026-12-28T07:03Z",
+    "panel": "6a73ec481aecdb831c03669ea5ea32ff1a2e25edb7943c29d51aa8454d05039f",
+    "sources": "9b220b42f299ebbe1d181fe46faa6cf2f98d90a4333632528499c336bf4c1cd5",
+    "judgments": "b299d37a2a301ea653e2b2edba1062e301846b36549f70925c9e9dec5a0246d0",
+    "protocol": "e9d7d00fa7ecd283f929ed4226a8f0f72e9f81b9c981803738e2eacbaf3f4c62",
+    "comment": "The question asked for a comparison of stages. The description only identifies coverage of both. Ask for coverage and obtain new judgments. Separate 16 answerable groups from the four no-match groups. Both foils for qc32f5 are valid.",
+    "resolution": "R04 and R05 independently reviewed the revised q5fc07 across all 36 cards. Each retained d45a16, with da51ad as a foil and no unresolved cases. Both confirmed all other judgments. No ranking had been observed.",
+    "previous_id": "qfbb70",
+    "previous_question": "Which article compares adult and larval stages of the box jellyfish Alatina?"
+  },
+  "review_type": "independent agent reviews before scoring",
+  "reviewers": [
+    {
+      "reviewer": "R04",
+      "format": "query relevant indeterminate foil. A dash marks an empty set.",
+      "decisions": [
+        "q1618c - - d81533",
+        "q25105 d7d9ff - d64c01",
+        "q2eb60 df1967 - d6930e",
+        "q331ad dfcf26 - d81533",
+        "q3f3d4 dcde48 - d788b9",
+        "q49ed3 - - dcde48",
+        "q4ba6b d875ed - df6a81",
+        "q5823a de8220 - da1f86",
+        "q5a7d8 d5fd70 - dfaf3b",
+        "q5fc07 d45a16 - da51ad",
+        "q61e37 d6930e - df1967",
+        "q633ea d82122 - dbcfd8",
+        "q7581e d81533 - dfcf26",
+        "q799c3 da51ad - deb15e",
+        "q81255 dbcfd8 - df1967",
+        "q84b31 de11a8 - d2df33",
+        "q9180f - - de8220",
+        "qab8e1 d9f24b - d06e47",
+        "qba7ec dfaf3b - d5fd70",
+        "qc0a44 df6a81 - d875ed",
+        "qc32f5 d1f3ae - d64c01",
+        "qc6ed1 deb15e - da51ad",
+        "qc783e d788b9 - dcde48",
+        "qd8c46 d8f14d - d1f3ae",
+        "qdb71b - - d82122",
+        "qe2fd9 d99fa4 - d8b524",
+        "qebb6b d92dd8 - d8b114",
+        "qf871d d39e1f - d37b55",
+        "qfa5d1 d9523b - d8b114",
+        "qfd4ac d0b8e4 - d353a6"
+      ],
+      "note": "I treated Guadeloupe as a Caribbean setting and distinguished presence at delivery from first onset ten days later.",
+      "others_judged_irrelevant": true
+    },
+    {
+      "reviewer": "R05",
+      "format": "query relevant indeterminate foil. A dash marks an empty set.",
+      "decisions": [
+        "q1618c - - d81533",
+        "q25105 d7d9ff - d64c01",
+        "q2eb60 df1967 - d6930e",
+        "q331ad dfcf26 - d81533",
+        "q3f3d4 dcde48 - d788b9",
+        "q49ed3 - - dcde48",
+        "q4ba6b d875ed - df6a81",
+        "q5823a de8220 - da1f86",
+        "q5a7d8 d5fd70 - dfaf3b",
+        "q5fc07 d45a16 - da51ad",
+        "q61e37 d6930e - df1967",
+        "q633ea d82122 - dbcfd8",
+        "q7581e d81533 - dfcf26",
+        "q799c3 da51ad - deb15e",
+        "q81255 dbcfd8 - df1967",
+        "q84b31 de11a8 - d2df33",
+        "q9180f - - de8220",
+        "qab8e1 d9f24b - d06e47",
+        "qba7ec dfaf3b - d5fd70",
+        "qc0a44 df6a81 - d875ed",
+        "qc32f5 d1f3ae - de11a8",
+        "qc6ed1 deb15e - da51ad",
+        "qc783e d788b9 - dcde48",
+        "qd8c46 d8f14d - d1f3ae",
+        "qdb71b - - d82122",
+        "qe2fd9 d99fa4 - d8b524",
+        "qebb6b d92dd8 - d8b114",
+        "qf871d d39e1f - d37b55",
+        "qfa5d1 d9523b - d8b114",
+        "qfd4ac d0b8e4 - d353a6"
+      ],
+      "note": "I treated Guadeloupe as Caribbean and used the panel’s identification of Carukia barnesi as the Irukandji jellyfish.",
+      "others_judged_irrelevant": true
+    }
+  ],
+  "agreement": {
+    "pairs": 1080,
+    "agreed": 1080,
+    "positives": 26,
+    "negatives": 1054,
+    "unjudged": 0,
+    "conflicts": [],
+    "adjudication": "No relevance differences to resolve. Both reviewers rejected both nominated alternatives for qc32f5. Keep both as hard negatives.",
+    "hard_negative_pairs": 31
+  },
+  "judgments": [
+    {
+      "id": "q1618c",
+      "relevant": [],
+      "unjudged": [],
+      "foils": [
+        "d81533"
+      ]
+    },
+    {
+      "id": "q25105",
+      "relevant": [
+        "d7d9ff"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d64c01"
+      ]
+    },
+    {
+      "id": "q2eb60",
+      "relevant": [
+        "df1967"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d6930e"
+      ]
+    },
+    {
+      "id": "q331ad",
+      "relevant": [
+        "dfcf26"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d81533"
+      ]
+    },
+    {
+      "id": "q3f3d4",
+      "relevant": [
+        "dcde48"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d788b9"
+      ]
+    },
+    {
+      "id": "q49ed3",
+      "relevant": [],
+      "unjudged": [],
+      "foils": [
+        "dcde48"
+      ]
+    },
+    {
+      "id": "q4ba6b",
+      "relevant": [
+        "d875ed"
+      ],
+      "unjudged": [],
+      "foils": [
+        "df6a81"
+      ]
+    },
+    {
+      "id": "q5823a",
+      "relevant": [
+        "de8220"
+      ],
+      "unjudged": [],
+      "foils": [
+        "da1f86"
+      ]
+    },
+    {
+      "id": "q5a7d8",
+      "relevant": [
+        "d5fd70"
+      ],
+      "unjudged": [],
+      "foils": [
+        "dfaf3b"
+      ]
+    },
+    {
+      "id": "q5fc07",
+      "relevant": [
+        "d45a16"
+      ],
+      "unjudged": [],
+      "foils": [
+        "da51ad"
+      ]
+    },
+    {
+      "id": "q61e37",
+      "relevant": [
+        "d6930e"
+      ],
+      "unjudged": [],
+      "foils": [
+        "df1967"
+      ]
+    },
+    {
+      "id": "q633ea",
+      "relevant": [
+        "d82122"
+      ],
+      "unjudged": [],
+      "foils": [
+        "dbcfd8"
+      ]
+    },
+    {
+      "id": "q7581e",
+      "relevant": [
+        "d81533"
+      ],
+      "unjudged": [],
+      "foils": [
+        "dfcf26"
+      ]
+    },
+    {
+      "id": "q799c3",
+      "relevant": [
+        "da51ad"
+      ],
+      "unjudged": [],
+      "foils": [
+        "deb15e"
+      ]
+    },
+    {
+      "id": "q81255",
+      "relevant": [
+        "dbcfd8"
+      ],
+      "unjudged": [],
+      "foils": [
+        "df1967"
+      ]
+    },
+    {
+      "id": "q84b31",
+      "relevant": [
+        "de11a8"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d2df33"
+      ]
+    },
+    {
+      "id": "q9180f",
+      "relevant": [],
+      "unjudged": [],
+      "foils": [
+        "de8220"
+      ]
+    },
+    {
+      "id": "qab8e1",
+      "relevant": [
+        "d9f24b"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d06e47"
+      ]
+    },
+    {
+      "id": "qba7ec",
+      "relevant": [
+        "dfaf3b"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d5fd70"
+      ]
+    },
+    {
+      "id": "qc0a44",
+      "relevant": [
+        "df6a81"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d875ed"
+      ]
+    },
+    {
+      "id": "qc32f5",
+      "relevant": [
+        "d1f3ae"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d64c01",
+        "de11a8"
+      ]
+    },
+    {
+      "id": "qc6ed1",
+      "relevant": [
+        "deb15e"
+      ],
+      "unjudged": [],
+      "foils": [
+        "da51ad"
+      ]
+    },
+    {
+      "id": "qc783e",
+      "relevant": [
+        "d788b9"
+      ],
+      "unjudged": [],
+      "foils": [
+        "dcde48"
+      ]
+    },
+    {
+      "id": "qd8c46",
+      "relevant": [
+        "d8f14d"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d1f3ae"
+      ]
+    },
+    {
+      "id": "qdb71b",
+      "relevant": [],
+      "unjudged": [],
+      "foils": [
+        "d82122"
+      ]
+    },
+    {
+      "id": "qe2fd9",
+      "relevant": [
+        "d99fa4"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d8b524"
+      ]
+    },
+    {
+      "id": "qebb6b",
+      "relevant": [
+        "d92dd8"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d8b114"
+      ]
+    },
+    {
+      "id": "qf871d",
+      "relevant": [
+        "d39e1f"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d37b55"
+      ]
+    },
+    {
+      "id": "qfa5d1",
+      "relevant": [
+        "d9523b"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d8b114"
+      ]
+    },
+    {
+      "id": "qfd4ac",
+      "relevant": [
+        "d0b8e4"
+      ],
+      "unjudged": [],
+      "foils": [
+        "d353a6"
+      ]
+    }
+  ]
+}

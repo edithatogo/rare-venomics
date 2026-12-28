@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-BIOMED-EMBEDDINGS-01",
+  "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+  "source_tree": "af7f5e086388bbdca44629d4bc616051132419b5",
+  "frozen_at": "2026-12-28 07:05:15 UTC",
+  "observed": "2026-12-28 07:11:04 UTC",
+  "after_repair": "2026-12-28 07:22:44 UTC",
+  "files": {
+    "README.md": {
+      "sha256": "063127e8cdd27892944b545ee7d61ebd04dfc04a06f17e21c40666c4a3caaefe",
+      "bytes": 9430
+    },
+    "freeze.json": {
+      "sha256": "e7e83cfa9ab4cd84964881c0ec842fa50aff6b987cf5be5b16e8a3a0397bc408",
+      "bytes": 15967
+    },
+    "judgments.json": {
+      "sha256": "bc131c9d4e058cad6809f9259c9ef282f7a0866215c1cd9c45ebac5671be44aa",
+      "bytes": 8737
+    },
+    "observed.json": {
+      "sha256": "45665cf6988aa2a0b7a5bfea4cc5cdbfc7a3a41ca311c99dc618524350e247ec",
+      "bytes": 147940
+    },
+    "panel.json": {
+      "sha256": "d8eb3acd557c66bf6f3e00dd918807983b17de9718d7b6c7984c2b70762da4b8",
+      "bytes": 11384
+    },
+    "protocol.json": {
+      "sha256": "6df8cfdb8b0f4dfee94bb9e6af247bbc44289e80839e9677c8ecc64311250b3c",
+      "bytes": 4869
+    },
+    "repository.json": {
+      "sha256": "b448e7c702451b351dc6e43fa57664183353945decfd2442dbaa0c3bf2b48fba",
+      "bytes": 8018
+    },
+    "review-rules.txt": {
+      "sha256": "03c5ad0af5dec8437436887a4820ff26e8e0c907bb28e269ecf4d6e2c1be62a9",
+      "bytes": 1916
+    },
+    "sources.json": {
+      "sha256": "af9e8d5442e28f0074e92ed7c982765680b0557fa870bfa4e3b5ed02292b995a",
+      "bytes": 22160
+    }
+  },
+  "implementation": {
+    "scripts/biomed_relevance.py": {
+      "sha256": "e2fb278aa676b3e71271dc8f621278a5fce466628e82dc3932e1c3344f00ab70",
+      "bytes": 17834
+    },
+    "scripts/tests/test_biomed_relevance.py": {
+      "sha256": "8ec16b086f7393a4b5aa738488cdd81bad90039bd1b72584c3edd736c3bb2682",
+      "bytes": 17986
+    },
+    "scripts/dense_retrieval.py": {
+      "sha256": "9a90c9bbe1ffeddc315a3487a0e4a851f07f0de23f1e1dceb0a137359d55692d",
+      "bytes": 25644
+    },
+    "scripts/dense_encoder.py": {
+      "sha256": "96beb03f171c2ec20332dcdc6bd900985df1f755f782c1896248514d32759c8a",
+      "bytes": 20713
+    },
+    "scripts/t05_n2_incremental_info.py": {
+      "sha256": "87daa0593005c97d707ea8b4dbcbdf62e8c14834cc6e7a18adb96d57276ede1b",
+      "bytes": 52919
+    },
+    "tools/dense-retrieval/model-lock.json": {
+      "sha256": "413f1ed980801e1ad0e680683373d54b2bb6e597a1838223006a34abc2efc6d1",
+      "bytes": 4565
+    },
+    "tools/triage-reranker/requirements-linux-x64-py312.lock": {
+      "sha256": "9ee0ed3e5f0895eb4390ad0d55e7bbc6a3b66e4673286fd4ba91c57ff68c3f52",
+      "bytes": 1911
+    },
+    "scripts/advisory_triage.py": {
+      "sha256": "e552e5ede40b0c85fdebaef76391d3d5efce38167e17a1ea92ca5eaa403c9573",
+      "bytes": 49026
+    },
+    "scripts/tests/test_advisory_triage.py": {
+      "sha256": "18d4fde1eb028c1a6bae865d07e8e7334b7437c2569a19af866560606d0be7df",
+      "bytes": 56597
+    },
+    "scripts/tests/test_dense_retrieval.py": {
+      "sha256": "ff2180322449b26df9bdd1928b2df4e6ecef78238c97d63c7f294cd1ca283def",
+      "bytes": 26831
+    }
+  },
+  "adapter_intake_sha256": "1b7ee9aa9b3911252c6c1d56a4fb789a69995e60dcf424e23686b678fabd15ba",
+  "source_history": "The freeze identifies the original ranking implementation on receiving main. The new rank_candidates function separates the same lexical, vector, tie and fusion operations from work-package validation. It takes sealed, label-free inputs. The original retrieve path still validates scope and relevance. The measurements called the pinned dense_encoder CLI before report code and stronger diagnostic checks were added. The shared Markdown check rejected long lines in the original reviewer prompt. Its file extension changed to .txt without altering any bytes. Local spelling checks identified two literal tokens. The spelling configuration recognizes only the exact opaque ID and the exact fielded PubMed wildcard. A changed ID and a different field still failed the check. Added isolated CLI, locator and report assembly controls. Offline regeneration after review and the path change gave identical bytes.",
+  "unchanged_legacy_results": {
+    "original": "8ebd79eea172f7dc2bf3c3ae0b5c47ce3cee1995a282ad9693a6027eeaac371e",
+    "ranking": "d42a376e69e32feefacd11d08ebcd06d93ca5ea02469195344c93b8eecf69c49",
+    "report_matches": [
+      {
+        "run": 52075612067,
+        "payload": "cold",
+        "width": 5,
+        "report_sha256": "7902fcdd4f375e02d177c011683639284285fe6548f06307c238d7921be9ce3c"
+      },
+      {
+        "run": 52075612067,
+        "payload": "cold",
+        "width": 10,
+        "report_sha256": "95eb19dc2bf8834651379706ebf69fc9f4c383159c1083dec3173c4136cdcf57"
+      },
+      {
+        "run": 52075612067,
+        "payload": "cold",
+        "width": 121,
+        "report_sha256": "ca8d0bb31132558d05d8a126718b3a857b24a277f5513ef29d317f89c77b83fd"
+      },
+      {
+        "run": 52075612067,
+        "payload": "warm",
+        "width": 5,
+        "report_sha256": "f5483b26db35d8f5b687b5d021c7531a2ca1851afdb7a1aca20495a7a5413bdb"
+      },
+      {
+        "run": 52075612067,
+        "payload": "warm",
+        "width": 10,
+        "report_sha256": "bdc4eb41301b9755f9e43b1cc1b512e4b055959c9b251795a070e762bd850a73"
+      },
+      {
+        "run": 52075612067,
+        "payload": "warm",
+        "width": 121,
+        "report_sha256": "9cf7c5e02f8ac47fe3d55a609b8a2de1a75ea61075dcfff0ff0491b54db93395"
+      },
+      {
+        "run": 52155185257,
+        "payload": "cold",
+        "width": 5,
+        "report_sha256": "1c98bdf3887fa293acdf0ecff272adf6c017180276f93048dcdadbf3920fda2a"
+      },
+      {
+        "run": 52155185257,
+        "payload": "cold",
+        "width": 10,
+        "report_sha256": "b617782cb439ccad0a3b6ee8c1e0d6d5a47e304dfa6367d921ae8f99631de0c8"
+      },
+      {
+        "run": 52155185257,
+        "payload": "cold",
+        "width": 121,
+        "report_sha256": "8bc8f7fc000a1f941fac364e653146715955d8e84a62991de9b8712ef80f5bd6"
+      },
+      {
+        "run": 52155185257,
+        "payload": "warm",
+        "width": 5,
+        "report_sha256": "93a3abe14e0c009ce04495545387359c6cc52ed87896082ce79be882b97d9d2d"
+      },
+      {
+        "run": 52155185257,
+        "payload": "warm",
+        "width": 10,
+        "report_sha256": "ab23ecae2f6cc364033ef3076c94394cd11ab90fa7aede91124bae4d1958c0b5"
+      },
+      {
+        "run": 52155185257,
+        "payload": "warm",
+        "width": 121,
+        "report_sha256": "eeaa8aa895b97db69e0bc4c236a8ac761a52d2b74ba9ca5e8f738262c1f3ce61"
+      }
+    ],
+    "evaluations_match": true,
+    "questions_per_case": 17,
+    "candidates": 121
+  },
+  "resources": {
+    "scope": "Local Linux x86-64, CPython 3.12.16, isolated locked 20-package environment",
+    "encoder": "Unmodified pinned ONNX CPU encoder",
+    "verified_asset_files": 10,
+    "observed_receipts_outside_source": {
+      "bge-small": {
+        "cold": {
+          "sha256": "0f595d1fc83c8378369f2b6bd7a3a1ef74c0ea16645716a5c1babfc1acb60701",
+          "bytes": 767996
+        },
+        "warm": {
+          "sha256": "11d79bfa5f6bf06a1e49a477b96c52303fbc9128b7d8807b14460551765504d7",
+          "bytes": 767993
+        }
+      },
+      "medembed-small-int8": {
+        "cold": {
+          "sha256": "2dd80c6f93b61cfbbd344b0df4f58b23905bbf411396ef1b0d6133f7321bd5fe",
+          "bytes": 770373
+        },
+        "warm": {
+          "sha256": "252caf2e1140e038ef24e42873b97e24963ba995707a50f3070b6a371b317d35",
+          "bytes": 770364
+        }
+      },
+      "minilm": {
+        "cold": {
+          "sha256": "afee27a431a07e77a5652ffb9c2db8767f2557faa3d8f34add3550cbdf3fd80a",
+          "bytes": 766408
+        },
+        "warm": {
+          "sha256": "dcebf2d7cbb5313da1e349631930f421428a455c6645c896f74f7e549c91e3f5",
+          "bytes": 766406
+        }
+      }
+    },
+    "weights_or_vectors_in_source": false,
+    "hosted_model_execution_claimed": false
+  },
+  "independent_agent_review": {
+    "pre_scoring": {
+      "time": "2026-12-28T07:06Z",
+      "hash": "e7e83cfa9ab4cd84964881c0ec842fa50aff6b987cf5be5b16e8a3a0397bc408",
+      "review": "R06 cleared the pre-scoring amendment and matched all five frozen inputs, reconfirmation of all 30 queries, both denominators and question-level foil counting. No scores or rankings were accessed."
+    },
+    "R04": {
+      "time": "2026-12-28T07:13:58Z",
+      "sha": "c950cf17d58f0647d747a3875f2ae1b877dc0db1189389a69ba93541ad56e145",
+      "orders": [
+        210,
+        2093
+      ],
+      "fused_shortlist_diff": 85,
+      "full": "R04 independently replayed all three full orders from the six cold and warm receipts. All 210 retained lists and 2,093 positions matched. Truncating before fusion would have changed 85 of 90 fusion lists. Seven lexical and one hybrid tie at position ten. Three lexical lists stop at 9, 9 and 5 hits. All 105 summaries agree within 2.1e-17. All 26 targets have distinct source IDs. No reference or production qualification. R04 also requested a record of the source change."
+    },
+    "R05": {
+      "time": "2026-12-28T07:17Z",
+      "first": "R05 verified the 24 DOI links, 12 ontology locators, 30 lexical lists and preservation of the repository validation gates. Requested limits on receipt diagnostics, cross-run token verification and a source-bound order test.",
+      "second": "R05 statically verified the 13-field diagnostic allowlist, count and scope checks, token agreement, malformed receipt tests, ranker hash and tie, exclusion and full-order controls. Both repairs cleared. No model or deployment qualification."
+    },
+    "R06": {
+      "utc": "2026-12-28T07:12:53Z",
+      "sha": "c950cf17d58f0647d747a3875f2ae1b877dc0db1189389a69ba93541ad56e145",
+      "counts": [
+        1785,
+        105,
+        7,
+        15
+      ],
+      "review": "R06 independently reproduced 1,785 metric fields and 105 paired intervals across seven methods and 15 slices. Two first relevant ranks improved and one declined in the primary comparison. The interval spans zero and the minimum worthwhile gain. R06 requested the change from the original ranking source to the executable adapter be identified. Top-ten IDs alone cannot establish complete rank replay."
+    }
+  },
+  "controls": {
+    "unit_tests": 58,
+    "repeat_panel_tests_python_312": 13,
+    "panel_module_branch_and_statement_coverage_percent": 97,
+    "lint": "passed",
+    "type_check": "passed on ranking and evaluation source",
+    "review_regeneration_matches": true
+  },
+  "N2": {
+    "phase": "n2",
+    "observed_at_utc": "2026-12-28 07:11:07 UTC",
+    "results": {
+      "retrieval": {
+        "query": "(\"biomedical information retrieval\"[Title/Abstract] OR \"biomedical retrieval\"[Title/Abstract]) AND (benchmark[Title/Abstract] OR \"evaluation\"[Title]) AND (embedding*[Title/Abstract] OR retrieval[Title])",
+        "source": "PubMed",
+        "total": 3,
+        "records": [
+          {
+            "pmid": "21277997",
+            "doi": "10.1016/j.jbi.2011.01.008",
+            "date": "2011 Aug",
+            "title": "Supporting effective health and biomedical information retrieval and navigation: a novel facet view interface evaluation.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21277997/"
+          },
+          {
+            "pmid": "39176920",
+            "doi": "10.3233/SHTI240539",
+            "date": "2024 Aug 22",
+            "title": "Comparative Evaluation of Pre-Trained Language Models for Biomedical Information Retrieval.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/39176920/"
+          },
+          {
+            "pmid": "41270181",
+            "doi": "10.1126/sciadv.adr1443",
+            "date": "2025 Nov 21",
+            "title": "Benchmarking retrieval-augmented large language models in biomedical NLP: Application, robustness, and self-awareness.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41270181/"
+          }
+        ]
+      },
+      "terms": {
+        "query": "((\"Human Phenotype Ontology\"[Title]) AND (negation[Title/Abstract] OR \"normalization\"[Title/Abstract])) AND (retriev*[Title/Abstract] OR benchmark*[Title/Abstract])",
+        "source": "PubMed",
+        "total": 1,
+        "records": [
+          {
+            "pmid": "42103891",
+            "doi": "10.1038/s41598-026-51512-z",
+            "date": "2026 May 09",
+            "title": "Automated phenotyping of ophthalmologic diseases from routine medical records using small language models and the human phenotype ontology (HPO).",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42103891/"
+          }
+        ]
+      },
+      "dupes": {
+        "query": "(\"systematic reviews\"[Title] AND (deduplication[Title] OR de-duplication[Title])) AND (evaluation[Title] OR comparison[Title] OR benchmark*[Title/Abstract])",
+        "source": "PubMed",
+        "total": 1,
+        "records": [
+          {
+            "pmid": "42598346",
+            "doi": "10.2106/JBJS.OA.26.00102",
+            "date": "2026",
+            "title": "A Locally Executed Agentic Artificial Intelligence Framework for Deduplication, Screening, and Structured Data Extraction in Spine Surgery Systematic Reviews: A PRISMA-Transparent Reporting of Artificial Intelligence in Comprehensive Evidence Synthesis-Compliant Evaluation.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/42598346/"
+          }
+        ]
+      },
+      "bench": {
+        "query": "(MedCPT[Title] OR BioASQ[Title] OR MedEmbed[Title]) AND (retrieval[Title] OR benchmark[Title])",
+        "source": "PubMed",
+        "total": 2,
+        "records": [
+          {
+            "pmid": "37930897",
+            "doi": "10.1093/bioinformatics/btad651",
+            "date": "2023 Nov 01",
+            "title": "MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/37930897/"
+          },
+          {
+            "pmid": "41031073",
+            "doi": null,
+            "date": "2023 Oct 04",
+            "title": "MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs for Zero-shot Biomedical Information Retrieval.",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/41031073/"
+          }
+        ]
+      },
+      "pre": {
+        "query": "SRC:PPR AND (TITLE_ABS:\"biomedical information retrieval\" OR TITLE_ABS:\"biomedical retrieval\") AND (TITLE:benchmark* OR TITLE:evaluati*)",
+        "source": "Europe PMC",
+        "total": 1,
+        "limit": 30,
+        "records": [
+          {
+            "id": "PPR270159",
+            "doi": null,
+            "title": "An Evaluation of Two Commercial Deep Learning-Based Information Retrieval Systems for COVID-19 Literature",
+            "pubYear": "2020"
+          }
+        ],
+        "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3APPR+AND+%28TITLE_ABS%3A%22biomedical+information+retrieval%22+OR+TITLE_ABS%3A%22biomedical+retrieval%22%29+AND+%28TITLE%3Abenchmark%2A+OR+TITLE%3Aevaluati%2A%29&format=json&pageSize=30&resultType=lite",
+        "payload_sha256": "46f4730ddd16f0ad59ca0b1e5a895bb7513e157f8a3778affd39f14eaf16dc09"
+      },
+      "repo": {
+        "query": "biomedical retrieval benchmark in:name,description",
+        "source": "GitHub",
+        "limit": 7,
+        "records": [
+          {
+            "name": "YuliaNuzhnenko/biomedical-llm-rag-resources",
+            "source": "https://github.com/YuliaNuzhnenko/biomedical-llm-rag-resources"
+          },
+          {
+            "name": "YPCC/medical-data",
+            "source": "https://github.com/YPCC/medical-data"
+          },
+          {
+            "name": "gabrielepecchi/biomedical-evidence-retrieval",
+            "source": "https://github.com/gabrielepecchi/biomedical-evidence-retrieval"
+          },
+          {
+            "name": "MohamedKhalidmk/biomedical-reranker-benchmark",
+            "source": "https://github.com/MohamedKhalidmk/biomedical-reranker-benchmark"
+          },
+          {
+            "name": "ala-mousavi/biomedical-literature-rag",
+            "source": "https://github.com/ala-mousavi/biomedical-literature-rag"
+          },
+          {
+            "name": "tanishjain/biomed-content-type-benchmark",
+            "source": "https://github.com/tanishjain/biomed-content-type-benchmark"
+          },
+          {
+            "name": "kushkaveh/biorag-eval",
+            "source": "https://github.com/kushkaveh/biorag-eval"
+          }
+        ]
+      }
+    },
+    "interpretation": "The same records returned at N0, N1 and N2. The small panel yields an inconclusive primary contrast, ceiling recall and false alternatives on absent cases. Retain lexical review, the existing optional encoder, RRF and paired group code. Defer further claims to external human judgments and separate reference qualification. No biological independence, clinical use or journal target."
+  },
+  "N3": "No submission or manuscript planned.",
+  "scientific_admission": false,
+  "model_promotion": false,
+  "qualified_reference": false,
+  "participant_records": false,
+  "automatic_labels": false,
+  "reader_replay": {
+    "date": "2026-12-28",
+    "prior_review_sha256": "a1ae2917a461cf66e7788787a4bc04d4ae318551b7b0c94e78a44f41e0c0495d",
+    "prior_report": {
+      "sha256": "c950cf17d58f0647d747a3875f2ae1b877dc0db1189389a69ba93541ad56e145",
+      "bytes": 147940
+    },
+    "prior_ranking": {
+      "sha256": "d42a376e69e32feefacd11d08ebcd06d93ca5ea02469195344c93b8eecf69c49",
+      "bytes": 25374
+    },
+    "prior_test": {
+      "sha256": "4d9e5a294597bfbfd7ca13e84ed91ab0b9a05078671acfb610527c69dda8b43b",
+      "bytes": 17986
+    },
+    "prior_guide": {
+      "sha256": "7870605b12ae07f772aa7e23a8a1fe57a5ec792afc3fcf4f14c331db9e4160ce",
+      "bytes": 8399
+    },
+    "prior_report_digest": "d3d3b1e06cd0dca8f12624c3eecc6e80df75b6361b854d35706065da941e7a4b",
+    "new_report_digest": "7dd4c63d90d9c26c80c5a806d415f6270a407dbb6d5c672635c7c90a3aec156c",
+    "review_scope": "Earlier judgments and controls refer to the original measurement. The later offline replay used the same six encoder receipts and a revised package reader. It made no new model request.",
+    "source_digest_changed": true,
+    "report_fields_changed": [
+      "ranking_source_sha256",
+      "report_sha256"
+    ],
+    "query_rankings_matched": 210,
+    "metric_summaries_matched": 105,
+    "development_reports_matched": 12,
+    "development_evaluations_matched": 12,
+    "held_out_panel_run": 52075612067,
+    "development_only_run": 52155185257,
+    "individual_package_bytes": 1048576,
+    "advisory_total_bytes": 4194304,
+    "dense_registry_bytes": 16777216,
+    "focused_tests": 155,
+    "new_bound_tests": 4,
+    "additional_scientific_admission": false,
+    "display_limits_changed": false,
+    "label_authority_changed": false
+  }
+}

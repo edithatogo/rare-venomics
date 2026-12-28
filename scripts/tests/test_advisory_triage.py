@@ -105,6 +105,32 @@ class AdvisoryTriageTests(unittest.TestCase):
             ],
         }
 
+    def test_package_byte_budget_binds_the_complete_file(self) -> None:
+        baseline = self.request()
+        payload = self.package.read_bytes().ljust(1024 * 1024)
+        self.package.write_bytes(payload)
+        reply = self.request()
+        self.assertEqual(reply["items"], baseline["items"])
+        self.assertEqual(reply["package_sources"][0]["sha256"], hashlib.sha256(payload).hexdigest())
+        self.assertNotEqual(reply["request_sha256"], baseline["request_sha256"])
+        self.package.write_bytes(payload + b" ")
+        with self.assertRaisesRegex(ValueError, "exceeds the byte bound"):
+            self.request()
+        self.package.write_bytes(payload.rstrip()[:-1])
+        with self.assertRaises(json.JSONDecodeError):
+            self.request()
+
+    def test_package_total_precedes_parsing_the_excess_record(self) -> None:
+        source = self.package.read_bytes()
+        extra = self.packages / "WP-SECOND-01.json"
+        other = source.replace(b"WP-LOCAL-01", b"WP-SECOND-01")
+        extra.write_bytes(other)
+        with patch.object(triage, "MAX_JSON_BYTES", len(source) + len(other)):
+            self.assertEqual(len(triage._packages(self.root)[0]), 2)
+            extra.write_bytes(other + b"x")
+            with self.assertRaisesRegex(ValueError, "package bytes exceed the total bound"):
+                triage._packages(self.root)
+
     def request(self, **kwargs: Any) -> dict[str, Any]:
         return triage.prepare(self.snapshot, self.root, self.catalogue, **kwargs)
 

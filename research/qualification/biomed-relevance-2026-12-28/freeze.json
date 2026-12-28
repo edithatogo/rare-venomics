@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-12-28 07:05:15 UTC",
+  "inputs": {
+    "panel.json": "d8eb3acd557c66bf6f3e00dd918807983b17de9718d7b6c7984c2b70762da4b8",
+    "sources.json": "af9e8d5442e28f0074e92ed7c982765680b0557fa870bfa4e3b5ed02292b995a",
+    "review-rules.md": "03c5ad0af5dec8437436887a4820ff26e8e0c907bb28e269ecf4d6e2c1be62a9",
+    "judgments.json": "bc131c9d4e058cad6809f9259c9ef282f7a0866215c1cd9c45ebac5671be44aa",
+    "protocol.json": "6df8cfdb8b0f4dfee94bb9e6af247bbc44289e80839e9677c8ecc64311250b3c"
+  },
+  "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+  "model_lock_sha256": "413f1ed980801e1ad0e680683373d54b2bb6e597a1838223006a34abc2efc6d1",
+  "requirements_sha256": "9ee0ed3e5f0895eb4390ad0d55e7bbc6a3b66e4673286fd4ba91c57ff68c3f52",
+  "encoder_sha256": "96beb03f171c2ec20332dcdc6bd900985df1f755f782c1896248514d32759c8a",
+  "initial_ranking_sha256": "8ebd79eea172f7dc2bf3c3ae0b5c47ce3cee1995a282ad9693a6027eeaac371e",
+  "bootstrap_sha256": "87daa0593005c97d707ea8b4dbcbdf62e8c14834cc6e7a18adb96d57276ede1b",
+  "novelty": {
+    "N0": "Benchmark only. The outcome is recovery of a public reference or concept. There is no patient, cohort, clinical endpoint, assay analysis or eligibility inference. Potential utility lies in comparing existing retrievers on compact, source-traceable questions. A small curated panel cannot demonstrate methodological novelty or scientific validity.",
+    "N1": "Repeated four PubMed searches, one Europe PMC preprint search and the first seven GitHub hits. All returned records agree with N0. PubMed offset zero with up to 20 per query exhausted each reported count. The repository and methods searches are targeted, bounded checks. No inference of completeness or absence of overlap.",
+    "overlap": [
+      "PMID 39176920 and MedCPT (37930897, possible preprint 41031073) address biomedical retrieval. Preserve both identifiers without claiming two independent results. Ranking a small shared catalogue adds engineering evidence only.",
+      "PMID 21277997 and PPR270159 concern search interfaces or systems. PMID 41270181 concerns augmented models. PMID 42103891 and PMID 42598346 study broader clinical-text or review pipelines. No reproduction, clinical application or identity linkage here.",
+      "Repository results are discovery pointers only. No third-party code, results, article text, annotation files or training data were imported. Unknown corpus and training overlap remain unresolved."
+    ],
+    "contribution": {
+      "measurements": "None",
+      "derived": "No reuse of quantitative findings",
+      "atlas": "Original descriptions, queries, agent judgments and ranking diagnostics",
+      "external": "Public citation facts and 12 concept identities from HPO 2026-09-01. The local rights record and source map delimit use."
+    },
+    "decision": "Keep existing lexical, shared pinned ONNX execution, score fusion and grouped percentile code. Python reuses these concrete components, with no new runtime or parallel ranking implementation. No production writes, clinical use, participant inference, new manuscript, paid service, submission or N3 gate."
+  },
+  "searches": [
+    {
+      "phase": "n0",
+      "observed_at_utc": "2026-12-28 06:48:41 UTC",
+      "results": {
+        "retrieval": {
+          "query": "(\"biomedical information retrieval\"[Title/Abstract] OR \"biomedical retrieval\"[Title/Abstract]) AND (benchmark[Title/Abstract] OR \"evaluation\"[Title]) AND (embedding*[Title/Abstract] OR retrieval[Title])",
+          "source": "PubMed",
+          "total": 3,
+          "records": [
+            {
+              "pmid": "21277997",
+              "doi": "10.1016/j.jbi.2011.01.008",
+              "date": "2011 Aug",
+              "title": "Supporting effective health and biomedical information retrieval and navigation: a novel facet view interface evaluation.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21277997/"
+            },
+            {
+              "pmid": "39176920",
+              "doi": "10.3233/SHTI240539",
+              "date": "2024 Aug 22",
+              "title": "Comparative Evaluation of Pre-Trained Language Models for Biomedical Information Retrieval.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/39176920/"
+            },
+            {
+              "pmid": "41270181",
+              "doi": "10.1126/sciadv.adr1443",
+              "date": "2025 Nov 21",
+              "title": "Benchmarking retrieval-augmented large language models in biomedical NLP: Application, robustness, and self-awareness.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41270181/"
+            }
+          ]
+        },
+        "terms": {
+          "query": "((\"Human Phenotype Ontology\"[Title]) AND (negation[Title/Abstract] OR \"normalization\"[Title/Abstract])) AND (retriev*[Title/Abstract] OR benchmark*[Title/Abstract])",
+          "source": "PubMed",
+          "total": 1,
+          "records": [
+            {
+              "pmid": "42103891",
+              "doi": "10.1038/s41598-026-51512-z",
+              "date": "2026 May 09",
+              "title": "Automated phenotyping of ophthalmologic diseases from routine medical records using small language models and the human phenotype ontology (HPO).",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42103891/"
+            }
+          ]
+        },
+        "dupes": {
+          "query": "(\"systematic reviews\"[Title] AND (deduplication[Title] OR de-duplication[Title])) AND (evaluation[Title] OR comparison[Title] OR benchmark*[Title/Abstract])",
+          "source": "PubMed",
+          "total": 1,
+          "records": [
+            {
+              "pmid": "42598346",
+              "doi": "10.2106/JBJS.OA.26.00102",
+              "date": "2026",
+              "title": "A Locally Executed Agentic Artificial Intelligence Framework for Deduplication, Screening, and Structured Data Extraction in Spine Surgery Systematic Reviews: A PRISMA-Transparent Reporting of Artificial Intelligence in Comprehensive Evidence Synthesis-Compliant Evaluation.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42598346/"
+            }
+          ]
+        },
+        "bench": {
+          "query": "(MedCPT[Title] OR BioASQ[Title] OR MedEmbed[Title]) AND (retrieval[Title] OR benchmark[Title])",
+          "source": "PubMed",
+          "total": 2,
+          "records": [
+            {
+              "pmid": "37930897",
+              "doi": "10.1093/bioinformatics/btad651",
+              "date": "2023 Nov 01",
+              "title": "MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/37930897/"
+            },
+            {
+              "pmid": "41031073",
+              "doi": null,
+              "date": "2023 Oct 04",
+              "title": "MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs for Zero-shot Biomedical Information Retrieval.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41031073/"
+            }
+          ]
+        },
+        "repo": {
+          "query": "biomedical retrieval benchmark in:name,description",
+          "source": "GitHub",
+          "limit": 7,
+          "records": [
+            {
+              "name": "YuliaNuzhnenko/biomedical-llm-rag-resources",
+              "source": "https://github.com/YuliaNuzhnenko/biomedical-llm-rag-resources"
+            },
+            {
+              "name": "YPCC/medical-data",
+              "source": "https://github.com/YPCC/medical-data"
+            },
+            {
+              "name": "gabrielepecchi/biomedical-evidence-retrieval",
+              "source": "https://github.com/gabrielepecchi/biomedical-evidence-retrieval"
+            },
+            {
+              "name": "MohamedKhalidmk/biomedical-reranker-benchmark",
+              "source": "https://github.com/MohamedKhalidmk/biomedical-reranker-benchmark"
+            },
+            {
+              "name": "ala-mousavi/biomedical-literature-rag",
+              "source": "https://github.com/ala-mousavi/biomedical-literature-rag"
+            },
+            {
+              "name": "tanishjain/biomed-content-type-benchmark",
+              "source": "https://github.com/tanishjain/biomed-content-type-benchmark"
+            },
+            {
+              "name": "kushkaveh/biorag-eval",
+              "source": "https://github.com/kushkaveh/biorag-eval"
+            }
+          ]
+        },
+        "pre": {
+          "query": "SRC:PPR AND (TITLE_ABS:\"biomedical information retrieval\" OR TITLE_ABS:\"biomedical retrieval\") AND (TITLE:benchmark* OR TITLE:evaluati*)",
+          "source": "Europe PMC",
+          "total": 1,
+          "limit": 30,
+          "records": [
+            {
+              "id": "PPR270159",
+              "doi": null,
+              "title": "An Evaluation of Two Commercial Deep Learning-Based Information Retrieval Systems for COVID-19 Literature",
+              "pubYear": "2020"
+            }
+          ],
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3APPR+AND+%28TITLE_ABS%3A%22biomedical+information+retrieval%22+OR+TITLE_ABS%3A%22biomedical+retrieval%22%29+AND+%28TITLE%3Abenchmark%2A+OR+TITLE%3Aevaluati%2A%29&format=json&pageSize=30&resultType=lite",
+          "payload_sha256": "46f4730ddd16f0ad59ca0b1e5a895bb7513e157f8a3778affd39f14eaf16dc09"
+        }
+      }
+    },
+    {
+      "phase": "n1",
+      "observed_at_utc": "2026-12-28 07:02:21 UTC",
+      "results": {
+        "retrieval": {
+          "query": "(\"biomedical information retrieval\"[Title/Abstract] OR \"biomedical retrieval\"[Title/Abstract]) AND (benchmark[Title/Abstract] OR \"evaluation\"[Title]) AND (embedding*[Title/Abstract] OR retrieval[Title])",
+          "source": "PubMed",
+          "total": 3,
+          "records": [
+            {
+              "pmid": "21277997",
+              "doi": "10.1016/j.jbi.2011.01.008",
+              "date": "2011 Aug",
+              "title": "Supporting effective health and biomedical information retrieval and navigation: a novel facet view interface evaluation.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/21277997/"
+            },
+            {
+              "pmid": "39176920",
+              "doi": "10.3233/SHTI240539",
+              "date": "2024 Aug 22",
+              "title": "Comparative Evaluation of Pre-Trained Language Models for Biomedical Information Retrieval.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/39176920/"
+            },
+            {
+              "pmid": "41270181",
+              "doi": "10.1126/sciadv.adr1443",
+              "date": "2025 Nov 21",
+              "title": "Benchmarking retrieval-augmented large language models in biomedical NLP: Application, robustness, and self-awareness.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41270181/"
+            }
+          ]
+        },
+        "terms": {
+          "query": "((\"Human Phenotype Ontology\"[Title]) AND (negation[Title/Abstract] OR \"normalization\"[Title/Abstract])) AND (retriev*[Title/Abstract] OR benchmark*[Title/Abstract])",
+          "source": "PubMed",
+          "total": 1,
+          "records": [
+            {
+              "pmid": "42103891",
+              "doi": "10.1038/s41598-026-51512-z",
+              "date": "2026 May 09",
+              "title": "Automated phenotyping of ophthalmologic diseases from routine medical records using small language models and the human phenotype ontology (HPO).",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42103891/"
+            }
+          ]
+        },
+        "dupes": {
+          "query": "(\"systematic reviews\"[Title] AND (deduplication[Title] OR de-duplication[Title])) AND (evaluation[Title] OR comparison[Title] OR benchmark*[Title/Abstract])",
+          "source": "PubMed",
+          "total": 1,
+          "records": [
+            {
+              "pmid": "42598346",
+              "doi": "10.2106/JBJS.OA.26.00102",
+              "date": "2026",
+              "title": "A Locally Executed Agentic Artificial Intelligence Framework for Deduplication, Screening, and Structured Data Extraction in Spine Surgery Systematic Reviews: A PRISMA-Transparent Reporting of Artificial Intelligence in Comprehensive Evidence Synthesis-Compliant Evaluation.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/42598346/"
+            }
+          ]
+        },
+        "bench": {
+          "query": "(MedCPT[Title] OR BioASQ[Title] OR MedEmbed[Title]) AND (retrieval[Title] OR benchmark[Title])",
+          "source": "PubMed",
+          "total": 2,
+          "records": [
+            {
+              "pmid": "37930897",
+              "doi": "10.1093/bioinformatics/btad651",
+              "date": "2023 Nov 01",
+              "title": "MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/37930897/"
+            },
+            {
+              "pmid": "41031073",
+              "doi": null,
+              "date": "2023 Oct 04",
+              "title": "MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs for Zero-shot Biomedical Information Retrieval.",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/41031073/"
+            }
+          ]
+        },
+        "pre": {
+          "query": "SRC:PPR AND (TITLE_ABS:\"biomedical information retrieval\" OR TITLE_ABS:\"biomedical retrieval\") AND (TITLE:benchmark* OR TITLE:evaluati*)",
+          "source": "Europe PMC",
+          "total": 1,
+          "limit": 30,
+          "records": [
+            {
+              "id": "PPR270159",
+              "doi": null,
+              "title": "An Evaluation of Two Commercial Deep Learning-Based Information Retrieval Systems for COVID-19 Literature",
+              "pubYear": "2020"
+            }
+          ],
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=SRC%3APPR+AND+%28TITLE_ABS%3A%22biomedical+information+retrieval%22+OR+TITLE_ABS%3A%22biomedical+retrieval%22%29+AND+%28TITLE%3Abenchmark%2A+OR+TITLE%3Aevaluati%2A%29&format=json&pageSize=30&resultType=lite",
+          "payload_sha256": "46f4730ddd16f0ad59ca0b1e5a895bb7513e157f8a3778affd39f14eaf16dc09"
+        },
+        "repo": {
+          "query": "biomedical retrieval benchmark in:name,description",
+          "source": "GitHub",
+          "limit": 7,
+          "records": [
+            {
+              "name": "YuliaNuzhnenko/biomedical-llm-rag-resources",
+              "source": "https://github.com/YuliaNuzhnenko/biomedical-llm-rag-resources"
+            },
+            {
+              "name": "YPCC/medical-data",
+              "source": "https://github.com/YPCC/medical-data"
+            },
+            {
+              "name": "gabrielepecchi/biomedical-evidence-retrieval",
+              "source": "https://github.com/gabrielepecchi/biomedical-evidence-retrieval"
+            },
+            {
+              "name": "MohamedKhalidmk/biomedical-reranker-benchmark",
+              "source": "https://github.com/MohamedKhalidmk/biomedical-reranker-benchmark"
+            },
+            {
+              "name": "ala-mousavi/biomedical-literature-rag",
+              "source": "https://github.com/ala-mousavi/biomedical-literature-rag"
+            },
+            {
+              "name": "tanishjain/biomed-content-type-benchmark",
+              "source": "https://github.com/tanishjain/biomed-content-type-benchmark"
+            },
+            {
+              "name": "kushkaveh/biorag-eval",
+              "source": "https://github.com/kushkaveh/biorag-eval"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "failures": [
+    "Elicit did not permit the intended preprint lookup at N0. Used Europe PMC instead.",
+    "First N1 rerun on 28 December returned HTTP 503 from Europe PMC. Repeated the search."
+  ]
+}
