@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "qualification_id": "fixed-metabolights-investigation-contact-diagnostics-2026-12-27",
+  "prepared_on": "2026-12-27",
+  "status": "inactive_awaiting_hosted_source_and_diagnostic_receiving",
+  "scope": "Only the two already byte-qualified investigation TXT originals at fixed recovery slots r36 and r153; diagnose the stricter parser result without changing its acceptance or the disclosure hold.",
+  "upstream_bindings": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+      "git_blob": "76e0ceea1ab1ba2d7cb6ee2672e26fdbc3b89d9c",
+      "sha256": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+      "git_blob": "c9521720a00bc4ef863c7799468d668f862444fb",
+      "sha256": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+      "git_blob": "5b286cdddaa67ee8a6a74d736ed3878b78fca253",
+      "sha256": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e"
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/study-files.json",
+      "git_blob": "69676b3002b52aae8b4541843234c3e10e983b87",
+      "sha256": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+      "git_blob": "9039384011e121485b19b5cf9481c5134e436464",
+      "sha256": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.json",
+      "git_blob": "6ba4dabee37e055400b2ab8ce78417d60dec0403",
+      "sha256": "5ef5613eb84bf029331ae60c9827cfca4952db9ec3e2625278a7d8f1be83958a"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.json",
+      "git_blob": "58dc066bbffdf0ec1e6659c42cefbe953e786296",
+      "sha256": "0a587f1e0402bd2c0ec151152f5367a36d68c52a7e55bbdd81fc83ecb7fc2e8e"
+    }
+  ],
+  "files": [
+    {
+      "slot": "r36",
+      "recovery_index": 36,
+      "source_id": "MTBLS9306",
+      "provider_revision": 2,
+      "size_bytes": 14967,
+      "sha256": "5d60a2c66da9dbbf28cfe86e4d62f920c7112a52acb906cc70fdcbb3908b36fe",
+      "locator_sha256": "7336743a95b6eff859a05050b7ba90ced3d3f13da3506c5eee2105120402e13c",
+      "original_study_batch": 2,
+      "source_terms": "EMBL-EBI Terms of Use",
+      "provider_checksum_algorithm": "SHA-256",
+      "earlier_byte_receipt": {
+        "run_id": 51908937384,
+        "run_attempt": 1,
+        "batch": 36,
+        "artifact_id": 17896719396,
+        "job_id": 160489484650
+      },
+      "initial_byte_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 2,
+        "artifact_id": 17889227050,
+        "job_id": 160419726591
+      },
+      "stricter_contact_receipt": {
+        "run_id": 51981918396,
+        "run_attempt": 1,
+        "source_revision": "d566ee6423b7634897b23cbae07444288db9d25e",
+        "job_id": 160722357052,
+        "job_conclusion": "success",
+        "artifact_id": 17925068961,
+        "artifact_size_bytes": 766,
+        "artifact_sha256": "821deab8cb56113572bbfd1aac444aaa49f1bb7b9dcc1c103e6c5183c012e8cf",
+        "receipt_sha256": "e17dee6becf724029dab3c1fb8083383f511d1a30d911027bbd5a3a8c32cdd82"
+      },
+      "prior_screen": {
+        "container": "text",
+        "email_markers": 6,
+        "local_paths": 0,
+        "notice_markers": 2,
+        "restricted_markers": 0
+      },
+      "earlier_administrative": {
+        "contact_fields": 16,
+        "contact_fields_with_values": 6
+      },
+      "stricter_administrative": {
+        "contact_review_incomplete": 1
+      },
+      "source_classification": "public_nonhuman_study_investigation_metadata",
+      "public_copy_approved": false,
+      "disclosure_approved": false
+    },
+    {
+      "slot": "r153",
+      "recovery_index": 153,
+      "source_id": "MTBLS5430",
+      "provider_revision": 2,
+      "size_bytes": 18996,
+      "sha256": "d297766773cd8839ed53ad97a9fb34011fa8a77b204085be462cd6bf45a36809",
+      "locator_sha256": "f77f8aac81cdfdf1ed13ea0a5a2600d491081d9163ff5bf2ccf2c429d959ff1a",
+      "original_study_batch": 16,
+      "source_terms": "EMBL-EBI Terms of Use",
+      "provider_checksum_algorithm": "SHA-256",
+      "earlier_byte_receipt": {
+        "run_id": 51932579042,
+        "run_attempt": 1,
+        "batch": 153,
+        "artifact_id": 17909449156,
+        "job_id": 160564825049
+      },
+      "initial_byte_receipt": {
+        "run_id": 51887104092,
+        "run_attempt": 1,
+        "batch": 16,
+        "artifact_id": 17894011200,
+        "job_id": 160419728046
+      },
+      "stricter_contact_receipt": {
+        "run_id": 51981918396,
+        "run_attempt": 1,
+        "source_revision": "d566ee6423b7634897b23cbae07444288db9d25e",
+        "job_id": 160722359387,
+        "job_conclusion": "success",
+        "artifact_id": 17926190821,
+        "artifact_size_bytes": 765,
+        "artifact_sha256": "5e9193f41c557043fdf3b718ef1c66b53b010613d70a75ff030795931593fb7c",
+        "receipt_sha256": "9e2de2021edf22cfcc5819364d413a4f225f3d133dba4a9a84923ea89a735751"
+      },
+      "prior_screen": {
+        "container": "text",
+        "email_markers": 5,
+        "local_paths": 0,
+        "notice_markers": 2,
+        "restricted_markers": 0
+      },
+      "earlier_administrative": {
+        "contact_fields": 16,
+        "contact_fields_with_values": 6
+      },
+      "stricter_administrative": {
+        "contact_review_incomplete": 1
+      },
+      "source_classification": "public_nonhuman_study_investigation_metadata",
+      "public_copy_approved": false,
+      "disclosure_approved": false
+    }
+  ],
+  "total_selected_count": 2,
+  "total_selected_bytes": 33963,
+  "limits": {
+    "maximum_object_bytes": 18996,
+    "timeout_seconds": 60,
+    "retries": 1,
+    "total_wall_seconds": 180,
+    "reserve_bytes": 2000000000,
+    "maximum_parallel_objects": 2,
+    "maximum_report_bytes": 524288
+  },
+  "output": {
+    "raw_values": false,
+    "raw_labels": false,
+    "source_urls": false,
+    "exception_messages": false,
+    "reason_codes": true,
+    "anonymous_row_shape_counts": true,
+    "ordinary_screen_counts_preserved": true,
+    "ordinary_parser_acceptance_preserved": true
+  },
+  "interpretation": {
+    "researcher_contacts_are_not_participant_information_by_default": true,
+    "individual_roles_not_assessed_from_aggregate_counts": true,
+    "zero_counts_do_not_clear_disclosure": true,
+    "notice_markers_are_not_notice_interpretation": true,
+    "initial_incomplete_reason_unknown": true,
+    "hold_clearance": false,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  },
+  "historical_context": {
+    "run_id": 51981918396,
+    "run_attempt": 1,
+    "verified_files": 20,
+    "complete_administrative_screens": 18,
+    "incomplete_administrative_screens": 2,
+    "original_parser_source_sha256": "91a578f35f5e5f184fe393860d36e97d3c757b1797543eb95a1a5eae661986de"
+  },
+  "transport_batch_id": "fixed-metabolights-investigation-contact-diagnostics-2026-12-27",
+  "transport_resume": false,
+  "transport_retry_behavior": "Restart from an empty temporary file after an eligible transport error; no Range resumption."
+}

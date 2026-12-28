@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "record_type": "T09_current_base_pr_receiving",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 520,
+  "head": "c85e3d2d337543d185b64f671b4f845700f11937",
+  "base": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "evaluation_merge": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+  "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "applicable_workflows": [
+    {
+      "id": 52135979110,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978627,
+      "name": "A07 hosted operational telemetry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978499,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978574,
+      "name": "Verify six exact public GEO platform supplements",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978480,
+      "name": "Rare Disease foundations",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978629,
+      "name": "Medallion GraphRAG Orchestrator",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978496,
+      "name": "Assurance deterministic gates",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978612,
+      "name": "Nextflow synthetic qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978505,
+      "name": "A07 advisory reranker pilot",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978588,
+      "name": "Bounded public methylation source byte qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978646,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 52135978522,
+      "name": "Reviewed public catalogue refresh",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "required_checks": [
+    {
+      "id": 161221099932,
+      "name": "codecov/patch",
+      "app_id": 254,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161213564276,
+      "name": "dependency-review",
+      "app_id": 15368,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161213564063,
+      "name": "strict-verification",
+      "app_id": 15368,
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 161213563794,
+      "name": "privacy-and-secrets",
+      "app_id": 15368,
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "native_receiving_blob": "e3e68a162b2a1fbd71e42a2bff9508ee0b071514",
+  "native_raw_receipt_blob": "37e1ad29b2f5418f2c9112239398ef4054aa3fa4",
+  "native_independent_review": {
+    "reviewer": "/root/t09_scope_review",
+    "decision": "approved",
+    "run_id": 52135978646,
+    "run_attempt": 1,
+    "job_id": 161213564063,
+    "artifact_id": 17987731378,
+    "artifact_bytes": 639562,
+    "artifact_sha256": "c8ecdbbaed8e5c5b8551b3c553b4f0b95c291406400c472f0c007ce9b15dc977",
+    "member_count": 64,
+    "expanded_bytes": 7543593,
+    "all_members_crc_and_sha256_checked": true,
+    "actual_job_upload_verified": true,
+    "base": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+    "head": "c85e3d2d337543d185b64f671b4f845700f11937",
+    "evaluation_merge": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+    "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+    "native_replay": "9cecfe9436289d88466bacf1d4d3c8c74ddb4d27",
+    "staged_paths": 150,
+    "additions": 115,
+    "modifications": 35,
+    "deletions": 0,
+    "checks_passed": 44,
+    "harness_cases": 3334,
+    "harness_skipped": 5,
+    "isolated_cases": [
+      12,
+      16
+    ],
+    "publisher_cases": 593,
+    "patch_coverage_percent": 96,
+    "privacy_selected": 150,
+    "privacy_scanned": 150,
+    "privacy_blocking": 0,
+    "privacy_advisories": 342,
+    "secrets_findings": 0,
+    "local_execution": false,
+    "publication": false
+  },
+  "catalogue_success_receiving_blob": "fab9b17ac7bfb80559ccb2917507d76f06789ec8",
+  "catalogue_failed_receiving_blobs": [
+    "1654509ba5b21e262dbb20756fec61fddaa5f906",
+    "91cfb6ff655797886cbe7fe68972e24ba9c1a61d"
+  ],
+  "rare_disease_receiving_blob": "af55d9530cfdcc0af004d4acc0e471bde7070358",
+  "unresolved_review_threads": 0,
+  "changes_requested_reviews": 0,
+  "active_ruleset": 28329335,
+  "protection_changed": false,
+  "merge_authorized_by_user": true,
+  "merge_performed": false,
+  "actual_main_receiving": false,
+  "publication": false,
+  "complete_dataset_backup": false
+}

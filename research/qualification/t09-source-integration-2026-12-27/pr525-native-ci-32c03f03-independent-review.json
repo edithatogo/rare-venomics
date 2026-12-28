@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_actual_native_observation_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root/t07_next_ready",
+  "status": "approved_as_failed_hosted_observation",
+  "intended_path": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-32c03f03-independent-review.json",
+  "reviewed_record": {
+    "git_blob": "12ba2266e1db2886a711cfc9d25c68d0a749bc2a",
+    "size_bytes": 11587,
+    "sha256": "aaa303da4deb866732dbf0eaa5dec56c8c28557af395a9244bb4f3b7e8124cf9"
+  },
+  "source_commit": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+  "evaluation_merge": "379306058aaef454f533ed3b5afa176937c36c09",
+  "actual_run_id": 52159778274,
+  "actual_job_id": 161289764910,
+  "verification": {
+    "all_six_received_log_utf8_sizes_and_sha256_match": true,
+    "complete_native_log": {
+      "size_bytes": 183695,
+      "sha256": "2bc70f96e3c8e09a87c3050d2c4eddcd0bf85b6cebca21612182b0c534e2da74"
+    },
+    "exact_ordered_44_check_records_match": true,
+    "passed": 39,
+    "failed": [
+      "contracts",
+      "python-types",
+      "harness-tests",
+      "publisher-tests",
+      "history-secrets"
+    ],
+    "shared_harness": {
+      "tests": 3602,
+      "failures": 8,
+      "errors": 1,
+      "skipped": 5,
+      "seconds": 520.962
+    },
+    "isolated_groups_passed": [
+      12,
+      16
+    ],
+    "intentional_child_failures_not_counted_again": true,
+    "staged_gitleaks_findings": 0,
+    "source_secrets_passed": true,
+    "historical_scan_failed": true,
+    "commit_range_findings": 2,
+    "historical_exact_commit_and_matched_value_digest_unavailable": true,
+    "presidio_blocking": 0,
+    "presidio_advisory": 429,
+    "health_spelling_diagnostics": 38,
+    "inactive_proposal_diagnostics": 22,
+    "actual_sast_rejection": "Reviewed source bytes changed",
+    "sast_scanned_files": 17,
+    "sast_findings": 3,
+    "sast_analysis_errors": 0,
+    "fresh_sast_fingerprints_unreceived": true,
+    "work_package_mismatch_count": 14,
+    "eleven_latest_run_outcomes_match_same_head": true,
+    "patch_coverage": {
+      "total_lines": 2759,
+      "missing_lines": 93,
+      "covered_lines": 2666,
+      "reported_percent": 96
+    }
+  },
+  "artifact_boundary": {
+    "id": 17997375333,
+    "declared_zip_size_bytes": 561234,
+    "declared_zip_sha256": "1f7e151a78d50226d5e487767d3a8cf43714235da978c05b2482fbe4622f4e2f",
+    "declaration_verified_against_actual_upload_log": true,
+    "zip_bytes_or_members_independently_received": false
+  },
+  "findings": [],
+  "remaining_unknown_details": [
+    "python-types.log",
+    "publisher-tests.log",
+    "contracts.log",
+    "history-secrets.log"
+  ],
+  "limits": {
+    "observation_only": true,
+    "approval_does_not_accept_failed_ci": true,
+    "new_source_execution": false,
+    "project_execution_outside_actions": false,
+    "full_artifact_acceptance": false,
+    "current_merge_or_publication_acceptance": false,
+    "refs_or_canonical_files_changed": false
+  }
+}

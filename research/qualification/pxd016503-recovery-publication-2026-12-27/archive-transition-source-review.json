@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_recovery_archive_transition_source_review",
+  "status": "inactive_preparation_pending_independent_source_review",
+  "date": "2026-12-27",
+  "author": "/root/t07_next_ready",
+  "integrator": "/root",
+  "base": {
+    "commit": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+    "tree": "b86596e5aed5d3fb276513f4e8f828fffa47c127"
+  },
+  "approved_receiver_prerequisite": {
+    "commit": "1d3aef534eb69543d97c1ca65ccdfe3e0edf3fac",
+    "tree": "827ee161f478e6e6035f45b9031b21f6fc8925f9",
+    "all_nine_paths_preserved": true,
+    "files": [
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-contract.json",
+        "git_blob": "2fe7a71486110ce282d88aa5e6bc2dc8eb1273e7",
+        "size_bytes": 22517,
+        "sha256": "471d6a75f2275debb21daae092e91c758b40c1c42bbcb84d2c5b09dd0e6d94c9"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-template.json",
+        "git_blob": "307b2426f263f2d14aac2a11405fe2d05dec3c5b",
+        "size_bytes": 17603,
+        "sha256": "de8f1de0fc7128d235f25f351a54db559f0a7550f7e3fd4def352c12163ee7d4"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receive.py",
+        "git_blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+        "size_bytes": 25314,
+        "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/test_receive.py",
+        "git_blob": "d4575b27c9fd23217e51aab6cf1832be03c4ff5e",
+        "size_bytes": 27734,
+        "sha256": "cabf4509c610ecbb1672cfea2bfb34247e83d6bab81808197f94ace962010310"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/implementation-plan.json",
+        "git_blob": "41494cf90e88dd02b309dd03b565669266813ab5",
+        "size_bytes": 18139,
+        "sha256": "e8bc3bef509e65c94afdcb9f6e405cd912c524363a9817198fee2aa58e0727b6"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/implementation-review.json",
+        "git_blob": "4e1949bb6990c22abb9475c89b095b3fab0edea7",
+        "size_bytes": 7480,
+        "sha256": "87239eec485559606697b2a613730075522fac1a7ad2197b628e3b7003dacab8"
+      },
+      {
+        "path": "tools/hf-release/pxd016503_recovery_receiving.py",
+        "git_blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+        "size_bytes": 25314,
+        "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+      },
+      {
+        "path": "tools/hf-release/tests/test_pxd016503_recovery_receiving.py",
+        "git_blob": "cfaacef148ea1458b59461da3ff759236e8c362d",
+        "size_bytes": 27752,
+        "sha256": "aa024c1e0c542e1349926594d55b98c20d316e538d184765c7e35e9cfb8cd207"
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/promotion-review.json",
+        "git_blob": "5b96c6f88cf9e79f9f901647c228f10a4c0cb923",
+        "size_bytes": 6646,
+        "sha256": "10d442f281e376ebd30bb7e30f7ece781b17c02ff624ac4175b3cd3e7f22be0c"
+      }
+    ],
+    "reviewer": "/root/t07_next_ready",
+    "approval_scope": "Previously completed source and promotion review only; no actual recovery or future caller execution is inferred.",
+    "producer_source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910"
+  },
+  "files": [
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "git_blob": "c93fe6824c0c9a1a7df4b0dd4200cc3fa67bbfb6",
+      "size_bytes": 90260,
+      "sha256": "176b45ef637a69ff46d6357bcb38681b1f8b218a7778b8c3ea4283990271deac"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pxd016503_recovery_transition.py",
+      "git_blob": "ee38b6d5aa9b9fdc69fa0e2adf84456febdfa9e1",
+      "size_bytes": 16921,
+      "sha256": "bff212f3c6b6667363b97c1d9dd560653ae21d36e642d88d02a262092cac65b6"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/archive-transition.pending.json",
+      "git_blob": "9505e47046122ce9872dc97d0cea68ec6084eddf",
+      "size_bytes": 2648,
+      "sha256": "64e4b182e06d8bfc2fcc5e9c6e98912d7de749113a2af60529837810b6db54a3"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/file-release-review.pending.json",
+      "git_blob": "46eb172be31f168a455e9a9d09f8c77d7b9d737a",
+      "size_bytes": 1439,
+      "sha256": "1e51e5ae0dd12caa06d18cdbae59804a3849cb31f90d75101332509562c98f9f"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/archive-transition-README.md",
+      "git_blob": "a3471e3248b8ba9d484bf069d50c8d2a70b1ed27",
+      "size_bytes": 5869,
+      "sha256": "6d627835e41f85d823f433c68e6292f8c742f173551ef2356a62eff56191fd2a"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/manifest-template.json",
+      "git_blob": "4126872bbd2370be806059be5ff219aaef25af88",
+      "size_bytes": 14735,
+      "sha256": "eb54824647a652c0c0e06828489c5ee12735068a31b737a9a428300f9bf99256"
+    }
+  ],
+  "current_archive_before": {
+    "path": "tools/hf-release/envenomation_archive.py",
+    "git_blob": "486c66bcb0fb73a5a1f1fe80eef0012878444eec",
+    "size_bytes": 77824,
+    "sha256": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"
+  },
+  "exact_change_boundary": {
+    "distinct_function": "pxd016503_recovery_transition",
+    "reader_branch": "Select this exact review path before the RAW-only branches; the new function validates the frozen RAW-only predecessor recursively, then applies only the PXD recovery successor.",
+    "historical_function": "pxd016503_transition",
+    "historical_function_sha256": "00314284285444627d0b8538bc03dd97d476fc19ff738d7e3229b6b81e928f94",
+    "historical_function_bytes": 17847,
+    "source_restore": "Removing only the two new constants, the new recovery function and its reader branch reproduces the complete 77,824-byte incumbent archive source exactly.",
+    "old_helper_bodies_unchanged": true,
+    "old_tests_unchanged": true,
+    "current_coverage_path_unchanged": true,
+    "current_hosted_manifest_map_unchanged": true,
+    "existing_pending_release_manifest_unchanged": true,
+    "existing_locator_map_unchanged": true,
+    "existing_rights_review_unchanged": true,
+    "producer_workflow_and_all_fourteen_producer_files_unchanged": true,
+    "new_network_backend": false,
+    "new_publisher": false,
+    "all_other_source_rows_preserved": 17
+  },
+  "fixed_predecessor": {
+    "path": "research/qualification/envenomation-archive-2026-12-18/coverage-metabolights-raw-2026-12-27.json",
+    "size_bytes": 115003,
+    "sha256": "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87",
+    "source_count": 18,
+    "selected_objects": 255,
+    "pxd016503_selected_objects": 0,
+    "full_recursive_evidence_validation_required": true
+  },
+  "intended_successor": {
+    "source_id": "PXD016503",
+    "scope": {
+      "data_originals": 12,
+      "provider_manifest_companions": 1,
+      "deposit_objects": 13,
+      "declared_data_bytes": 1900055265,
+      "declared_companion_bytes": 1330,
+      "declared_deposit_bytes": 1900056595
+    },
+    "archive_selected_objects": 268,
+    "source_state": "pending",
+    "inventory_complete": false,
+    "expected_whole_source_files": null,
+    "historical_rights_and_article_scope_preserved": true,
+    "notice_objects_additional_to_deposit": 1,
+    "notice_bytes": 1404,
+    "complete_manifest_bytes_if_qualified": 1900057999,
+    "release_byte_limit": 4000000000,
+    "publication": false,
+    "scientific_admission": false,
+    "whole_archive_complete": false
+  },
+  "receiving_boundary": {
+    "approved_entry_point": "pxd016503_recovery_receiving.receive",
+    "actual_twelve_unique_jobs_required": true,
+    "actual_job_artifact_upload_attribution_required": true,
+    "actual_source_trees_and_fixed_fourteen_source_map_required": true,
+    "actual_fresh_data_sizes_sha256_and_observed_sha1_compatibility_required": true,
+    "data_provider_checksum_algorithm": null,
+    "companion_provider_checksum_algorithm": "MD5",
+    "twelve_agreeing_companion_observations_required": true,
+    "initial_failed_receipt_credit": 0,
+    "actual_receipts_available_to_this_contribution": false,
+    "current_checkout_cannot_replace_historical_receipt_identity": true,
+    "old_single_job_twelve_path_validator_unchanged": true
+  },
+  "artifact_review_boundary": {
+    "immutable_source_basis": {
+      "path": "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json",
+      "size_bytes": 20037,
+      "sha256": "61d6964ab24c95abbc5a49b125605a87bb759532cb022e4ae02f5e3128f96db9"
+    },
+    "immutable_locator_map": {
+      "path": "research/qualification/pxd016503-publication-2026-12-27/source-map.json",
+      "size_bytes": 13147,
+      "sha256": "632b2030e1c19e78bb3d202f968bc8e20c49d61164d6e88fa8364ffc7a237486"
+    },
+    "immutable_manifest_template": {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/manifest-template.json",
+      "size_bytes": 14735,
+      "sha256": "eb54824647a652c0c0e06828489c5ee12735068a31b737a9a428300f9bf99256"
+    },
+    "manifest_template_reuses_exact_existing_git_blob": "4126872bbd2370be806059be5ff219aaef25af88",
+    "allowed_manifest_delta": [
+      "preparation_status becomes source_qualified_awaiting_publication",
+      "Fill thirteen size_bytes and sha256 values only from the accepted receiver proof"
+    ],
+    "ordered_routes_roles_notice_and_all_other_manifest_fields_exact": true,
+    "notice_bytes_read_and_verified_without_originals": true,
+    "independent_actual_file_release_approval_required": true,
+    "independent_reviewer_must_differ_from_preparer": true,
+    "review_digest_convention": "SHA256 of compact sorted-key UTF-8 JSON, without terminal newline, covering the whole new file-release review except its independent_review field.",
+    "source_and_locator_basis_inherited_without_reclassification": true,
+    "opaque_contents_reviewed": false,
+    "circular_hash_required": false,
+    "dependency_order": "Immutable source review, map and manifest template -> actual receiving and completed manifest -> independent file-release review -> transition review -> future coverage evidence binding. No object contains its own hash."
+  },
+  "authored_validation": {
+    "new_test_path": "tools/hf-release/tests/test_pxd016503_recovery_transition.py",
+    "new_case_count": 13,
+    "existing_promoted_case_count": 29,
+    "tests_executed": false,
+    "project_execution_performed": false,
+    "fixture_description": "Compose the already reviewed synthetic metadata builder with the real promoted receiver and real retained 255-object predecessor/proof closure. Only metadata and the repository-authored notice enter temporary test fixtures. No test acceptance function is mocked.",
+    "cases": [
+      "test_real_receiver_and_predecessor_yield_only_the_thirteen_object_successor",
+      "test_pending_template_is_rejected_without_receiving_credit",
+      "test_frozen_predecessor_and_source_basis_cannot_be_rebound",
+      "test_every_other_source_row_remains_exact",
+      "test_actual_receiver_rejects_a_failed_producer_even_with_rebound_envelopes",
+      "test_receiving_binding_cannot_use_a_changed_file",
+      "test_manifest_routes_bytes_roles_order_and_scope_must_equal_the_fixed_template",
+      "test_notice_bytes_are_verified_without_reading_originals",
+      "test_release_approval_requires_an_independent_exact_projection",
+      "test_release_decision_cannot_relabel_measured_bytes_or_provider_algorithm",
+      "test_selected_row_cannot_gain_completeness_or_change_historical_article_scope",
+      "test_transition_review_bytes_are_bound_after_actual_receiving",
+      "test_historical_transition_and_live_selection_remain_unchanged"
+    ],
+    "later_execution_route": "Existing publisher-tests unittest discovery under tools/hf-release/tests in GitHub Actions.",
+    "prior_native_receiving_is_not_a_pass_for_this_new_source": true
+  },
+  "pending_records": {
+    "paths": [
+      "research/qualification/pxd016503-recovery-publication-2026-12-27/archive-transition.pending.json",
+      "research/qualification/pxd016503-recovery-publication-2026-12-27/file-release-review.pending.json"
+    ],
+    "actual_receiving": null,
+    "actual_release_decision": null,
+    "actual_observed_originals": 0,
+    "accepted_for_activation": false,
+    "status_and_nulls_rejected_by_runtime": true
+  },
+  "serial_integration": {
+    "owner": "/root",
+    "source_reservation_confirmed_by": "/root/t09_candidate_review",
+    "shared_source_overlap_with_inactive_pride_massive_union": false,
+    "current_pin_updates_owned_by_root": [
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "action": "Refresh only the current archive source pin to the new source SHA256 and add the already reviewed receiver module as the sixteenth source. Preserve existing finding dispositions; receive actual hosted diagnostics for the combined source."
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "kind": "implementation",
+        "implementation_path": "tools/hf-release/envenomation_archive.py",
+        "old_sha256": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5",
+        "new_sha256": "176b45ef637a69ff46d6357bcb38681b1f8b218a7778b8c3ea4283990271deac"
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "action": "Reserve/register the new caller test and preparation evidence under the existing ownership, preserve every historical execution record and keep the package inside its unchanged byte bound."
+      }
+    ],
+    "producer_qualification_must_retain_its_actual_source_boundary": true,
+    "actual_activation_remains_separate": true,
+    "future_activation": "After all actual recovery jobs are independently received, bind their immutable envelope, complete the exact manifest and independent file-release review, receive the transition review and only then update the current coverage and hosted-selection registration. Preserve all earlier failed observations.",
+    "ref_changed": false,
+    "workflow_dispatched": false
+  },
+  "independent_source_review": {
+    "reviewer": "/root/t09_scope_review",
+    "status": "requested_pending",
+    "execution_claimed": false
+  },
+  "local_retention": false,
+  "original_requests": 0,
+  "actual_metadata_or_payload_execution": false,
+  "publication": false,
+  "scientific_admission": false,
+  "whole_archive_complete": false
+}

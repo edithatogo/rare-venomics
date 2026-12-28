@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "record_type": "inactive_five_pride_publication_preparation",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t07_next_ready",
+  "status": "source_only_templates_awaiting_hosted_receipts_and_file_reviews",
+  "assessment_parent": {
+    "commit": "4a45b25f0f206709c816ae5d8c6487b9239f8a52",
+    "tree": "4b7546102117a0a0bf3601b934df69b0239a9b55",
+    "active_main_claim": false
+  },
+  "source_bindings": [
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "d99d310c5d2d1868ccafc4d89307645c93775281",
+      "size_bytes": 126519,
+      "sha256": "05efccd99e8ca55b93119d24dc0932904565843e6c58926487d008d62d4e283f"
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "0e8cf41b976ac33dd42f9827ecbf4234566785e5",
+      "size_bytes": 33593,
+      "sha256": "289e52eaa6ee4886123565e1e09f691c54f82131dcd9caba41bb305e8870cc05"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "git_blob": "643209a65a3ed09529bf8f6e7f0e73405ae42676",
+      "size_bytes": 89133,
+      "sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "git_blob": "14022f49524ef0abefe5d928b1919d0dc2d3711e",
+      "size_bytes": 42973,
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    },
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "git_blob": "486c66bcb0fb73a5a1f1fe80eef0012878444eec",
+      "size_bytes": 77824,
+      "sha256": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "git_blob": "3bcfb62585ec41bc8b1236e2b582e6132a7b96e9",
+      "size_bytes": 41162,
+      "sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176"
+    }
+  ],
+  "qualification_contracts": [
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    {
+      "path": "research/qualification/pxd021060-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "1c3b3ac6f37e9864bfabaf54c975ecb0cf7c6763",
+      "size_bytes": 29470,
+      "sha256": "67c3180e8cfb14abe58102dc75caf0d9d8d33bf312dc57c0f1e43739c26e0fdf"
+    },
+    {
+      "path": "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "a775cf416c53fd239ac029083c1c7983730bdd54",
+      "size_bytes": 30923,
+      "sha256": "bb4bc8a7fe812726b0146bb19b5a317e9fc55fc18bd082a09cd082e06746cdbe"
+    },
+    {
+      "path": "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "6917fcd0e1aa2ef79ac851f4408803cb2d940412",
+      "size_bytes": 25982,
+      "sha256": "6425452d16f173162c198b916871b7b34d9a531ee2d6b83deb8950772fb65827"
+    },
+    {
+      "path": "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "dc49c10804b78f24ae058bdd1e000ee21de9a965",
+      "size_bytes": 36179,
+      "sha256": "abb23698a32d2a1ff6e2ba4c53755b4d446c47591b63bf3005c74401861c1fcc"
+    }
+  ],
+  "finite_scope": [
+    {
+      "source_id": "PXD021561",
+      "indexed_objects": 32,
+      "selected_objects": 34,
+      "declared_bytes": 5325693582,
+      "group_count": 2,
+      "group_rule": "Descending declared size, then opaque ID; place each whole object into the lower-total group, choosing group-01 on ties. Preserve order within each group.",
+      "role_counts": {
+        "raw_original": 21,
+        "search_original": 9,
+        "indexed_metadata": 1,
+        "community_metadata": 1,
+        "provider_manifest": 2
+      },
+      "project_licence": "Creative Commons Public Domain (CC0)",
+      "human_clinical_source": false,
+      "largest_object_bytes": 530636432,
+      "largest_group_original_bytes": 2728156530,
+      "publication_approved": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD021060",
+      "indexed_objects": 33,
+      "selected_objects": 34,
+      "declared_bytes": 25685635044,
+      "group_count": 8,
+      "group_rule": "Preserve the eight census groups and their original files/all order, with the independently directory-listed README appended last. Each job receives one selected object. Group boundaries describe a later publication allocation, not received group success.",
+      "role_counts": {
+        "raw_original": 29,
+        "search_original": 3,
+        "experimental_design": 1,
+        "provider_notice": 1
+      },
+      "project_licence": "Creative Commons Public Domain (CC0)",
+      "human_clinical_source": false,
+      "largest_object_bytes": 1529183264,
+      "largest_group_original_bytes": 3882420228,
+      "publication_approved": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD056368",
+      "indexed_objects": 35,
+      "selected_objects": 35,
+      "declared_bytes": 5704471862,
+      "group_count": 2,
+      "group_rule": "Preserve the reviewed census original-order whole-file groups. No unlocated declaration belongs to a group; no per-object receipt grants complete group credit.",
+      "role_counts": {
+        "raw_original": 20,
+        "peak_original": 11,
+        "other_deposit_object": 2,
+        "search_original": 1,
+        "experimental_design": 1
+      },
+      "project_licence": "Creative Commons Public Domain (CC0)",
+      "human_clinical_source": false,
+      "largest_object_bytes": 654167191,
+      "largest_group_original_bytes": 3920612856,
+      "publication_approved": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD066016",
+      "indexed_objects": 27,
+      "selected_objects": 27,
+      "declared_bytes": 28222763663,
+      "group_count": 9,
+      "group_rule": "Preserve the reviewed census original-order whole-file groups. No unlocated declaration belongs to a group; no per-object receipt grants complete group credit.",
+      "role_counts": {
+        "raw_original": 25,
+        "search_original": 1,
+        "sequence_reference": 1
+      },
+      "project_licence": "Creative Commons Public Domain (CC0)",
+      "human_clinical_source": false,
+      "largest_object_bytes": 1288292561,
+      "largest_group_original_bytes": 3481180539,
+      "publication_approved": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD073641",
+      "indexed_objects": 41,
+      "selected_objects": 42,
+      "declared_bytes": 11323829425,
+      "group_count": 4,
+      "group_rule": "Preserve the reviewed census original-order whole-file groups. No unlocated declaration belongs to a group; no per-object receipt grants complete group credit.",
+      "role_counts": {
+        "search_original": 8,
+        "raw_original": 18,
+        "other_deposit_object": 13,
+        "sequence_reference": 1,
+        "experimental_design": 1,
+        "provider_checksum_inventory": 1
+      },
+      "project_licence": "Creative Commons Public Domain (CC0)",
+      "human_clinical_source": false,
+      "largest_object_bytes": 1298700042,
+      "largest_group_original_bytes": 3885825403,
+      "publication_approved": false,
+      "scientific_admission": false
+    }
+  ],
+  "totals": {
+    "selected_objects": 172,
+    "declared_bytes": 76262393576,
+    "whole_file_groups": 25,
+    "maximum_group_original_bytes": 3920612856,
+    "minimum_notice_and_generated_metadata_headroom_bytes": 79387144,
+    "per_release_limit_bytes": 4000000000,
+    "registered_releases": 0,
+    "published_files": 0,
+    "accepted_byte_receipts": 0
+  },
+  "existing_route": {
+    "publisher": "tools/hf-release/publisher.py",
+    "transport": "validate_external_source -> fetch_archive -> verify_file, called by existing pipeline fetch_source",
+    "transport_controls": "Exact literal URL allowlist, HTTPS/no redirects, full object streaming, exact size/SHA256 and optional explicit MD5, exclusive partial path and cleanup. No Range or new downloader.",
+    "retry_wrapper": "pipeline.fetch_source permits up to three existing transient-source attempts. It does not retry publication or integrity failures; no new retry policy is proposed.",
+    "disk_reserve_bytes": 2000000000,
+    "registry": "research/experiments/pipeline.json input_releases, mode publish and consumer_stages []",
+    "archive": "tools/hf-release/envenomation_archive.py read_coverage / plan_archive / hosted_selection / reconcile",
+    "remote_readback": "Actual remote_verified receipts for all selected original objects at one immutable Hub revision; exact size and observed SHA256 must equal the registered manifest.",
+    "legacy_publisher_source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+    "qualification_source_repository": "https://github.com/edithatogo/rare-venomics",
+    "existing_transport_or_retry_change_needed": false
+  },
+  "concrete_gaps": [
+    {
+      "gap": "Actual source-bound byte receiving",
+      "owner": "/root for admitted source and hosted dispatch; independent receiver/reviewer",
+      "requirement": "Freeze the actual integrated producer tree and selector-specific map, then independently receive complete artifacts. All actual source/run/job/artifact/member identities and measured SHA256 remain null in these templates."
+    },
+    {
+      "gap": "Finite receiving adapters",
+      "owner": "T09 receiver author with independent review",
+      "requirement": "Add distinct finite adapters for PXD021561 two-group receipts and the four one-object matrix dialects. Reuse the existing receiver validation patterns; preserve the PXD016503 12-path and 14-path validators exactly. No adapter is implemented or activated by this template increment."
+    },
+    {
+      "gap": "File and locator review",
+      "owner": "Independent source/file reviewer",
+      "requirement": "Join the 172 opaque contract objects to exact observed public filenames/URLs and actual byte receipts, and approve file-specific preservation plus notices. Project CC0 is affirmative evidence, not a missing permission. Raw labels/routes are not reconstructed from hashes or disclosed here."
+    },
+    {
+      "gap": "Exact group manifests and URL admission",
+      "owner": "Existing publisher owner",
+      "requirement": "Fill only independently reviewed routes, observed sizes/SHA256 and approved redistribution/notice bindings; retain all 25 fixed group memberships/order and count notice/generated metadata within 4GB. Add only exact reviewed URL literals; no host or prefix wildcard."
+    },
+    {
+      "gap": "Registry and successor coverage",
+      "owner": "/root",
+      "requirement": "Register accepted manifests as preservation-only inputs and add a distinct received coverage transition from the actual immediate predecessor. Preserve every existing file reference and all other source rows; keep historical RAW and both PXD016503 transitions exact."
+    },
+    {
+      "gap": "Current source pins and final validation",
+      "owner": "/root with existing assurance owners",
+      "requirement": "Refresh current publisher/archive/registry/work-package/source-verifier bindings after exact source edits. Preserve all historical execution evidence. Obtain fresh combined-tree hosted gates and actual final publication/readback."
+    }
+  ],
+  "receipt_dialects": {
+    "common": {
+      "workflow": ".github/workflows/reusable-discovery-intake.yml",
+      "job": "bronze-source-metadata",
+      "member": "bronze-source-inventory-receipt.json",
+      "top_status": "fixed_native_subset_enumerated",
+      "require_complete_ram_artifact_identity_and_member_crc": true,
+      "require_actual_job_upload_and_source_attribution": true,
+      "source_map_digest_canonicalization": "SHA256 of JSON sorted keys with compact separators and no trailing newline.",
+      "require_exact_contract_source_object_and_md5": true,
+      "require_numeric_attempt_and_received_byte_accounting": true,
+      "require_cleanup_and_no_publication_or_science": true,
+      "historical_metadata_context_is_not_new_byte_qualification": true
+    },
+    "PXD021561": {
+      "source_binding_count": 13,
+      "field": "pxd021561_qualification",
+      "group_ids": [
+        "group-01",
+        "group-02"
+      ],
+      "full_source_payload_status": "qualified",
+      "group_status": "qualified",
+      "object_status": "qualified",
+      "explicit_source_flags_in_schema": false,
+      "source_guard_evidence": "Exact admitted producer source, actual successful job, top-level completion with no source-stage error; do not invent source_before_validated/source_after_validated flags.",
+      "partial_failed_group_evidence": "Retain every actual group and object outcome. A complete group inside an otherwise failed job is not automatically admitted by this preparation; it requires an explicit independent source/cleanup/attribution decision.",
+      "artifact_name": "bronze-source-metadata-{revision}-{run_id}-{run_attempt}"
+    },
+    "object_matrix": {
+      "source_binding_count": 14,
+      "source_ids": [
+        "PXD021060",
+        "PXD056368",
+        "PXD066016",
+        "PXD073641"
+      ],
+      "fields": [
+        "pxd021060_qualification",
+        "listed_subset_qualification"
+      ],
+      "qualified_count_per_receipt": 1,
+      "require_unique_actual_contract_object_index": true,
+      "require_source_before_and_after_validated": true,
+      "group_qualified_must_remain_false_in_single_object_receipt": true,
+      "require_metadata_checksum_inventory_cleanup_and_full_native_selection": true,
+      "artifact_name": "bronze-source-metadata-{revision}-{run_id}-{run_attempt}-{lowercase_accession}-{object_index}",
+      "group_acceptance": "Only when every exact group member has independently accepted byte and file-review evidence; an individual job never grants group success."
+    }
+  },
+  "deduplication": {
+    "contract_objects": 172,
+    "distinct_accession_opaque_id_keys": 172,
+    "duplicate_declared_size_md5_sets": 0,
+    "actual_content_deduplication_performed": false,
+    "rule": "Retain one canonical destination per source object. Reject repeated/conflicting indices, destinations or receipt attribution. Compare received size/SHA256 against existing manifests before any later alias decision; preserve all source aliases and count physical objects separately from evidence references. No identity is inferred from an opaque ID or a missing hash."
+  },
+  "retained_holds": {
+    "unlocated_submission_declarations": 3,
+    "unlocated_bytes": 19520,
+    "details": [
+      {
+        "source_id": "PXD056368",
+        "holds": [
+          {
+            "opaque_object_id": "20811561dd0221335160d271c544fffb5a47f6e6e7b501007cd3e49d43c5ab9f",
+            "name_sha256": "ae3ad87ff7685309b3696afe115735e2d8954d5915df54d0543c87dbc824ae63",
+            "source_size_bytes": 3976,
+            "declared_md5": "f6f15427465ade16ac894b5411d21131",
+            "role": "unlocated_checksum_declaration",
+            "source_file_category": null,
+            "source_identity_sha256": null,
+            "historical_source_record_sha256": null,
+            "checksum_inventory_position": 35,
+            "confirmed_public_locator": null,
+            "selected_for_bytes": false,
+            "original_bytes_verified": false,
+            "status": "held_public_route_unresolved",
+            "inference_limit": "The checksum inventory declares this object. Its absence from the observed directory does not establish deletion, privacy status, or a usable alternate route. No route was invented or probed."
+          }
+        ],
+        "additional": {
+          "linked_modality": {
+            "source_id": "MTBLS11304",
+            "historical_observation": {
+              "observed": "2026-12-26T01:11:46+00:00",
+              "url": "https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS11304",
+              "status": 401
+            },
+            "accession_belongs_to_same_study": true,
+            "membership_known": false,
+            "rights_known": false,
+            "complete_source_inventory": false,
+            "new_request_performed": false,
+            "authentication_attempted": false,
+            "inference_limit": "Historical unauthenticated HTTP 401 on 2026-12-26 does not establish current private status, absence or public file membership. PRIDE project CC0 is not applied to this modality."
+          },
+          "taxonomy": null
+        }
+      },
+      {
+        "source_id": "PXD066016",
+        "holds": [
+          {
+            "opaque_object_id": "29f160685998be519c49efc6395ee37713aedf67fafef5c05b50610811849168",
+            "name_sha256": "ae3ad87ff7685309b3696afe115735e2d8954d5915df54d0543c87dbc824ae63",
+            "source_size_bytes": 5175,
+            "declared_md5": "67a190217aa23d83e283972a505c4f44",
+            "role": "unlocated_checksum_declaration",
+            "source_file_category": null,
+            "source_identity_sha256": null,
+            "historical_source_record_sha256": null,
+            "checksum_inventory_position": 28,
+            "confirmed_public_locator": null,
+            "selected_for_bytes": false,
+            "original_bytes_verified": false,
+            "status": "held_public_route_unresolved",
+            "inference_limit": "The checksum inventory declares this object. Its absence from the observed directory does not establish deletion, privacy status, or a usable alternate route. No route was invented or probed."
+          }
+        ],
+        "additional": {
+          "linked_modality": null,
+          "taxonomy": null
+        }
+      },
+      {
+        "source_id": "PXD073641",
+        "holds": [
+          {
+            "opaque_object_id": "abc17bd74d44d8d1585dc8446e2f7e3e709cde0c052f9132fd9f41f558923818",
+            "name_sha256": "ae3ad87ff7685309b3696afe115735e2d8954d5915df54d0543c87dbc824ae63",
+            "source_size_bytes": 10369,
+            "declared_md5": "b919d01c55e79167d3446864cd43f7c0",
+            "role": "unlocated_checksum_declaration",
+            "source_file_category": null,
+            "source_identity_sha256": null,
+            "historical_source_record_sha256": null,
+            "checksum_inventory_position": 42,
+            "confirmed_public_locator": null,
+            "selected_for_bytes": false,
+            "original_bytes_verified": false,
+            "status": "held_public_route_unresolved",
+            "inference_limit": "The checksum inventory declares this object. Its absence from the observed directory does not establish deletion, privacy status, or a usable alternate route. No route was invented or probed."
+          }
+        ],
+        "additional": {
+          "linked_modality": null,
+          "taxonomy": {
+            "status": "unresolved_source_discrepancy",
+            "retained_statement": "Repository taxonomy discrepancy: the primary ProteomeXchange Species List identifies Trimeresurus (taxon 8764), while the project title, description and linked publication concern Naja cobra venoms. The catalogue follows the publication and project description and preserves this unresolved source-metadata inconsistency.",
+            "primary_reference": "https://proteomecentral.proteomexchange.org/?pxid=PXD073641",
+            "new_taxonomy_reassessment": false,
+            "source_labels_corrected": false,
+            "scientific_admission": false
+          }
+        }
+      }
+    ],
+    "MTBLS11304": "Historical unauthenticated 401 is not proof of current privacy, absence or usable membership. Its rights/inventory remain separate; PRIDE CC0 is not extended to it.",
+    "PXD073641": "Retain Naja/Trimeresurus source taxonomy discrepancy; no source-label correction or scientific admission.",
+    "human_or_other_held_sources": "All other catalogue dispositions and held human/rights scopes remain unchanged.",
+    "whole_source_inventory_complete": false
+  },
+  "activation": {
+    "automatic_registration": false,
+    "active_source_edits": false,
+    "workflow_dispatch": false,
+    "payload_requests": false,
+    "actual_receiving_identities": null,
+    "actual_observed_hashes": null,
+    "publication": false,
+    "scientific_admission": false,
+    "prior_coverage_binding": null,
+    "publication_manifest_hashes": null,
+    "next_concrete_step": "Root freezes the reviewed combined producer tree and receives its existing source-specific Actions results; then a finite receiver can bind actual attribution, before any exact URL/manifest/coverage adoption."
+  }
+}

@@ -1,0 +1,19 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -110,12 +110,13 @@
+ 
+           root = Path("artifacts/verification/ci")
+           for name in ("sesame-rust-format.log", "python-format-diff.log",
+-                       "harness-tests.log", "patch-coverage.log"):
++                       "python-types.log", "harness-tests.log",
++                       "publisher-tests.log", "patch-coverage.log"):
+               path = root / name
+               if not path.is_file():
+                   continue
+               with path.open("r", encoding="utf-8", errors="replace") as stream:
+                   text = stream.read(4 * 1024 * 1024)
+-              if name == "harness-tests.log":
++              if name in ("harness-tests.log", "publisher-tests.log"):
+                   lines = text.splitlines()
+                   spans = [i for i, line in enumerate(lines)

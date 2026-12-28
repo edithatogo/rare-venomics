@@ -1,0 +1,2216 @@
+{
+  "command": "publish-inputs",
+  "hub_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+  "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+  "record_type": "pipeline_publication",
+  "releases": [
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+      "release_id": "2026-12-08-t07-synthetic",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "consumer_stages": [],
+      "dataset_repo_id": "edithatogo/rare-omics-atlas",
+      "hub_revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+      "manifest_path": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+      "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
+      "objects": [
+        {
+          "path_in_repo": "README.md",
+          "relative_path": "README.md",
+          "sha256": "1b563dbecf7e7b9b6d67443254a20421a52ceac4e31716fbd98a9eaac762beea",
+          "size_bytes": 4984
+        },
+        {
+          "path_in_repo": "LICENSES.md",
+          "relative_path": "LICENSES.md",
+          "sha256": "a993e0747e7f4b1ea6ba198bcf5342658909c089791a950287540f2350b4a86b",
+          "size_bytes": 2818
+        },
+        {
+          "path_in_repo": "bronze/README.md",
+          "relative_path": "bronze/README.md",
+          "sha256": "4fde9bd87fb52e57f5d18ed27fc07b1899d6f58f0b96e75b3f96e887a9e8693b",
+          "size_bytes": 734
+        },
+        {
+          "path_in_repo": "silver/README.md",
+          "relative_path": "silver/README.md",
+          "sha256": "c086f83f31d8b99f97553051cdec33910684594d10fa83bf74baadeaa2e4de01",
+          "size_bytes": 291
+        },
+        {
+          "path_in_repo": "gold/README.md",
+          "relative_path": "gold/README.md",
+          "sha256": "b0e546e5067804809c5d59f191917ee054356167ad679a744441c6107e3b2304",
+          "size_bytes": 188
+        },
+        {
+          "path_in_repo": "silver/catalogue/2026-11-22/datasets.jsonl",
+          "relative_path": "silver/catalogue/2026-11-22/datasets.jsonl",
+          "sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+          "size_bytes": 37716
+        },
+        {
+          "path_in_repo": "silver/catalogue/2026-11-22/assays.jsonl",
+          "relative_path": "silver/catalogue/2026-11-22/assays.jsonl",
+          "sha256": "6e7680a5a66fd35380b3cf7a976e8aefb365fd69102779fb5ddf07b4289152fb",
+          "size_bytes": 992318
+        },
+        {
+          "path_in_repo": "silver/catalogue/2026-11-22/files.jsonl",
+          "relative_path": "silver/catalogue/2026-11-22/files.jsonl",
+          "sha256": "6a16069b68e6759244f0005813e13cd5a5a8e964c45718c509208aa311f1b0bf",
+          "size_bytes": 1089982
+        },
+        {
+          "path_in_repo": "silver/catalogue/2026-11-22/requests.jsonl",
+          "relative_path": "silver/catalogue/2026-11-22/requests.jsonl",
+          "sha256": "1e4be2edb4dd112c6ef879fa787dba9eeadb4f7b3efa79abe7cfd4f488fffc58",
+          "size_bytes": 70037
+        },
+        {
+          "path_in_repo": "silver/catalogue/2026-11-22/summary.json",
+          "relative_path": "silver/catalogue/2026-11-22/summary.json",
+          "sha256": "7d7f9c68fb3c70d7d9ab2be592fd6d7cd00d9dda61cb1f68f8b3fdbb7bb9e222",
+          "size_bytes": 1039
+        },
+        {
+          "path_in_repo": "metadata/dataset-rights.json",
+          "relative_path": "metadata/dataset-rights.json",
+          "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+          "size_bytes": 80450
+        },
+        {
+          "path_in_repo": "metadata/initial-source-receipt.json",
+          "relative_path": "metadata/initial-source-receipt.json",
+          "sha256": "15bc7c85b2bee788b880da7f432dcf481dfc069fd7e0b92867b16904bd158cc8",
+          "size_bytes": 9025
+        },
+        {
+          "path_in_repo": "metadata/full-gzip-check.json",
+          "relative_path": "metadata/full-gzip-check.json",
+          "sha256": "02e8c7e628c001430e8ac331e3cfd3dbdf22b6e07af4f280b403d5d513660485",
+          "size_bytes": 1692
+        }
+      ],
+      "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      "record_type": "verified_pipeline_input",
+      "release_id": "2026-11-22-metadata-subset",
+      "remote_objects": [
+        {
+          "local_sha256": "1b563dbecf7e7b9b6d67443254a20421a52ceac4e31716fbd98a9eaac762beea",
+          "observed_hash": "1b563dbecf7e7b9b6d67443254a20421a52ceac4e31716fbd98a9eaac762beea",
+          "path_in_repo": "README.md",
+          "size_bytes": 4984,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "a993e0747e7f4b1ea6ba198bcf5342658909c089791a950287540f2350b4a86b",
+          "observed_hash": "a993e0747e7f4b1ea6ba198bcf5342658909c089791a950287540f2350b4a86b",
+          "path_in_repo": "LICENSES.md",
+          "size_bytes": 2818,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "4fde9bd87fb52e57f5d18ed27fc07b1899d6f58f0b96e75b3f96e887a9e8693b",
+          "observed_hash": "4fde9bd87fb52e57f5d18ed27fc07b1899d6f58f0b96e75b3f96e887a9e8693b",
+          "path_in_repo": "bronze/README.md",
+          "size_bytes": 734,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "c086f83f31d8b99f97553051cdec33910684594d10fa83bf74baadeaa2e4de01",
+          "observed_hash": "c086f83f31d8b99f97553051cdec33910684594d10fa83bf74baadeaa2e4de01",
+          "path_in_repo": "silver/README.md",
+          "size_bytes": 291,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "b0e546e5067804809c5d59f191917ee054356167ad679a744441c6107e3b2304",
+          "observed_hash": "b0e546e5067804809c5d59f191917ee054356167ad679a744441c6107e3b2304",
+          "path_in_repo": "gold/README.md",
+          "size_bytes": 188,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+          "observed_hash": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+          "path_in_repo": "silver/catalogue/2026-11-22/datasets.jsonl",
+          "size_bytes": 37716,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "6e7680a5a66fd35380b3cf7a976e8aefb365fd69102779fb5ddf07b4289152fb",
+          "observed_hash": "6e7680a5a66fd35380b3cf7a976e8aefb365fd69102779fb5ddf07b4289152fb",
+          "path_in_repo": "silver/catalogue/2026-11-22/assays.jsonl",
+          "size_bytes": 992318,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "6a16069b68e6759244f0005813e13cd5a5a8e964c45718c509208aa311f1b0bf",
+          "observed_hash": "6a16069b68e6759244f0005813e13cd5a5a8e964c45718c509208aa311f1b0bf",
+          "path_in_repo": "silver/catalogue/2026-11-22/files.jsonl",
+          "size_bytes": 1089982,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "1e4be2edb4dd112c6ef879fa787dba9eeadb4f7b3efa79abe7cfd4f488fffc58",
+          "observed_hash": "1e4be2edb4dd112c6ef879fa787dba9eeadb4f7b3efa79abe7cfd4f488fffc58",
+          "path_in_repo": "silver/catalogue/2026-11-22/requests.jsonl",
+          "size_bytes": 70037,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "7d7f9c68fb3c70d7d9ab2be592fd6d7cd00d9dda61cb1f68f8b3fdbb7bb9e222",
+          "observed_hash": "7d7f9c68fb3c70d7d9ab2be592fd6d7cd00d9dda61cb1f68f8b3fdbb7bb9e222",
+          "path_in_repo": "silver/catalogue/2026-11-22/summary.json",
+          "size_bytes": 1039,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+          "observed_hash": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+          "path_in_repo": "metadata/dataset-rights.json",
+          "size_bytes": 80450,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "15bc7c85b2bee788b880da7f432dcf481dfc069fd7e0b92867b16904bd158cc8",
+          "observed_hash": "15bc7c85b2bee788b880da7f432dcf481dfc069fd7e0b92867b16904bd158cc8",
+          "path_in_repo": "metadata/initial-source-receipt.json",
+          "size_bytes": 9025,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "02e8c7e628c001430e8ac331e3cfd3dbdf22b6e07af4f280b403d5d513660485",
+          "observed_hash": "02e8c7e628c001430e8ac331e3cfd3dbdf22b6e07af4f280b403d5d513660485",
+          "path_in_repo": "metadata/full-gzip-check.json",
+          "size_bytes": 1692,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        }
+      ],
+      "role": "input",
+      "schema_version": 1,
+      "source_manifest": {
+        "path": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+        "sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4"
+      },
+      "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "status": "remote_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+      "release_id": "2026-12-08-geo-originals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+      "release_id": "2026-12-08-cpic-change-history",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "171b5ec0191e1bdd2447b48d5c615126454a00a5a9c5ee4de553104e0cb952b7",
+      "release_id": "2026-12-08-lysosomal-engineered",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "consumer_stages": [],
+      "dataset_repo_id": "edithatogo/rare-omics-atlas",
+      "hub_revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94",
+      "manifest_path": "research/releases/2026-11-25-v01/manifest.json",
+      "manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+      "objects": [
+        {
+          "path_in_repo": "silver/toxinology/2026-11-25/README.md",
+          "relative_path": "silver/toxinology/2026-11-25/README.md",
+          "sha256": "a006aada3a3cf37984dd7ddbfb4e5f9b60bd543a9895508d09879c3eae99b72c",
+          "size_bytes": 1373
+        },
+        {
+          "path_in_repo": "silver/toxinology/2026-11-25/aihw-benchmark.jsonl",
+          "relative_path": "silver/toxinology/2026-11-25/aihw-benchmark.jsonl",
+          "sha256": "4ee797fe3beba9b590dc4423defa2e9db6d40851371a728bc915a727731f03c5",
+          "size_bytes": 1838
+        },
+        {
+          "path_in_repo": "silver/toxinology/2026-11-25/publications.jsonl",
+          "relative_path": "silver/toxinology/2026-11-25/publications.jsonl",
+          "sha256": "f230aa3f1fe0b60e421759f06fc9ecd0e5201d0594bc95d4a60934bccd850c78",
+          "size_bytes": 1201
+        },
+        {
+          "path_in_repo": "silver/toxinology/2026-11-25/source-register.jsonl",
+          "relative_path": "silver/toxinology/2026-11-25/source-register.jsonl",
+          "sha256": "958cca8af531dbdd5dafeffb5d3e42c266d7355fe799665aec2afa6bec5628dd",
+          "size_bytes": 1606
+        }
+      ],
+      "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      "record_type": "verified_pipeline_input",
+      "release_id": "2026-11-25-v01",
+      "remote_objects": [
+        {
+          "local_sha256": "a006aada3a3cf37984dd7ddbfb4e5f9b60bd543a9895508d09879c3eae99b72c",
+          "observed_hash": "a006aada3a3cf37984dd7ddbfb4e5f9b60bd543a9895508d09879c3eae99b72c",
+          "path_in_repo": "silver/toxinology/2026-11-25/README.md",
+          "size_bytes": 1373,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "4ee797fe3beba9b590dc4423defa2e9db6d40851371a728bc915a727731f03c5",
+          "observed_hash": "4ee797fe3beba9b590dc4423defa2e9db6d40851371a728bc915a727731f03c5",
+          "path_in_repo": "silver/toxinology/2026-11-25/aihw-benchmark.jsonl",
+          "size_bytes": 1838,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "f230aa3f1fe0b60e421759f06fc9ecd0e5201d0594bc95d4a60934bccd850c78",
+          "observed_hash": "f230aa3f1fe0b60e421759f06fc9ecd0e5201d0594bc95d4a60934bccd850c78",
+          "path_in_repo": "silver/toxinology/2026-11-25/publications.jsonl",
+          "size_bytes": 1201,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "958cca8af531dbdd5dafeffb5d3e42c266d7355fe799665aec2afa6bec5628dd",
+          "observed_hash": "958cca8af531dbdd5dafeffb5d3e42c266d7355fe799665aec2afa6bec5628dd",
+          "path_in_repo": "silver/toxinology/2026-11-25/source-register.jsonl",
+          "size_bytes": 1606,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+          "observed_hash": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+          "path_in_repo": "releases/2026-11-25-v01/manifest.json",
+          "size_bytes": 2122,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        }
+      ],
+      "role": "input",
+      "schema_version": 1,
+      "source_manifest": {
+        "path": "research/releases/2026-11-25-v01/manifest.json",
+        "sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6"
+      },
+      "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "status": "remote_verified"
+    },
+    {
+      "consumer_stages": [],
+      "dataset_repo_id": "edithatogo/rare-omics-atlas",
+      "hub_revision": "d942d13b421aa25b50903229aee1a19f8ecf4926",
+      "manifest_path": "research/releases/2026-12-08-pipeline-notices/manifest.json",
+      "manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+      "objects": [
+        {
+          "path_in_repo": "README.md",
+          "relative_path": "README.md",
+          "sha256": "01df7a054788c5fe925942fce41a86a593ce0933583038356340facd926ce60b",
+          "size_bytes": 4988
+        },
+        {
+          "path_in_repo": "LICENSES.md",
+          "relative_path": "LICENSES.md",
+          "sha256": "a5060c6e43d7e4829d75725e3e62b714302f832f554bac6a154c86f9cb226cc3",
+          "size_bytes": 4091
+        },
+        {
+          "path_in_repo": "bronze/README.md",
+          "relative_path": "bronze/README.md",
+          "sha256": "1845088da340855c8c796926edb6e06b4ef2cafc3585b32ef24264ad100f0e1d",
+          "size_bytes": 1340
+        }
+      ],
+      "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      "record_type": "verified_pipeline_input",
+      "release_id": "2026-12-08-pipeline-notices",
+      "remote_objects": [
+        {
+          "local_sha256": "01df7a054788c5fe925942fce41a86a593ce0933583038356340facd926ce60b",
+          "observed_hash": "01df7a054788c5fe925942fce41a86a593ce0933583038356340facd926ce60b",
+          "path_in_repo": "README.md",
+          "size_bytes": 4988,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "a5060c6e43d7e4829d75725e3e62b714302f832f554bac6a154c86f9cb226cc3",
+          "observed_hash": "a5060c6e43d7e4829d75725e3e62b714302f832f554bac6a154c86f9cb226cc3",
+          "path_in_repo": "LICENSES.md",
+          "size_bytes": 4091,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "1845088da340855c8c796926edb6e06b4ef2cafc3585b32ef24264ad100f0e1d",
+          "observed_hash": "1845088da340855c8c796926edb6e06b4ef2cafc3585b32ef24264ad100f0e1d",
+          "path_in_repo": "bronze/README.md",
+          "size_bytes": 1340,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+          "observed_hash": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+          "path_in_repo": "releases/2026-12-08-pipeline-notices/manifest.json",
+          "size_bytes": 2051,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        }
+      ],
+      "role": "input",
+      "schema_version": 1,
+      "source_manifest": {
+        "path": "research/releases/2026-12-08-pipeline-notices/manifest.json",
+        "sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9"
+      },
+      "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "status": "remote_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "8f700d71f436ea1bad6d8421a1d60f06d63c08ab9a5f2df83e063216da06109f",
+      "release_id": "2026-12-08-lysosomal-additional",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "40546d1c69eaf868983b4b1d6da0c835fc4e5398dd0ccbab9dccae6af9f5dcdf",
+      "release_id": "2026-12-08-cellosaurus-reference",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+      "release_id": "2026-12-08-cpic-diplotypes",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+      "release_id": "2026-12-08-venomseq-originals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+      "release_id": "2026-12-08-skin-supplement",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "consumer_stages": [],
+      "dataset_repo_id": "edithatogo/rare-omics-atlas",
+      "hub_revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7",
+      "manifest_path": "research/releases/2026-12-08-acquisition-notices/manifest.json",
+      "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+      "objects": [
+        {
+          "path_in_repo": "README.md",
+          "relative_path": "README.md",
+          "sha256": "ecb79fb69aa93c67c5efd891348d5a1c687d7b8b9493de967b233479d5a9a5f2",
+          "size_bytes": 5826
+        },
+        {
+          "path_in_repo": "LICENSES.md",
+          "relative_path": "LICENSES.md",
+          "sha256": "543e0446aed6841edbffb20b9aba859ac847a8a501a330bb2dd4716975957c4d",
+          "size_bytes": 5700
+        },
+        {
+          "path_in_repo": "bronze/README.md",
+          "relative_path": "bronze/README.md",
+          "sha256": "fd64c26e6ec829288200006d49b7c7c16566805553b26bde5cfc003abbd56e1b",
+          "size_bytes": 1812
+        }
+      ],
+      "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      "record_type": "verified_pipeline_input",
+      "release_id": "2026-12-08-acquisition-notices",
+      "remote_objects": [
+        {
+          "local_sha256": "ecb79fb69aa93c67c5efd891348d5a1c687d7b8b9493de967b233479d5a9a5f2",
+          "observed_hash": "ecb79fb69aa93c67c5efd891348d5a1c687d7b8b9493de967b233479d5a9a5f2",
+          "path_in_repo": "README.md",
+          "size_bytes": 5826,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "543e0446aed6841edbffb20b9aba859ac847a8a501a330bb2dd4716975957c4d",
+          "observed_hash": "543e0446aed6841edbffb20b9aba859ac847a8a501a330bb2dd4716975957c4d",
+          "path_in_repo": "LICENSES.md",
+          "size_bytes": 5700,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "fd64c26e6ec829288200006d49b7c7c16566805553b26bde5cfc003abbd56e1b",
+          "observed_hash": "fd64c26e6ec829288200006d49b7c7c16566805553b26bde5cfc003abbd56e1b",
+          "path_in_repo": "bronze/README.md",
+          "size_bytes": 1812,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+          "observed_hash": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+          "path_in_repo": "releases/2026-12-08-acquisition-notices/manifest.json",
+          "size_bytes": 2058,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        }
+      ],
+      "role": "input",
+      "schema_version": 1,
+      "source_manifest": {
+        "path": "research/releases/2026-12-08-acquisition-notices/manifest.json",
+        "sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b"
+      },
+      "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "status": "remote_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+      "release_id": "2026-12-08-plos-supplements",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+      "release_id": "2026-12-08-catalogue-refresh",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "consumer_stages": [],
+      "dataset_repo_id": "edithatogo/rare-omics-atlas",
+      "hub_revision": "c6087dabbe1b82aa214d73f6dab1fb4985c90521",
+      "manifest_path": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
+      "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+      "objects": [
+        {
+          "path_in_repo": "README.md",
+          "relative_path": "README.md",
+          "sha256": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4",
+          "size_bytes": 7098
+        },
+        {
+          "path_in_repo": "LICENSES.md",
+          "relative_path": "LICENSES.md",
+          "sha256": "acc7eda558668aef1a24fb2bd8176a70fba8b8cb3ba601b052c7eaf111d93d1c",
+          "size_bytes": 6884
+        },
+        {
+          "path_in_repo": "bronze/README.md",
+          "relative_path": "bronze/README.md",
+          "sha256": "b56a0c9d63379d482db048d83778394794955839c07acbcf9afd40bb0c2c7344",
+          "size_bytes": 2361
+        }
+      ],
+      "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      "record_type": "verified_pipeline_input",
+      "release_id": "2026-12-08-reconciliation-notices",
+      "remote_objects": [
+        {
+          "local_sha256": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4",
+          "observed_hash": "aaa8a8852f0f86be5b7532bfd94f05339b36ea6994da77ec38e81dc681d6dbb4",
+          "path_in_repo": "README.md",
+          "size_bytes": 7098,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "acc7eda558668aef1a24fb2bd8176a70fba8b8cb3ba601b052c7eaf111d93d1c",
+          "observed_hash": "acc7eda558668aef1a24fb2bd8176a70fba8b8cb3ba601b052c7eaf111d93d1c",
+          "path_in_repo": "LICENSES.md",
+          "size_bytes": 6884,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "b56a0c9d63379d482db048d83778394794955839c07acbcf9afd40bb0c2c7344",
+          "observed_hash": "b56a0c9d63379d482db048d83778394794955839c07acbcf9afd40bb0c2c7344",
+          "path_in_repo": "bronze/README.md",
+          "size_bytes": 2361,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+          "observed_hash": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+          "path_in_repo": "releases/2026-12-08-reconciliation-notices/manifest.json",
+          "size_bytes": 2106,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        }
+      ],
+      "role": "input",
+      "schema_version": 1,
+      "source_manifest": {
+        "path": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
+        "sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500"
+      },
+      "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "status": "remote_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "0100147b84b30c7e1568145529ce4037fcfbf54b38f6055213577ace1b54fc89",
+      "release_id": "2026-12-08-methylation-reference-leads",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+      "release_id": "2026-12-08-methylation-originals-wave1",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+      "release_id": "2026-12-08-methylation-matrices-wave2",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+      "release_id": "2026-12-09-methylation-originals-wave3",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "release_id": "2026-12-09-methylation-originals-wave4",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7",
+      "release_id": "2026-12-09-native-method-diagnostics",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+      "release_id": "2026-12-10-methylation-originals-wave5",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+      "release_id": "2026-12-10-methylation-originals-wave6",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+      "release_id": "2026-12-10-v01-aihw-animals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+      "release_id": "2026-12-10-methylation-matrices-wave7",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "release_id": "2026-12-10-rare-disease-processed-originals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+      "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+      "release_id": "2026-12-10-kabuki-neural-chip-original",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+      "release_id": "2026-12-10-methylation-processed-originals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "consumer_stages": [],
+      "dataset_repo_id": "edithatogo/rare-omics-atlas",
+      "hub_revision": "6a06925be55689c2f6e4992dfc2975b851f617ad",
+      "manifest_path": "research/releases/2026-12-11-venomics-notices/manifest.json",
+      "manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+      "objects": [
+        {
+          "path_in_repo": "README.md",
+          "relative_path": "README.md",
+          "sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08",
+          "size_bytes": 9428
+        },
+        {
+          "path_in_repo": "LICENSES.md",
+          "relative_path": "LICENSES.md",
+          "sha256": "7ac55eb74b3b3ffca17466972500ca524ae5a44e163c06feacd968e5a15cf566",
+          "size_bytes": 8687
+        }
+      ],
+      "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      "record_type": "verified_pipeline_input",
+      "release_id": "2026-12-11-venomics-notices",
+      "remote_objects": [
+        {
+          "local_sha256": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08",
+          "observed_hash": "c88f3a977feaf8eb6f05ad35d1081ab6bc13babe7388a1a646af4713e9c50a08",
+          "path_in_repo": "README.md",
+          "size_bytes": 9428,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "7ac55eb74b3b3ffca17466972500ca524ae5a44e163c06feacd968e5a15cf566",
+          "observed_hash": "7ac55eb74b3b3ffca17466972500ca524ae5a44e163c06feacd968e5a15cf566",
+          "path_in_repo": "LICENSES.md",
+          "size_bytes": 8687,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+          "observed_hash": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+          "path_in_repo": "releases/2026-12-11-venomics-notices/manifest.json",
+          "size_bytes": 1506,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        }
+      ],
+      "role": "input",
+      "schema_version": 1,
+      "source_manifest": {
+        "path": "research/releases/2026-12-11-venomics-notices/manifest.json",
+        "sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01"
+      },
+      "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "status": "remote_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+      "release_id": "2026-12-11-v01-public-sources",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+      "release_id": "2026-12-11-v02-animal-originals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+      "release_id": "2026-12-11-t06-response-originals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "consumer_stages": [],
+      "dataset_repo_id": "edithatogo/rare-omics-atlas",
+      "hub_revision": "818bc2bee80a0619b8d4659830e5cdb9d0ea7e00",
+      "manifest_path": "research/releases/2026-12-11-venomics-first-results/manifest.json",
+      "manifest_sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+      "objects": [
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/N2.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/N2.json",
+          "sha256": "2d51cbcaaafe30c659873eff5fcabff9bc1841b0d34bb0516f366c3ef2306182",
+          "size_bytes": 8676
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/N2.md",
+          "relative_path": "releases/2026-12-11-venomics-first-results/N2.md",
+          "sha256": "73a0af9bb54451fbb6e415de488af2d3bc525ac91952f9507a2d1ad8445df2ea",
+          "size_bytes": 19570
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/NOTICE.md",
+          "relative_path": "releases/2026-12-11-venomics-first-results/NOTICE.md",
+          "sha256": "1868b8ffd26ed6ee4f9038f52a168b2660fb0b88b4af48667d43bb6f3a1b6557",
+          "size_bytes": 5938
+        },
+        {
+          "path_in_repo": "README.md",
+          "relative_path": "README.md",
+          "sha256": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7",
+          "size_bytes": 12878
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/execution.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/execution.json",
+          "sha256": "56e20128bfddb78c4b8424d409af80f65461e7b83028fe3a530072afc52752c8",
+          "size_bytes": 7866
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/plot.py",
+          "relative_path": "releases/2026-12-11-venomics-first-results/figures/plot.py",
+          "sha256": "352629bee7726876f31be4972ba69e8c69eea723919c4d1c60f3f2e2fa7ab2a4",
+          "size_bytes": 10711
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/provenance.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/figures/provenance.json",
+          "sha256": "112e4279195d4739439603de6e991e8206b9d33fc72856f37700d7faa94c6f6e",
+          "size_bytes": 1388
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/summary.png",
+          "relative_path": "releases/2026-12-11-venomics-first-results/figures/summary.png",
+          "sha256": "3a1930e5aefa328626580df5e1288990a3d9a0a9654285e98a0395393a57a0a0",
+          "size_bytes": 516076
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/summary.svg",
+          "relative_path": "releases/2026-12-11-venomics-first-results/figures/summary.svg",
+          "sha256": "ce39b652e205c32fd22bcaaca5b460b45a6edcfa5d62c05d303c9a7661ae1ef7",
+          "size_bytes": 83608
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/visual-review.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/figures/visual-review.json",
+          "sha256": "8a30d633fc95f844dd8f9870de04f3766d5e52b9159352fe77036389c65b9623",
+          "size_bytes": 2285
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/packaging.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/packaging.json",
+          "sha256": "d2e80dcbfcdb5fafb2a53ef672db54e73d6ac43de06474ce5de2952a882227c8",
+          "size_bytes": 1553
+        },
+        {
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/bothrops/results.json",
+          "relative_path": "gold/venomics/2026-12-11-first-results/bothrops/results.json",
+          "sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+          "size_bytes": 40371
+        },
+        {
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/t06/excluded-features.csv.gz",
+          "relative_path": "gold/venomics/2026-12-11-first-results/t06/excluded-features.csv.gz",
+          "sha256": "46dcf0eecd44be6cb5c07e66701dc9eb3ff22594a9a0bf37c6f1ac9fffad4235",
+          "size_bytes": 295654
+        },
+        {
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/t06/feature-response.csv.gz",
+          "relative_path": "gold/venomics/2026-12-11-first-results/t06/feature-response.csv.gz",
+          "sha256": "3a31b65046c13329acf2048d69cc3d69c5ae7ae0ffc32f35a2f74287f532dfdf",
+          "size_bytes": 5134805
+        },
+        {
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/t06/receipt.json",
+          "relative_path": "gold/venomics/2026-12-11-first-results/t06/receipt.json",
+          "sha256": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6",
+          "size_bytes": 6602
+        },
+        {
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/v01/results.json",
+          "relative_path": "gold/venomics/2026-12-11-first-results/v01/results.json",
+          "sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+          "size_bytes": 25453
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/execution-source-receiving.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/reviews/execution-source-receiving.json",
+          "sha256": "509019bb1e9d945115fbb0736d4e85b6630d5754aca6f52edba7e73de723f237",
+          "size_bytes": 11962
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/n2-bothrops.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/reviews/n2-bothrops.json",
+          "sha256": "f8f69a93f82a44c598a888f077d248ce0e45ea9350af0fceacc3c8594e363586",
+          "size_bytes": 28051
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/n2-t06-searches.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/reviews/n2-t06-searches.json",
+          "sha256": "c6fb092f61b910a3721a45bbf248c738e101ba6ce0f3197aba48f7b84f65e76b",
+          "size_bytes": 4095
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/n2-t06.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/reviews/n2-t06.json",
+          "sha256": "19c49a8136e979ce424cc49d4bb59b84dd4a17ab2a40c71e01da2da66bdda138",
+          "size_bytes": 12238
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/n2-v01.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/reviews/n2-v01.json",
+          "sha256": "115be7cb69f1f35d457a7c3c62de92144efbe595a1393036e9644554df909d75",
+          "size_bytes": 14975
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/t06-independent.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/reviews/t06-independent.json",
+          "sha256": "5830bdde08d5f23ad9d26682c77880c8b88b7bedce4697eda8b0ce10e49b9a87",
+          "size_bytes": 6700
+        },
+        {
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/strict-gate.json",
+          "relative_path": "releases/2026-12-11-venomics-first-results/strict-gate.json",
+          "sha256": "f04e14d86c5f19511f1025d2cb5e0ab773080a6a6aabc07982fc93692480637e",
+          "size_bytes": 235
+        }
+      ],
+      "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      "record_type": "verified_pipeline_input",
+      "release_id": "2026-12-11-venomics-first-results",
+      "remote_objects": [
+        {
+          "local_sha256": "2d51cbcaaafe30c659873eff5fcabff9bc1841b0d34bb0516f366c3ef2306182",
+          "observed_hash": "2d51cbcaaafe30c659873eff5fcabff9bc1841b0d34bb0516f366c3ef2306182",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/N2.json",
+          "size_bytes": 8676,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "73a0af9bb54451fbb6e415de488af2d3bc525ac91952f9507a2d1ad8445df2ea",
+          "observed_hash": "73a0af9bb54451fbb6e415de488af2d3bc525ac91952f9507a2d1ad8445df2ea",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/N2.md",
+          "size_bytes": 19570,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "1868b8ffd26ed6ee4f9038f52a168b2660fb0b88b4af48667d43bb6f3a1b6557",
+          "observed_hash": "1868b8ffd26ed6ee4f9038f52a168b2660fb0b88b4af48667d43bb6f3a1b6557",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/NOTICE.md",
+          "size_bytes": 5938,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7",
+          "observed_hash": "b9ddadbeb99e2714c8c18ab24e40928de554dc943b74afd88ea7780a6b44aad7",
+          "path_in_repo": "README.md",
+          "size_bytes": 12878,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "56e20128bfddb78c4b8424d409af80f65461e7b83028fe3a530072afc52752c8",
+          "observed_hash": "56e20128bfddb78c4b8424d409af80f65461e7b83028fe3a530072afc52752c8",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/execution.json",
+          "size_bytes": 7866,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "352629bee7726876f31be4972ba69e8c69eea723919c4d1c60f3f2e2fa7ab2a4",
+          "observed_hash": "352629bee7726876f31be4972ba69e8c69eea723919c4d1c60f3f2e2fa7ab2a4",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/plot.py",
+          "size_bytes": 10711,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "112e4279195d4739439603de6e991e8206b9d33fc72856f37700d7faa94c6f6e",
+          "observed_hash": "112e4279195d4739439603de6e991e8206b9d33fc72856f37700d7faa94c6f6e",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/provenance.json",
+          "size_bytes": 1388,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "3a1930e5aefa328626580df5e1288990a3d9a0a9654285e98a0395393a57a0a0",
+          "observed_hash": "3a1930e5aefa328626580df5e1288990a3d9a0a9654285e98a0395393a57a0a0",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/summary.png",
+          "size_bytes": 516076,
+          "status": "verified",
+          "verification_method": "lfs_sha256"
+        },
+        {
+          "local_sha256": "ce39b652e205c32fd22bcaaca5b460b45a6edcfa5d62c05d303c9a7661ae1ef7",
+          "observed_hash": "ce39b652e205c32fd22bcaaca5b460b45a6edcfa5d62c05d303c9a7661ae1ef7",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/summary.svg",
+          "size_bytes": 83608,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "8a30d633fc95f844dd8f9870de04f3766d5e52b9159352fe77036389c65b9623",
+          "observed_hash": "8a30d633fc95f844dd8f9870de04f3766d5e52b9159352fe77036389c65b9623",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/figures/visual-review.json",
+          "size_bytes": 2285,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "d2e80dcbfcdb5fafb2a53ef672db54e73d6ac43de06474ce5de2952a882227c8",
+          "observed_hash": "d2e80dcbfcdb5fafb2a53ef672db54e73d6ac43de06474ce5de2952a882227c8",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/packaging.json",
+          "size_bytes": 1553,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+          "observed_hash": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/bothrops/results.json",
+          "size_bytes": 40371,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "46dcf0eecd44be6cb5c07e66701dc9eb3ff22594a9a0bf37c6f1ac9fffad4235",
+          "observed_hash": "46dcf0eecd44be6cb5c07e66701dc9eb3ff22594a9a0bf37c6f1ac9fffad4235",
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/t06/excluded-features.csv.gz",
+          "size_bytes": 295654,
+          "status": "verified",
+          "verification_method": "lfs_sha256"
+        },
+        {
+          "local_sha256": "3a31b65046c13329acf2048d69cc3d69c5ae7ae0ffc32f35a2f74287f532dfdf",
+          "observed_hash": "3a31b65046c13329acf2048d69cc3d69c5ae7ae0ffc32f35a2f74287f532dfdf",
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/t06/feature-response.csv.gz",
+          "size_bytes": 5134805,
+          "status": "verified",
+          "verification_method": "lfs_sha256"
+        },
+        {
+          "local_sha256": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6",
+          "observed_hash": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6",
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/t06/receipt.json",
+          "size_bytes": 6602,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+          "observed_hash": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+          "path_in_repo": "gold/venomics/2026-12-11-first-results/v01/results.json",
+          "size_bytes": 25453,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "509019bb1e9d945115fbb0736d4e85b6630d5754aca6f52edba7e73de723f237",
+          "observed_hash": "509019bb1e9d945115fbb0736d4e85b6630d5754aca6f52edba7e73de723f237",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/execution-source-receiving.json",
+          "size_bytes": 11962,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "f8f69a93f82a44c598a888f077d248ce0e45ea9350af0fceacc3c8594e363586",
+          "observed_hash": "f8f69a93f82a44c598a888f077d248ce0e45ea9350af0fceacc3c8594e363586",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/n2-bothrops.json",
+          "size_bytes": 28051,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "c6fb092f61b910a3721a45bbf248c738e101ba6ce0f3197aba48f7b84f65e76b",
+          "observed_hash": "c6fb092f61b910a3721a45bbf248c738e101ba6ce0f3197aba48f7b84f65e76b",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/n2-t06-searches.json",
+          "size_bytes": 4095,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "19c49a8136e979ce424cc49d4bb59b84dd4a17ab2a40c71e01da2da66bdda138",
+          "observed_hash": "19c49a8136e979ce424cc49d4bb59b84dd4a17ab2a40c71e01da2da66bdda138",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/n2-t06.json",
+          "size_bytes": 12238,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "115be7cb69f1f35d457a7c3c62de92144efbe595a1393036e9644554df909d75",
+          "observed_hash": "115be7cb69f1f35d457a7c3c62de92144efbe595a1393036e9644554df909d75",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/n2-v01.json",
+          "size_bytes": 14975,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "5830bdde08d5f23ad9d26682c77880c8b88b7bedce4697eda8b0ce10e49b9a87",
+          "observed_hash": "5830bdde08d5f23ad9d26682c77880c8b88b7bedce4697eda8b0ce10e49b9a87",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/reviews/t06-independent.json",
+          "size_bytes": 6700,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "f04e14d86c5f19511f1025d2cb5e0ab773080a6a6aabc07982fc93692480637e",
+          "observed_hash": "f04e14d86c5f19511f1025d2cb5e0ab773080a6a6aabc07982fc93692480637e",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/strict-gate.json",
+          "size_bytes": 235,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        },
+        {
+          "local_sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+          "observed_hash": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+          "path_in_repo": "releases/2026-12-11-venomics-first-results/manifest.json",
+          "size_bytes": 13419,
+          "status": "verified",
+          "verification_method": "download_sha256"
+        }
+      ],
+      "role": "input",
+      "schema_version": 1,
+      "source_manifest": {
+        "path": "research/releases/2026-12-11-venomics-first-results/manifest.json",
+        "sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d"
+      },
+      "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "status": "remote_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+      "release_id": "2026-12-11-venomics-curation",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+      "release_id": "2026-12-11-t06-early-vit-originals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3",
+      "release_id": "2026-12-11-venomics-vit-results",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+      "release_id": "2026-12-12-venomics-source-followthrough",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796",
+      "release_id": "2026-12-12-venomics-evidence-resolution",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "926afea6a228d1f92c4cbdcee6acabdf9ddcb0557c4d979089c19fbeed9ebc46",
+      "release_id": "2026-12-13-venomics-clinical-completion",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "c12dd30d3f72763af2979317cf7ec20824b912bbff671f32085733e4549d9020",
+      "release_id": "2026-12-13-pgx-source-adjudication",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+      "release_id": "2026-12-13-v02-molecular-reference",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+      "release_id": "2026-12-13-venom-source-contracts",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "6f0352344af1530659d65fc25c7f3fbf0c40a20dfddfcd644544c27e6e51f4b6",
+      "release_id": "2026-12-13-v02-crotalus-source",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+      "release_id": "2026-12-13-irukandji-clinical-information",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6",
+      "release_id": "2026-12-18-envenomation-omics-intake",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "58e2ce492bb192ad69bf019076ba09214837aa576bcb5927e77ca71ead104cab",
+      "release_id": "2026-12-19-cpic-diplotypes",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084",
+      "release_id": "2026-12-25-pmc-supplements",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab",
+      "release_id": "2026-12-25-cpic-storage",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "hub_verified_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "manifest_sha256": "3f8910aebae0af8d614fac89d877970881152b2206c1964f30794307b3373597",
+      "release_id": "2026-12-26-bronze-inventory",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "complete"
+      },
+      "status": "already_published_verified"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls9306-raw-originals",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 90283020288,
+        "pending_source_bytes": 3171514960,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS9306/revision-2/RAW/object-3d024517c8ca67bd.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls9306-raw-remaining",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 90283003904,
+        "pending_source_bytes": 2417216811,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS9306/revision-2/RAW/object-28b0940ff9a05195.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-03",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 90282999808,
+        "pending_source_bytes": 3777826299,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-e05337d8af88af5c.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-04",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 90282987520,
+        "pending_source_bytes": 3765390785,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-b1c23a9a45c43cf6.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-05",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 90282983424,
+        "pending_source_bytes": 3741453330,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-d8338601551cd4a0.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-06",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 415422916,
+        "newly_fetched_files": 1,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 90282983424,
+        "pending_source_bytes": 3631585273,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "created_cache_file": true,
+              "status": "verified"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-720eb929ed8c58a9.raw"
+        },
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-e635b6936f406b14.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-07",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89867526144,
+        "pending_source_bytes": 3824066288,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-07c9fd519e1632b8.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-08",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89867526144,
+        "pending_source_bytes": 3785026396,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "errno": 111,
+              "failure_type": "URLError",
+              "reason_type": "ConnectionRefusedError",
+              "retry_delay_seconds": 1,
+              "retry_scheduled": true,
+              "status": "failed"
+            },
+            {
+              "attempt": 2,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-0368adeb1eb973e3.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-09",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89867526144,
+        "pending_source_bytes": 3686674094,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-8825c87868d38658.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-10",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 314821121,
+        "newly_fetched_files": 1,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89867526144,
+        "pending_source_bytes": 3928180241,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "created_cache_file": true,
+              "status": "verified"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-6b4119ed2664d863.raw"
+        },
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-f6f5bab0c3c5f13b.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-11",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89552683008,
+        "pending_source_bytes": 3974342600,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-a6578a8c3b6518bf.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-12",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 202372004,
+        "newly_fetched_files": 1,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89552678912,
+        "pending_source_bytes": 3797825876,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "errno": 111,
+              "failure_type": "URLError",
+              "reason_type": "ConnectionRefusedError",
+              "retry_delay_seconds": 1,
+              "retry_scheduled": true,
+              "status": "failed"
+            },
+            {
+              "attempt": 2,
+              "created_cache_file": true,
+              "status": "verified"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-c7dccb0ea111e18f.raw"
+        },
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "errno": 111,
+              "failure_type": "URLError",
+              "reason_type": "ConnectionRefusedError",
+              "retry_delay_seconds": 1,
+              "retry_scheduled": true,
+              "status": "failed"
+            },
+            {
+              "attempt": 2,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-d4e2f328cbcd0f4e.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-13",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89350295552,
+        "pending_source_bytes": 3831809284,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-22b55c1e3d6501a6.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-14",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89350291456,
+        "pending_source_bytes": 3879179946,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-c428b57fd4477395.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-15",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89350291456,
+        "pending_source_bytes": 3906429814,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-66fc6da411228739.raw"
+        }
+      ],
+      "status": "failed"
+    },
+    {
+      "failure_type": "ReleaseError",
+      "hub_parent_commit": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+      "release_id": "2026-12-27-mtbls5430-raw-batch-16",
+      "role": "input",
+      "source_cache_cleanup": {
+        "newly_fetched_bytes": 0,
+        "newly_fetched_files": 0,
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "retained": [],
+        "status": "retained_until_verified"
+      },
+      "source_disk_budget": {
+        "free_bytes_before": 89350287360,
+        "pending_source_bytes": 1960641438,
+        "reserve_bytes": 2000000000
+      },
+      "source_fetches": [
+        {
+          "attempts": [
+            {
+              "attempt": 1,
+              "failure_type": "ReleaseError",
+              "retry_scheduled": false,
+              "status": "failed"
+            }
+          ],
+          "cache_path": "metabolights/MTBLS5430/revision-2/RAW/object-45ce617d9749c01a.raw"
+        }
+      ],
+      "status": "failed"
+    }
+  ],
+  "schema_version": 1,
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "status": "failed"
+}

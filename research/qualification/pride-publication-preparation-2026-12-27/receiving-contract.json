@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_pride_preservation_receiving_contract",
+  "scope": "Five frozen nonhuman PRIDE source selections; complete selected-source byte evidence only.",
+  "repository": "edithatogo/rare-venomics",
+  "workflow": ".github/workflows/reusable-discovery-intake.yml",
+  "event": "workflow_dispatch",
+  "artifact_member": "bronze-source-inventory-receipt.json",
+  "input": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+    "git_blob": "b578183db0a6b3161efe2b8341f898f968c400b8",
+    "size_bytes": 1235,
+    "sha256": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba"
+  },
+  "fixed_source_entries": [
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "c2c0fe65d48e2882fb33023417dc84d9548346a0",
+      "size_bytes": 9229,
+      "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "git_blob": "ae9ed4a06298ff7f7de7542c2a0a0733553614fc",
+      "size_bytes": 1970,
+      "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+      "git_blob": "b578183db0a6b3161efe2b8341f898f968c400b8",
+      "size_bytes": 1235,
+      "sha256": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "size_bytes": 42766,
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+      "git_blob": "66d28f2058c8bca55485f441d1d3df90d16531ae",
+      "size_bytes": 22422,
+      "sha256": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "PXD021561",
+      "qualification_contract": {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+        "size_bytes": 23240,
+        "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+      },
+      "dialect": "two_groups_one_job",
+      "qualification_field": "pxd021561_qualification",
+      "source_binding_paths": [
+        "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+        "scripts/bronze_source_inventory.py",
+        "scripts/acquisition_batch.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+        "tools/catalogue/src/main.rs",
+        "tools/catalogue/src/lib.rs",
+        "tools/catalogue/Cargo.toml",
+        "tools/catalogue/Cargo.lock",
+        ".github/workflows/reusable-discovery-intake.yml"
+      ],
+      "indexed_count": 32,
+      "selected_count": 34,
+      "selected_bytes": 5325693582,
+      "group_count": 2
+    },
+    {
+      "source_id": "PXD021060",
+      "qualification_contract": {
+        "path": "research/qualification/pxd021060-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "1c3b3ac6f37e9864bfabaf54c975ecb0cf7c6763",
+        "size_bytes": 29470,
+        "sha256": "67c3180e8cfb14abe58102dc75caf0d9d8d33bf312dc57c0f1e43739c26e0fdf"
+      },
+      "dialect": "one_object_matrix_jobs",
+      "qualification_field": "pxd021060_qualification",
+      "source_binding_paths": [
+        "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+        "scripts/bronze_source_inventory.py",
+        "scripts/acquisition_batch.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+        "tools/catalogue/src/main.rs",
+        "tools/catalogue/src/lib.rs",
+        "tools/catalogue/Cargo.toml",
+        "tools/catalogue/Cargo.lock",
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/pxd021060-byte-qualification-2026-12-27/contract.json"
+      ],
+      "indexed_count": 33,
+      "selected_count": 34,
+      "selected_bytes": 25685635044,
+      "group_count": 8
+    },
+    {
+      "source_id": "PXD056368",
+      "qualification_contract": {
+        "path": "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "a775cf416c53fd239ac029083c1c7983730bdd54",
+        "size_bytes": 30923,
+        "sha256": "bb4bc8a7fe812726b0146bb19b5a317e9fc55fc18bd082a09cd082e06746cdbe"
+      },
+      "dialect": "one_object_matrix_jobs",
+      "qualification_field": "listed_subset_qualification",
+      "source_binding_paths": [
+        "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+        "scripts/bronze_source_inventory.py",
+        "scripts/acquisition_batch.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+        "tools/catalogue/src/main.rs",
+        "tools/catalogue/src/lib.rs",
+        "tools/catalogue/Cargo.toml",
+        "tools/catalogue/Cargo.lock",
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json"
+      ],
+      "indexed_count": 35,
+      "selected_count": 35,
+      "selected_bytes": 5704471862,
+      "group_count": 2
+    },
+    {
+      "source_id": "PXD066016",
+      "qualification_contract": {
+        "path": "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "6917fcd0e1aa2ef79ac851f4408803cb2d940412",
+        "size_bytes": 25982,
+        "sha256": "6425452d16f173162c198b916871b7b34d9a531ee2d6b83deb8950772fb65827"
+      },
+      "dialect": "one_object_matrix_jobs",
+      "qualification_field": "listed_subset_qualification",
+      "source_binding_paths": [
+        "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+        "scripts/bronze_source_inventory.py",
+        "scripts/acquisition_batch.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+        "tools/catalogue/src/main.rs",
+        "tools/catalogue/src/lib.rs",
+        "tools/catalogue/Cargo.toml",
+        "tools/catalogue/Cargo.lock",
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json"
+      ],
+      "indexed_count": 27,
+      "selected_count": 27,
+      "selected_bytes": 28222763663,
+      "group_count": 9
+    },
+    {
+      "source_id": "PXD073641",
+      "qualification_contract": {
+        "path": "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "dc49c10804b78f24ae058bdd1e000ee21de9a965",
+        "size_bytes": 36179,
+        "sha256": "abb23698a32d2a1ff6e2ba4c53755b4d446c47591b63bf3005c74401861c1fcc"
+      },
+      "dialect": "one_object_matrix_jobs",
+      "qualification_field": "listed_subset_qualification",
+      "source_binding_paths": [
+        "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+        "scripts/bronze_source_inventory.py",
+        "scripts/acquisition_batch.py",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+        "tools/catalogue/src/main.rs",
+        "tools/catalogue/src/lib.rs",
+        "tools/catalogue/Cargo.toml",
+        "tools/catalogue/Cargo.lock",
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json"
+      ],
+      "indexed_count": 41,
+      "selected_count": 42,
+      "selected_bytes": 11323829425,
+      "group_count": 4
+    }
+  ],
+  "limits": {
+    "max_record_bytes": 33554432,
+    "max_archive_bytes": 67108864,
+    "max_jobs": 42,
+    "max_historical_records": 256,
+    "max_original_group_bytes": 4000000000
+  },
+  "source_admission_rule": "Bind the exact final independently reviewed producer revision/tree and every historical producer source entry before receiving. Never replace a historical receipt map with current files. Each complete source closure uses one admitted revision; a changed revision requires a new independently approved admission.",
+  "review_rule": "Independent review binds the compact sorted JSON projection after removing only independent_review; the caller binds the complete approved admission and receiving envelope bytes. Source-tree and hosted artifact evidence are separate bound records, so no self-referential hash is required.",
+  "receiving_rule": "Accept only all selected objects with successful attributed jobs, exact explicit MD5 plus computed SHA256/size, complete source selection and cleanup. Overall matrix runs may fail or be cancelled if each credited job and its upload actually succeeded. Failed/partial historical records remain bound with zero credit.",
+  "native_metadata_rule": "Seven native PRIDE sources and the fixed eighteen-source order remain required. Complete current response hashes are observations, not assumed equal to historical connector-text hashes. Fixed source selection is established by the exact admitted producer and joined opaque native rows.",
+  "group_rule": "Preserve exact frozen group membership/order. Original totals must stay at or below four billion bytes; a later actual manifest must include all notice bytes within the same bound.",
+  "retained_holds_rule": "Unlocated checksum declarations receive zero credit; linked MTBLS11304 and PXD073641 taxonomy holds remain unchanged. No content review, redistribution decision, active selection, registration, publication or scientific admission is made.",
+  "publication": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false,
+  "contents_reviewed": false,
+  "disclosure_approved": false
+}

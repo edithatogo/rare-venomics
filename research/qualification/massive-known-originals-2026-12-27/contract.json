@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "inventory_id": "massive-seven-known-originals-2026-12-27",
+  "record_type": "fixed_massive_known_original_byte_qualification_contract",
+  "status": "inactive_source_preparation",
+  "spec": {
+    "source_ids": [
+      "PXD057613",
+      "PMC9503785"
+    ],
+    "provider_ids": [
+      "MSV000096324",
+      "MSV000089455"
+    ],
+    "metadata_contract_path": "research/qualification/massive-source-metadata-2026-12-27/contract.json",
+    "metadata_contract_sha256": "ee430f901560a0d0a7760f74ed04b8468c0950d007e775f7fd2ee50e6b0a7975",
+    "metadata_pages": [
+      {
+        "source_id": "PXD057613",
+        "provider_id": "MSV000096324",
+        "url": "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=784bb70064bc4bb4884f8a402f77df6f",
+        "expected_file_count": 8,
+        "expected_declared_bytes": 5597237231,
+        "expected_https_route_count": 6
+      },
+      {
+        "source_id": "PMC9503785",
+        "provider_id": "MSV000089455",
+        "url": "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=55fe141b463a49e6859c879dccf1f6f5",
+        "expected_file_count": 19,
+        "expected_declared_bytes": 42309205527,
+        "expected_https_route_count": 1
+      }
+    ],
+    "metadata_request_count": 2,
+    "complete_metadata_file_count": 27,
+    "metadata_timeout_seconds": 150,
+    "selection": [
+      {
+        "source_id": "PXD057613",
+        "provider_id": "MSV000096324",
+        "opaque_id": "4d46e8274f646b841b0c9871ba7ff8ebecdda62adf58a47107e6fec57c69a9a0",
+        "collection_id": "e3a1c01917982f979d20c49e1c6655dfbc89b1248d6b52eb783468343a070f2d",
+        "collection": "ccms_statistics",
+        "expected_bytes": 424,
+        "https_route_sha256": "cc4b733e1f1a75d5c080827f11006c59b92a7203b3ba78a0ea79ce5bf3858a3d",
+        "filename_sha256": "7d76fc84574f1faf840746e8bde518659592452ae60d03d26d22e35853c106da",
+        "relative_path_sha256": "69c471c902b9ba26fc2dcccd6c52c17893712cfa37d4c10bce1dd9eb40d27ce4"
+      },
+      {
+        "source_id": "PXD057613",
+        "provider_id": "MSV000096324",
+        "opaque_id": "4d7941b928a53cc5bad938fb78f3904dff9e40271eda3a340781889fba13981c",
+        "collection_id": "1e34c099d276d4b1f34a660b8a2e7dca635d9777ed9826dd12b820c1c16e7517",
+        "collection": "ccms_metadata",
+        "expected_bytes": 1252417,
+        "https_route_sha256": "491f696ac7b876d16928c76561455d3c8992f1f22a3afebe3406a27fcdb2df89",
+        "filename_sha256": "57cf7eeb7a509d8a6034c7d72353fafbfbfd9be10b753c8d96955201a10bb5e3",
+        "relative_path_sha256": "95df8a4f090b3c818ffc3b62221652125f536872906659ccb9ed349262987f1a"
+      },
+      {
+        "source_id": "PXD057613",
+        "provider_id": "MSV000096324",
+        "opaque_id": "777a2ac345ed354f31418f056005d11049cf5ff8e7435668a23af3091817b6d9",
+        "collection_id": "b747737093f37fe824aa1e3e42ecfa4e12da58c973eaa4576d6f7753c648c350",
+        "collection": "ccms_result",
+        "expected_bytes": 955899,
+        "https_route_sha256": "cec6d99e3dbe672d21c9394d535850f1fff29743ae52282a0218ec4ab9fa94cd",
+        "filename_sha256": "bf641e1bf15d49737737841aa37a77499aecd224e09054374b1b9eb1b41a25d2",
+        "relative_path_sha256": "55610d799870e822ffb52ba4608577fb92668bd9ce20c0a8475ce86d3f9321b4"
+      },
+      {
+        "source_id": "PXD057613",
+        "provider_id": "MSV000096324",
+        "opaque_id": "790a96c950053d7ad44478d86f7973ebaf7151256199337e208e42a3ef9473fe",
+        "collection_id": "8fae80eef0e503a32c3712e73f5cc11dbb8571a063cb70a6ce77a1ccf9631030",
+        "collection": "ccms_parameters",
+        "expected_bytes": 4472,
+        "https_route_sha256": "f66c7dfed8d35f2f06337cd840dd9597d1efe2de63490fb0e18fbc4661d33e7d",
+        "filename_sha256": "64cf192e43d3809bb482d9d71269a7686e306247a46506eccb7881376d3d67e0",
+        "relative_path_sha256": "1428533fd26ce665875286991ab6693fe5d46196c382f9ed7adcffabd67ce588"
+      },
+      {
+        "source_id": "PXD057613",
+        "provider_id": "MSV000096324",
+        "opaque_id": "84bb981046db03f5921f830014bc4893b319062b7ef2944db6913223a9b3259d",
+        "collection_id": "c7cc3c5c843fc6272956b57f6831b2e5536879ca810d4096e03263bf732cec82",
+        "collection": "result",
+        "expected_bytes": 3281208,
+        "https_route_sha256": "3c7df7c5db377ebc2e427d67d5c4b2d94e6efe1544ba5f38db9eb8b93f7c1a34",
+        "filename_sha256": "2d7d64ba89b4e476c4637d01bf495e45f38932a344280d7d4e125352ce8a377a",
+        "relative_path_sha256": "f6a214f7a5fcda0c2cee9660b7fc29f5649e3c68aad48e20e950137c98913a68"
+      },
+      {
+        "source_id": "PXD057613",
+        "provider_id": "MSV000096324",
+        "opaque_id": "cddcf342f78e688eaca62dd8f615abb59a8d5a9c3064f2b1f28f11e26dbe3e7c",
+        "collection_id": "9545b56a6de58796c0f314f893c9ceedd85dabdf05a559dcfb98e57a7ef41180",
+        "collection": "sequence",
+        "expected_bytes": 14561994,
+        "https_route_sha256": "532a4bdb8b062274ebb0775361751d4c535d0c9f776fcbc848fd4ceb41079b7f",
+        "filename_sha256": "ea54a7325900d6c13af2da1358539834ad20944cfc42c2d9a2c1829e1ae3edd1",
+        "relative_path_sha256": "bf37c7c208717d6de100ce851b48273f8d5d945c8dc64fc64372087ffcf88ba9"
+      },
+      {
+        "source_id": "PMC9503785",
+        "provider_id": "MSV000089455",
+        "opaque_id": "5f280375bbbef8785dfd9ab78f06ea0bbf0e711fbec10291c45d53a7254b46a0",
+        "collection_id": "decd0c8a94fd3ec7f0352cdb3264d710428296f3bdbbedb64c8057d75f27744b",
+        "collection": "ccms_parameters",
+        "expected_bytes": 5694,
+        "https_route_sha256": "6b6a4a7aac0b21be7cbe1ddd1e71624e862793a28b371a4847cbbcf52e50c3fb",
+        "filename_sha256": "64cf192e43d3809bb482d9d71269a7686e306247a46506eccb7881376d3d67e0",
+        "relative_path_sha256": "1428533fd26ce665875286991ab6693fe5d46196c382f9ed7adcffabd67ce588"
+      }
+    ],
+    "selection_sha256": "82e25141d2435f38dbfd53907f548b60e7f4fc8981fc6d9599f5967e681d6dff",
+    "selection_convention": "Exact provider order followed by retained opaque row order; UTF-8 compact ASCII JSON with recursively sorted object keys and no trailing newline.",
+    "expected_original_count": 7,
+    "expected_original_bytes": 20062108,
+    "expected_source_totals": [
+      {
+        "source_id": "PXD057613",
+        "files": 6,
+        "bytes": 20056414
+      },
+      {
+        "source_id": "PMC9503785",
+        "files": 1,
+        "bytes": 5694
+      }
+    ],
+    "provider_native_checksums": null,
+    "provider_native_checksum_algorithm": null,
+    "source_licence": "retained_individual_project_CC0_1.0",
+    "human_clinical_source": false,
+    "original_transport": "existing_acquisition_download",
+    "original_route_source": "fixed_provider_renderer_over_fresh_complete_validated_public_metadata",
+    "arbitrary_url_or_project": false,
+    "ftp_to_https_conversion": false,
+    "redirects": false,
+    "range_requests": false,
+    "limits": {
+      "max_object_bytes": 14561994,
+      "timeout_seconds": 60,
+      "total_timeout_seconds": 450,
+      "retries": 0,
+      "max_xml_bytes": 1048576,
+      "max_xml_elements": 4096,
+      "max_xml_attributes": 16384,
+      "max_receipt_bytes": 1048576,
+      "reserve_bytes": 2000000000
+    },
+    "indicator_review": {
+      "format_source": "Actual descriptor from the fully validated metadata and bounded received bytes; no inferred filename or extension.",
+      "shared_helpers": [
+        "scripts/bronze_study_check.py:markers",
+        "scripts/bronze_study_check.py:inspect_document",
+        "scripts/bronze_study_check.py:document_review"
+      ],
+      "shared_source_dependencies": [
+        "scripts/bronze_study_check.py",
+        "scripts/pmc_supplement_members.py"
+      ],
+      "scope": "Existing bounded document and administrative indicator checks. XML structure counts are limited to 1 MiB, 4,096 elements and 16,384 attributes. Unsupported or incompletely parsed formats remain opaque or unparsed.",
+      "raw_contents_or_names_retained": false,
+      "raw_contact_or_method_text_retained": false,
+      "indicators_are_not_file_specific_disclosure_approval": true,
+      "full_scientific_format_validation": false,
+      "all_publication_flags_false": true
+    },
+    "holds": {
+      "oversize_raw_zip_bytes": 4625825721,
+      "oversize_raw_zip_requests": 0,
+      "unlinked_peak_count": 1,
+      "unlinked_peak_bytes": 951355096,
+      "unlinked_raw_count": 18,
+      "unlinked_original_credit": 0,
+      "complete_dataset_backup": false
+    },
+    "publication": false,
+    "scientific_admission": false,
+    "disclosure_approved": false,
+    "phase_budgets_total_seconds": 600,
+    "phase_budget_scope": "Separate existing metadata and original phase budgets of 150 and 450 seconds; each original also has a real 60-second alarm. There is no single 600-second invocation alarm. Bounded source checks and final cleanup are outside these phase budgets.",
+    "hosted_job_timeout_minutes": 15
+  },
+  "upstream_bindings": [
+    {
+      "path": "research/qualification/massive-source-metadata-2026-12-27/contract.json",
+      "git_blob": "67c4a7b046acd4e6e65411f2476b0adcdb8c8b18",
+      "size_bytes": 20453,
+      "sha256": "ee430f901560a0d0a7760f74ed04b8468c0950d007e775f7fd2ee50e6b0a7975"
+    },
+    {
+      "path": "research/qualification/massive-source-metadata-2026-12-27/source-review.json",
+      "git_blob": "77402bdfa0c53a4f82e67b016e977a5b3246018a",
+      "size_bytes": 10431,
+      "sha256": "bea3c0e32e8c0f2a36bbf956e060fea0f6330ec260c10566e4a1310459520204"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+      "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    }
+  ],
+  "evidence": {
+    "source": "Already reviewed provider DOM and retained complete opaque listing.",
+    "wire_metadata_received": false,
+    "original_payload_received": false,
+    "original_sizes_are_provider_declarations": true,
+    "observed_original_sha256": null,
+    "metadata_renderer_sha256": "1f40391a3618f60d09084b764cabfc69566274a5e78d89c8f80d69a07982879d",
+    "raw_filenames_or_routes_reconstructed_from_hashes": false,
+    "actual_original_routes_required_from_future_validated_metadata": true,
+    "reviewed_on": "2026-12-27"
+  },
+  "boundaries": {
+    "source_preparation_only": true,
+    "branch_activation": false,
+    "workflow_dispatch": false,
+    "original_requests_performed": 0,
+    "head_requests_performed": 0,
+    "byte_qualification_credit": 0,
+    "publication": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false,
+    "required_later_file_specific_disclosure_review": true
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "record_type": "observed_native_fixture_correction",
+  "repository": "edithatogo/rare-venomics",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t07_next_ready",
+  "status": "source_only_correction_independently_approved_for_hosted_validation",
+  "commit": "f500f1ba1df1345ca9e70b56f0b056a48c5a809f",
+  "tree": "9f7f6c63f8c826eee743bec0d4388f0c7c62186a",
+  "parent": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+  "files": [
+    {
+      "path": "scripts/tests/test_metabolights_investigation_diagnostics.py",
+      "before": {
+        "git_blob": "ee0eb2e3bd458a6ff789bb8071c81b411d85453a",
+        "size_bytes": 30054,
+        "sha256": "6fa37db9b665a8ec0e1a86c06373cd10ecdc9d24d3b35486c1f86776924752a7"
+      },
+      "after": {
+        "git_blob": "5e95c38f3b5da05cfc6fcdc07665489ff3507b54",
+        "size_bytes": 30103,
+        "sha256": "7234f25980db5ae2b7556cc7e02acdd2f50d9a77fe0449ca11dd05834c5d79e7"
+      }
+    },
+    {
+      "path": "scripts/tests/test_pride_listed_qualification.py",
+      "before": {
+        "git_blob": "707846ab6fbd76fe2c731ade52a6b26ebdebda6a",
+        "size_bytes": 45242,
+        "sha256": "544b23ad5f9a7493ade2ce31fe0a9451fa309a975ee3dc145904d169b16f4a3a"
+      },
+      "after": {
+        "git_blob": "ab729c76c30b1c9bda0052f23afc1d335aed9be8",
+        "size_bytes": 45554,
+        "sha256": "db8a2d91c3afc863e8bf0f21ce644b208662f875d913b049b630f76e255db2fe"
+      }
+    }
+  ],
+  "unchanged_production": [
+    {
+      "path": "scripts/bronze_study_check.py",
+      "git_blob": "a5b5c472afe997ca4f8f08bbefa4489c71f9f7fe",
+      "size_bytes": 103329,
+      "sha256": "a8e07bcc8266b0697e15675b274e5f2882d7588a4e0f12fbc57ad7881601f1bd"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "3b4aac369e0fb28109ac563fd8e26c19ffbeb7bb",
+      "size_bytes": 129708,
+      "sha256": "10c595a8296022dd81d9723fd8c96427f62823badf604a6d8fa5d907e0ed2f26"
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "236bcaf14d4356ea7602de6dc3474acafac6abca",
+      "size_bytes": 33937,
+      "sha256": "0b823744604fc9e214ea50bdd48c5473da65febab2901284f98c09c7e8c82d06"
+    }
+  ],
+  "actual_hosted_failure": {
+    "run_id": 52159778274,
+    "run_attempt": 1,
+    "job_id": 161289764910,
+    "head": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+    "evaluation_merge": "379306058aaef454f533ed3b5afa176937c36c09",
+    "completed_at": "2026-12-27T19:50:55Z",
+    "conclusion": "failure",
+    "received_decoded_log_utf8": {
+      "size_bytes": 183695,
+      "sha256": "2bc70f96e3c8e09a87c3050d2c4eddcd0bf85b6cebca21612182b0c534e2da74"
+    },
+    "shared_tests_run": 3602,
+    "shared_failures": 8,
+    "shared_errors": 1,
+    "shared_skips": 5,
+    "isolated_groups_passed": [
+      12,
+      16
+    ],
+    "passed_verifier_checks": 39,
+    "total_verifier_checks": 44,
+    "python_lint_passed": true,
+    "python_format_passed": true,
+    "original_artifact_byte_receiving": false
+  },
+  "diagnoses": [
+    {
+      "test": "FixedInvestigationContractTests.test_missing_bound_receiving_is_not_replaced_by_old_numeric_contact_counts",
+      "actual_location": "scripts/tests/test_metabolights_investigation_diagnostics.py:215",
+      "actual_error": "ValueError: record must be a bounded regular file",
+      "production_path": "investigation_contact_contract -> acquisition.record",
+      "cause": "The fixture removes the bound receiving document, then expects OSError. The unchanged bounded record reader deliberately rejects a missing regular file with ValueError before any download.",
+      "change": "Require the exact ValueError message while preserving the missing-file setup, real contract reader and download-not-called assertion.",
+      "production_changed": false
+    },
+    {
+      "tests": [
+        "PrideListedQualificationTests.test_default_off_and_conflicting_modes_cannot_enter_any_listed_qualification",
+        "PrideListedQualificationTests.test_main_requires_selected_success_and_both_current_source_checks"
+      ],
+      "actual_locations": [
+        "scripts/tests/test_pride_listed_qualification.py:632",
+        "scripts/tests/test_pride_listed_qualification.py:755"
+      ],
+      "actual_error": "AssertionError: 1 != 0",
+      "production_path": "main -> external_path(args.work_dir)",
+      "cause": "setUp/configure creates self.work/cache and self.work/native-output. Both CLI tests pass this existing directory, so the real absent-path precondition rejects it before native enumeration. This is established by exact source control flow; the diagnostic does not print the synthetic receipt.",
+      "change": "Supply absent CLI-specific work paths. Give each conflict case a unique receipt path and assert payload_selectors_conflict, so an existing receipt cannot mask the intended selector rejection.",
+      "preserved": [
+        "real external_path and write_receipt validation",
+        "all original expected success/failure and both source-check assertions",
+        "real source/contract hashes",
+        "default-off and no-payload assertions",
+        "no validator mocks added"
+      ],
+      "production_changed": false
+    }
+  ],
+  "tests": {
+    "investigation_cases_before": 24,
+    "investigation_cases_after": 24,
+    "listed_cases_before": 25,
+    "listed_cases_after": 25,
+    "all_original_case_bodies_retained_except_the_three_named_methods": true,
+    "new_test_methods": 0,
+    "authored_assertion_changes_only": true,
+    "executed": false,
+    "hosted_receiving_pending": true
+  },
+  "preservation": {
+    "parent_leaves": 4067,
+    "current_leaves": 4067,
+    "modified": [
+      "scripts/tests/test_metabolights_investigation_diagnostics.py",
+      "scripts/tests/test_pride_listed_qualification.py"
+    ],
+    "added": [],
+    "deleted": [],
+    "unchanged_leaves": 4065
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_scope_review",
+    "status": "approved_for_integration_and_fresh_hosted_validation",
+    "actual_review": true,
+    "reviewed_commit": "f500f1ba1df1345ca9e70b56f0b056a48c5a809f",
+    "reviewed_tree": "9f7f6c63f8c826eee743bec0d4388f0c7c62186a",
+    "reviewed_map": "18ff5215a9ea3bf1e5d5724a7c35d007f96c4922",
+    "decision_source": "Completed independent review communicated by /root/t09_scope_review in the current collaboration.",
+    "verified": "Both full test texts/map rehashed, all 49 cases preserved, exact real record/external_path/main/write_receipt controls reviewed, and full two-path tree preservation independently verified.",
+    "execution": false
+  },
+  "limits": {
+    "local_project_execution": false,
+    "provider_requests": false,
+    "original_payload_requests": false,
+    "refs_changed": false,
+    "workflows_dispatched": false,
+    "shared_canonical_configuration_changed": false,
+    "production_or_contract_guards_changed": false,
+    "new_receiving_or_publication_claim": false,
+    "other_native_failures_resolved": false
+  },
+  "prior_pending_map": {
+    "git_blob": "18ff5215a9ea3bf1e5d5724a7c35d007f96c4922",
+    "size_bytes": 6301,
+    "sha256": "039a682168543d32b8e168e80bd96aee106e0d65df38e8c7433ae05972eb85d2",
+    "unchanged": true
+  }
+}

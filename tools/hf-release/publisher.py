@@ -12,6 +12,7 @@ import sys
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from http.client import IncompleteRead
 from pathlib import Path, PurePosixPath
 from typing import TYPE_CHECKING, Literal, NotRequired, Protocol, TypedDict, cast
 from urllib.parse import urlsplit
@@ -854,6 +855,11 @@ def fetch_archive(path: Path, obj: ArchiveObject | ExternalObject) -> bool:
                     if received > obj["size_bytes"]:
                         raise ReleaseError("source download exceeded expected bytes")
                     stream.write(block)
+            if received < obj["size_bytes"] and getattr(response, "headers", {}).get(
+                "Content-Length"
+            ) == str(obj["size_bytes"]):
+                # Keep original bytes out of the transport exception and its receipts.
+                raise IncompleteRead(b"", obj["size_bytes"] - received)
         verify_file(part, obj)
         if path.exists() or path.is_symlink():
             raise ReleaseError("source destination appeared during download")

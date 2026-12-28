@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_merged_main_qualification_dispatch_admission",
+  "prepared_on": "2026-12-27",
+  "preparer": "/root/t09_scope_review",
+  "prepared_from": {
+    "head": "c85e3d2d337543d185b64f671b4f845700f11937",
+    "evaluation": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+    "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+    "base": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+    "strict_run": 52135978646,
+    "strict_attempt": 1,
+    "strict_job": 161213564063,
+    "strict_artifact": 17987731378,
+    "strict_status": "independently_received_success"
+  },
+  "merged_main_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "protected_main_receiving": {
+    "git_blob": "6b4553a01dfdde99967e7cd5187ac9fb2e182496",
+    "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+    "pr": 520
+  },
+  "main_strict_receiving": {
+    "git_blob": "71e73aa905ed1bd8a0a9a00c4fda94f2ba663a18",
+    "run_id": 52141100749,
+    "artifact_id": 17988369280,
+    "independent_status": "accepted"
+  },
+  "source_admission": {
+    "decision": "admitted_for_fixed_qualification_only",
+    "actual_original_requests": 0,
+    "publication": false
+  },
+  "workflow": {
+    "path": ".github/workflows/reusable-discovery-intake.yml",
+    "git_blob": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+    "size_bytes": 22984,
+    "sha256": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad"
+  },
+  "workflow_defined_concurrency": null,
+  "workflow_dispatch_performed": false,
+  "map_digest_convention": "SHA-256 of UTF-8 JSON object mapping exact path to SHA-256; sorted keys, compact separators, ASCII strings, no terminal newline. Attribution only, not a new gate.",
+  "files": [
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "c2c0fe65d48e2882fb33023417dc84d9548346a0",
+      "size_bytes": 9229,
+      "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "git_blob": "ae9ed4a06298ff7f7de7542c2a0a0733553614fc",
+      "size_bytes": 1970,
+      "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "6b995f297dbab571208d728199cebb469aca9ada",
+      "size_bytes": 79662,
+      "sha256": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610"
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "2f8cf9a8451aec0ada55bf6d0f4a7a2ad36434e7",
+      "size_bytes": 31797,
+      "sha256": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+      "git_blob": "b578183db0a6b3161efe2b8341f898f968c400b8",
+      "size_bytes": 1235,
+      "sha256": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "size_bytes": 42766,
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+      "git_blob": "66d28f2058c8bca55485f441d1d3df90d16531ae",
+      "size_bytes": 22422,
+      "sha256": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7"
+    },
+    {
+      "path": "tools/catalogue/src/main.rs",
+      "git_blob": "cda727b998cf7ed2bf75fd37ed2743647661b4e6",
+      "size_bytes": 14304,
+      "sha256": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d"
+    },
+    {
+      "path": "tools/catalogue/src/lib.rs",
+      "git_blob": "7536e5f207dd2b3bfe41fb2c8a13de8b1b4449ae",
+      "size_bytes": 12028,
+      "sha256": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450"
+    },
+    {
+      "path": "tools/catalogue/Cargo.toml",
+      "git_blob": "28dfd2c595c710c3d3775848a96b9e85bff075ea",
+      "size_bytes": 501,
+      "sha256": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b"
+    },
+    {
+      "path": "tools/catalogue/Cargo.lock",
+      "git_blob": "89ace256d32e0abdbf751b39fc32d6d8485abe08",
+      "size_bytes": 43571,
+      "sha256": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+      "size_bytes": 22984,
+      "sha256": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json",
+      "git_blob": "76eaa05b020b8ffff741a6d65e7e74753d219a43",
+      "size_bytes": 2533,
+      "sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf"
+    },
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "git_blob": "0eba6dc843b83ab87e170132f47371e66f997749",
+      "size_bytes": 36560,
+      "sha256": "f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f"
+    },
+    {
+      "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+      "git_blob": "d28a75208da7e3e6002452b65cd31d7c80479d5d",
+      "size_bytes": 53505,
+      "sha256": "a8618e10ef493a23c19c8351292cbf3f6372346733f72f4bada834ae67d52179"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-metadata-contract.json",
+      "git_blob": "9705a4bd1cfc5f47f677403548f73320ff713d9c",
+      "size_bytes": 8037,
+      "sha256": "d248b48f530905310135670fa02d72133ea6be4b9f6f7412b03b371b8e4a0889"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-implementation-review.json",
+      "git_blob": "ea82fae0b3cd3dd9a4bc5523afeeb44c3a793d79",
+      "size_bytes": 14577,
+      "sha256": "feb7441fea170197428e5109dae0f347e103bd542d39fcb457c8475871e14156"
+    },
+    {
+      "path": "tools/hf-release/pyproject.toml",
+      "git_blob": "953e5bd26bc2f34a3e7873467bb3fa70623b089b",
+      "size_bytes": 499,
+      "sha256": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972"
+    },
+    {
+      "path": "tools/hf-release/uv.lock",
+      "git_blob": "36221d1ac922ed3aac6b3ad0cbf59540dbf1c71a",
+      "size_bytes": 252266,
+      "sha256": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+    },
+    {
+      "path": "research/qualification/pxd040300-source-review-2026-12-27/review.json",
+      "git_blob": "28c3d5abc75ca5821956a557a60970ae0192ac73",
+      "size_bytes": 17600,
+      "sha256": "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c"
+    },
+    {
+      "path": "research/qualification/pxd040300-source-review-2026-12-27/header-contract.json",
+      "git_blob": "1375394b3d91c1c69939d0cdaf552c8495297262",
+      "size_bytes": 2863,
+      "sha256": "8e9a94509d0b53d064ee6f75aa700e14598f852d9e0bc7c6542702c81fb91733"
+    },
+    {
+      "path": "research/qualification/pxd040300-source-review-2026-12-27/header-implementation-review.json",
+      "git_blob": "26f5ea21e3afc484dfcb817fb16989c989aa5d25",
+      "size_bytes": 10675,
+      "sha256": "719345a0874cef9fb2bcf55901c589d03bc8aaa745d0ec3470e5bbd12a28deb0"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "git_blob": "6d7eeeac9146f46938963e20f8d517e75d8a516f",
+      "size_bytes": 29928,
+      "sha256": "38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "git_blob": "643209a65a3ed09529bf8f6e7f0e73405ae42676",
+      "size_bytes": 89133,
+      "sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "git_blob": "14022f49524ef0abefe5d928b1919d0dc2d3711e",
+      "size_bytes": 42973,
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    },
+    {
+      "path": "scripts/publisher_strict_gate.py",
+      "git_blob": "35ac34bbb3e76c0f44efe739caa4b9111b97aebc",
+      "size_bytes": 8150,
+      "sha256": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json",
+      "git_blob": "c785cd62eb08e8911062b3de5bcfebe7694e37b7",
+      "size_bytes": 3024,
+      "sha256": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2"
+    },
+    {
+      "path": "research/qualification/acquisition-admission-2026-12-08/pride-search-selector-review.json",
+      "git_blob": "ca601569870bc2293e0ab12ec3d974604af0668d",
+      "size_bytes": 3550,
+      "sha256": "a69afa91429a5a437f56ff935d855b9540059e89addd2ea530ab611cc4bd97c3"
+    },
+    {
+      "path": "research/qualification/t06-input-readiness-2026-12-02.json",
+      "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
+      "size_bytes": 35184,
+      "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "git_blob": "a097b1b93e44e5f3e24a5e88d432b38bd8e2e571",
+      "size_bytes": 114002,
+      "sha256": "fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6"
+    }
+  ],
+  "source_maps": {
+    "PXD016503": {
+      "paths": 14,
+      "canonical_map_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_sha256": {
+        ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+        "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+        "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+        "scripts/bronze_source_inventory.py": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610",
+        "tools/catalogue/Cargo.lock": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+        "tools/catalogue/Cargo.toml": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+        "tools/catalogue/src/lib.rs": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450",
+        "tools/catalogue/src/main.rs": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d"
+      }
+    },
+    "PXD021561": {
+      "paths": 13,
+      "canonical_map_sha256": "dafd7e7cd63e812b4a84ee5c7e3f573b3b525956570e17aaa27523fbbb05e311",
+      "source_sha256": {
+        ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+        "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+        "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+        "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+        "scripts/bronze_source_inventory.py": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610",
+        "tools/catalogue/Cargo.lock": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+        "tools/catalogue/Cargo.toml": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+        "tools/catalogue/src/lib.rs": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450",
+        "tools/catalogue/src/main.rs": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d"
+      }
+    },
+    "PXD040300": {
+      "paths": 13,
+      "canonical_map_sha256": "10645618235c22db68cc6c979167981f6884844aa58edc87a535ee4203b69a50",
+      "source_sha256": {
+        ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-implementation-review.json": "feb7441fea170197428e5109dae0f347e103bd542d39fcb457c8475871e14156",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-metadata-contract.json": "d248b48f530905310135670fa02d72133ea6be4b9f6f7412b03b371b8e4a0889",
+        "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+        "research/qualification/pxd040300-source-review-2026-12-27/header-contract.json": "8e9a94509d0b53d064ee6f75aa700e14598f852d9e0bc7c6542702c81fb91733",
+        "research/qualification/pxd040300-source-review-2026-12-27/header-implementation-review.json": "719345a0874cef9fb2bcf55901c589d03bc8aaa745d0ec3470e5bbd12a28deb0",
+        "research/qualification/pxd040300-source-review-2026-12-27/review.json": "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+        "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+        "scripts/proteomexchange_source_inventory.py": "f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f",
+        "scripts/tests/test_proteomexchange_source_inventory.py": "a8618e10ef493a23c19c8351292cbf3f6372346733f72f4bada834ae67d52179",
+        "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+        "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+      }
+    },
+    "PXD041548": {
+      "paths": 12,
+      "canonical_map_sha256": "05c1405f11be15880d7cd5a20515adb068bc4e772dd446dc3800d8a00c204dd9",
+      "source_sha256": {
+        ".github/workflows/publish-hf.yml": "fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6",
+        ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+        "research/qualification/acquisition-admission-2026-12-08/pride-search-selector-review.json": "a69afa91429a5a437f56ff935d855b9540059e89addd2ea530ab611cc4bd97c3",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2",
+        "research/qualification/t06-input-readiness-2026-12-02.json": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b",
+        "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+        "scripts/publisher_strict_gate.py": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c",
+        "tools/hf-release/pipeline.py": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+        "tools/hf-release/pride_search_evidence.py": "38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d",
+        "tools/hf-release/publisher.py": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+        "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+        "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+      }
+    }
+  },
+  "separately_hash_bound_rights": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+    "git_blob": "1fed60fb2f8a9a3cc99911e1f558f4adad851836",
+    "size_bytes": 30140,
+    "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68"
+  },
+  "native_metadata_scope": {
+    "accessions": [
+      "PXD016503",
+      "PXD021060",
+      "PXD021561",
+      "PXD041548",
+      "PXD056368",
+      "PXD066016",
+      "PXD073641"
+    ],
+    "runtime": "Rust 1.95.0",
+    "native_timeout_seconds": 1800,
+    "maximum_response_bytes": 33554432,
+    "maximum_checkpoint_bytes": 134217728,
+    "maximum_rows": 100000,
+    "maximum_receipt_bytes": 33554432,
+    "all_seven_complete_required_for_zero_exit": true,
+    "metadata_enumeration_is_not_admission_of_other_sources": true
+  },
+  "dispatches": {
+    "PXD016503": {
+      "inputs": {
+        "recover_pxd016503_object": "all",
+        "qualify_pxd016503_bytes": false,
+        "qualify_pxd021561_bytes": false,
+        "inspect_bronze_source_metadata": false,
+        "inspect_proteomexchange_source_metadata": false,
+        "inspect_iprox_file_headers": false,
+        "inspect_pride_search_evidence": false
+      },
+      "job": "bronze-source-metadata",
+      "cli_flag": "--recover-pxd016503-object",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "matrix_jobs": 12,
+      "max_parallel": 2,
+      "fail_fast": false,
+      "job_timeout_minutes": 55,
+      "source_map": "PXD016503",
+      "data_bytes": 1900055265,
+      "distinct_companion_bytes": 1330,
+      "distinct_deposit_bytes": 1900056595,
+      "maximum_object_bytes": 279922303,
+      "maximum_selected_bytes": 4000000000,
+      "reserve_bytes": 2000000000,
+      "object_wall_seconds": 480,
+      "companion_wall_seconds": 60,
+      "retries": 1,
+      "exact_size_restart": true,
+      "redirects": false,
+      "range_requests": false,
+      "declared_data_checksum_algorithm": null,
+      "data_literal_comparison": "computed SHA-1 equality, separate from observed SHA-256",
+      "companion_algorithm": "MD5",
+      "companion_declared_md5": "d33a73f7ca8250b3c79be407f4da89e8",
+      "expected_receiving": "Twelve unique successful index jobs with exact source bindings, before/after current-main checks, selected data size/SHA-256/literal comparison, consistent separately qualified README and complete cleanup. Preserve independent job/artifact/attempt identities; no success credit from initial failed observation.",
+      "artifact_name": "bronze-source-metadata-{source_revision}-{run_id}-{run_attempt}-pxd016503-{index}",
+      "initial_failed_run": 52112616047,
+      "initial_failed_success_credit": 0,
+      "actual_run_id": null,
+      "actual_receiving": null
+    },
+    "PXD021561": {
+      "inputs": {
+        "recover_pxd016503_object": "disabled",
+        "qualify_pxd016503_bytes": false,
+        "qualify_pxd021561_bytes": true,
+        "inspect_bronze_source_metadata": false,
+        "inspect_proteomexchange_source_metadata": false,
+        "inspect_iprox_file_headers": false,
+        "inspect_pride_search_evidence": false
+      },
+      "job": "bronze-source-metadata",
+      "cli_flag": "--qualify-pxd021561",
+      "matrix_jobs": 1,
+      "matrix_object": -1,
+      "job_timeout_minutes": 55,
+      "source_map": "PXD021561",
+      "indexed_objects": 32,
+      "selected_objects": 34,
+      "selected_bytes": 5325693582,
+      "groups": [
+        {
+          "group_id": "group-01",
+          "selected_count": 23,
+          "selected_bytes": 2597537052
+        },
+        {
+          "group_id": "group-02",
+          "selected_count": 11,
+          "selected_bytes": 2728156530
+        }
+      ],
+      "role_counts": {
+        "raw_original": 21,
+        "search_original": 9,
+        "indexed_metadata": 1,
+        "community_metadata": 1,
+        "provider_manifest": 2
+      },
+      "limits": {
+        "max_group_bytes": 4000000000,
+        "max_object_bytes": 530636432,
+        "max_metadata_bytes": 16384,
+        "reserve_bytes": 2000000000,
+        "qualification_timeout_seconds": 900,
+        "group_timeout_seconds": 420,
+        "object_timeout_seconds": 420,
+        "metadata_timeout_seconds": 60,
+        "retries": 1
+      },
+      "algorithm": "MD5",
+      "observed_sha256_required": true,
+      "exact_size_restart": false,
+      "redirects": false,
+      "range_requests": false,
+      "budget_semantics": "900-second qualification deadline after fixed contract load; 60-second checksum metadata alarm and per-object alarms capped by remaining 420-second group and total budgets. Two groups are sequential in one job, with independent outcomes.",
+      "expected_receiving": "Complete native seven-source status plus exact current project/CC0, 32 indexed records and 34-row MD5 closure before originals; all 34 measured sizes/checksums and source-after/cleanup. Retain partial groups without complete credit.",
+      "artifact_name": "bronze-source-metadata-{source_revision}-{run_id}-{run_attempt}",
+      "actual_run_id": null,
+      "actual_receiving": null
+    },
+    "PXD040300": {
+      "inputs": {
+        "recover_pxd016503_object": "disabled",
+        "qualify_pxd016503_bytes": false,
+        "qualify_pxd021561_bytes": false,
+        "inspect_bronze_source_metadata": false,
+        "inspect_proteomexchange_source_metadata": false,
+        "inspect_iprox_file_headers": true,
+        "inspect_pride_search_evidence": false
+      },
+      "job": "proteomexchange-source-metadata",
+      "cli_flag": "--inspect-iprox-file-headers",
+      "job_timeout_minutes": 15,
+      "source_map": "PXD040300",
+      "declared_originals": 33,
+      "categories": {
+        "RAW": 32,
+        "SEARCH": 1
+      },
+      "displayed_ui_objects": 34,
+      "unlocated_xml_companion": 1,
+      "metadata_maximum_bytes": 1048576,
+      "metadata_alarm_seconds": 60,
+      "head_timeout_seconds": 10,
+      "metadata_plus_headers_budget_seconds": 420,
+      "retries": 0,
+      "maximum_release_bytes": 4000000000,
+      "maximum_receipt_bytes": 1048576,
+      "original_body_reads": 0,
+      "redirects": false,
+      "get_fallback": false,
+      "project_terms": "CC-BY-4.0 source-specific pre-policy-change determination",
+      "provider_checksums_verified": false,
+      "expected_receiving": "Full fixed project/declaration projection before 33 sequential HEAD requests; exact route/status/identity Content-Length semantics, per-file outcomes, current-source recheck and metadata cleanup. Header size is a declaration, not qualified payload bytes; retain SEARCH display hold and unlocated XML.",
+      "artifact_name": "proteomexchange-source-metadata-{source_revision}-{run_id}-{run_attempt}",
+      "actual_run_id": null,
+      "actual_receiving": null
+    },
+    "PXD041548": {
+      "inputs": {
+        "recover_pxd016503_object": "disabled",
+        "qualify_pxd016503_bytes": false,
+        "qualify_pxd021561_bytes": false,
+        "inspect_bronze_source_metadata": false,
+        "inspect_proteomexchange_source_metadata": false,
+        "inspect_iprox_file_headers": false,
+        "inspect_pride_search_evidence": true
+      },
+      "job": "pride-search-evidence",
+      "job_timeout_minutes": 20,
+      "source_map": "PXD041548",
+      "upload": false,
+      "cli_flag": null,
+      "selected_search_objects": 1,
+      "raw_objects_selected": 0,
+      "metadata_bytes": 69272,
+      "checksum_list_bytes": 6529,
+      "payload_bytes": 21493014,
+      "payload_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+      "computed_sha1": "8a0e0cc403326e7be2e15983053636eefcee0a24",
+      "provider_checksum_algorithm": null,
+      "per_transfer_budget_seconds": 300,
+      "retries": 1,
+      "maximum_receipt_bytes": 65536,
+      "explicit_aggregate_alarm": false,
+      "explicit_free_space_reserve": false,
+      "redirects": false,
+      "range_requests": false,
+      "review_decision": "held_pending_actual_qualification_and_disclosure",
+      "expected_receiving": "dry_run_verified for exact historical 61-row metadata and unique SEARCH selection; exact metadata/checksum/payload identities; source recheck, opaque receipt and complete isolated cache/work cleanup. No --upload, publication, disclosure clearance, RAW transfer or scientific credit.",
+      "artifact_name": "pride-search-evidence-{source_revision}-{run_id}-{run_attempt}",
+      "actual_run_id": null,
+      "actual_receiving": null
+    }
+  },
+  "new_execution": false,
+  "new_original_requests": 0,
+  "remote_mutations": false,
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false,
+  "prepared_from_pending_projection": {
+    "git_blob": "ba250ff7873a734d964204cfc184518be98b54f6",
+    "sha256": "f3551e34c7e56f0e4e6d1a736d3472ef7b37823561ad8256f28b27d9568a52e3",
+    "historical_pending_record_preserved": true
+  },
+  "dispatch_groups": [
+    {
+      "id": "recovery-and-inspections",
+      "modes": [
+        "PXD016503",
+        "PXD040300",
+        "PXD041548"
+      ]
+    },
+    {
+      "id": "pxd021561",
+      "modes": [
+        "PXD021561"
+      ]
+    }
+  ]
+}

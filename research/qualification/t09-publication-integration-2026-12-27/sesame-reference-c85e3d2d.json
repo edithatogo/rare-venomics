@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "record_type": "frozen_technical_reference_receiving",
+  "reviewed_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 520,
+  "head": "c85e3d2d337543d185b64f671b4f845700f11937",
+  "base": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "evaluation_merge": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+  "run_id": 52135978480,
+  "run_attempt": 1,
+  "job_id": 161213563811,
+  "status": "success",
+  "artifact": {
+    "id": 17985944946,
+    "size_bytes": 39991,
+    "sha256": "954f078fe90326da5b681d884bf73bc8d5f8347e11352219608894be2c3dd440",
+    "expanded_bytes": 374875,
+    "members": [
+      {
+        "name": "native-build.log",
+        "size_bytes": 27387,
+        "sha256": "46c78e482ab31fabfee7359b6b5a161b9dc762d00b07b461d5fe2efa4ad5c803",
+        "crc32": "2f9b651b"
+      },
+      {
+        "name": "serial-install.log",
+        "size_bytes": 52993,
+        "sha256": "10aef18ef4e3ed9a79dcc59bdf8740608c2bedcff1698d457a26a35d1b184de8",
+        "crc32": "924f56a3"
+      },
+      {
+        "name": "runtime-install.log",
+        "size_bytes": 19467,
+        "sha256": "b04ce832f95ff3de3dbf5a76a9f7e97f0e71b2aa1951cc8d0808cd331cfdfbbe",
+        "crc32": "86b88c18"
+      },
+      {
+        "name": "source-hashes.json",
+        "size_bytes": 945,
+        "sha256": "489e159878235d6723caa4720ce5fe9ddfc6aa845483151e10c88488dce09995",
+        "crc32": "34eb0b09"
+      },
+      {
+        "name": "stage-input-output-sha256.txt",
+        "size_bytes": 258,
+        "sha256": "0f8e292dbbc4e2c4c581707bd5d862e2504f4ff25d36d0e9206594f1fe7a1259",
+        "crc32": "aeade5a8"
+      },
+      {
+        "name": "technical-arrays/python-profile.json",
+        "size_bytes": 60723,
+        "sha256": "f62a5fe39df8eb351b25c079aa5668da042ba4f12c22fd201669df9872ebe00d",
+        "crc32": "44d2a35a"
+      },
+      {
+        "name": "technical-arrays/receipt.json",
+        "size_bytes": 209685,
+        "sha256": "8f5d01e888afd921946bb9b480a305735eec093ff715d8051f1851efc168c756",
+        "crc32": "42f533d9"
+      },
+      {
+        "name": "transport-tests.log",
+        "size_bytes": 3417,
+        "sha256": "c7d907c9c3ccb99de7bd617481ed49fbd5302d3dcf68be5a5d00c0aecef1f523",
+        "crc32": "b795f5ed"
+      }
+    ],
+    "all_crc_and_sha256_checked": true
+  },
+  "technical_receipt": {
+    "schema_version": 1,
+    "scope": "two_frozen_public_GM12878_technical_arrays_only",
+    "status": "passed",
+    "scientific_admission": false,
+    "production_admission": false,
+    "raw_rehosting": false,
+    "per_probe_values_retained": false,
+    "parity_accepted": false,
+    "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+    "supplementary_contract_sha256": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c",
+    "github_run_id": "52135978480",
+    "github_run_attempt": "1",
+    "source_revision": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+    "profile_source_sha256": {
+      "scripts/performance_profile.py": "037e10b59c7d23e3652270498f017c26f0ab8e2d86019d191656a5c18815ff07",
+      "scripts/tests/performance_reference_profile.R": "dbdad840cf804ed01f6a4e0e9c1d7a30fafff2326e1d321787170ee3d58428f1",
+      "research/contracts/performance-workloads-v1.json": "0c4cd6f7cffe0035a3b761a2548540b0ed72eaeeb28a51b328a485ff7f42a33c"
+    },
+    "source_sha256": {
+      "R_driver": "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c",
+      "receiver": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4",
+      "helper": "5c40e739de36128e0961f627d1fd458ad21a7fd1e6b8b57590090d49485bded2",
+      "rscript": "e3aedd55517d04121e4825cfb5206387878ba58e9877acc0cdc1f3ea95136fe6",
+      "c_adapter": "1e9a74ac192efcc05f0cb69f34336c801073e1b30ba28bb2375764321ee4b6cc",
+      "rust_adapter": "81447a4046ef8f747b27230630edd38aeed401188499e2f33d073b92f0681d82",
+      "yame": "7dc0e6f23799da6cd6d11bd7426d9f36621666f50998baf1fea6e88b108f1640",
+      "R/sesame.R": "aded5603c661b804468f4d6be4ec0e37d9f0bdeaa1da054d7ad3978e9cac6f5f",
+      "R/SigDFMethods.R": "3625dc4d804c15fa257fadc25877ef70e970e8bc5353a1d85ead90913adce0bc",
+      "R/mask.R": "23eae3dfda6fd5ea4cdcfc885ec16c86d15d8d10720b7e8571e60548a7534527",
+      "R/readIDAT.R": "534986132b27a5c002e3e1842d9cb05428c7040ae03bc7230b8694eddd16f302",
+      "R/background.R": "fb7846fe803ba2bbc1a1185c6243845ec6fffc22a0fcd13f7fd27a7cdb2012f9",
+      "R/dye_bias.R": "905427d050427aed78e7420c9d4e1cbc7c7f68afa5ca6c101cac0af1f77eb086",
+      "R/channel_inference.R": "bbe445682fb1e147661cff78d6ea16a7a8833d4e216d3b0347fc1824ed93fda6",
+      "R/detection.R": "75b7fff23941a0675f2ede9506653ff582ff2b8a88915f8600f18c066631a316",
+      "R/QC.R": "23a9757f6afcae9990048538708f1c8cae5a1d2fe6ff504a92543fe45156d824",
+      "R/open.R": "02cccc4c1df815529a64ef1047592b111610ca212713f750f0eed02384f576c5",
+      "libR": "1fba298fa3e166a3e3fab108d38c56c118a1df713e4878bec8baf79e127aa24f",
+      "serial_preprocessCore": "300a22216e7ccdf5c740674c49efa538db1a9e0b81846a49e8ed279742b331f6"
+    },
+    "full_families_validated": true,
+    "numerical_comparison_passed": true,
+    "python_profile_sha256": "f62a5fe39df8eb351b25c079aa5668da042ba4f12c22fd201669df9872ebe00d",
+    "elapsed_seconds": 817.278323,
+    "platforms": {
+      "EPIC": {
+        "status": "passed",
+        "full_families_validated": true,
+        "all_primary_parity_passed": true,
+        "r_vs_rust_parity_passed": true,
+        "scientific_admission": false
+      },
+      "EPICv2": {
+        "status": "passed",
+        "full_families_validated": true,
+        "all_primary_parity_passed": true,
+        "r_vs_rust_parity_passed": true,
+        "scientific_admission": false
+      }
+    }
+  },
+  "source_hashes": {
+    "sesame.R": "aded5603c661b804468f4d6be4ec0e37d9f0bdeaa1da054d7ad3978e9cac6f5f",
+    "SigDFMethods.R": "3625dc4d804c15fa257fadc25877ef70e970e8bc5353a1d85ead90913adce0bc",
+    "mask.R": "23eae3dfda6fd5ea4cdcfc885ec16c86d15d8d10720b7e8571e60548a7534527",
+    "readIDAT.R": "534986132b27a5c002e3e1842d9cb05428c7040ae03bc7230b8694eddd16f302",
+    "background.R": "fb7846fe803ba2bbc1a1185c6243845ec6fffc22a0fcd13f7fd27a7cdb2012f9",
+    "dye_bias.R": "905427d050427aed78e7420c9d4e1cbc7c7f68afa5ca6c101cac0af1f77eb086",
+    "channel_inference.R": "bbe445682fb1e147661cff78d6ea16a7a8833d4e216d3b0347fc1824ed93fda6",
+    "detection.R": "75b7fff23941a0675f2ede9506653ff582ff2b8a88915f8600f18c066631a316",
+    "QC.R": "23a9757f6afcae9990048538708f1c8cae5a1d2fe6ff504a92543fe45156d824",
+    "open.R": "02cccc4c1df815529a64ef1047592b111610ca212713f750f0eed02384f576c5",
+    "preprocessCore_1.72.0.tar.gz": "4472052371147cfbf91d223eb15f3b030d236de9b4bba6b58a205c368d53884d"
+  },
+  "receiving": {
+    "reviewer": "/root",
+    "method": "Complete bounded artifact read in RAM; every member CRC and SHA-256; exact source/run/attempt and actual job upload ID/size/digest checked.",
+    "local_files_written": false,
+    "project_execution": false
+  },
+  "limits": {
+    "reference_scope": "two frozen public technical arrays only",
+    "scientific_admission": false,
+    "production_admission": false,
+    "parity_accepted": false,
+    "raw_rehosting": false,
+    "per_probe_values_retained": false,
+    "archive_publication": false,
+    "current_main_receiving": false
+  },
+  "history": {
+    "prior_reference_outcomes_preserved": true,
+    "catalogue_refresh_failure_separate": true
+  }
+}

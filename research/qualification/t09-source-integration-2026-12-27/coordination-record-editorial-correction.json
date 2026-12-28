@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_coordination_record_editorial_correction",
+  "repository": "edithatogo/rare-venomics",
+  "base": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+  "file": "research/qualification/t09-source-integration-2026-12-27/main-621ffd-reconciliation.json",
+  "observed_health_failure": {
+    "run_id": 52166047279,
+    "job_id": 161309875821,
+    "log_size_bytes": 108419,
+    "log_sha256": "071c25bd59849c32f3ae439a4a27d2423ad3d4ea6ccdce1c505007cabb863b2d",
+    "finding": "The identifier was joined directly to the preceding word, causing the spelling checker to flag a substring of the Git identity."
+  },
+  "before": {
+    "git_blob": "68ab97cb8922be916068d606f7ec296edf6fcf45",
+    "size_bytes": 5838,
+    "sha256": "b45b6953c525db64e135028cbaff22b5445303c3abb593a2e498ae697f91d1f2"
+  },
+  "after": {
+    "git_blob": "de9c2d4e36725c25f5c49b8ba327918437782a79",
+    "size_bytes": 5839,
+    "sha256": "ed79d9189cfeb29c3594cdab3fd498864f6b2122c7663f1e481de70a288899e3"
+  },
+  "sole_parsed_change": {
+    "path": "/observations_preserved/2",
+    "insertion": "One ASCII space immediately before the unchanged Git identity.",
+    "unchanged_git_identity": "bbc2d636371883b947bb054b6ad9ba49241dcec4",
+    "after": "Prior premerge PR527 coordination record bbc2d636371883b947bb054b6ad9ba49241dcec4"
+  },
+  "verification": {
+    "forward_and_reverse_exact": true,
+    "all_other_fields_and_observations_exact": true,
+    "referenced_git_identity_unchanged": true
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_scope_review",
+    "status": "approved_exact_editorial_delta",
+    "verified_after_sha256": "ed79d9189cfeb29c3594cdab3fd498864f6b2122c7663f1e481de70a288899e3",
+    "method": "Independently received the original source and verified the one-space forward and reverse reconstruction and sole parsed field change.",
+    "hosted_pass_claimed": false
+  },
+  "history": "V4 remains bound to the original coordination record at its recorded 06f53cd8 revision. The V5 map binds the corrected current text. Historical raw logs, source receipt bytes and failed observations are unchanged.",
+  "limits": {
+    "other_38_spelling_findings_accepted": false,
+    "canonical_spelling_changed": false,
+    "project_execution": false,
+    "artifact_zip_receiving": false,
+    "archive_completion": false
+  }
+}

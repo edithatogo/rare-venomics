@@ -1,0 +1,44 @@
+# Proposed PR525 dispositions; exact retained files only.
+
+# Exact scientific taxon in the retained recovery source preparation.
+[type.retained_t09_prepared_taxonomy]
+extend-glob = ['file-release-review.prepared.json']
+extend-ignore-re = ['"Bitis arietans"']
+
+# Exact CRC32 identity in the retained second catalogue attempt.
+[type.retained_t09_catalogue_attempt_two_crc32]
+extend-glob = ['catalogue-refresh-c85e3d2d-attempt-2.json']
+[type.retained_t09_catalogue_attempt_two_crc32.extend-identifiers]
+'867ba419' = '867ba419'
+
+# Exact escaped checkout UUID in the retained SEARCH job cleanup log.
+[type.retained_t09_search_checkout_uuid]
+extend-glob = ['pride-search-b8005e67-attempt-1.log']
+extend-ignore-re = ['8997386b\\-958a\\-4371\\-80f1\\-afe06dbe3701']
+
+# Exact escaped checkout UUID in the retained publisher cleanup log.
+[type.retained_t09_publisher_checkout_uuid]
+extend-glob = ['publisher-b8005e67-job-161237103760.log']
+extend-ignore-re = ['c806e179\\-1b27\\-45ca\\-afe2\\-e6b7991541ec']
+
+# Retained ANSI colour prefix adjoining the exact assignment identifier.
+[type.retained_t09_coloured_manifest_assignment]
+extend-glob = ['sesame-failure-9cdf840a-attempt-1.log']
+extend-ignore-re = ['\x1b\[36;1mmanifest_path']
+
+# Exact typed counter in the retained independent Strict receiving record.
+[type.retained_t09_pyright_information_count]
+extend-glob = ['strict-main-independent-receiving-b8005e67.json']
+extend-ignore-re = ['"informations": 0']
+
+# The inactive clear-text proposal contains these exact identifiers itself.
+# This type covers only its unique data filename; no other file is admitted.
+[type.pending_t09_spelling_dispositions]
+extend-glob = ['pending-spelling.toml']
+[type.pending_t09_spelling_dispositions.extend-identifiers]
+'Bitis' = 'Bitis'
+'867ba419' = '867ba419'
+'afe06dbe3701' = 'afe06dbe3701'
+'afe2' = 'afe2'
+'mmanifest_path' = 'mmanifest_path'
+'informations' = 'informations'

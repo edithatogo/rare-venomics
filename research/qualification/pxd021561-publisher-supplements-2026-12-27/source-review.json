@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_pxd021561_publisher_supplements_source_review",
+  "prepared_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "author": "/root/t09_scope_review",
+  "status": "approved_for_inactive_integration_and_hosted_validation",
+  "parent": {
+    "commit": "f942c2c6652affc8360956fc6ec7a86076af63af",
+    "tree": "ec9e085a00ccca708bef815b2cbc6ce09d16c42c",
+    "study_source_blob": "28d0dde56223928bee0987e49fc6357afb2bcb67",
+    "study_source_sha256": "cbbec8186f6123870946d43dd22a449e7742ff6e3b5875693b3a5544d430c7ef",
+    "workflow_blob": "c9131affba4a8d29c886eb726601c0120caf443f"
+  },
+  "authorization": {
+    "coordinator": "/root",
+    "scope": "Fixed two-file ACS selector with unchanged no-redirect transport and source-declared URLs only; any redirect remains an observed hold.",
+    "shared_scope_coordinated": true,
+    "other_producer_owner": "/root/t09_candidate_review",
+    "other_producer_scope": "Typed iProX transport diagnostics only, without study, acquisition or workflow changes."
+  },
+  "implementation": [
+    {
+      "path": "scripts/bronze_study_check.py",
+      "git_blob": "cbfe662c0b231f23f7dcd3a997b42fb971f3c92e",
+      "size_bytes": 103395,
+      "sha256": "2afadca30b4d70cfcbaafa7a653065c0fb2f88eb5c79eebebf2e59c56f225d69"
+    },
+    {
+      "path": "scripts/tests/test_bronze_study_check.py",
+      "git_blob": "6951d92e2bb10b1355fcde1df63dffa9eaf7a931",
+      "size_bytes": 58616,
+      "sha256": "88f6ef4d3604988c13f4b40ba4b09e2f4348a037dd3386c4107fd8628fab8a53"
+    },
+    {
+      "path": "scripts/tests/test_pxd021561_publisher_supplements.py",
+      "git_blob": "a6d78db4671f5e4850d72602dc9f829745fb1ebc",
+      "size_bytes": 20659,
+      "sha256": "fc00cb0327aed254cb394f769f7858c759345fb80502f98fbb2e9dd18398a289"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "500cd5dada2a5e3918e4b4a2d91d1e93f5e06976",
+      "size_bytes": 45634,
+      "sha256": "9267a058c183816a425918bd6eabae281616fe83d77b05716f864a11641111fc"
+    },
+    {
+      "path": "research/qualification/pxd021561-publisher-supplements-2026-12-27/contract.json",
+      "git_blob": "311ec49c6b1312f9844d7f9fb22dca892c7a5628",
+      "size_bytes": 6736,
+      "sha256": "b285bbc6b252d87e23d685cb4e9796fa064de0e360aae68695e0f94f2ab732ca"
+    },
+    {
+      "path": "research/qualification/pxd021561-publisher-supplements-2026-12-27/README.md",
+      "git_blob": "c4dec6b4e0a79f46492dc1b590ed898287561fe0",
+      "size_bytes": 3668,
+      "sha256": "1dc5b366cadbee9fc6e3be3eb78804203bdbf0152ffecf110b2b16b180eda088"
+    }
+  ],
+  "upstream_bindings": [
+    {
+      "path": "research/qualification/pride-publication-preparation-2026-12-27/pxd016503-pxd021561-public-original-scope-2026-12-27.json",
+      "git_blob": "9ac4d84650b98dc7c5a56a7269355941f054c2e3",
+      "size_bytes": 9566,
+      "sha256": "38687cbf1b055fee87c51382f2fc4918733f7e40e135036d26ea4317aee18fe1"
+    },
+    {
+      "path": "research/qualification/pxd021561-publisher-supplements-2026-12-27/source-metadata.json",
+      "git_blob": "8fdfb33d0e6d456276a8aa17174cf2b63befdfbb",
+      "size_bytes": 4002,
+      "sha256": "bc2814b8bf9c8c7911cb3c4b8c9eaeec668174b3cf08abd57658e465b4f5ef23"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "size_bytes": 42766,
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    }
+  ],
+  "scope": {
+    "source_id": "PXD021561",
+    "article_doi": "10.1021/acs.jproteome.0c00737",
+    "provider_article_ids": [
+      13526339,
+      13526342
+    ],
+    "provider_file_ids": [
+      25965725,
+      25965728
+    ],
+    "original_count": 2,
+    "declared_original_bytes": 1424704,
+    "extensions": [
+      ".pdf",
+      ".xlsx"
+    ],
+    "declared_file_license": "CC BY-NC 4.0",
+    "separate_deposit_license": "CC0",
+    "deposit_license_applies_to_publisher_originals": false,
+    "nonhuman_catalogue_identity_preserved": true,
+    "current_coverage_changed": false
+  },
+  "existing_transport_review": {
+    "independent_reviewer": "/root/t07_next_ready",
+    "source_only_assessment_completed": true,
+    "existing_policy": "NoRedirect for this fixed-version adapter; sole existing BioStudies exception does not apply.",
+    "actual_route_behaviour_observed": false,
+    "actual_redirect_location": null,
+    "allowed_success": "Direct HTTP 200 at the exact metadata-declared source route, then exact original size/MD5 and observed SHA256.",
+    "held_outcome": "An actual redirect is retained as numeric status without a destination request or Location disclosure.",
+    "backend_or_transport_extension": false,
+    "source_urls_guessed": false
+  },
+  "preservation": {
+    "unchanged_old_function_count": 24,
+    "changed_jobs": [
+      "public-study-check"
+    ],
+    "old_job_count": 8,
+    "workflow_call_unchanged": true,
+    "complete_prior_study_source_restored_by_removing_only_additions": true,
+    "existing_downloader_unchanged": true,
+    "existing_measure_document_and_deadline_functions_unchanged": true,
+    "only_old_function_with_insertions": "main",
+    "existing_test_changes": "Only the complete public-study if-condition and complete matrix-expression expected strings gain the ACS selector.",
+    "workflow_old_inputs": 24,
+    "workflow_current_inputs": 25,
+    "new_input_default": false,
+    "new_input": "qualify_pxd021561_supplements",
+    "fixed_matrix_value": "acs021561",
+    "new_selector_mutually_exclusive_with_existing_study_modes": true
+  },
+  "bounds": {
+    "max_metadata_bytes": 65536,
+    "metadata_timeout_seconds": 60,
+    "max_original_bytes": 776051,
+    "original_timeout_seconds": 90,
+    "original_retries": 1,
+    "total_wall_seconds": 300,
+    "reserve_bytes": 2000000000,
+    "max_report_bytes": 524288,
+    "maximum_original_count": 2,
+    "redirects": 0,
+    "range_requests": false
+  },
+  "boundary_note": "The 300-second wall budget bounds source preparation and timed metadata/original phases; each original is additionally capped at 90 seconds and both metadata requests share 60 seconds. Cleanup and the final bounded source check run after timers are disabled; the unchanged job retains its 55-minute cap.",
+  "receiving": {
+    "both_current_metadata_projections_before_originals": true,
+    "metadata_raw_size_sha256_retained": true,
+    "declared_MD5_compared": true,
+    "original_size_exact": true,
+    "fresh_SHA256_measured": true,
+    "per_attempt_numeric_transfer_accounting": true,
+    "independent_file_outcomes": true,
+    "temporary_cleanup_required": true,
+    "current_main_before_and_after_required": true,
+    "exact_source_maps_before_and_after_required": true,
+    "pdf_decoded": false,
+    "document_indicators_are_not_disclosure_approval": true,
+    "actual_job_id": null,
+    "actual_artifact_id": null,
+    "actual_original_receiving": null
+  },
+  "authored_tests": {
+    "count": 18,
+    "synthetic_payloads_only": true,
+    "synthetic_contract_md5_and_upstream_metadata_rebound_to_invented_bytes": true,
+    "actual_source_declarations_not_replaced_in_repository": true,
+    "real_selection_transport_measurement_and_document_functions": true,
+    "mocked_external_boundaries": [
+      "Source environment and Git subprocess observations",
+      "Available temporary disk space",
+      "urllib opener responses"
+    ],
+    "no_acceptance_function_mock_in_qualification_cases": true,
+    "only_dispatch_test_mocks_existing_mode_functions": true,
+    "existing_workflow_compatibility_assertions_preserved": true,
+    "executed": false,
+    "hosted_result": null
+  },
+  "independent_source_review": {
+    "reviewer": "/root/t07_next_ready",
+    "status": "approved_for_inactive_integration_and_hosted_validation",
+    "source_tests_and_contract_review_completed": true,
+    "all_six_implementation_pins_independently_rehashed": true,
+    "retained_primary_metadata_and_nonhuman_catalogue_joins_verified": true,
+    "complete_prior_study_source_restored": true,
+    "existing_workflow_assertions_exact": true,
+    "all_18_ordinary_test_bodies_read": true,
+    "seven_other_jobs_and_workflow_call_preserved": true,
+    "no_concrete_functional_type_fixture_or_formatting_finding": true,
+    "tests_executed": false,
+    "original_requests": false,
+    "actual_redirect_or_receiving_observed": false,
+    "hosting_approved": false
+  },
+  "execution": {
+    "project_execution": false,
+    "tests_executed": false,
+    "formatter_executed": false,
+    "original_get": false,
+    "original_head": false,
+    "workflow_dispatched": false,
+    "live_ref_changed": false
+  },
+  "publication": false,
+  "public_copy_approved": false,
+  "disclosure_approved": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false,
+  "review_history": [
+    {
+      "status": "prepared_pending_independent_source_review",
+      "review_blob": "b3b573e429d463723f81cfd72d3df81ef9574629",
+      "review_size_bytes": 8242,
+      "review_sha256": "ffa665153b99102995476580e5bcc83c9be862dc8adc4d88dca8e84e5f7c9078"
+    },
+    {
+      "status": "actual_independent_source_review_complete",
+      "reviewer": "/root/t07_next_ready",
+      "decision": "Approved exact source/test/contract/workflow/documents for inactive integration and hosted validation only."
+    }
+  ]
+}

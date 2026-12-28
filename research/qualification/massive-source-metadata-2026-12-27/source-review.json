@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_massive_metadata_source_preparation",
+  "status": "prepared_pending_final_formatting_delta_review",
+  "repository": "edithatogo/rare-venomics",
+  "author": "/root/t07_next_ready",
+  "integrator": "/root",
+  "base_revision": "13a0363f698f349f1d32fdc1277ac8cb6233e79a",
+  "base_tree": "1c001699c2444112083402c8ca0c09db64d5d10e",
+  "prepared_on": "2026-12-27",
+  "scope": "Default-off receipt of two fixed public MassIVE HTML metadata pages in the existing source reader and existing manual metadata job; no original or HEAD requests.",
+  "source_bindings": [
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "git_blob": "7f083660310bc3d6ab2211737e43b9451e0217ac",
+      "size_bytes": 61217,
+      "sha256": "5c65504235a063b2adf4ffe2d3a1aa5736304d04b29868d7ccb9515f12e7f59e"
+    },
+    {
+      "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+      "git_blob": "ab556557a5a9427012735ff61d5c7cd5db184372",
+      "size_bytes": 79893,
+      "sha256": "bcb0a8f497606ae1ea87b241f6c0d7e6bcd2408683b1bd86bb5c7af0937d4e93"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "0bbdea9a7802031eeed6954f79805f8d9b8d0400",
+      "size_bytes": 23711,
+      "sha256": "58fc7f25807c34b4122db0b273747b48820473cee28cbf68b699e49f44c6e0ac"
+    },
+    {
+      "path": "research/qualification/massive-source-metadata-2026-12-27/contract.json",
+      "git_blob": "67c4a7b046acd4e6e65411f2476b0adcdb8c8b18",
+      "size_bytes": 20453,
+      "sha256": "ee430f901560a0d0a7760f74ed04b8468c0950d007e775f7fd2ee50e6b0a7975"
+    },
+    {
+      "path": "research/qualification/massive-source-metadata-2026-12-27/README.md",
+      "git_blob": "b1e837da04ca02ce793de86eb06862ebaae86a10",
+      "size_bytes": 5442,
+      "sha256": "a88a8f6a89c6eca83183014a06c0a83ecdc794178bffbbb99c1ca6a4983e5da6"
+    }
+  ],
+  "source_receiving": [
+    {
+      "source_id": "PXD057613",
+      "provider_id": "MSV000096324",
+      "metadata_url": "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=784bb70064bc4bb4884f8a402f77df6f",
+      "declared_files": 8,
+      "declared_bytes": 5597237231,
+      "https_route_count": 6,
+      "https_route_unresolved_count": 2,
+      "maximum_declared_object_bytes": 4625825721,
+      "over_4000000000_count": 1
+    },
+    {
+      "source_id": "PMC9503785",
+      "provider_id": "MSV000089455",
+      "metadata_url": "https://massive.ucsd.edu/ProteoSAFe/dataset_files.jsp?task=55fe141b463a49e6859c879dccf1f6f5",
+      "declared_files": 19,
+      "declared_bytes": 42309205527,
+      "https_route_count": 1,
+      "https_route_unresolved_count": 18,
+      "maximum_declared_object_bytes": 2446072351,
+      "over_4000000000_count": 0
+    }
+  ],
+  "retained_terms": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+    "git_blob": "ae285b7b5032aa829e26b432898c0ce37e3487c6",
+    "size_bytes": 28508,
+    "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b",
+    "scope": "Individual project CC0 labels and exact 27 opaque identities/collection hashes/sizes, not file-specific disclosure or payload qualification."
+  },
+  "metadata_evidence": {
+    "source": "ordinary public browser DOM",
+    "original_requests": 0,
+    "head_requests": 0,
+    "provider_wire_body_hash": null,
+    "provider_wire_body_size": null,
+    "all27_prior_opaque_rows_matched": true,
+    "same_renderer_on_both_pages": true,
+    "renderer_sha256": "1f40391a3618f60d09084b764cabfc69566274a5e78d89c8f80d69a07982879d",
+    "renderer_hash_convention": "SHA256 of UTF-8 downloadColumnHandler source after CRLF normalization, trimming each line and the outer boundary. Interior whitespace and string literals are preserved. Static text only; never JavaScript execution.",
+    "raw_file_labels_in_contribution": false,
+    "raw_ftp_to_https_conversion": false,
+    "original_routes_probed": false,
+    "statement": "The contract receives fixed publicly observed metadata projections. Only a later hosted run can claim actual response-body identity and source-bound metadata receiving."
+  },
+  "preserved_limits": {
+    "release_bytes": 4000000000,
+    "provider_web_link_limit_bytes": 104857600,
+    "response_bytes": 2097152,
+    "response_seconds": 60,
+    "two_page_processing_seconds": 150,
+    "source_guard_time_is_separate": true,
+    "job_timeout_minutes": 15,
+    "metadata_retries": 0,
+    "disk_reserve_bytes": 2000000000,
+    "original_body_bytes": 0,
+    "publication": false
+  },
+  "implementation": {
+    "existing_helper": "scripts/acquisition_batch.py",
+    "helper_changed": false,
+    "network_backend_added": false,
+    "existing_job": "proteomexchange-source-metadata",
+    "new_job": false,
+    "selector": "inspect_massive_source_metadata",
+    "cli_flag": "--inspect-massive-file-metadata",
+    "default": false,
+    "old_manual_selectors_preserved": true,
+    "all_other_workflow_jobs_byte_identical": true,
+    "old18_helper_bodies_byte_identical": true,
+    "original_main_branch_body_preserved": true,
+    "exclusive_metadata_selectors": [
+      "inspect_proteomexchange_source_metadata",
+      "inspect_iprox_file_headers",
+      "inspect_massive_source_metadata"
+    ],
+    "source_current_main_guards": "Existing hosted repository/main/runtime/source/tracked-file checks before and after processing, extended only by the three MassIVE contract/review/terms paths.",
+    "public_route_handling": "Parse literal JSON and static renderer text without evaluating JavaScript; retain seven existing route hashes and twenty null HTTPS routes. Request neither the displayed originals nor FTP-derived substitutes.",
+    "outcomes": "Independent per-page received/held/unattempted outcomes, actual response hashes and numeric attempt accounting; failure messages never include provider body text.",
+    "cleanup": "Delete each bounded metadata response before continuing; outer temporary-directory cleanup and receipt status retain any cleanup failure; restore the prior alarm handler."
+  },
+  "source_hash_closure": {
+    "compiled_pin": "The reader pins contract.json by SHA256.",
+    "review_pins": "This review pins the reader, tests, workflow, contract and README.",
+    "measured_review": "The runtime measures this review into its source map but does not compile or declare a self-hash for it.",
+    "circular_hash_required": false
+  },
+  "authored_tests": {
+    "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+    "old_cases": 48,
+    "new_cases": 23,
+    "total_cases": 71,
+    "original_test_prefix_byte_identical": true,
+    "new_cases_executed": false,
+    "fixture_kind": "Invented labels and ordinary local synthetic HTTP responses only; no original data files.",
+    "coverage_focus": [
+      "Exact 8/19 membership and 6/1 HTTPS route metadata; null native checksums and 4,625,825,721-byte hold",
+      "Full opaque identity joins, source/schema/count/route drift and duplicate JSON rejection",
+      "Bounded HTML/JSON parsing without executing embedded scripts",
+      "Real existing acquisition helper with synthetic HTTP response objects and no redirects",
+      "HTTP failure, metadata drift and independent second-page receipt",
+      "Actual short alarm, total budget, disk, cleanup and existing-receipt preservation",
+      "Initial/final current-main failures and mutually exclusive CLI modes",
+      "Actual pinned contract/source closure read without setUp substitution; manual job/selector boundaries"
+    ]
+  },
+  "workflow_integration": {
+    "old_dispatch_inputs": 13,
+    "new_dispatch_inputs": 14,
+    "current_documented_maximum": 25,
+    "official_reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputs",
+    "checked_on": "2026-12-27",
+    "changed_sections_only": [
+      "One default-false workflow_dispatch boolean",
+      "Existing metadata job name and if-condition",
+      "Existing metadata step environment, exclusive selector count and one CLI branch"
+    ],
+    "preserve": "All existing qualifier inputs, original PXD016503 behavior, Bronze 55-minute ceiling and other jobs remain byte-identical.",
+    "serial_requirement": "Root must overlay these small shared-workflow changes with the separate prepared PRIDE selectors, refresh only current source-map pins where applicable, preserve historical maps/receipts and obtain fresh hosted gates. No branch or dispatch occurs in this contribution."
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_scope_review",
+    "status": "source_and_test_review_complete_one_formatting_delta_pending",
+    "reviewed_commit": "848acc5e347723d45c0d9765372716b7e19b420c",
+    "result": "No concrete functional or type defect found in the six-file contribution. The only requested follow-up collapses one test raw.replace call to its exact 100-column form; final delta review is pending.",
+    "source_test_execution": false
+  },
+  "boundaries": {
+    "repository_or_dataset_retention_locally": false,
+    "project_execution_outside_actions": false,
+    "ref_updated": false,
+    "workflow_dispatched": false,
+    "actual_hosted_metadata_received": false,
+    "original_payload_qualification": false,
+    "file_disclosure_approval": false,
+    "registration": false,
+    "publication": false,
+    "full_source_backup_complete": false,
+    "scientific_admission": false
+  },
+  "conductor_handoff": {
+    "owner": "/root",
+    "new_directory": "research/qualification/massive-source-metadata-2026-12-27/",
+    "reservation_required_at_serial_integration": true,
+    "ownership_changed_by_author": false
+  },
+  "preparation_followup": {
+    "prior_unreferenced_commit": "e6f718fece9f64705043d8e5ff82c4396c459e78",
+    "scope": "Place html.parser before http.client in the existing import order; all executable statements and other contribution files remain unchanged.",
+    "tests_executed": false
+  },
+  "test_formatting_followup": {
+    "prior_unreferenced_commit": "848acc5e347723d45c0d9765372716b7e19b420c",
+    "scope": "Collapse only the reviewed raw.replace call in test_literal_and_renderer_must_be_unique_and_pinned to one 100-column line; every other test byte and all runtime, contract, workflow and README bytes remain unchanged.",
+    "tests_executed": false,
+    "reviewer": "/root/t09_scope_review",
+    "final_delta_review": "pending"
+  }
+}

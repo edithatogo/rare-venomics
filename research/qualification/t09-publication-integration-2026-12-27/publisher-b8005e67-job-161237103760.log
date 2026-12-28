@@ -1,0 +1,1423 @@
+﻿2026-12-27T17:13:52.5473316Z Current runner version: '2.338.2'
+2026-12-27T17:13:52.5523311Z ##[group]Runner Image Provisioner
+2026-12-27T17:13:52.5524343Z Hosted Compute Agent
+2026-12-27T17:13:52.5524951Z Version: 20261111.635
+2026-12-27T17:13:52.5525634Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-27T17:13:52.5526425Z Build Date: 2026-11-11T01:49:01Z
+2026-12-27T17:13:52.5527132Z Worker ID: {7f5fb92a-3e1c-421a-994a-2030afc2b582}
+2026-12-27T17:13:52.5527936Z Region: eastus
+2026-12-27T17:13:52.5528489Z Cloud: Azure
+2026-12-27T17:13:52.5529015Z ##[endgroup]
+2026-12-27T17:13:52.5530850Z ##[group]Operating System
+2026-12-27T17:13:52.5531578Z Ubuntu
+2026-12-27T17:13:52.5532264Z 24.04.5
+2026-12-27T17:13:52.5532803Z LTS
+2026-12-27T17:13:52.5533348Z ##[endgroup]
+2026-12-27T17:13:52.5533970Z ##[group]Runner Image
+2026-12-27T17:13:52.5534582Z Image: ubuntu-24.04
+2026-12-27T17:13:52.5535196Z Version: 20261129.29.1
+2026-12-27T17:13:52.5536515Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-27T17:13:52.5538111Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-27T17:13:52.5539091Z ##[endgroup]
+2026-12-27T17:13:52.5540364Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T17:13:52.5542779Z Actions: read
+2026-12-27T17:13:52.5543465Z Contents: read
+2026-12-27T17:13:52.5544063Z Metadata: read
+2026-12-27T17:13:52.5544625Z ##[endgroup]
+2026-12-27T17:13:52.5547294Z Secret source: Actions
+2026-12-27T17:13:52.5548229Z Cache mode: write
+2026-12-27T17:13:52.5549211Z Prepare workflow directory
+2026-12-27T17:13:52.6101648Z Prepare all required actions
+2026-12-27T17:13:52.6172165Z Getting action download info
+2026-12-27T17:13:52.9208605Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-27T17:13:53.0777063Z Download action repository 'astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951' (SHA:36300bab3f61b84e19f32b6bd26b7897f3c7e951)
+2026-12-27T17:13:53.2847280Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-27T17:13:53.4696844Z Complete job name: hosted-pipeline
+2026-12-27T17:13:53.5655429Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-27T17:13:53.5656752Z with:
+2026-12-27T17:13:53.5657381Z   ref: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:13:53.5658258Z   fetch-depth: 0
+2026-12-27T17:13:53.5658874Z   persist-credentials: false
+2026-12-27T17:13:53.5659650Z   submodules: false
+2026-12-27T17:13:53.5660310Z   repository: edithatogo/rare-venomics
+2026-12-27T17:13:53.5664617Z   token: ***
+2026-12-27T17:13:53.5665293Z   ssh-strict: true
+2026-12-27T17:13:53.5665944Z   ssh-user: git
+2026-12-27T17:13:53.5666545Z   clean: true
+2026-12-27T17:13:53.5667164Z   sparse-checkout-cone-mode: true
+2026-12-27T17:13:53.5667841Z   fetch-tags: false
+2026-12-27T17:13:53.5668480Z   show-progress: true
+2026-12-27T17:13:53.5669170Z   lfs: false
+2026-12-27T17:13:53.5669771Z   set-safe-directory: true
+2026-12-27T17:13:53.5670447Z   allow-unsafe-pr-checkout: false
+2026-12-27T17:13:53.5671571Z env:
+2026-12-27T17:13:53.5672477Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:13:53.5673365Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:13:53.5674198Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:13:53.5675009Z   BRONZE_SCOPE: registered
+2026-12-27T17:13:53.5675615Z ##[endgroup]
+2026-12-27T17:13:53.8234313Z Syncing repository: edithatogo/rare-venomics
+2026-12-27T17:13:53.8237378Z ##[group]Getting Git version info
+2026-12-27T17:13:53.8239033Z Working directory is '/home/runner/work/rare-venomics/rare-venomics'
+2026-12-27T17:13:53.8241392Z [command]/usr/bin/git version
+2026-12-27T17:13:53.8291763Z git version 2.56.1
+2026-12-27T17:13:53.8317184Z ##[endgroup]
+2026-12-27T17:13:53.8330064Z Temporarily overriding HOME='/home/runner/work/_temp/a4997274-94b8-4d10-8f20-cdbad189b51d' before making global git config changes
+2026-12-27T17:13:53.8332443Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T17:13:53.8337512Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T17:13:53.8390243Z Deleting the contents of '/home/runner/work/rare-venomics/rare-venomics'
+2026-12-27T17:13:53.8394830Z ##[group]Determining repository object format
+2026-12-27T17:13:53.8477172Z ##[endgroup]
+2026-12-27T17:13:53.8479782Z ##[group]Initializing the repository
+2026-12-27T17:13:53.8481936Z [command]/usr/bin/git init /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T17:13:53.8528030Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T17:13:53.8529328Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T17:13:53.8530293Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T17:13:53.8531623Z hint: call:
+2026-12-27T17:13:53.8532232Z hint:
+2026-12-27T17:13:53.8532817Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T17:13:53.8533446Z hint:
+2026-12-27T17:13:53.8534046Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T17:13:53.8534983Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T17:13:53.8536086Z hint:
+2026-12-27T17:13:53.8536894Z hint: 	git branch -m <name>
+2026-12-27T17:13:53.8537774Z hint:
+2026-12-27T17:13:53.8538872Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T17:13:53.8541075Z Initialized empty Git repository in /home/runner/work/rare-venomics/rare-venomics/.git/
+2026-12-27T17:13:53.8573292Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/rare-venomics
+2026-12-27T17:13:53.8662430Z ##[endgroup]
+2026-12-27T17:13:53.8663899Z ##[group]Disabling automatic garbage collection
+2026-12-27T17:13:53.8665157Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T17:13:53.8711923Z ##[endgroup]
+2026-12-27T17:13:53.8713584Z ##[group]Setting up auth
+2026-12-27T17:13:53.8714609Z Removing SSH command configuration
+2026-12-27T17:13:53.8716271Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T17:13:53.8753316Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T17:13:53.9140200Z Removing HTTP extra header
+2026-12-27T17:13:53.9163420Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T17:13:53.9206192Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T17:13:53.9469690Z Removing includeIf entries pointing to credentials config files
+2026-12-27T17:13:53.9476280Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T17:13:53.9521906Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T17:13:53.9772184Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T17:13:53.9823032Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path /home/runner/work/_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config
+2026-12-27T17:13:53.9866638Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config
+2026-12-27T17:13:53.9910073Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config
+2026-12-27T17:13:53.9954222Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config
+2026-12-27T17:13:53.9995006Z ##[endgroup]
+2026-12-27T17:13:53.9995765Z ##[group]Fetching the repository
+2026-12-27T17:13:54.0002349Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-27T17:13:56.3063071Z From https://github.com/edithatogo/rare-venomics
+2026-12-27T17:13:56.3063987Z  * [new branch]      373                     -> origin/373
+2026-12-27T17:13:56.3065125Z  * [new branch]      chore/GHA-220536-stepsecurity-remediation -> origin/chore/GHA-220536-stepsecurity-remediation
+2026-12-27T17:13:56.3066971Z  * [new branch]      chore/discovery-intake-2ec82f6f8e08c6f856d24f5883dd432cc5864ca0 -> origin/chore/discovery-intake-2ec82f6f8e08c6f856d24f5883dd432cc5864ca0
+2026-12-27T17:13:56.3068327Z  * [new branch]      chore/discovery-intake-latest -> origin/chore/discovery-intake-latest
+2026-12-27T17:13:56.3069192Z  * [new branch]      codex/workbench-public-evidence-20261218 -> origin/codex/workbench-public-evidence-20261218
+2026-12-27T17:13:56.3070241Z  * [new branch]      docs/v02-public-genomics-coverage-plan-20261224 -> origin/docs/v02-public-genomics-coverage-plan-20261224
+2026-12-27T17:13:56.3072230Z  * [new branch]      engineering/t07-research-evidence-receiving-20261207 -> origin/engineering/t07-research-evidence-receiving-20261207
+2026-12-27T17:13:56.3073957Z  * [new branch]      feat/t02-regional-pathway-e2e3-transfer-20261217 -> origin/feat/t02-regional-pathway-e2e3-transfer-20261217
+2026-12-27T17:13:56.3075381Z  * [new branch]      feat/t02-regional-pathway-inference-20261215 -> origin/feat/t02-regional-pathway-inference-20261215
+2026-12-27T17:13:56.3077142Z  * [new branch]      feat/t02-regional-pathway-inference-20261215-s1 -> origin/feat/t02-regional-pathway-inference-20261215-s1
+2026-12-27T17:13:56.3078290Z  * [new branch]      feat/t06-pgx-reference-phased-20261218 -> origin/feat/t06-pgx-reference-phased-20261218
+2026-12-27T17:13:56.3079510Z  * [new branch]      feat/t07-native-named-consumer-20261129 -> origin/feat/t07-native-named-consumer-20261129
+2026-12-27T17:13:56.3080732Z  * [new branch]      feat/t08-query-received-methylation-20261226 -> origin/feat/t08-query-received-methylation-20261226
+2026-12-27T17:13:56.3081781Z  * [new branch]      feat/t08-receive-reviewed-methylation-20261226 -> origin/feat/t08-receive-reviewed-methylation-20261226
+2026-12-27T17:13:56.3082570Z  * [new branch]      fix-md013               -> origin/fix-md013
+2026-12-27T17:13:56.3083203Z  * [new branch]      main                    -> origin/main
+2026-12-27T17:13:56.3083661Z  * [new branch]      pr-231                  -> origin/pr-231
+2026-12-27T17:13:56.3084127Z  * [new branch]      pr-373                  -> origin/pr-373
+2026-12-27T17:13:56.3084611Z  * [new branch]      pr-374                  -> origin/pr-374
+2026-12-27T17:13:56.3085112Z  * [new branch]      pull/346/head           -> origin/pull/346/head
+2026-12-27T17:13:56.3085687Z  * [new branch]      renovate/all-non-major  -> origin/renovate/all-non-major
+2026-12-27T17:13:56.3086324Z  * [new branch]      renovate/github-actions -> origin/renovate/github-actions
+2026-12-27T17:13:56.3087067Z  * [new branch]      research/t01-private-m-receiving-20261210 -> origin/research/t01-private-m-receiving-20261210
+2026-12-27T17:13:56.3087965Z  * [new branch]      rv-s2/v01-source-metadata-format-20261214 -> origin/rv-s2/v01-source-metadata-format-20261214
+2026-12-27T17:13:56.3088858Z  * [new branch]      work/bronze-backup-reconciliation-20261219 -> origin/work/bronze-backup-reconciliation-20261219
+2026-12-27T17:13:56.3089579Z  * [new tag]         v0.1.0-alpha.1          -> v0.1.0-alpha.1
+2026-12-27T17:13:56.3091695Z [command]/usr/bin/git rev-parse --verify --quiet b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4^{object}
+2026-12-27T17:13:56.3118229Z b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:13:56.3124575Z ##[endgroup]
+2026-12-27T17:13:56.3125638Z ##[group]Determining the checkout info
+2026-12-27T17:13:56.3126623Z ##[endgroup]
+2026-12-27T17:13:56.3131557Z [command]/usr/bin/git sparse-checkout disable
+2026-12-27T17:13:56.3202840Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-27T17:13:56.3244422Z ##[group]Checking out the ref
+2026-12-27T17:13:56.3249943Z [command]/usr/bin/git checkout --progress --force b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:13:56.6995586Z Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:13:56.6995953Z 
+2026-12-27T17:13:56.6996198Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:13:56.6996730Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:13:56.6997238Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:13:56.6997627Z 
+2026-12-27T17:13:56.6997840Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:13:56.6998367Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:13:56.6998650Z 
+2026-12-27T17:13:56.6998772Z   git switch -c <new-branch-name>
+2026-12-27T17:13:56.6998964Z 
+2026-12-27T17:13:56.6999084Z Or undo this operation with:
+2026-12-27T17:13:56.6999256Z 
+2026-12-27T17:13:56.6999358Z   git switch -
+2026-12-27T17:13:56.6999489Z 
+2026-12-27T17:13:56.6999726Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:13:56.7000044Z 
+2026-12-27T17:13:56.7000364Z HEAD is now at b8005e6 Archive reviewed MetaboLights originals and qualify fixed T09 recovery (#520)
+2026-12-27T17:13:56.7021659Z ##[endgroup]
+2026-12-27T17:13:56.7080371Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T17:13:56.7119165Z b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:13:56.7128544Z ##[group]Removing auth
+2026-12-27T17:13:56.7128914Z Removing SSH command configuration
+2026-12-27T17:13:56.7133257Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T17:13:56.7179567Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T17:13:56.7447979Z Removing HTTP extra header
+2026-12-27T17:13:56.7454683Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T17:13:56.7509183Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T17:13:56.7788416Z Removing includeIf entries pointing to credentials config files
+2026-12-27T17:13:56.7793649Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T17:13:56.7838547Z includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path
+2026-12-27T17:13:56.7840028Z includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path
+2026-12-27T17:13:56.7842049Z includeif.gitdir:/github/workspace/.git.path
+2026-12-27T17:13:56.7843168Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T17:13:56.7854631Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path
+2026-12-27T17:13:56.7893184Z /home/runner/work/_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config
+2026-12-27T17:13:56.7905257Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-c806e179\-1b27\-45ca\-afe2\-e6b7991541ec\.config
+2026-12-27T17:13:56.7955347Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path
+2026-12-27T17:13:56.7990811Z /home/runner/work/_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config
+2026-12-27T17:13:56.8001006Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-c806e179\-1b27\-45ca\-afe2\-e6b7991541ec\.config
+2026-12-27T17:13:56.8050959Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-27T17:13:56.8087922Z /github/runner_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config
+2026-12-27T17:13:56.8097831Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-c806e179\-1b27\-45ca\-afe2\-e6b7991541ec\.config
+2026-12-27T17:13:56.8148141Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T17:13:56.8184859Z /github/runner_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config
+2026-12-27T17:13:56.8194269Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-c806e179\-1b27\-45ca\-afe2\-e6b7991541ec\.config
+2026-12-27T17:13:56.8247699Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T17:13:56.8504630Z Removing credentials config '/home/runner/work/_temp/git-credentials-c806e179-1b27-45ca-afe2-e6b7991541ec.config'
+2026-12-27T17:13:56.8518283Z ##[endgroup]
+2026-12-27T17:13:56.8746183Z ##[group]Run set -euo pipefail
+2026-12-27T17:13:56.8746568Z [36;1mset -euo pipefail[0m
+2026-12-27T17:13:56.8746912Z [36;1mtest "$(git rev-parse HEAD)" = "$SOURCE_REVISION"[0m
+2026-12-27T17:13:56.8747458Z [36;1mtest "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"[0m
+2026-12-27T17:13:56.8748269Z [36;1mgh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SOURCE_REVISION&event=push&status=success&per_page=20" \[0m
+2026-12-27T17:13:56.8749422Z [36;1m  | jq -e --arg sha "$SOURCE_REVISION" 'any(.workflow_runs[]; .head_sha == $sha and .head_branch == "main" and .event == "push" and .conclusion == "success" and .head_repository.id == 1467227964)' >/dev/null[0m
+2026-12-27T17:13:56.8750232Z [36;1mumask 077[0m
+2026-12-27T17:13:56.8750830Z [36;1mmkdir -p "$PIPELINE_WORK/receipts" "$PIPELINE_WORK/inputs"[0m
+2026-12-27T17:13:56.8799571Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:13:56.8799974Z env:
+2026-12-27T17:13:56.8800251Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:13:56.8800817Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:13:56.8801134Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:13:56.8801468Z   BRONZE_SCOPE: registered
+2026-12-27T17:13:56.8801783Z   PIPELINE_WORK: /home/runner/work/_temp/atlas-pipeline
+2026-12-27T17:13:56.8804597Z   GH_TOKEN: ***
+2026-12-27T17:13:56.8804818Z ##[endgroup]
+2026-12-27T17:13:57.4216026Z ##[group]Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+2026-12-27T17:13:57.4216443Z with:
+2026-12-27T17:13:57.4216651Z   version: 0.13.15
+2026-12-27T17:13:57.4216875Z   enable-cache: false
+2026-12-27T17:13:57.4217121Z   activate-environment: false
+2026-12-27T17:13:57.4217377Z   no-project: false
+2026-12-27T17:13:57.4217698Z   working-directory: /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T17:13:57.4218085Z   require-checksums: false
+2026-12-27T17:13:57.4221001Z   github-token: ***
+2026-12-27T17:13:57.4221612Z   cache-dependency-glob: **/*requirements*.txt
+**/*requirements*.in
+**/*constraints*.txt
+**/*constraints*.in
+**/pyproject.toml
+**/uv.lock
+**/*.py.lock
+
+2026-12-27T17:13:57.4222249Z   restore-cache: true
+2026-12-27T17:13:57.4222472Z   save-cache: auto
+2026-12-27T17:13:57.4222687Z   prune-cache: false
+2026-12-27T17:13:57.4222915Z   cache-python: false
+2026-12-27T17:13:57.4223362Z   ignore-nothing-to-cache: false
+2026-12-27T17:13:57.4223682Z   ignore-empty-workdir: false
+2026-12-27T17:13:57.4223969Z   download-from-astral-mirror: true
+2026-12-27T17:13:57.4224266Z   add-problem-matchers: true
+2026-12-27T17:13:57.4224522Z   quiet: false
+2026-12-27T17:13:57.4224749Z   resolution-strategy: highest
+2026-12-27T17:13:57.4225000Z env:
+2026-12-27T17:13:57.4225265Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:13:57.4225620Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:13:57.4225928Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:13:57.4226267Z   BRONZE_SCOPE: registered
+2026-12-27T17:13:57.4226508Z ##[endgroup]
+2026-12-27T17:13:57.5994784Z Fetching manifest data from https://releases.astral.sh/github/versions/main/v1/uv.ndjson ...
+2026-12-27T17:13:57.6727123Z Downloading uv from "https://releases.astral.sh/github/uv/releases/download/0.13.15/uv-x86_64-unknown-linux-gnu.tar.gz" ...
+2026-12-27T17:13:57.8613140Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/aa5e0fa4-c9b3-4298-a5d2-69bd1e1950a5 -f /home/runner/work/_temp/d8b6e7eb-0f02-45e8-a312-e3f249636dfa
+2026-12-27T17:13:58.1878194Z Added /home/runner/.local/bin to the path
+2026-12-27T17:13:58.1882876Z Added /opt/hostedtoolcache/uv/0.13.15/x86_64 to the path
+2026-12-27T17:13:58.1884961Z Set UV_PYTHON_INSTALL_DIR to /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:13:58.1885997Z Added /home/runner/work/_temp/uv-python-dir to the path
+2026-12-27T17:13:58.1909795Z Successfully installed uv version 0.13.15
+2026-12-27T17:13:58.3846694Z ##[group]Run set -euo pipefail
+2026-12-27T17:13:58.3847047Z [36;1mset -euo pipefail[0m
+2026-12-27T17:13:58.3847414Z [36;1muv sync --project tools/hf-release --frozen --python 3.15.2[0m
+2026-12-27T17:13:58.3848114Z [36;1mgit clone --quiet --no-checkout https://github.com/edithatogo/repository-standards.git "$PIPELINE_WORK/standards"[0m
+2026-12-27T17:13:58.3848943Z [36;1mgit -C "$PIPELINE_WORK/standards" checkout --quiet --detach 2806127b19b0f0d50a457586a553cf1b18c72351[0m
+2026-12-27T17:13:58.3849560Z [36;1muv venv --python 3.15.2 "$PIPELINE_WORK/evidence-env"[0m
+2026-12-27T17:13:58.3850180Z [36;1muv pip install --python "$PIPELINE_WORK/evidence-env/bin/python" --only-binary=:all: fastjsonschema==2.21.2[0m
+2026-12-27T17:13:58.3851227Z [36;1muv run --project tools/hf-release --frozen python -m unittest discover -s tools/hf-release/tests -v[0m
+2026-12-27T17:13:58.3851790Z [36;1mif [[ "$BRONZE_SCOPE" == archive ]]; then[0m
+2026-12-27T17:13:58.3852373Z [36;1m  releases=$(uv run --project tools/hf-release --frozen python tools/hf-release/envenomation_archive.py \[0m
+2026-12-27T17:13:58.3852994Z [36;1m    --source-revision "$SOURCE_REVISION" --hosted-releases)[0m
+2026-12-27T17:13:58.3853431Z [36;1m  printf 'releases=%s\n' "$releases" >> "$GITHUB_OUTPUT"[0m
+2026-12-27T17:13:58.3853772Z [36;1mfi[0m
+2026-12-27T17:13:58.3898338Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:13:58.3898695Z env:
+2026-12-27T17:13:58.3898971Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:13:58.3899328Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:13:58.3899641Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:13:58.3899972Z   BRONZE_SCOPE: registered
+2026-12-27T17:13:58.3900293Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:13:58.3900948Z   PIPELINE_WORK: /home/runner/work/_temp/atlas-pipeline
+2026-12-27T17:13:58.3901269Z ##[endgroup]
+2026-12-27T17:13:58.5425400Z Downloading cpython-3.15.2-linux-x86_64-gnu (download) (36.5MiB)
+2026-12-27T17:13:59.1835377Z  Downloaded cpython-3.15.2-linux-x86_64-gnu (download)
+2026-12-27T17:13:59.3637990Z Using CPython 3.15.2
+2026-12-27T17:13:59.3638588Z Creating virtual environment at: tools/hf-release/.venv
+2026-12-27T17:13:59.4100132Z Downloading ruff (10.9MiB)
+2026-12-27T17:13:59.4102119Z Downloading pip (1.9MiB)
+2026-12-27T17:13:59.4103605Z Downloading pygments (1.2MiB)
+2026-12-27T17:13:59.4125664Z Downloading hf-xet (4.1MiB)
+2026-12-27T17:13:59.4149990Z Downloading pyright (5.9MiB)
+2026-12-27T17:13:59.4155733Z Downloading chardet (1.6MiB)
+2026-12-27T17:13:59.5444572Z  Downloaded pygments
+2026-12-27T17:13:59.5521489Z  Downloaded chardet
+2026-12-27T17:13:59.5780942Z  Downloaded pip
+2026-12-27T17:13:59.5798850Z  Downloaded hf-xet
+2026-12-27T17:13:59.6142467Z  Downloaded ruff
+2026-12-27T17:13:59.8121836Z  Downloaded pyright
+2026-12-27T17:13:59.8124625Z Prepared 50 packages in 446ms
+2026-12-27T17:13:59.9450414Z Installed 50 packages in 132ms
+2026-12-27T17:13:59.9451117Z  + anyio==4.16.0
+2026-12-27T17:13:59.9451495Z  + boolean-py==5.0
+2026-12-27T17:13:59.9451889Z  + cachecontrol==0.15.0
+2026-12-27T17:13:59.9452281Z  + certifi==2026.11.20
+2026-12-27T17:13:59.9452647Z  + chardet==7.7.0
+2026-12-27T17:13:59.9453102Z  + charset-normalizer==3.5.2
+2026-12-27T17:13:59.9453828Z  + click==8.5.1
+2026-12-27T17:13:59.9454172Z  + coverage==7.18.0
+2026-12-27T17:13:59.9454564Z  + cyclonedx-python-lib==11.12.0
+2026-12-27T17:13:59.9455019Z  + defusedxml==0.7.1
+2026-12-27T17:13:59.9455389Z  + diff-cover==11.0.5
+2026-12-27T17:13:59.9455764Z  + filelock==4.3.0
+2026-12-27T17:13:59.9456114Z  + fsspec==2026.9.0
+2026-12-27T17:13:59.9456520Z  + h11==0.16.0
+2026-12-27T17:13:59.9457001Z  + hf-xet==1.8.0
+2026-12-27T17:13:59.9457406Z  + httpcore2==2.18.1
+2026-12-27T17:13:59.9458046Z  + httpx2==2.18.1
+2026-12-27T17:13:59.9461379Z  + huggingface-hub==2.4.0
+2026-12-27T17:13:59.9494669Z  + idna==3.20
+2026-12-27T17:13:59.9495056Z  + jinja2==3.1.6
+2026-12-27T17:13:59.9495779Z  + license-expression==30.4.4
+2026-12-27T17:13:59.9496281Z  + markdown-it-py==4.3.0
+2026-12-27T17:13:59.9496699Z  + markupsafe==3.0.4
+2026-12-27T17:13:59.9497073Z  + mdurl==0.1.2
+2026-12-27T17:13:59.9497415Z  + msgpack==1.2.4
+2026-12-27T17:13:59.9497771Z  + nodeenv==1.12.0
+2026-12-27T17:13:59.9498170Z  + packageurl-python==0.17.6
+2026-12-27T17:13:59.9498598Z  + packaging==26.3
+2026-12-27T17:13:59.9498949Z  + pip==26.3
+2026-12-27T17:13:59.9499288Z  + pip-api==0.0.35
+2026-12-27T17:13:59.9499579Z  + pip-audit==2.10.1
+2026-12-27T17:13:59.9499832Z  + pip-requirements-parser==32.0.1
+2026-12-27T17:13:59.9500109Z  + platformdirs==4.14.8
+2026-12-27T17:13:59.9500344Z  + pluggy==1.7.0
+2026-12-27T17:13:59.9500882Z  + py-serializable==2.2.0
+2026-12-27T17:13:59.9501157Z  + pygments==2.21.0
+2026-12-27T17:13:59.9501526Z  + pyparsing==3.3.3
+2026-12-27T17:13:59.9501884Z  + pyright==1.1.414
+2026-12-27T17:13:59.9502233Z  + pyyaml==6.0.4
+2026-12-27T17:13:59.9502494Z  + requests==2.34.2
+2026-12-27T17:13:59.9502694Z  + rich==15.0.0
+2026-12-27T17:13:59.9502894Z  + ruff==0.15.13
+2026-12-27T17:13:59.9503089Z  + socksio==1.0.0
+2026-12-27T17:13:59.9503313Z  + sortedcontainers==2.4.0
+2026-12-27T17:13:59.9503557Z  + tomli==2.5.0
+2026-12-27T17:13:59.9503752Z  + tomli-w==1.2.0
+2026-12-27T17:13:59.9503948Z  + tqdm==4.70.1
+2026-12-27T17:13:59.9504163Z  + truststore==0.10.5
+2026-12-27T17:13:59.9504403Z  + typing-extensions==4.16.0
+2026-12-27T17:13:59.9504645Z  + urllib3==2.8.0
+2026-12-27T17:14:00.9893509Z Using CPython 3.15.2
+2026-12-27T17:14:00.9894046Z Creating virtual environment at: /home/runner/work/_temp/atlas-pipeline/evidence-env
+2026-12-27T17:14:00.9899838Z Activate with: /home/runner/work/_temp/atlas-pipeline/evidence-env/bin/activate
+2026-12-27T17:14:01.1721698Z Using Python 3.15.2 environment at: /home/runner/work/_temp/atlas-pipeline/evidence-env
+2026-12-27T17:14:01.2382500Z Resolved 1 package in 65ms
+2026-12-27T17:14:01.2444490Z Prepared 1 package in 6ms
+2026-12-27T17:14:01.2456443Z Installed 1 package in 1ms
+2026-12-27T17:14:01.2457004Z  + fastjsonschema==2.21.2
+2026-12-27T17:14:02.9954386Z test_all_partial_sources_hold_publication (test_catalogue_publication.CataloguePublicationTests.test_all_partial_sources_hold_publication) ... ok
+2026-12-27T17:14:03.0886570Z test_bounded_relationship_projection_survives_regeneration_and_publication (test_catalogue_publication.CataloguePublicationTests.test_bounded_relationship_projection_survives_regeneration_and_publication) ... ok
+2026-12-27T17:14:03.1582967Z test_complete_source_with_independent_holds_uses_existing_no_overwrite_publisher (test_catalogue_publication.CataloguePublicationTests.test_complete_source_with_independent_holds_uses_existing_no_overwrite_publisher) ... ok
+2026-12-27T17:14:03.1978151Z test_default_cli_dry_run_makes_no_hub_calls (test_catalogue_publication.CataloguePublicationTests.test_default_cli_dry_run_makes_no_hub_calls) ... ok
+2026-12-27T17:14:03.2445317Z test_existing_publisher_identity_retains_canonical_receiving_provenance (test_catalogue_publication.CataloguePublicationTests.test_existing_publisher_identity_retains_canonical_receiving_provenance) ... ok
+2026-12-27T17:14:03.3202308Z test_fixture_and_replay_receipts_cannot_publish (test_catalogue_publication.CataloguePublicationTests.test_fixture_and_replay_receipts_cannot_publish) ... ok
+2026-12-27T17:14:03.3618312Z test_inventory_missing_extra_directory_symlink_and_oversize_are_rejected (test_catalogue_publication.CataloguePublicationTests.test_inventory_missing_extra_directory_symlink_and_oversize_are_rejected) ... ok
+2026-12-27T17:14:03.4128514Z test_readback_failure_retains_observed_commit_in_cli_receipt (test_catalogue_publication.CataloguePublicationTests.test_readback_failure_retains_observed_commit_in_cli_receipt) ... ok
+2026-12-27T17:14:03.4541325Z test_receipt_path_cannot_overwrite_bundle_or_source_inputs (test_catalogue_publication.CataloguePublicationTests.test_receipt_path_cannot_overwrite_bundle_or_source_inputs) ... ok
+2026-12-27T17:14:03.4935149Z test_recomputes_all_bundle_bytes_and_prepares_original_publisher_payloads (test_catalogue_publication.CataloguePublicationTests.test_recomputes_all_bundle_bytes_and_prepares_original_publisher_payloads) ... ok
+2026-12-27T17:14:03.5318718Z test_rehashing_a_tampered_projection_does_not_replace_receiver_evidence (test_catalogue_publication.CataloguePublicationTests.test_rehashing_a_tampered_projection_does_not_replace_receiver_evidence) ... ok
+2026-12-27T17:14:03.5708303Z test_reviewed_checkout_rejects_invalid_untracked_linked_and_non_git_inputs (test_catalogue_publication.CataloguePublicationTests.test_reviewed_checkout_rejects_invalid_untracked_linked_and_non_git_inputs) ... error: pathspec 'scripts/searchright_catalogue_receive.py' did not match any file(s) known to git
+2026-12-27T17:14:03.5709672Z Did you forget to 'git add'?
+2026-12-27T17:14:03.5913113Z fatal: not a git repository (or any of the parent directories): .git
+2026-12-27T17:14:03.5955027Z ok
+2026-12-27T17:14:03.6390154Z test_source_export_and_reviewed_profile_cannot_be_substituted (test_catalogue_publication.CataloguePublicationTests.test_source_export_and_reviewed_profile_cannot_be_substituted) ... ok
+2026-12-27T17:14:03.7273071Z test_upload_requires_running_code_and_clean_reviewed_checkout (test_catalogue_publication.CataloguePublicationTests.test_upload_requires_running_code_and_clean_reviewed_checkout) ... ok
+2026-12-27T17:14:03.7347862Z test_dry_required_and_identical (test_cpic_silver_release.TestCpicSilverRelease.test_dry_required_and_identical) ... ok
+2026-12-27T17:14:03.7530149Z test_dry_requires_exact_typed_receipt (test_cpic_silver_release.TestCpicSilverRelease.test_dry_requires_exact_typed_receipt) ... ok
+2026-12-27T17:14:03.7592301Z test_dry_then_guarded_write (test_cpic_silver_release.TestCpicSilverRelease.test_dry_then_guarded_write) ... ok
+2026-12-27T17:14:03.7648097Z test_failed_remote_qualification_is_never_receiving (test_cpic_silver_release.TestCpicSilverRelease.test_failed_remote_qualification_is_never_receiving) ... ok
+2026-12-27T17:14:03.7723313Z test_new_main_replays_verified_original_provenance (test_cpic_silver_release.TestCpicSilverRelease.test_new_main_replays_verified_original_provenance) ... ok
+2026-12-27T17:14:03.7881130Z test_occupied_dry_requires_observed_remote_inventory_and_query (test_cpic_silver_release.TestCpicSilverRelease.test_occupied_dry_requires_observed_remote_inventory_and_query) ... ok
+2026-12-27T17:14:03.7975847Z test_occupied_requires_complete_immutable_verification (test_cpic_silver_release.TestCpicSilverRelease.test_occupied_requires_complete_immutable_verification) ... ok
+2026-12-27T17:14:03.8011120Z test_partial_occupied_family_rejected (test_cpic_silver_release.TestCpicSilverRelease.test_partial_occupied_family_rejected) ... ok
+2026-12-27T17:14:03.8165709Z test_pin_notice_extra_changed_occupied_private_revision_dryfailure (test_cpic_silver_release.TestCpicSilverRelease.test_pin_notice_extra_changed_occupied_private_revision_dryfailure) ... ok
+2026-12-27T17:14:03.8196998Z test_producer_hash_diff_failure_rejected (test_cpic_silver_release.TestCpicSilverRelease.test_producer_hash_diff_failure_rejected) ... ok
+2026-12-27T17:14:03.8223701Z test_producer_identity_and_released_counts_are_bound (test_cpic_silver_release.TestCpicSilverRelease.test_producer_identity_and_released_counts_are_bound) ... ok
+2026-12-27T17:14:03.8238535Z test_reviewed_includes_workflow_and_notice_checked_before_generate (test_cpic_silver_release.TestCpicSilverRelease.test_reviewed_includes_workflow_and_notice_checked_before_generate) ... ok
+2026-12-27T17:14:03.8294123Z test_strict_failure_prevents_write (test_cpic_silver_release.TestCpicSilverRelease.test_strict_failure_prevents_write) ... ok
+2026-12-27T17:14:03.8331187Z test_unrelated_or_altered_prior_producer_fails (test_cpic_silver_release.TestCpicSilverRelease.test_unrelated_or_altered_prior_producer_fails) ... ok
+2026-12-27T17:14:03.8354784Z test_upload_without_dry_receipt_and_receipt_overlap_rejected (test_cpic_silver_release.TestCpicSilverRelease.test_upload_without_dry_receipt_and_receipt_overlap_rejected) ... ok
+2026-12-27T17:14:03.8380695Z test_derivation_checks_all_reviewed_files (test_cpic_silver_release.TestTrustedInput.test_derivation_checks_all_reviewed_files) ... ok
+2026-12-27T17:14:03.8441578Z test_exact_dispatch_checkout_and_explicit_target (test_cpic_silver_release.TestTrustedInput.test_exact_dispatch_checkout_and_explicit_target) ... ok
+2026-12-27T17:14:03.8451239Z test_projection_uses_only_checked_in_module (test_cpic_silver_release.TestTrustedInput.test_projection_uses_only_checked_in_module) ... ok
+2026-12-27T17:14:03.8461586Z test_real_release_requires_reviewed_normalization_pin (test_cpic_silver_release.TestTrustedInput.test_real_release_requires_reviewed_normalization_pin) ... ok
+2026-12-27T17:14:03.8564430Z test_cli_binding_and_incomplete_exit (test_envenomation_archive.ArchiveTests.test_cli_binding_and_incomplete_exit) ... ok
+2026-12-27T17:14:03.8566242Z test_duplicate_and_unknown_reviews_rejected (test_envenomation_archive.ArchiveTests.test_duplicate_and_unknown_reviews_rejected) ... ok
+2026-12-27T17:14:03.8568418Z test_duplicate_hub_destination_in_different_releases_rejected (test_envenomation_archive.ArchiveTests.test_duplicate_hub_destination_in_different_releases_rejected) ... ok
+2026-12-27T17:14:03.8570901Z test_full_inventory_can_reconcile_exact_archive_subset (test_envenomation_archive.ArchiveTests.test_full_inventory_can_reconcile_exact_archive_subset) ... ok
+2026-12-27T17:14:03.8572826Z test_holds_never_count_as_complete (test_envenomation_archive.ArchiveTests.test_holds_never_count_as_complete) ... ok
+2026-12-27T17:14:03.8574676Z test_known_supplement_cannot_be_omitted_or_changed (test_envenomation_archive.ArchiveTests.test_known_supplement_cannot_be_omitted_or_changed) ... ok
+2026-12-27T17:14:03.8576661Z test_legacy_reference_and_bad_file_identity (test_envenomation_archive.ArchiveTests.test_legacy_reference_and_bad_file_identity) ... ok
+2026-12-27T17:14:03.8578409Z test_missing_review_cannot_complete (test_envenomation_archive.ArchiveTests.test_missing_review_cannot_complete) ... ok
+2026-12-27T17:14:03.8580145Z test_oversize_batch_and_consumers_rejected (test_envenomation_archive.ArchiveTests.test_oversize_batch_and_consumers_rejected) ... ok
+2026-12-27T17:14:03.8582506Z test_pending_inventory_does_not_mask_missing_or_unverified_transfers (test_envenomation_archive.ArchiveTests.test_pending_inventory_does_not_mask_missing_or_unverified_transfers) ... ok
+2026-12-27T17:14:03.8584665Z test_unaccounted_release_file_rejected (test_envenomation_archive.ArchiveTests.test_unaccounted_release_file_rejected) ... ok
+2026-12-27T17:14:03.8586684Z test_verified_exact_file_can_complete (test_envenomation_archive.ArchiveTests.test_verified_exact_file_can_complete) ... ok
+2026-12-27T17:14:03.8588327Z test_wrong_manifest_hash_rejected (test_envenomation_archive.ArchiveTests.test_wrong_manifest_hash_rejected) ... ok
+2026-12-27T17:14:03.8590179Z test_wrong_revision_and_missing_receipt_never_complete (test_envenomation_archive.ArchiveTests.test_wrong_revision_and_missing_receipt_never_complete) ... ok
+2026-12-27T17:14:03.8600724Z test_added_files_must_match_their_own_source_review (test_envenomation_archive.SourceBoundCoverageTests.test_added_files_must_match_their_own_source_review) ... ok
+2026-12-27T17:14:03.8644116Z test_changed_evidence_source_and_complete_file_denominator_fail_closed (test_envenomation_archive.SourceBoundCoverageTests.test_changed_evidence_source_and_complete_file_denominator_fail_closed) ... ok
+2026-12-27T17:14:03.8681535Z test_dispositions_and_denominators_require_current_evidence (test_envenomation_archive.SourceBoundCoverageTests.test_dispositions_and_denominators_require_current_evidence) ... ok
+2026-12-27T17:14:03.8693133Z test_explicit_unavailability_cannot_be_changed_without_new_evidence (test_envenomation_archive.SourceBoundCoverageTests.test_explicit_unavailability_cannot_be_changed_without_new_evidence) ... ok
+2026-12-27T17:14:04.0857156Z test_ordered_raw_deposits_preserve_each_frozen_source_disposition (test_envenomation_archive.SourceBoundCoverageTests.test_ordered_raw_deposits_preserve_each_frozen_source_disposition) ... ok
+2026-12-27T17:14:04.1290037Z test_three_supplements_preserve_prior_review_and_exact_hosted_identities (test_envenomation_archive.SourceBoundCoverageTests.test_three_supplements_preserve_prior_review_and_exact_hosted_identities) ... ok
+2026-12-27T17:14:04.1318449Z test_bundle_rejects_bad_schema_or_hub_repository (test_expression_silver_release.TestExpressionSilverRelease.test_bundle_rejects_bad_schema_or_hub_repository) ... ok
+2026-12-27T17:14:04.1381266Z test_dry_required_and_identical (test_expression_silver_release.TestExpressionSilverRelease.test_dry_required_and_identical) ... ok
+2026-12-27T17:14:04.1562742Z test_dry_requires_exact_typed_receipt (test_expression_silver_release.TestExpressionSilverRelease.test_dry_requires_exact_typed_receipt) ... ok
+2026-12-27T17:14:04.1621217Z test_dry_then_guarded_write (test_expression_silver_release.TestExpressionSilverRelease.test_dry_then_guarded_write) ... ok
+2026-12-27T17:14:04.1676314Z test_failed_remote_qualification_fails_release (test_expression_silver_release.TestExpressionSilverRelease.test_failed_remote_qualification_fails_release) ... ok
+2026-12-27T17:14:04.1753859Z test_new_main_replays_verified_original_provenance (test_expression_silver_release.TestExpressionSilverRelease.test_new_main_replays_verified_original_provenance) ... ok
+2026-12-27T17:14:04.1904657Z test_occupied_dry_rejects_tampered_fields (test_expression_silver_release.TestExpressionSilverRelease.test_occupied_dry_rejects_tampered_fields) ... ok
+2026-12-27T17:14:04.2001635Z test_occupied_requires_complete_immutable_verification (test_expression_silver_release.TestExpressionSilverRelease.test_occupied_requires_complete_immutable_verification) ... ok
+2026-12-27T17:14:04.2032991Z test_partial_occupied_family_fails_closed (test_expression_silver_release.TestExpressionSilverRelease.test_partial_occupied_family_fails_closed) ... ok
+2026-12-27T17:14:04.2206764Z test_pin_notice_extra_changed_occupied_private_revision_dryfailure (test_expression_silver_release.TestExpressionSilverRelease.test_pin_notice_extra_changed_occupied_private_revision_dryfailure) ... ok
+2026-12-27T17:14:04.2232925Z test_producer_identity_and_released_counts_are_bound (test_expression_silver_release.TestExpressionSilverRelease.test_producer_identity_and_released_counts_are_bound) ... ok
+2026-12-27T17:14:04.2287683Z test_strict_failure_prevents_write (test_expression_silver_release.TestExpressionSilverRelease.test_strict_failure_prevents_write) ... ok
+2026-12-27T17:14:04.2322084Z test_unrelated_or_altered_prior_producer_fails (test_expression_silver_release.TestExpressionSilverRelease.test_unrelated_or_altered_prior_producer_fails) ... ok
+2026-12-27T17:14:04.2353946Z test_upload_without_dry_receipt_fails_closed (test_expression_silver_release.TestExpressionSilverRelease.test_upload_without_dry_receipt_fails_closed) ... ok
+2026-12-27T17:14:04.2371838Z test_derivation_checks_all_reviewed_files (test_expression_silver_release.TestTrustedExpressionInput.test_derivation_checks_all_reviewed_files) ... ok
+2026-12-27T17:14:04.2416089Z test_exact_dispatch_checkout_and_explicit_target (test_expression_silver_release.TestTrustedExpressionInput.test_exact_dispatch_checkout_and_explicit_target) ... ok
+2026-12-27T17:14:04.2424946Z test_producer_uses_only_checked_in_module (test_expression_silver_release.TestTrustedExpressionInput.test_producer_uses_only_checked_in_module) ... ok
+2026-12-27T17:14:04.2431502Z test_real_release_requires_reviewed_normalization_pin (test_expression_silver_release.TestTrustedExpressionInput.test_real_release_requires_reviewed_normalization_pin) ... ok
+2026-12-27T17:14:04.2604525Z test_actual_gold_module_coupling_keeps_two_synthetic_held_families_unadmitted (test_gold_release.GoldPublicationTests.test_actual_gold_module_coupling_keeps_two_synthetic_held_families_unadmitted) ... ok
+2026-12-27T17:14:04.2761777Z test_actual_remote_failure_after_commit_cleans_work_and_retains_the_commit_receipt (test_gold_release.GoldPublicationTests.test_actual_remote_failure_after_commit_cleans_work_and_retains_the_commit_receipt) ... ok
+2026-12-27T17:14:04.2781035Z test_api_json_is_bounded_unique_and_object_shaped (test_gold_release.GoldPublicationTests.test_api_json_is_bounded_unique_and_object_shaped) ... ok
+2026-12-27T17:14:04.2799466Z test_auxiliary_artifacts_are_fixed_distinct_and_locked_to_the_producer (test_gold_release.GoldPublicationTests.test_auxiliary_artifacts_are_fixed_distinct_and_locked_to_the_producer) ... ok
+2026-12-27T17:14:04.2904518Z test_carrier_bytes_scope_disk_target_and_existing_work_are_checked (test_gold_release.GoldPublicationTests.test_carrier_bytes_scope_disk_target_and_existing_work_are_checked) ... ok
+2026-12-27T17:14:04.3061902Z test_checkout_runtime_source_and_complete_tracked_closure_precede_upload (test_gold_release.GoldPublicationTests.test_checkout_runtime_source_and_complete_tracked_closure_precede_upload) ... ok
+2026-12-27T17:14:04.3097633Z test_cli_failure_preserves_observed_commit_and_sanitizes_untrusted_error_details (test_gold_release.GoldPublicationTests.test_cli_failure_preserves_observed_commit_and_sanitizes_untrusted_error_details) ... ok
+2026-12-27T17:14:04.3442513Z test_dry_attempt_and_inventory_drift_stop_before_writer (test_gold_release.GoldPublicationTests.test_dry_attempt_and_inventory_drift_stop_before_writer) ... ok
+2026-12-27T17:14:04.3546630Z test_dry_run_receives_exact_export_and_leaves_no_work_or_writer (test_gold_release.GoldPublicationTests.test_dry_run_receives_exact_export_and_leaves_no_work_or_writer) ... ok
+2026-12-27T17:14:04.3566008Z test_early_failure_keeps_the_metadata_scope (test_gold_release.GoldPublicationTests.test_early_failure_keeps_the_metadata_scope) ... ok
+2026-12-27T17:14:04.3848175Z test_failed_strict_source_drift_or_changed_provider_never_constructs_writer (test_gold_release.GoldPublicationTests.test_failed_strict_source_drift_or_changed_provider_never_constructs_writer) ... ok
+2026-12-27T17:14:04.3992226Z test_new_occupation_after_strict_requires_complete_readback_without_commit (test_gold_release.GoldPublicationTests.test_new_occupation_after_strict_requires_complete_readback_without_commit) ... ok
+2026-12-27T17:14:04.4179601Z test_partial_occupied_family_is_rejected_and_complete_family_is_never_replaced (test_gold_release.GoldPublicationTests.test_partial_occupied_family_is_rejected_and_complete_family_is_never_replaced) ... ok
+2026-12-27T17:14:04.4318738Z test_payload_and_remote_receiving_reconstruct_every_byte_and_typed_index (test_gold_release.GoldPublicationTests.test_payload_and_remote_receiving_reconstruct_every_byte_and_typed_index) ... ok
+2026-12-27T17:14:04.4355492Z test_provider_run_attempt_artifact_digest_and_repository_must_all_match (test_gold_release.GoldPublicationTests.test_provider_run_attempt_artifact_digest_and_repository_must_all_match) ... ok
+2026-12-27T17:14:04.4376783Z test_provider_verification_counts_cannot_be_replaced_by_flags (test_gold_release.GoldPublicationTests.test_provider_verification_counts_cannot_be_replaced_by_flags) ... ok
+2026-12-27T17:14:04.4385842Z test_readback_parent_symlink_is_rejected_before_directory_creation (test_gold_release.GoldPublicationTests.test_readback_parent_symlink_is_rejected_before_directory_creation) ... ok
+2026-12-27T17:14:04.4465458Z test_receipt_competing_creation_parent_changes_and_bounds_preserve_owner_files (test_gold_release.GoldPublicationTests.test_receipt_competing_creation_parent_changes_and_bounds_preserve_owner_files) ... ok
+2026-12-27T17:14:04.4607174Z test_source_strict_provider_rechecks_precede_cas_and_complete_remote_receiving (test_gold_release.GoldPublicationTests.test_source_strict_provider_rechecks_precede_cas_and_complete_remote_receiving) ... ok
+2026-12-27T17:14:04.4646341Z test_zip_extraction_preserves_complete_bytes_and_checks_crc (test_gold_release.GoldPublicationTests.test_zip_extraction_preserves_complete_bytes_and_checks_crc) ... ok
+2026-12-27T17:14:04.4695357Z test_zip_paths_special_members_ambiguities_encryption_and_bounds_fail_closed (test_gold_release.GoldPublicationTests.test_zip_paths_special_members_ambiguities_encryption_and_bounds_fail_closed) ... ok
+2026-12-27T17:14:04.4713876Z test_actual_job_admission_rejects_every_foreign_or_automatic_context (test_gold_workflow.HostedGoldWorkflow.test_actual_job_admission_rejects_every_foreign_or_automatic_context) ... ok
+2026-12-27T17:14:04.5550006Z test_checkout_history_can_read_exact_frozen_protocol_bytes (test_gold_workflow.HostedGoldWorkflow.test_checkout_history_can_read_exact_frozen_protocol_bytes) ... ok
+2026-12-27T17:14:04.5556321Z test_enforced_runtime_scan_and_dry_receiving_precede_the_writer (test_gold_workflow.HostedGoldWorkflow.test_enforced_runtime_scan_and_dry_receiving_precede_the_writer) ... ok
+2026-12-27T17:14:04.5574778Z test_failed_catalogue_prevents_provider_receiving_and_publication_but_keeps_evidence (test_gold_workflow.HostedGoldWorkflow.test_failed_catalogue_prevents_provider_receiving_and_publication_but_keeps_evidence) ... ok
+2026-12-27T17:14:04.5607750Z test_failure_evidence_is_retained_and_cleanup_removes_only_ephemeral_payloads (test_gold_workflow.HostedGoldWorkflow.test_failure_evidence_is_retained_and_cleanup_removes_only_ephemeral_payloads) ... ok
+2026-12-27T17:14:04.5614295Z test_gold_run_input_is_explicit_and_checkout_matches_the_checked_source (test_gold_workflow.HostedGoldWorkflow.test_gold_run_input_is_explicit_and_checkout_matches_the_checked_source) ... ok
+2026-12-27T17:14:04.6042835Z test_literal_commands_keep_run_identity_and_separate_dry_and_writer_paths (test_gold_workflow.HostedGoldWorkflow.test_literal_commands_keep_run_identity_and_separate_dry_and_writer_paths) ... ok
+2026-12-27T17:14:04.6805577Z test_missing_paths_and_audit_failure_stop_the_literal_runtime_program (test_gold_workflow.HostedGoldWorkflow.test_missing_paths_and_audit_failure_stop_the_literal_runtime_program) ... ok
+2026-12-27T17:14:04.6836555Z test_overlay_cache_is_initialized_in_the_same_fixed_gold_runtime_root (test_gold_workflow.HostedGoldWorkflow.test_overlay_cache_is_initialized_in_the_same_fixed_gold_runtime_root) ... ok
+2026-12-27T17:14:04.7222045Z test_runtime_audit_uses_every_actual_site_packages_path (test_gold_workflow.HostedGoldWorkflow.test_runtime_audit_uses_every_actual_site_packages_path) ... ok
+2026-12-27T17:14:04.7443336Z test_shell_preserves_the_run_input_as_one_argument_and_propagates_failure (test_gold_workflow.HostedGoldWorkflow.test_shell_preserves_the_run_input_as_one_argument_and_propagates_failure) ... ok
+2026-12-27T17:14:04.7479592Z test_bounds_overlap_and_existing_outputs_are_rejected (test_graph_release.GraphPublication.test_bounds_overlap_and_existing_outputs_are_rejected) ... ok
+2026-12-27T17:14:04.7520779Z test_complete_bundle_is_hashed_by_existing_publisher (test_graph_release.GraphPublication.test_complete_bundle_is_hashed_by_existing_publisher) ... ok
+2026-12-27T17:14:04.7565653Z test_dry_run_does_not_construct_writer_or_wait_for_upload_gate (test_graph_release.GraphPublication.test_dry_run_does_not_construct_writer_or_wait_for_upload_gate) ... ok
+2026-12-27T17:14:04.7582469Z test_dynamic_source_inventory_requires_all_paths_tracked (test_graph_release.GraphPublication.test_dynamic_source_inventory_requires_all_paths_tracked) ... ok
+2026-12-27T17:14:04.7615392Z test_encoder_observation_scope_and_size_are_checked (test_graph_release.GraphPublication.test_encoder_observation_scope_and_size_are_checked) ... ok
+2026-12-27T17:14:04.7642771Z test_encoder_receipts_require_distinct_bounded_canonical_objects (test_graph_release.GraphPublication.test_encoder_receipts_require_distinct_bounded_canonical_objects) ... ok
+2026-12-27T17:14:04.7658856Z test_failed_operation_records_only_safe_error_type (test_graph_release.GraphPublication.test_failed_operation_records_only_safe_error_type) ... ok
+2026-12-27T17:14:04.7703263Z test_failed_strict_never_writes (test_graph_release.GraphPublication.test_failed_strict_never_writes) ... ok
+2026-12-27T17:14:04.7885443Z test_inventory_namespace_and_exact_bytes_reject_tampering (test_graph_release.GraphPublication.test_inventory_namespace_and_exact_bytes_reject_tampering) ... ok
+2026-12-27T17:14:04.7969512Z test_occupied_release_requires_exact_complete_readback_and_is_never_replaced (test_graph_release.GraphPublication.test_occupied_release_requires_exact_complete_readback_and_is_never_replaced) ... ok
+2026-12-27T17:14:04.7985260Z test_receipt_created_during_operation_is_not_overwritten (test_graph_release.GraphPublication.test_receipt_created_during_operation_is_not_overwritten) ... ok
+2026-12-27T17:14:04.8007833Z test_receipt_is_exclusive_and_cannot_replace_encoder_input (test_graph_release.GraphPublication.test_receipt_is_exclusive_and_cannot_replace_encoder_input) ... ok
+2026-12-27T17:14:04.8023153Z test_receipt_parent_changed_during_operation_is_rejected (test_graph_release.GraphPublication.test_receipt_parent_changed_during_operation_is_rejected) ... ok
+2026-12-27T17:14:04.8045933Z test_receipt_parent_is_rechecked_after_mkdir (test_graph_release.GraphPublication.test_receipt_parent_is_rechecked_after_mkdir) ... ok
+2026-12-27T17:14:04.8060713Z test_remote_flags_do_not_replace_complete_identity_and_join_contract (test_graph_release.GraphPublication.test_remote_flags_do_not_replace_complete_identity_and_join_contract) ... ok
+2026-12-27T17:14:04.8118437Z test_remote_readback_failure_retains_observed_commit_in_failed_receipt (test_graph_release.GraphPublication.test_remote_readback_failure_retains_observed_commit_in_failed_receipt) ... ok
+2026-12-27T17:14:04.8163848Z test_source_advance_after_strict_cannot_construct_writer_or_publish (test_graph_release.GraphPublication.test_source_advance_after_strict_cannot_construct_writer_or_publish) ... ok
+2026-12-27T17:14:04.8183426Z test_source_and_dirty_checkout_are_rejected_before_generation (test_graph_release.GraphPublication.test_source_and_dirty_checkout_are_rejected_before_generation) ... ok
+2026-12-27T17:14:04.8231293Z test_upload_requires_strict_and_new_source_check_before_existing_publisher (test_graph_release.GraphPublication.test_upload_requires_strict_and_new_source_check_before_existing_publisher) ... ok
+2026-12-27T17:14:04.8246117Z test_actual_manual_guard_rejects_foreign_and_automatic_invocations (test_graph_workflow.HostedGraphWorkflow.test_actual_manual_guard_rejects_foreign_and_automatic_invocations) ... ok
+2026-12-27T17:14:04.8893405Z test_actual_runtime_program_audits_both_complete_installed_path_sets (test_graph_workflow.HostedGraphWorkflow.test_actual_runtime_program_audits_both_complete_installed_path_sets) ... ok
+2026-12-27T17:14:04.8934604Z test_always_retention_and_cleanup_keep_only_aggregate_evidence (test_graph_workflow.HostedGraphWorkflow.test_always_retention_and_cleanup_keep_only_aggregate_evidence) ... ok
+2026-12-27T17:14:04.8941706Z test_both_audited_runtimes_and_offline_replay_precede_any_writer (test_graph_workflow.HostedGraphWorkflow.test_both_audited_runtimes_and_offline_replay_precede_any_writer) ... ok
+2026-12-27T17:14:04.9384098Z test_cold_cache_guard_and_offline_encoder_arguments_are_executed (test_graph_workflow.HostedGraphWorkflow.test_cold_cache_guard_and_offline_encoder_arguments_are_executed) ... ok
+2026-12-27T17:14:05.3034086Z test_each_failed_stage_and_missing_encoder_receipt_prevents_aggregate_acceptance (test_graph_workflow.HostedGraphWorkflow.test_each_failed_stage_and_missing_encoder_receipt_prevents_aggregate_acceptance) ... ok
+2026-12-27T17:14:05.3312714Z test_finalizer_requires_complete_receiving_and_retains_no_vectors_or_quality_claim (test_graph_workflow.HostedGraphWorkflow.test_finalizer_requires_complete_receiving_and_retains_no_vectors_or_quality_claim) ... ok
+2026-12-27T17:14:05.5332457Z test_installer_creates_pip_free_venv_and_targets_the_unchanged_hashed_wheels (test_graph_workflow.HostedGraphWorkflow.test_installer_creates_pip_free_venv_and_targets_the_unchanged_hashed_wheels) ... ok
+2026-12-27T17:14:05.5967265Z test_literal_publication_commands_reuse_exact_receipts_with_exclusive_output_paths (test_graph_workflow.HostedGraphWorkflow.test_literal_publication_commands_reuse_exact_receipts_with_exclusive_output_paths) ... ok
+2026-12-27T17:14:06.0593687Z test_positive_flags_cannot_replace_identity_byte_or_join_denominators (test_graph_workflow.HostedGraphWorkflow.test_positive_flags_cannot_replace_identity_byte_or_join_denominators) ... ok
+2026-12-27T17:14:06.1602470Z test_receipt_bounds_and_exclusive_final_output_preserve_existing_evidence (test_graph_workflow.HostedGraphWorkflow.test_receipt_bounds_and_exclusive_final_output_preserve_existing_evidence) ... ok
+2026-12-27T17:14:06.1648403Z test_runner_cache_paths_are_initialized_after_runner_allocation (test_graph_workflow.HostedGraphWorkflow.test_runner_cache_paths_are_initialized_after_runner_allocation) ... ok
+2026-12-27T17:14:06.3120349Z test_runtime_identity_and_audit_failure_prevent_progress (test_graph_workflow.HostedGraphWorkflow.test_runtime_identity_and_audit_failure_prevent_progress) ... ok
+2026-12-27T17:14:06.4411089Z test_additive_raw_receiving_cannot_promote_whole_source_completeness (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_additive_raw_receiving_cannot_promote_whole_source_completeness) ... ok
+2026-12-27T17:14:06.4721080Z test_duplicate_payload_paths_cannot_be_removed_from_the_source_selection (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_duplicate_payload_paths_cannot_be_removed_from_the_source_selection) ... ok
+2026-12-27T17:14:06.6507127Z test_each_stage_preserves_every_other_source (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_each_stage_preserves_every_other_source) ... ok
+2026-12-27T17:14:06.9171058Z test_exact_three_stage_chain_keeps_the_unselected_pxd_baseline (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_exact_three_stage_chain_keeps_the_unselected_pxd_baseline) ... ok
+2026-12-27T17:14:06.9389979Z test_first_predecessor_path_cannot_select_the_old_pxd_snapshot (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_first_predecessor_path_cannot_select_the_old_pxd_snapshot) ... ok
+2026-12-27T17:14:06.9628743Z test_fixed_baseline_cannot_be_rebound_to_an_edited_historical_document (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_fixed_baseline_cannot_be_rebound_to_an_edited_historical_document) ... ok
+2026-12-27T17:14:06.9889323Z test_immutable_source_decision_cannot_be_replaced_by_rebound_bytes (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_immutable_source_decision_cannot_be_replaced_by_rebound_bytes) ... ok
+2026-12-27T17:14:07.0720697Z test_manifest_receipt_and_opaque_review_remain_exact (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_manifest_receipt_and_opaque_review_remain_exact) ... ok
+2026-12-27T17:14:07.1283408Z test_old_article_selection_remains_separate_and_exact (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_old_article_selection_remains_separate_and_exact) ... ok
+2026-12-27T17:14:07.2038995Z test_pending_or_scientifically_admitted_manifest_is_not_received (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_pending_or_scientifically_admitted_manifest_is_not_received) ... ok
+2026-12-27T17:14:07.4642327Z test_publication_map_preserves_the_original_group_and_notice_boundary (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_publication_map_preserves_the_original_group_and_notice_boundary) ... ok
+2026-12-27T17:14:07.5939392Z test_pxd_draft_receiving_is_neither_required_nor_consulted (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_pxd_draft_receiving_is_neither_required_nor_consulted) ... ok
+2026-12-27T17:14:07.6269508Z test_source_notice_bytes_are_required_before_any_publication_credit (test_metabolights_raw_only_preservation.RawOnlyPreservationTests.test_source_notice_bytes_are_required_before_any_publication_credit) ... ok
+2026-12-27T17:14:07.6611424Z test_different_historical_publisher_commit_is_rejected (test_metadata_verification.MetadataReadbackContracts.test_different_historical_publisher_commit_is_rejected) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:07.6613633Z 
+2026-12-27T17:14:07.6614095Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:07.6615603Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:07.6616818Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:07.6617497Z 
+2026-12-27T17:14:07.6617945Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:07.6619047Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:07.6619622Z 
+2026-12-27T17:14:07.6619818Z   git switch -c <new-branch-name>
+2026-12-27T17:14:07.6620154Z 
+2026-12-27T17:14:07.6620332Z Or undo this operation with:
+2026-12-27T17:14:07.6620814Z 
+2026-12-27T17:14:07.6620970Z   git switch -
+2026-12-27T17:14:07.6621190Z 
+2026-12-27T17:14:07.6621570Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:07.6622133Z 
+2026-12-27T17:14:08.2762135Z ok
+2026-12-27T17:14:08.3110191Z test_full_release_manifest_remains_content_bound (test_metadata_verification.MetadataReadbackContracts.test_full_release_manifest_remains_content_bound) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:08.3112161Z 
+2026-12-27T17:14:08.3112925Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:08.3113824Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:08.3114677Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:08.3115185Z 
+2026-12-27T17:14:08.3115522Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:08.3116348Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:08.3116816Z 
+2026-12-27T17:14:08.3117004Z   git switch -c <new-branch-name>
+2026-12-27T17:14:08.3117325Z 
+2026-12-27T17:14:08.3117505Z Or undo this operation with:
+2026-12-27T17:14:08.3117790Z 
+2026-12-27T17:14:08.3117939Z   git switch -
+2026-12-27T17:14:08.3118147Z 
+2026-12-27T17:14:08.3118527Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:08.3119079Z 
+2026-12-27T17:14:08.8208942Z ok
+2026-12-27T17:14:08.8501503Z test_metadata_fields_require_declared_json_types (test_metadata_verification.MetadataReadbackContracts.test_metadata_fields_require_declared_json_types) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:08.8503051Z 
+2026-12-27T17:14:08.8503600Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:08.8504572Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:08.8505878Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:08.8506475Z 
+2026-12-27T17:14:08.8506906Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:08.8507718Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:08.8508179Z 
+2026-12-27T17:14:08.8508476Z   git switch -c <new-branch-name>
+2026-12-27T17:14:08.8508796Z 
+2026-12-27T17:14:08.8509067Z Or undo this operation with:
+2026-12-27T17:14:08.8509451Z 
+2026-12-27T17:14:08.8509684Z   git switch -
+2026-12-27T17:14:08.8509900Z 
+2026-12-27T17:14:08.8510291Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:09.3332748Z 
+2026-12-27T17:14:09.3333150Z ok
+2026-12-27T17:14:09.3631160Z test_missing_remote_object_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_missing_remote_object_is_not_a_verified_subset) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:09.3632416Z 
+2026-12-27T17:14:09.3632693Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:09.3633345Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:09.3633978Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:09.3634352Z 
+2026-12-27T17:14:09.3634595Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:09.3635432Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:09.3635789Z 
+2026-12-27T17:14:09.3635929Z   git switch -c <new-branch-name>
+2026-12-27T17:14:09.3636162Z 
+2026-12-27T17:14:09.3636296Z Or undo this operation with:
+2026-12-27T17:14:09.3636506Z 
+2026-12-27T17:14:09.3636620Z   git switch -
+2026-12-27T17:14:09.3636779Z 
+2026-12-27T17:14:09.3637064Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:09.3637478Z 
+2026-12-27T17:14:09.8905071Z ok
+2026-12-27T17:14:09.9200978Z test_modified_local_metadata_fails_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_modified_local_metadata_fails_before_remote_access) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:09.9202726Z 
+2026-12-27T17:14:09.9203120Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:09.9203666Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:09.9204184Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:09.9204473Z 
+2026-12-27T17:14:09.9204669Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:09.9205138Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:09.9205416Z 
+2026-12-27T17:14:09.9205534Z   git switch -c <new-branch-name>
+2026-12-27T17:14:09.9205721Z 
+2026-12-27T17:14:09.9205846Z Or undo this operation with:
+2026-12-27T17:14:09.9206007Z 
+2026-12-27T17:14:09.9206100Z   git switch -
+2026-12-27T17:14:09.9206226Z 
+2026-12-27T17:14:09.9206450Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:09.9206780Z 
+2026-12-27T17:14:10.4219987Z ok
+2026-12-27T17:14:10.4511100Z test_mutable_hub_reference_and_unreviewed_client_are_rejected (test_metadata_verification.MetadataReadbackContracts.test_mutable_hub_reference_and_unreviewed_client_are_rejected) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:10.4512885Z 
+2026-12-27T17:14:10.4513247Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:10.4514122Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:10.4514994Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:10.4515500Z 
+2026-12-27T17:14:10.4515840Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:10.4516962Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:10.4517437Z 
+2026-12-27T17:14:10.4517639Z   git switch -c <new-branch-name>
+2026-12-27T17:14:10.4517955Z 
+2026-12-27T17:14:10.4518129Z Or undo this operation with:
+2026-12-27T17:14:10.4518416Z 
+2026-12-27T17:14:10.4518568Z   git switch -
+2026-12-27T17:14:10.4518788Z 
+2026-12-27T17:14:10.4519166Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:10.4519738Z 
+2026-12-27T17:14:10.9505704Z ok
+2026-12-27T17:14:10.9804356Z test_reclassifying_a_baseline_source_as_a_notice_is_rejected (test_metadata_verification.MetadataReadbackContracts.test_reclassifying_a_baseline_source_as_a_notice_is_rejected) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:10.9805422Z 
+2026-12-27T17:14:10.9805648Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:10.9806193Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:10.9806724Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:10.9807029Z 
+2026-12-27T17:14:10.9807229Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:10.9807704Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:10.9807980Z 
+2026-12-27T17:14:10.9808100Z   git switch -c <new-branch-name>
+2026-12-27T17:14:10.9808284Z 
+2026-12-27T17:14:10.9808394Z Or undo this operation with:
+2026-12-27T17:14:10.9808782Z 
+2026-12-27T17:14:10.9808878Z   git switch -
+2026-12-27T17:14:10.9809015Z 
+2026-12-27T17:14:10.9809241Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:10.9809580Z 
+2026-12-27T17:14:11.5046305Z ok
+2026-12-27T17:14:11.5337097Z test_rehashed_local_metadata_cannot_replace_immutable_git_source (test_metadata_verification.MetadataReadbackContracts.test_rehashed_local_metadata_cannot_replace_immutable_git_source) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:11.5338946Z 
+2026-12-27T17:14:11.5339314Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:11.5340195Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:11.5341334Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:11.5341847Z 
+2026-12-27T17:14:11.5342188Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:11.5343013Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:11.5343482Z 
+2026-12-27T17:14:11.5343676Z   git switch -c <new-branch-name>
+2026-12-27T17:14:11.5344001Z 
+2026-12-27T17:14:11.5344174Z Or undo this operation with:
+2026-12-27T17:14:11.5344468Z 
+2026-12-27T17:14:11.5344619Z   git switch -
+2026-12-27T17:14:11.5344833Z 
+2026-12-27T17:14:11.5345209Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:11.5345779Z 
+2026-12-27T17:14:12.0369457Z ok
+2026-12-27T17:14:12.0666656Z test_remote_raw_archive_keeps_metadata_only_acceptance_closed (test_metadata_verification.MetadataReadbackContracts.test_remote_raw_archive_keeps_metadata_only_acceptance_closed) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:12.0667796Z 
+2026-12-27T17:14:12.0668024Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:12.0668606Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:12.0669182Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:12.0669497Z 
+2026-12-27T17:14:12.0669712Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:12.0670218Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:12.0670727Z 
+2026-12-27T17:14:12.0670851Z   git switch -c <new-branch-name>
+2026-12-27T17:14:12.0671320Z 
+2026-12-27T17:14:12.0671433Z Or undo this operation with:
+2026-12-27T17:14:12.0671617Z 
+2026-12-27T17:14:12.0671710Z   git switch -
+2026-12-27T17:14:12.0671847Z 
+2026-12-27T17:14:12.0672091Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:12.0672438Z 
+2026-12-27T17:14:12.6003455Z ok
+2026-12-27T17:14:12.6298791Z test_remote_readback_requires_public_exact_revision (test_metadata_verification.MetadataReadbackContracts.test_remote_readback_requires_public_exact_revision) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:12.6299753Z 
+2026-12-27T17:14:12.6299975Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:12.6300698Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:12.6301224Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:12.6301518Z 
+2026-12-27T17:14:12.6301711Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:12.6302202Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:12.6302485Z 
+2026-12-27T17:14:12.6302604Z   git switch -c <new-branch-name>
+2026-12-27T17:14:12.6302783Z 
+2026-12-27T17:14:12.6302895Z Or undo this operation with:
+2026-12-27T17:14:12.6303061Z 
+2026-12-27T17:14:12.6303154Z   git switch -
+2026-12-27T17:14:12.6303279Z 
+2026-12-27T17:14:12.6303519Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:12.6303855Z 
+2026-12-27T17:14:13.1923081Z ok
+2026-12-27T17:14:13.2233349Z test_source_origin_revision_must_match_the_frozen_baseline (test_metadata_verification.MetadataReadbackContracts.test_source_origin_revision_must_match_the_frozen_baseline) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:13.2235341Z 
+2026-12-27T17:14:13.2235628Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:13.2236292Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:13.2236948Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:13.2237321Z 
+2026-12-27T17:14:13.2237573Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:13.2238166Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:13.2238506Z 
+2026-12-27T17:14:13.2238640Z   git switch -c <new-branch-name>
+2026-12-27T17:14:13.2238870Z 
+2026-12-27T17:14:13.2239009Z Or undo this operation with:
+2026-12-27T17:14:13.2239222Z 
+2026-12-27T17:14:13.2239331Z   git switch -
+2026-12-27T17:14:13.2239493Z 
+2026-12-27T17:14:13.2239774Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:13.2240181Z 
+2026-12-27T17:14:13.7275448Z ok
+2026-12-27T17:14:13.7570983Z test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:13.7572378Z 
+2026-12-27T17:14:13.7572655Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:13.7573383Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:13.7574043Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:13.7574409Z 
+2026-12-27T17:14:13.7574655Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:13.7575252Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:13.7575587Z 
+2026-12-27T17:14:13.7575727Z   git switch -c <new-branch-name>
+2026-12-27T17:14:13.7575962Z 
+2026-12-27T17:14:13.7576090Z Or undo this operation with:
+2026-12-27T17:14:13.7576302Z 
+2026-12-27T17:14:13.7576410Z   git switch -
+2026-12-27T17:14:13.7576571Z 
+2026-12-27T17:14:13.7576853Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:13.7577577Z 
+2026-12-27T17:14:14.3157744Z ok
+2026-12-27T17:14:14.3452996Z test_thirteen_real_metadata_objects_and_optional_manifest_verify (test_metadata_verification.MetadataReadbackContracts.test_thirteen_real_metadata_objects_and_optional_manifest_verify) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:14.3454842Z 
+2026-12-27T17:14:14.3455221Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:14.3456128Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:14.3457017Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:14.3457553Z 
+2026-12-27T17:14:14.3457901Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:14.3458750Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:14.3459244Z 
+2026-12-27T17:14:14.3459453Z   git switch -c <new-branch-name>
+2026-12-27T17:14:14.3459800Z 
+2026-12-27T17:14:14.3459986Z Or undo this operation with:
+2026-12-27T17:14:14.3460273Z 
+2026-12-27T17:14:14.3460440Z   git switch -
+2026-12-27T17:14:14.3460848Z 
+2026-12-27T17:14:14.3461256Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:14.3461847Z 
+2026-12-27T17:14:14.9243404Z ok
+2026-12-27T17:14:14.9557536Z test_wrong_remote_hash_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_wrong_remote_hash_is_not_a_verified_subset) ... Note: switching to 'b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4'.
+2026-12-27T17:14:14.9559187Z 
+2026-12-27T17:14:14.9559574Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T17:14:14.9560677Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T17:14:14.9561610Z state without impacting any branches by switching back to a branch.
+2026-12-27T17:14:14.9562175Z 
+2026-12-27T17:14:14.9562545Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T17:14:14.9563462Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T17:14:14.9563999Z 
+2026-12-27T17:14:14.9564211Z   git switch -c <new-branch-name>
+2026-12-27T17:14:14.9564578Z 
+2026-12-27T17:14:14.9564784Z Or undo this operation with:
+2026-12-27T17:14:14.9565074Z 
+2026-12-27T17:14:14.9565241Z   git switch -
+2026-12-27T17:14:14.9565478Z 
+2026-12-27T17:14:14.9565906Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T17:14:14.9566538Z 
+2026-12-27T17:14:15.4863351Z ok
+2026-12-27T17:14:15.4936857Z test_dry_required_and_identical (test_methylation_release.TestMethylationRelease.test_dry_required_and_identical) ... ok
+2026-12-27T17:14:15.5141964Z test_dry_requires_exact_typed_receipt_for_this_destination (test_methylation_release.TestMethylationRelease.test_dry_requires_exact_typed_receipt_for_this_destination) ... ok
+2026-12-27T17:14:15.5204044Z test_dry_then_guarded_write (test_methylation_release.TestMethylationRelease.test_dry_then_guarded_write) ... ok
+2026-12-27T17:14:15.5264356Z test_failed_remote_qualification_is_never_receiving (test_methylation_release.TestMethylationRelease.test_failed_remote_qualification_is_never_receiving) ... ok
+2026-12-27T17:14:15.5348696Z test_new_main_replays_the_verified_original_provenance_without_writing (test_methylation_release.TestMethylationRelease.test_new_main_replays_the_verified_original_provenance_without_writing) ... ok
+2026-12-27T17:14:15.5511533Z test_occupied_dry_requires_observed_remote_inventory_and_query (test_methylation_release.TestMethylationRelease.test_occupied_dry_requires_observed_remote_inventory_and_query) ... ok
+2026-12-27T17:14:15.5619353Z test_occupied_requires_complete_immutable_verification (test_methylation_release.TestMethylationRelease.test_occupied_requires_complete_immutable_verification) ... ok
+2026-12-27T17:14:15.5790721Z test_pin_notice_extra_changed_and_occupied (test_methylation_release.TestMethylationRelease.test_pin_notice_extra_changed_and_occupied) ... ok
+2026-12-27T17:14:15.5814220Z test_producer_identity_and_released_counts_are_bound (test_methylation_release.TestMethylationRelease.test_producer_identity_and_released_counts_are_bound) ... ok
+2026-12-27T17:14:15.5874585Z test_strict_failure_prevents_write (test_methylation_release.TestMethylationRelease.test_strict_failure_prevents_write) ... ok
+2026-12-27T17:14:15.5909453Z test_unrelated_or_altered_prior_producer_fails (test_methylation_release.TestMethylationRelease.test_unrelated_or_altered_prior_producer_fails) ... ok
+2026-12-27T17:14:15.5936576Z test_derivation_checks_all_reviewed_files (test_methylation_release.TestTrustedInput.test_derivation_checks_all_reviewed_files) ... ok
+2026-12-27T17:14:15.5991652Z test_exact_dispatch_checkout_and_explicit_target (test_methylation_release.TestTrustedInput.test_exact_dispatch_checkout_and_explicit_target) ... ok
+2026-12-27T17:14:15.6014730Z test_projection_uses_only_checked_in_modules (test_methylation_release.TestTrustedInput.test_projection_uses_only_checked_in_modules) ... ok
+2026-12-27T17:14:15.6026394Z test_real_release_requires_reviewed_normalization_pin (test_methylation_release.TestTrustedInput.test_real_release_requires_reviewed_normalization_pin) ... ok
+2026-12-27T17:14:16.7341756Z test_changed_bytes_routes_decisions_and_opaque_flags_are_rejected (test_mtbls5430_preservation.GroupedRawPreservationTests.test_changed_bytes_routes_decisions_and_opaque_flags_are_rejected) ... ok
+2026-12-27T17:14:17.0892813Z test_completed_source_adoption_does_not_claim_hosted_execution (test_mtbls5430_preservation.GroupedRawPreservationTests.test_completed_source_adoption_does_not_claim_hosted_execution) ... ok
+2026-12-27T17:14:17.2397412Z test_contact_file_cannot_replace_a_reviewed_raw_original (test_mtbls5430_preservation.GroupedRawPreservationTests.test_contact_file_cannot_replace_a_reviewed_raw_original) ... ok
+2026-12-27T17:14:17.4139432Z test_each_original_group_keeps_its_whole_file_bound_and_notice (test_mtbls5430_preservation.GroupedRawPreservationTests.test_each_original_group_keeps_its_whole_file_bound_and_notice) ... ok
+2026-12-27T17:14:17.5839153Z test_exact_groups_retain_all_individual_receipts_and_predecessors (test_mtbls5430_preservation.GroupedRawPreservationTests.test_exact_groups_retain_all_individual_receipts_and_predecessors) ... ok
+2026-12-27T17:14:17.7513671Z test_full_coverage_preserves_article_and_contact_scopes (test_mtbls5430_preservation.GroupedRawPreservationTests.test_full_coverage_preserves_article_and_contact_scopes) ... ok
+2026-12-27T17:14:17.9272245Z test_full_inventory_and_scientific_admission_are_not_granted (test_mtbls5430_preservation.GroupedRawPreservationTests.test_full_inventory_and_scientific_admission_are_not_granted) ... ok
+2026-12-27T17:14:18.0725753Z test_manifest_member_order_cannot_be_changed (test_mtbls5430_preservation.GroupedRawPreservationTests.test_manifest_member_order_cannot_be_changed) ... ok
+2026-12-27T17:14:18.8329970Z test_manifest_selection_and_source_review_cannot_be_rebound (test_mtbls5430_preservation.GroupedRawPreservationTests.test_manifest_selection_and_source_review_cannot_be_rebound) ... ok
+2026-12-27T17:14:19.2117926Z test_missing_duplicate_or_reordered_group_is_rejected (test_mtbls5430_preservation.GroupedRawPreservationTests.test_missing_duplicate_or_reordered_group_is_rejected) ... ok
+2026-12-27T17:14:19.4827481Z test_notice_bytes_and_headroom_remain_bound (test_mtbls5430_preservation.GroupedRawPreservationTests.test_notice_bytes_and_headroom_remain_bound) ... ok
+2026-12-27T17:14:19.6263134Z test_original_batch_and_recovery_selector_remain_different_fields (test_mtbls5430_preservation.GroupedRawPreservationTests.test_original_batch_and_recovery_selector_remain_different_fields) ... ok
+2026-12-27T17:14:19.8364027Z test_other_seventeen_source_rows_remain_exact (test_mtbls5430_preservation.GroupedRawPreservationTests.test_other_seventeen_source_rows_remain_exact) ... ok
+2026-12-27T17:14:19.9961576Z test_pending_manifest_cannot_supply_received_group_credit (test_mtbls5430_preservation.GroupedRawPreservationTests.test_pending_manifest_cannot_supply_received_group_credit) ... ok
+2026-12-27T17:14:20.0375185Z test_pending_transition_or_predecessor_cycle_is_rejected (test_mtbls5430_preservation.GroupedRawPreservationTests.test_pending_transition_or_predecessor_cycle_is_rejected) ... ok
+2026-12-27T17:14:20.2189018Z test_pinned_metadata_and_provider_projection_cannot_be_rewritten (test_mtbls5430_preservation.GroupedRawPreservationTests.test_pinned_metadata_and_provider_projection_cannot_be_rewritten) ... ok
+2026-12-27T17:14:20.6724513Z test_prior_article_or_study_objects_cannot_be_replaced (test_mtbls5430_preservation.GroupedRawPreservationTests.test_prior_article_or_study_objects_cannot_be_replaced) ... ok
+2026-12-27T17:14:20.7228380Z test_prior_transition_and_companion_holds_remain_effective (test_mtbls5430_preservation.GroupedRawPreservationTests.test_prior_transition_and_companion_holds_remain_effective) ... ok
+2026-12-27T17:14:20.8785860Z test_retry_success_cannot_be_assigned_to_the_failed_attempt (test_mtbls5430_preservation.GroupedRawPreservationTests.test_retry_success_cannot_be_assigned_to_the_failed_attempt) ... ok
+2026-12-27T17:14:21.0387316Z test_changed_bytes_routes_and_opaque_screen_are_rejected (test_mtbls9306_preservation.RawPreservationTests.test_changed_bytes_routes_and_opaque_screen_are_rejected) ... ok
+2026-12-27T17:14:21.0628825Z test_duplicate_payloads_cannot_be_deduplicated_out_of_the_locator_inventory (test_mtbls9306_preservation.RawPreservationTests.test_duplicate_payloads_cannot_be_deduplicated_out_of_the_locator_inventory) ... ok
+2026-12-27T17:14:21.0894843Z test_exact_addition_retains_duplicate_payload_paths_and_predecessor (test_mtbls9306_preservation.RawPreservationTests.test_exact_addition_retains_duplicate_payload_paths_and_predecessor) ... ok
+2026-12-27T17:14:21.1180345Z test_full_coverage_receives_both_stages_without_completing_the_mouse_study (test_mtbls9306_preservation.RawPreservationTests.test_full_coverage_receives_both_stages_without_completing_the_mouse_study) ... ok
+2026-12-27T17:14:21.1424178Z test_historical_measurement_group_cannot_replace_the_actual_recovery_batch (test_mtbls9306_preservation.RawPreservationTests.test_historical_measurement_group_cannot_replace_the_actual_recovery_batch) ... ok
+2026-12-27T17:14:21.1688578Z test_old_article_selection_and_hold_cannot_be_removed (test_mtbls9306_preservation.RawPreservationTests.test_old_article_selection_and_hold_cannot_be_removed) ... ok
+2026-12-27T17:14:21.1771946Z test_pending_raw_transition_is_not_an_approved_source_decision (test_mtbls9306_preservation.RawPreservationTests.test_pending_raw_transition_is_not_an_approved_source_decision) ... ok
+2026-12-27T17:14:21.1853157Z test_predecessor_path_cannot_expand_or_cycle (test_mtbls9306_preservation.RawPreservationTests.test_predecessor_path_cannot_expand_or_cycle) ... ok
+2026-12-27T17:14:21.1986094Z test_pxd_companion_hold_prevents_receiving_the_ordered_successor (test_mtbls9306_preservation.RawPreservationTests.test_pxd_companion_hold_prevents_receiving_the_ordered_successor) ... ok
+2026-12-27T17:14:21.2244220Z test_raw_tranche_does_not_establish_whole_source_completeness (test_mtbls9306_preservation.RawPreservationTests.test_raw_tranche_does_not_establish_whole_source_completeness) ... ok
+2026-12-27T17:14:21.2443844Z test_rebinding_old_source_linked_flags_cannot_replace_the_new_review (test_mtbls9306_preservation.RawPreservationTests.test_rebinding_old_source_linked_flags_cannot_replace_the_new_review) ... ok
+2026-12-27T17:14:21.2706452Z test_source_notice_bytes_remain_required (test_mtbls9306_preservation.RawPreservationTests.test_source_notice_bytes_remain_required) ... ok
+2026-12-27T17:14:21.2952852Z test_successor_cannot_rewrite_the_pxd_stage_or_another_source (test_mtbls9306_preservation.RawPreservationTests.test_successor_cannot_rewrite_the_pxd_stage_or_another_source) ... ok
+2026-12-27T17:14:21.7057055Z test_changed_bytes_routes_and_opaque_screen_are_rejected (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_changed_bytes_routes_and_opaque_screen_are_rejected) ... ok
+2026-12-27T17:14:21.7652061Z test_duplicate_payloads_cannot_be_deduplicated_out_of_the_locator_inventory (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_duplicate_payloads_cannot_be_deduplicated_out_of_the_locator_inventory) ... ok
+2026-12-27T17:14:21.8267478Z test_exact_addition_retains_duplicate_payload_paths_and_predecessor (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_exact_addition_retains_duplicate_payload_paths_and_predecessor) ... ok
+2026-12-27T17:14:21.9387179Z test_first_tranche_originals_remain_exact_and_payload_sets_stay_distinct (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_first_tranche_originals_remain_exact_and_payload_sets_stay_distinct) ... ok
+2026-12-27T17:14:21.9567658Z test_first_tranche_pending_review_blocks_the_second (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_first_tranche_pending_review_blocks_the_second) ... ok
+2026-12-27T17:14:22.0207095Z test_full_coverage_receives_both_stages_without_completing_the_mouse_study (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_full_coverage_receives_both_stages_without_completing_the_mouse_study) ... ok
+2026-12-27T17:14:22.0966502Z test_historical_measurement_group_cannot_replace_the_actual_recovery_batch (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_historical_measurement_group_cannot_replace_the_actual_recovery_batch) ... ok
+2026-12-27T17:14:22.1612071Z test_old_article_selection_and_hold_cannot_be_removed (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_old_article_selection_and_hold_cannot_be_removed) ... ok
+2026-12-27T17:14:22.1753301Z test_pending_raw_transition_is_not_an_approved_source_decision (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_pending_raw_transition_is_not_an_approved_source_decision) ... ok
+2026-12-27T17:14:22.1901744Z test_predecessor_path_cannot_expand_or_cycle (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_predecessor_path_cannot_expand_or_cycle) ... ok
+2026-12-27T17:14:22.2068134Z test_pxd_companion_hold_prevents_receiving_the_ordered_successor (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_pxd_companion_hold_prevents_receiving_the_ordered_successor) ... ok
+2026-12-27T17:14:22.2680665Z test_raw_tranche_does_not_establish_whole_source_completeness (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_raw_tranche_does_not_establish_whole_source_completeness) ... ok
+2026-12-27T17:14:22.2972770Z test_rebinding_old_source_linked_flags_cannot_replace_the_new_review (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_rebinding_old_source_linked_flags_cannot_replace_the_new_review) ... ok
+2026-12-27T17:14:22.3586949Z test_source_notice_bytes_remain_required (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_source_notice_bytes_remain_required) ... ok
+2026-12-27T17:14:22.4203131Z test_successor_cannot_rewrite_the_pxd_stage_or_another_source (test_mtbls9306_remaining_preservation.RemainingRawPreservationTests.test_successor_cannot_rewrite_the_pxd_stage_or_another_source) ... ok
+2026-12-27T17:14:22.4234206Z test_historical_bundle_is_verified_without_changing_its_original_claim (test_performance_evidence.BundleTests.test_historical_bundle_is_verified_without_changing_its_original_claim) ... ok
+2026-12-27T17:14:22.4251228Z test_lm_block_and_cohort_identity_cannot_be_substituted (test_performance_evidence.BundleTests.test_lm_block_and_cohort_identity_cannot_be_substituted) ... ok
+2026-12-27T17:14:22.4269151Z test_partial_original_keeps_envelope_without_inventing_measurement (test_performance_evidence.BundleTests.test_partial_original_keeps_envelope_without_inventing_measurement) ... ok
+2026-12-27T17:14:22.4409560Z test_wrong_source_attempt_partial_inventory_and_stale_verifier_fail (test_performance_evidence.BundleTests.test_wrong_source_attempt_partial_inventory_and_stale_verifier_fail) ... ok
+2026-12-27T17:14:22.4437962Z test_changed_authority_identity_inventory_or_budgets_fail (test_performance_evidence.ContractTests.test_changed_authority_identity_inventory_or_budgets_fail) ... ok
+2026-12-27T17:14:22.4450813Z test_lm_formats_have_fixed_names_and_partial_failure_is_preserved (test_performance_evidence.ContractTests.test_lm_formats_have_fixed_names_and_partial_failure_is_preserved) ... ok
+2026-12-27T17:14:22.4556094Z test_observed_plan_and_synthetic_plan_keep_exact_archive_pins (test_performance_evidence.ContractTests.test_observed_plan_and_synthetic_plan_keep_exact_archive_pins) ... ok
+2026-12-27T17:14:22.4561695Z test_provider_requires_exact_main_source_attempt_workflow_and_repository (test_performance_evidence.ContractTests.test_provider_requires_exact_main_source_attempt_workflow_and_repository) ... ok
+2026-12-27T17:14:22.4590721Z test_received_verifier_closure_is_checked_before_execution (test_performance_evidence.ContractTests.test_received_verifier_closure_is_checked_before_execution) ... ok
+2026-12-27T17:14:22.5287348Z test_changed_sidecar_before_publication_cannot_reuse_an_earlier_approval (test_performance_evidence.NativeReferenceTests.test_changed_sidecar_before_publication_cannot_reuse_an_earlier_approval) ... ok
+2026-12-27T17:14:22.5685093Z test_complete_companion_retains_nine_exact_files_and_historical_unknowns (test_performance_evidence.NativeReferenceTests.test_complete_companion_retains_nine_exact_files_and_historical_unknowns) ... ok
+2026-12-27T17:14:22.5807138Z test_held_native_selection_rejects_before_auth_provider_or_hub (test_performance_evidence.NativeReferenceTests.test_held_native_selection_rejects_before_auth_provider_or_hub) ... ok
+2026-12-27T17:14:22.6345013Z test_manifest_and_generator_bind_the_received_bytes (test_performance_evidence.NativeReferenceTests.test_manifest_and_generator_bind_the_received_bytes) ... ok
+2026-12-27T17:14:22.6491605Z test_metadata_utf8_bytes_are_preserved_without_rewriting (test_performance_evidence.NativeReferenceTests.test_metadata_utf8_bytes_are_preserved_without_rewriting) ... ok
+2026-12-27T17:14:22.6807886Z test_missing_duplicate_corrupt_members_cannot_pass_empty_verification (test_performance_evidence.NativeReferenceTests.test_missing_duplicate_corrupt_members_cannot_pass_empty_verification) ... ok
+2026-12-27T17:14:22.8711955Z test_native_publication_reuses_CAS_and_full_readback_without_measurement_authority (test_performance_evidence.NativeReferenceTests.test_native_publication_reuses_CAS_and_full_readback_without_measurement_authority) ... ok
+2026-12-27T17:14:22.8843041Z test_native_purpose_identity_inventory_and_caps_are_not_general_permissions (test_performance_evidence.NativeReferenceTests.test_native_purpose_identity_inventory_and_caps_are_not_general_permissions) ... ok
+2026-12-27T17:14:22.8929176Z test_observed_archive_identity_and_legacy_bounds_remain_separate (test_performance_evidence.NativeReferenceTests.test_observed_archive_identity_and_legacy_bounds_remain_separate) ... ok
+2026-12-27T17:14:23.0506735Z test_readiness_source_metadata_linkage_and_review_fail_closed (test_performance_evidence.NativeReferenceTests.test_readiness_source_metadata_linkage_and_review_fail_closed) ... ok
+2026-12-27T17:14:23.0684455Z test_tracked_native_companion_satisfies_production_preservation_contract (test_performance_evidence.NativeReferenceTests.test_tracked_native_companion_satisfies_production_preservation_contract) ... ok
+2026-12-27T17:14:23.0932392Z test_untracked_symlink_changed_notice_and_exporter_are_rejected (test_performance_evidence.NativeReferenceTests.test_untracked_symlink_changed_notice_and_exporter_are_rejected) ... ok
+2026-12-27T17:14:23.1037839Z test_changed_archive_stale_source_existing_work_and_private_target_fail (test_performance_evidence.PublicationTests.test_changed_archive_stale_source_existing_work_and_private_target_fail) ... ok
+2026-12-27T17:14:23.1064109Z test_cli_preserves_controlled_failure_without_exposing_api_details (test_performance_evidence.PublicationTests.test_cli_preserves_controlled_failure_without_exposing_api_details) ... ok
+2026-12-27T17:14:23.1182468Z test_dry_run_then_existing_publisher_preserves_original_and_stage_receipt (test_performance_evidence.PublicationTests.test_dry_run_then_existing_publisher_preserves_original_and_stage_receipt) ... ok
+2026-12-27T17:14:23.1261966Z test_exact_existing_evidence_reuses_public_readback_and_never_overwrites (test_performance_evidence.PublicationTests.test_exact_existing_evidence_reuses_public_readback_and_never_overwrites) ... ok
+2026-12-27T17:14:23.1305384Z test_source_checkout_and_import_locations_are_bound_before_upload (test_performance_evidence.PublicationTests.test_source_checkout_and_import_locations_are_bound_before_upload) ... ok
+2026-12-27T17:14:23.1650405Z test_changed_assessment_identity_or_denominator_is_rejected (test_performance_evidence.ScheduledEvidenceTests.test_changed_assessment_identity_or_denominator_is_rejected) ... ok
+2026-12-27T17:14:23.1689768Z test_closed_window_member_limit_389_and_existing_limits_remain (test_performance_evidence.ScheduledEvidenceTests.test_closed_window_member_limit_389_and_existing_limits_remain) ... ok
+2026-12-27T17:14:23.1709880Z test_explicit_schedule_pins_preserve_original_events_and_times (test_performance_evidence.ScheduledEvidenceTests.test_explicit_schedule_pins_preserve_original_events_and_times) ... ok
+2026-12-27T17:14:23.1736568Z test_failed_operations_keep_explicit_outcomes_without_fabricated_reports (test_performance_evidence.ScheduledEvidenceTests.test_failed_operations_keep_explicit_outcomes_without_fabricated_reports) ... ok
+2026-12-27T17:14:23.1943871Z test_failed_or_partial_download_is_preserved_but_never_qualified (test_performance_evidence.ScheduledEvidenceTests.test_failed_or_partial_download_is_preserved_but_never_qualified) ... ok
+2026-12-27T17:14:23.2016861Z test_failures_duplicates_and_empty_histories_remain_diagnostic (test_performance_evidence.ScheduledEvidenceTests.test_failures_duplicates_and_empty_histories_remain_diagnostic) ... ok
+2026-12-27T17:14:23.2314826Z test_full_denominator_cannot_hide_unqualified_or_held_observations (test_performance_evidence.ScheduledEvidenceTests.test_full_denominator_cannot_hide_unqualified_or_held_observations) ... ok
+2026-12-27T17:14:23.2403191Z test_missing_history_and_invalid_download_outcomes_cannot_disappear (test_performance_evidence.ScheduledEvidenceTests.test_missing_history_and_invalid_download_outcomes_cannot_disappear) ... ok
+2026-12-27T17:14:23.2419144Z test_only_named_empty_text_is_allowed_and_byte_caps_do_not_change (test_performance_evidence.ScheduledEvidenceTests.test_only_named_empty_text_is_allowed_and_byte_caps_do_not_change) ... ok
+2026-12-27T17:14:23.2562096Z test_provider_inventory_is_complete_bounded_and_source_bound (test_performance_evidence.ScheduledEvidenceTests.test_provider_inventory_is_complete_bounded_and_source_bound) ... ok
+2026-12-27T17:14:23.2571961Z test_scheduled_cohort_keeps_its_window_closure_and_nonadmission (test_performance_evidence.ScheduledEvidenceTests.test_scheduled_cohort_keeps_its_window_closure_and_nonadmission) ... ok
+2026-12-27T17:14:23.2661055Z test_source_failure_rerun_or_missing_cohort_cannot_be_qualified (test_performance_evidence.ScheduledEvidenceTests.test_source_failure_rerun_or_missing_cohort_cannot_be_qualified) ... ok
+2026-12-27T17:14:23.2830958Z test_structurally_complete_report_does_not_certify_maturity (test_performance_evidence.ScheduledEvidenceTests.test_structurally_complete_report_does_not_certify_maturity) ... ok
+2026-12-27T17:14:23.2855597Z test_unreviewed_events_windows_and_assessment_identity_fail (test_performance_evidence.ScheduledEvidenceTests.test_unreviewed_events_windows_and_assessment_identity_fail) ... ok
+2026-12-27T17:14:23.2966500Z test_bundle_rejects_extra_missing_or_mutated_files_and_source_bindings (test_pipeline.OutputTransportTests.test_bundle_rejects_extra_missing_or_mutated_files_and_source_bindings) ... ok
+2026-12-27T17:14:23.3032308Z test_bundle_snapshots_are_bytes_and_require_current_semantic_validation (test_pipeline.OutputTransportTests.test_bundle_snapshots_are_bytes_and_require_current_semantic_validation) ... ok
+2026-12-27T17:14:23.3135468Z test_cli_can_publish_all_held_bundle_with_no_input_receipts (test_pipeline.OutputTransportTests.test_cli_can_publish_all_held_bundle_with_no_input_receipts) ... ok
+2026-12-27T17:14:23.3388847Z test_failed_attempts_are_retained_separately_without_blocking_retry (test_pipeline.OutputTransportTests.test_failed_attempts_are_retained_separately_without_blocking_retry) ... ok
+2026-12-27T17:14:23.3668721Z test_immutable_output_publication_and_new_source_retry_preserve_original_run (test_pipeline.OutputTransportTests.test_immutable_output_publication_and_new_source_retry_preserve_original_run) ... ok
+2026-12-27T17:14:23.3711148Z test_output_allowlist_rejects_invalid_types_duplicates_paths_and_limits (test_pipeline.OutputTransportTests.test_output_allowlist_rejects_invalid_types_duplicates_paths_and_limits) ... ok
+2026-12-27T17:14:23.3837176Z test_output_dry_run_private_repo_and_failed_readback_receipt (test_pipeline.OutputTransportTests.test_output_dry_run_private_repo_and_failed_readback_receipt) ... ok
+2026-12-27T17:14:23.3852762Z test_output_inventory_rejects_unregistered_paths_and_excessive_batches (test_pipeline.OutputTransportTests.test_output_inventory_rejects_unregistered_paths_and_excessive_batches) ... ok
+2026-12-27T17:14:23.3971578Z test_output_orphans_extra_files_and_partial_commits_fail_closed (test_pipeline.OutputTransportTests.test_output_orphans_extra_files_and_partial_commits_fail_closed) ... ok
+2026-12-27T17:14:23.4134199Z test_output_readback_reuses_single_immutable_inventory (test_pipeline.OutputTransportTests.test_output_readback_reuses_single_immutable_inventory) ... ok
+2026-12-27T17:14:23.4442630Z test_output_remote_hash_identity_and_semantics_are_verified_before_dedup (test_pipeline.OutputTransportTests.test_output_remote_hash_identity_and_semantics_are_verified_before_dedup) ... ok
+2026-12-27T17:14:23.4444955Z test_official_download_is_explicitly_public_and_pinned (test_pipeline.PublicReadTests.test_official_download_is_explicitly_public_and_pinned) ... ok
+2026-12-27T17:14:23.6864613Z test_committed_plan_pins_all_source_manifests_and_tracked_payloads (test_pipeline.RealValidatorTransportTests.test_committed_plan_pins_all_source_manifests_and_tracked_payloads) ... ok
+2026-12-27T17:14:23.7818390Z test_current_and_historical_validation_bind_real_all_held_bundle (test_pipeline.RealValidatorTransportTests.test_current_and_historical_validation_bind_real_all_held_bundle) ... ok
+2026-12-27T17:14:23.9070036Z test_published_venom_identity_rejects_changed_and_missing_remote_objects (test_pipeline.RealValidatorTransportTests.test_published_venom_identity_rejects_changed_and_missing_remote_objects) ... ok
+2026-12-27T17:14:23.9148252Z test_cleanup_cli_is_scoped_to_input_publication (test_pipeline.TransportTests.test_cleanup_cli_is_scoped_to_input_publication) ... ok
+2026-12-27T17:14:23.9195853Z test_cleanup_keeps_no_fetch_and_already_published_cache (test_pipeline.TransportTests.test_cleanup_keeps_no_fetch_and_already_published_cache) ... ok
+2026-12-27T17:14:23.9272096Z test_cleanup_releases_budget_before_the_next_registered_release (test_pipeline.TransportTests.test_cleanup_releases_budget_before_the_next_registered_release) ... ok
+2026-12-27T17:14:23.9492634Z test_cleanup_retains_changed_files_and_symlinks_after_verified_publication (test_pipeline.TransportTests.test_cleanup_retains_changed_files_and_symlinks_after_verified_publication) ... ok
+2026-12-27T17:14:23.9538187Z test_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success (test_pipeline.TransportTests.test_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success) ... ok
+2026-12-27T17:14:23.9595714Z test_cli_reports_selection_errors_and_does_not_overwrite_sources (test_pipeline.TransportTests.test_cli_reports_selection_errors_and_does_not_overwrite_sources) ... ok
+2026-12-27T17:14:23.9616459Z test_download_rejects_unverified_selection_revision_and_consumer (test_pipeline.TransportTests.test_download_rejects_unverified_selection_revision_and_consumer) ... ok
+2026-12-27T17:14:23.9642608Z test_dry_run_does_not_commit_and_input_mutation_fails_before_commit (test_pipeline.TransportTests.test_dry_run_does_not_commit_and_input_mutation_fails_before_commit) ... ok
+2026-12-27T17:14:23.9666938Z test_external_fetch_uses_the_same_exclusive_bounded_downloader (test_pipeline.TransportTests.test_external_fetch_uses_the_same_exclusive_bounded_downloader) ... ok
+2026-12-27T17:14:23.9719619Z test_external_sources_accept_only_fixed_urls_and_provider_checksums (test_pipeline.TransportTests.test_external_sources_accept_only_fixed_urls_and_provider_checksums) ... ok
+2026-12-27T17:14:23.9734929Z test_historical_release_missing_or_unavailable_is_held (test_pipeline.TransportTests.test_historical_release_missing_or_unavailable_is_held) ... ok
+2026-12-27T17:14:23.9769782Z test_historical_release_verifies_existing_objects_without_republication (test_pipeline.TransportTests.test_historical_release_verifies_existing_objects_without_republication) ... ok
+2026-12-27T17:14:23.9820399Z test_hub_throttle_status_is_preserved_at_both_inventory_boundaries (test_pipeline.TransportTests.test_hub_throttle_status_is_preserved_at_both_inventory_boundaries) ... ok
+2026-12-27T17:14:23.9863929Z test_inventory_marks_absent_without_hiding_a_conflict (test_pipeline.TransportTests.test_inventory_marks_absent_without_hiding_a_conflict) ... ok
+2026-12-27T17:14:24.0014463Z test_known_transient_source_errors_retry_once_and_return_created_identity (test_pipeline.TransportTests.test_known_transient_source_errors_retry_once_and_return_created_identity) ... ok
+2026-12-27T17:14:24.0042140Z test_legacy_catalogue_can_only_be_reused_at_a_pinned_revision (test_pipeline.TransportTests.test_legacy_catalogue_can_only_be_reused_at_a_pinned_revision) ... ok
+2026-12-27T17:14:24.0070145Z test_lfs_inventory_uses_declared_hash_without_refetching_archives (test_pipeline.TransportTests.test_lfs_inventory_uses_declared_hash_without_refetching_archives) ... ok
+2026-12-27T17:14:24.0125950Z test_missing_external_source_is_fetched_once_and_regular_blob_is_reverified (test_pipeline.TransportTests.test_missing_external_source_is_fetched_once_and_regular_blob_is_reverified) ... ok
+2026-12-27T17:14:24.0156918Z test_new_release_then_new_source_head_preserves_original_provenance (test_pipeline.TransportTests.test_new_release_then_new_source_head_preserves_original_provenance) ... ok
+2026-12-27T17:14:24.0302927Z test_nontransient_source_errors_do_not_retry_or_expose_details (test_pipeline.TransportTests.test_nontransient_source_errors_do_not_retry_or_expose_details) ... ok
+2026-12-27T17:14:24.0354148Z test_notice_replacement_requires_exact_reviewed_preimage (test_pipeline.TransportTests.test_notice_replacement_requires_exact_reviewed_preimage) ... ok
+2026-12-27T17:14:24.0410389Z test_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache (test_pipeline.TransportTests.test_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache) ... ok
+2026-12-27T17:14:24.0461011Z test_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback (test_pipeline.TransportTests.test_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback) ... ok
+2026-12-27T17:14:24.0483736Z test_parent_conflict_private_repo_and_postcommit_failure_are_retained (test_pipeline.TransportTests.test_parent_conflict_private_repo_and_postcommit_failure_are_retained) ... ok
+2026-12-27T17:14:24.0502054Z test_partial_conflict_and_unavailable_input_are_distinct (test_pipeline.TransportTests.test_partial_conflict_and_unavailable_input_are_distinct) ... ok
+2026-12-27T17:14:24.0522447Z test_partial_exact_release_adds_only_missing_paths (test_pipeline.TransportTests.test_partial_exact_release_adds_only_missing_paths) ... ok
+2026-12-27T17:14:24.0556877Z test_post_publication_disk_measurement_failure_preserves_verified_result (test_pipeline.TransportTests.test_post_publication_disk_measurement_failure_preserves_verified_result) ... ok
+2026-12-27T17:14:24.0659608Z test_provenance_and_manifest_conflicts_never_get_rewritten (test_pipeline.TransportTests.test_provenance_and_manifest_conflicts_never_get_rewritten) ... ok
+2026-12-27T17:14:24.0697263Z test_real_bounded_downloader_reports_ownership_for_verified_cleanup (test_pipeline.TransportTests.test_real_bounded_downloader_reports_ownership_for_verified_cleanup) ... ok
+2026-12-27T17:14:24.0747355Z test_registered_plan_rejects_bad_identity_paths_pins_and_consumers (test_pipeline.TransportTests.test_registered_plan_rejects_bad_identity_paths_pins_and_consumers) ... ok
+2026-12-27T17:14:24.0759649Z test_remote_record_bounds_are_checked_before_and_after_download (test_pipeline.TransportTests.test_remote_record_bounds_are_checked_before_and_after_download) ... ok
+2026-12-27T17:14:24.0781394Z test_remote_record_reuses_immutable_metadata_and_checks_bytes (test_pipeline.TransportTests.test_remote_record_reuses_immutable_metadata_and_checks_bytes) ... ok
+2026-12-27T17:14:24.1276774Z test_reviewed_source_files_require_exact_url_size_and_sha256 (test_pipeline.TransportTests.test_reviewed_source_files_require_exact_url_size_and_sha256) ... ok
+2026-12-27T17:14:24.1334942Z test_selected_download_rechecks_remote_and_preserves_existing_exact_files (test_pipeline.TransportTests.test_selected_download_rechecks_remote_and_preserves_existing_exact_files) ... ok
+2026-12-27T17:14:24.1377111Z test_selected_download_uses_verified_release_pin_not_repeated_remote_metadata (test_pipeline.TransportTests.test_selected_download_uses_verified_release_pin_not_repeated_remote_metadata) ... ok
+2026-12-27T17:14:24.1406498Z test_small_non_lfs_download_checks_expected_size_hash_and_blob (test_pipeline.TransportTests.test_small_non_lfs_download_checks_expected_size_hash_and_blob) ... ok
+2026-12-27T17:14:24.1423980Z test_source_checkout_requires_exact_identity_and_clean_tracked_sources (test_pipeline.TransportTests.test_source_checkout_requires_exact_identity_and_clean_tracked_sources) ... ok
+2026-12-27T17:14:24.1471069Z test_source_disk_budget_counts_only_uncached_files_and_retains_them (test_pipeline.TransportTests.test_source_disk_budget_counts_only_uncached_files_and_retains_them) ... ok
+2026-12-27T17:14:24.1526789Z test_source_disk_budget_leaves_no_fetch_and_warm_paths_unchanged (test_pipeline.TransportTests.test_source_disk_budget_leaves_no_fetch_and_warm_paths_unchanged) ... ok
+2026-12-27T17:14:24.1559329Z test_source_disk_budget_rejects_whole_release_before_any_fetch (test_pipeline.TransportTests.test_source_disk_budget_rejects_whole_release_before_any_fetch) ... ok
+2026-12-27T17:14:24.1597921Z test_source_disk_budget_retains_dry_run_and_failed_publication_cache (test_pipeline.TransportTests.test_source_disk_budget_retains_dry_run_and_failed_publication_cache) ... ok
+2026-12-27T17:14:24.1669984Z test_source_http_failure_is_safe_and_independent_releases_continue (test_pipeline.TransportTests.test_source_http_failure_is_safe_and_independent_releases_continue) ... ok
+2026-12-27T17:14:24.1704191Z test_source_retries_never_overwrite_an_existing_partial_or_mismatched_cache (test_pipeline.TransportTests.test_source_retries_never_overwrite_an_existing_partial_or_mismatched_cache) ... ok
+2026-12-27T17:14:24.1762562Z test_source_retry_exhaustion_retains_all_attempts_and_next_release_continues (test_pipeline.TransportTests.test_source_retry_exhaustion_retains_all_attempts_and_next_release_continues) ... ok
+2026-12-27T17:14:24.1772776Z test_strict_json_and_digests_fail_closed (test_pipeline.TransportTests.test_strict_json_and_digests_fail_closed) ... ok
+2026-12-27T17:14:24.1801882Z test_transient_hub_commit_failure_is_never_retried_by_source_retry (test_pipeline.TransportTests.test_transient_hub_commit_failure_is_never_retried_by_source_retry) ... ok
+2026-12-27T17:14:24.1844830Z test_transient_source_failure_restarts_only_its_own_partial_and_preserves_cleanup (test_pipeline.TransportTests.test_transient_source_failure_restarts_only_its_own_partial_and_preserves_cleanup) ... ok
+2026-12-27T17:14:24.1962634Z test_accepted_fixture_delegates_one_cas_commit_and_exact_remote_readback (test_pride_search_evidence.PrideSearchEvidenceTests.test_accepted_fixture_delegates_one_cas_commit_and_exact_remote_readback) ... ok
+2026-12-27T17:14:24.2004854Z test_approval_requires_independent_current_code_and_actual_receiving (test_pride_search_evidence.PrideSearchEvidenceTests.test_approval_requires_independent_current_code_and_actual_receiving) ... ok
+2026-12-27T17:14:24.2089815Z test_byte_hash_failure_cleans_every_private_object_and_stops_preparation (test_pride_search_evidence.PrideSearchEvidenceTests.test_byte_hash_failure_cleans_every_private_object_and_stops_preparation) ... ok
+2026-12-27T17:14:24.2196999Z test_cache_change_during_public_hub_read_stops_before_writer (test_pride_search_evidence.PrideSearchEvidenceTests.test_cache_change_during_public_hub_read_stops_before_writer) ... ok
+2026-12-27T17:14:24.2230697Z test_cache_symlink_cannot_escape_owned_work_before_full_download (test_pride_search_evidence.PrideSearchEvidenceTests.test_cache_symlink_cannot_escape_owned_work_before_full_download) ... ok
+2026-12-27T17:14:24.2702649Z test_checksum_failure_receipt_uses_only_fixed_stage_and_error_categories (test_pride_search_evidence.PrideSearchEvidenceTests.test_checksum_failure_receipt_uses_only_fixed_stage_and_error_categories) ... ok
+2026-12-27T17:14:24.2787786Z test_cleanup_error_after_removal_retains_accurate_stage_without_private_values (test_pride_search_evidence.PrideSearchEvidenceTests.test_cleanup_error_after_removal_retains_accurate_stage_without_private_values) ... ok
+2026-12-27T17:14:24.2861868Z test_cli_failure_never_exports_provider_error_or_retains_private_work (test_pride_search_evidence.PrideSearchEvidenceTests.test_cli_failure_never_exports_provider_error_or_retains_private_work) ... ok
+2026-12-27T17:14:24.2933085Z test_contract_scope_types_review_and_history_cannot_drift (test_pride_search_evidence.PrideSearchEvidenceTests.test_contract_scope_types_review_and_history_cannot_drift) ... ok
+2026-12-27T17:14:24.3001736Z test_current_main_advance_after_strict_stops_before_transfer_or_auth (test_pride_search_evidence.PrideSearchEvidenceTests.test_current_main_advance_after_strict_stops_before_transfer_or_auth) ... ok
+2026-12-27T17:14:24.3116696Z test_download_failure_after_commit_preserves_commit_and_sanitizes_error (test_pride_search_evidence.PrideSearchEvidenceTests.test_download_failure_after_commit_preserves_commit_and_sanitizes_error) ... ok
+2026-12-27T17:14:24.3161191Z test_downloader_rejects_redirect_truncation_oversize_and_bad_hash (test_pride_search_evidence.PrideSearchEvidenceTests.test_downloader_rejects_redirect_truncation_oversize_and_bad_hash) ... ok
+2026-12-27T17:14:24.3246210Z test_dry_run_rehashes_exact_object_and_prepares_only_opaque_retained_artifact (test_pride_search_evidence.PrideSearchEvidenceTests.test_dry_run_rehashes_exact_object_and_prepares_only_opaque_retained_artifact) ... ok
+2026-12-27T17:14:24.3352936Z test_existing_release_requires_all_payloads_and_provenance_without_writer (test_pride_search_evidence.PrideSearchEvidenceTests.test_existing_release_requires_all_payloads_and_provenance_without_writer) ... ok
+2026-12-27T17:14:24.3385035Z test_final_receipt_recheck_rejects_parent_symlink_introduced_during_mkdir (test_pride_search_evidence.PrideSearchEvidenceTests.test_final_receipt_recheck_rejects_parent_symlink_introduced_during_mkdir) ... ok
+2026-12-27T17:14:24.3506426Z test_full_byte_failure_after_commit_retains_commit_without_verified_claim (test_pride_search_evidence.PrideSearchEvidenceTests.test_full_byte_failure_after_commit_retains_commit_without_verified_claim) ... ok
+2026-12-27T17:14:24.3562015Z test_full_readback_checks_actual_bytes_beyond_matching_provider_metadata (test_pride_search_evidence.PrideSearchEvidenceTests.test_full_readback_checks_actual_bytes_beyond_matching_provider_metadata) ... ok
+2026-12-27T17:14:24.3592154Z test_full_readback_rejects_mutable_revision_before_metadata_or_download (test_pride_search_evidence.PrideSearchEvidenceTests.test_full_readback_rejects_mutable_revision_before_metadata_or_download) ... ok
+2026-12-27T17:14:24.3647599Z test_held_upload_stops_before_auth_strict_or_source_download (test_pride_search_evidence.PrideSearchEvidenceTests.test_held_upload_stops_before_auth_strict_or_source_download) ... ok
+2026-12-27T17:14:24.3868129Z test_hosted_context_source_closure_and_sole_publisher_identity (test_pride_search_evidence.PrideSearchEvidenceTests.test_hosted_context_source_closure_and_sole_publisher_identity) ... ok
+2026-12-27T17:14:24.4218892Z test_import_time_cache_constants_and_environment_must_match_before_transfer (test_pride_search_evidence.PrideSearchEvidenceTests.test_import_time_cache_constants_and_environment_must_match_before_transfer) ... ok
+2026-12-27T17:14:24.4248203Z test_metadata_truncation_duplicate_keys_nonfinite_hash_and_count (test_pride_search_evidence.PrideSearchEvidenceTests.test_metadata_truncation_duplicate_keys_nonfinite_hash_and_count) ... ok
+2026-12-27T17:14:24.4276954Z test_missing_duplicate_wrong_or_malformed_provider_entry_is_rejected (test_pride_search_evidence.PrideSearchEvidenceTests.test_missing_duplicate_wrong_or_malformed_provider_entry_is_rejected) ... ok
+2026-12-27T17:14:24.4304921Z test_named_provider_digest_preserves_algorithm_uncertainty (test_pride_search_evidence.PrideSearchEvidenceTests.test_named_provider_digest_preserves_algorithm_uncertainty) ... ok
+2026-12-27T17:14:24.4333810Z test_observed_first_line_header_and_path_tab_digest_are_accepted (test_pride_search_evidence.PrideSearchEvidenceTests.test_observed_first_line_header_and_path_tab_digest_are_accepted) ... ok
+2026-12-27T17:14:24.4438797Z test_occupied_cache_drift_stops_before_existing_object_downloads (test_pride_search_evidence.PrideSearchEvidenceTests.test_occupied_cache_drift_stops_before_existing_object_downloads) ... ok
+2026-12-27T17:14:24.4559095Z test_occupied_release_still_requires_full_original_bytes_without_rewrite (test_pride_search_evidence.PrideSearchEvidenceTests.test_occupied_release_still_requires_full_original_bytes_without_rewrite) ... ok
+2026-12-27T17:14:24.4659722Z test_one_occupied_object_fails_real_full_family_verification_before_writer (test_pride_search_evidence.PrideSearchEvidenceTests.test_one_occupied_object_fails_real_full_family_verification_before_writer) ... ok
+2026-12-27T17:14:24.4757391Z test_private_hub_blocks_credentialed_writer (test_pride_search_evidence.PrideSearchEvidenceTests.test_private_hub_blocks_credentialed_writer) ... ok
+2026-12-27T17:14:24.4791165Z test_real_historical_contract_is_held_and_exactly_bound (test_pride_search_evidence.PrideSearchEvidenceTests.test_real_historical_contract_is_held_and_exactly_bound) ... ok
+2026-12-27T17:14:24.4827672Z test_receipt_and_work_symlinks_size_bound_and_exclusive_write (test_pride_search_evidence.PrideSearchEvidenceTests.test_receipt_and_work_symlinks_size_bound_and_exclusive_write) ... ok
+2026-12-27T17:14:24.4863649Z test_receipt_created_during_qualification_is_not_overwritten (test_pride_search_evidence.PrideSearchEvidenceTests.test_receipt_created_during_qualification_is_not_overwritten) ... ok
+2026-12-27T17:14:24.4980815Z test_remote_readback_failure_preserves_observed_commit_without_verified_claim (test_pride_search_evidence.PrideSearchEvidenceTests.test_remote_readback_failure_preserves_observed_commit_without_verified_claim) ... ok
+2026-12-27T17:14:24.5101128Z test_residual_work_cannot_leave_a_verified_publication_receipt (test_pride_search_evidence.PrideSearchEvidenceTests.test_residual_work_cannot_leave_a_verified_publication_receipt) ... ok
+2026-12-27T17:14:24.5129340Z test_selector_produces_one_opaque_identity_without_source_path (test_pride_search_evidence.PrideSearchEvidenceTests.test_selector_produces_one_opaque_identity_without_source_path) ... ok
+2026-12-27T17:14:24.5198060Z test_sha1_comparison_is_over_actual_payload_not_only_metadata (test_pride_search_evidence.PrideSearchEvidenceTests.test_sha1_comparison_is_over_actual_payload_not_only_metadata) ... ok
+2026-12-27T17:14:24.5303040Z test_source_advance_after_hub_read_prevents_writer_construction (test_pride_search_evidence.PrideSearchEvidenceTests.test_source_advance_after_hub_read_prevents_writer_construction) ... ok
+2026-12-27T17:14:24.5422714Z test_source_failure_after_full_readback_cannot_leave_verified_publication (test_pride_search_evidence.PrideSearchEvidenceTests.test_source_failure_after_full_readback_cannot_leave_verified_publication) ... ok
+2026-12-27T17:14:24.5506121Z test_successful_cli_emits_only_aggregate_and_does_not_activate_publication (test_pride_search_evidence.PrideSearchEvidenceTests.test_successful_cli_emits_only_aggregate_and_does_not_activate_publication) ... ok
+2026-12-27T17:14:24.5537591Z test_unknown_misplaced_repeated_and_disguised_headers_are_rejected (test_pride_search_evidence.PrideSearchEvidenceTests.test_unknown_misplaced_repeated_and_disguised_headers_are_rejected) ... ok
+2026-12-27T17:14:24.5577151Z test_wrong_project_ambiguous_object_or_foreign_route_is_rejected (test_pride_search_evidence.PrideSearchEvidenceTests.test_wrong_project_ambiguous_object_or_foreign_route_is_rejected) ... ok
+2026-12-27T17:14:24.5607907Z test_bundle_rejects_bad_schema_or_hub_repository (test_proteomics_silver_release.TestProteomicsSilverRelease.test_bundle_rejects_bad_schema_or_hub_repository) ... ok
+2026-12-27T17:14:24.5669268Z test_dry_required_and_identical (test_proteomics_silver_release.TestProteomicsSilverRelease.test_dry_required_and_identical) ... ok
+2026-12-27T17:14:24.5850194Z test_dry_requires_exact_typed_receipt (test_proteomics_silver_release.TestProteomicsSilverRelease.test_dry_requires_exact_typed_receipt) ... ok
+2026-12-27T17:14:24.5911812Z test_dry_then_guarded_write (test_proteomics_silver_release.TestProteomicsSilverRelease.test_dry_then_guarded_write) ... ok
+2026-12-27T17:14:24.5967228Z test_failed_remote_qualification_fails_release (test_proteomics_silver_release.TestProteomicsSilverRelease.test_failed_remote_qualification_fails_release) ... ok
+2026-12-27T17:14:24.6041708Z test_new_main_replays_verified_original_provenance (test_proteomics_silver_release.TestProteomicsSilverRelease.test_new_main_replays_verified_original_provenance) ... ok
+2026-12-27T17:14:24.6153223Z test_occupied_requires_complete_immutable_verification (test_proteomics_silver_release.TestProteomicsSilverRelease.test_occupied_requires_complete_immutable_verification) ... ok
+2026-12-27T17:14:24.6174672Z test_partial_occupied_family_fails_closed (test_proteomics_silver_release.TestProteomicsSilverRelease.test_partial_occupied_family_fails_closed) ... ok
+2026-12-27T17:14:24.6330138Z test_pin_notice_extra_changed_occupied_private_revision_dryfailure (test_proteomics_silver_release.TestProteomicsSilverRelease.test_pin_notice_extra_changed_occupied_private_revision_dryfailure) ... ok
+2026-12-27T17:14:24.6352063Z test_producer_identity_and_released_counts_are_bound (test_proteomics_silver_release.TestProteomicsSilverRelease.test_producer_identity_and_released_counts_are_bound) ... ok
+2026-12-27T17:14:24.6405441Z test_strict_failure_prevents_write (test_proteomics_silver_release.TestProteomicsSilverRelease.test_strict_failure_prevents_write) ... ok
+2026-12-27T17:14:24.6441577Z test_unrelated_or_altered_prior_producer_fails (test_proteomics_silver_release.TestProteomicsSilverRelease.test_unrelated_or_altered_prior_producer_fails) ... ok
+2026-12-27T17:14:24.6461728Z test_derivation_checks_all_reviewed_files (test_proteomics_silver_release.TestTrustedProteomicsInput.test_derivation_checks_all_reviewed_files) ... ok
+2026-12-27T17:14:24.6519188Z test_exact_dispatch_checkout_and_explicit_target (test_proteomics_silver_release.TestTrustedProteomicsInput.test_exact_dispatch_checkout_and_explicit_target) ... ok
+2026-12-27T17:14:24.6528974Z test_producer_uses_only_checked_in_module (test_proteomics_silver_release.TestTrustedProteomicsInput.test_producer_uses_only_checked_in_module) ... ok
+2026-12-27T17:14:24.6537922Z test_real_release_requires_reviewed_normalization_pin (test_proteomics_silver_release.TestTrustedProteomicsInput.test_real_release_requires_reviewed_normalization_pin) ... ok
+2026-12-27T17:14:24.6541104Z test_accepts_only_expected_geo_archive (test_publisher.Contracts.test_accepts_only_expected_geo_archive) ... ok
+2026-12-27T17:14:24.6546388Z test_blister_supplements_allow_only_reviewed_original_urls (test_publisher.Contracts.test_blister_supplements_allow_only_reviewed_original_urls) ... ok
+2026-12-27T17:14:24.6593032Z test_bronze_public_files_are_exactly_scoped (test_publisher.Contracts.test_bronze_public_files_are_exactly_scoped) ... ok
+2026-12-27T17:14:24.6597399Z test_cpic_snapshot_urls_are_exact_and_versioned (test_publisher.Contracts.test_cpic_snapshot_urls_are_exact_and_versioned) ... ok
+2026-12-27T17:14:24.6606480Z test_dry_run_generates_exact_manifest_and_deterministic_provenance (test_publisher.Contracts.test_dry_run_generates_exact_manifest_and_deterministic_provenance) ... ok
+2026-12-27T17:14:24.6612255Z test_early_vit_sources_remain_exact_url_and_checksum_bounded (test_publisher.Contracts.test_early_vit_sources_remain_exact_url_and_checksum_bounded) ... ok
+2026-12-27T17:14:24.6617416Z test_early_vit_supplements_reject_unreviewed_neighbors (test_publisher.Contracts.test_early_vit_supplements_reject_unreviewed_neighbors) ... ok
+2026-12-27T17:14:24.6621715Z test_exact_reviewed_geo_matrix_urls (test_publisher.Contracts.test_exact_reviewed_geo_matrix_urls) ... ok
+2026-12-27T17:14:24.6633958Z test_exact_reviewed_processed_methylation_original_urls (test_publisher.Contracts.test_exact_reviewed_processed_methylation_original_urls) ... ok
+2026-12-27T17:14:24.6641581Z test_exact_reviewed_remaining_small_original_urls (test_publisher.Contracts.test_exact_reviewed_remaining_small_original_urls) ... ok
+2026-12-27T17:14:24.6645349Z test_exact_reviewed_wave7_matrix_urls (test_publisher.Contracts.test_exact_reviewed_wave7_matrix_urls) ... ok
+2026-12-27T17:14:24.6782224Z test_mtbls5430_raw_sources_preserve_original_groups_and_receipts (test_publisher.Contracts.test_mtbls5430_raw_sources_preserve_original_groups_and_receipts) ... ok
+2026-12-27T17:14:24.6846419Z test_mtbls9306_raw_sources_preserve_exact_paths_and_duplicate_payloads (test_publisher.Contracts.test_mtbls9306_raw_sources_preserve_exact_paths_and_duplicate_payloads) ... ok
+2026-12-27T17:14:24.6863179Z test_pxd016503_sources_match_exact_reviewed_data_and_companion (test_publisher.Contracts.test_pxd016503_sources_match_exact_reviewed_data_and_companion) ... ok
+2026-12-27T17:14:24.6865991Z test_rejects_auto_generated_path_collision (test_publisher.Contracts.test_rejects_auto_generated_path_collision) ... ok
+2026-12-27T17:14:24.6869836Z test_rejects_duplicate_destinations (test_publisher.Contracts.test_rejects_duplicate_destinations) ... ok
+2026-12-27T17:14:24.6875060Z test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) ... ok
+2026-12-27T17:14:24.6879268Z test_rejects_path_escape_and_aliases (test_publisher.Contracts.test_rejects_path_escape_and_aliases) ... ok
+2026-12-27T17:14:24.6883599Z test_rejects_symlink_source (test_publisher.Contracts.test_rejects_symlink_source) ... ok
+2026-12-27T17:14:24.6887665Z test_rejects_unsupported_source_or_query (test_publisher.Contracts.test_rejects_unsupported_source_or_query) ... ok
+2026-12-27T17:14:24.6894092Z test_rejects_untyped_manifest_and_invalid_object_contracts (test_publisher.Contracts.test_rejects_untyped_manifest_and_invalid_object_contracts) ... ok
+2026-12-27T17:14:24.6897820Z test_rejects_wrong_hash_and_size (test_publisher.Contracts.test_rejects_wrong_hash_and_size) ... ok
+2026-12-27T17:14:24.6932165Z test_venomics_curation_sources_reject_adjacent_unreviewed_urls (test_publisher.Contracts.test_venomics_curation_sources_reject_adjacent_unreviewed_urls) ... ok
+2026-12-27T17:14:24.7223541Z test_upload_requires_matching_clean_tracked_source (test_publisher.GitSourceContracts.test_upload_requires_matching_clean_tracked_source) ... ok
+2026-12-27T17:14:24.7230021Z test_bad_lfs_hash_cannot_fall_back_to_git_blob (test_publisher.HubContracts.test_bad_lfs_hash_cannot_fall_back_to_git_blob) ... ok
+2026-12-27T17:14:24.7241372Z test_changed_input_between_validation_and_commit_is_rejected (test_publisher.HubContracts.test_changed_input_between_validation_and_commit_is_rejected) ... ok
+2026-12-27T17:14:24.7263656Z test_cli_passes_no_overwrite_to_publisher (test_publisher.HubContracts.test_cli_passes_no_overwrite_to_publisher) ... ok
+2026-12-27T17:14:24.7276693Z test_commit_is_parent_guarded_and_pinned_readback_is_verified (test_publisher.HubContracts.test_commit_is_parent_guarded_and_pinned_readback_is_verified) ... ok
+2026-12-27T17:14:24.7290960Z test_destination_created_after_final_check_is_not_overwritten (test_publisher.HubContracts.test_destination_created_after_final_check_is_not_overwritten) ... ok
+2026-12-27T17:14:24.7300182Z test_downloader_reports_only_exclusively_created_source_files (test_publisher.HubContracts.test_downloader_reports_only_exclusively_created_source_files) ... ok
+2026-12-27T17:14:24.7306079Z test_existing_bad_file_is_not_overwritten (test_publisher.HubContracts.test_existing_bad_file_is_not_overwritten) ... ok
+2026-12-27T17:14:24.7312970Z test_failed_download_removes_only_its_partial (test_publisher.HubContracts.test_failed_download_removes_only_its_partial) ... ok
+2026-12-27T17:14:24.7321699Z test_failed_postcheck_retains_observed_commit (test_publisher.HubContracts.test_failed_postcheck_retains_observed_commit) ... ok
+2026-12-27T17:14:24.7335726Z test_manual_publish_can_create_missing_public_repository (test_publisher.HubContracts.test_manual_publish_can_create_missing_public_repository) ... ok
+2026-12-27T17:14:24.7353054Z test_new_release_uses_observed_parent_when_paths_absent (test_publisher.HubContracts.test_new_release_uses_observed_parent_when_paths_absent) ... ok
+2026-12-27T17:14:24.7364528Z test_no_overwrite_exact_existing_release_is_read_only (test_publisher.HubContracts.test_no_overwrite_exact_existing_release_is_read_only) ... ok
+2026-12-27T17:14:24.7372325Z test_no_overwrite_never_creates_missing_target (test_publisher.HubContracts.test_no_overwrite_never_creates_missing_target) ... ok
+2026-12-27T17:14:24.7384263Z test_no_overwrite_rejects_partial_or_mismatching_release (test_publisher.HubContracts.test_no_overwrite_rejects_partial_or_mismatching_release) ... ok
+2026-12-27T17:14:24.7391512Z test_private_target_is_never_changed (test_publisher.HubContracts.test_private_target_is_never_changed) ... ok
+2026-12-27T17:14:24.7405779Z test_source_archive_preparation_preserves_bytes_and_uses_explicit_cache (test_publisher.HubContracts.test_source_archive_preparation_preserves_bytes_and_uses_explicit_cache) ... ok
+2026-12-27T17:14:24.9011510Z test_invalid_revision_cannot_overwrite_inputs_or_follow_symlinks (test_publisher.MetadataVerifierReceiptContract.test_invalid_revision_cannot_overwrite_inputs_or_follow_symlinks) ... ok
+2026-12-27T17:14:24.9017745Z test_download_or_local_io_failure_cannot_produce_a_verified_result (test_publisher.RemoteReadbackContracts.test_download_or_local_io_failure_cannot_produce_a_verified_result) ... ok
+2026-12-27T17:14:24.9036144Z test_download_read_has_a_hard_bound_even_if_cached_size_changes (test_publisher.RemoteReadbackContracts.test_download_read_has_a_hard_bound_even_if_cached_size_changes) ... ok
+2026-12-27T17:14:24.9048422Z test_large_non_lfs_object_is_rejected_even_with_a_known_git_oid (test_publisher.RemoteReadbackContracts.test_large_non_lfs_object_is_rejected_even_with_a_known_git_oid) ... ok
+2026-12-27T17:14:24.9055215Z test_lfs_still_requires_sha256_without_an_ordinary_blob_download (test_publisher.RemoteReadbackContracts.test_lfs_still_requires_sha256_without_an_ordinary_blob_download) ... ok
+2026-12-27T17:14:24.9067551Z test_matching_metadata_does_not_replace_download_hash_or_size_checks (test_publisher.RemoteReadbackContracts.test_matching_metadata_does_not_replace_download_hash_or_size_checks) ... ok
+2026-12-27T17:14:24.9074282Z test_mutable_or_malformed_revision_is_rejected_before_remote_access (test_publisher.RemoteReadbackContracts.test_mutable_or_malformed_revision_is_rejected_before_remote_access) ... ok
+2026-12-27T17:14:24.9083818Z test_regular_git_objects_require_pinned_download_and_sha256 (test_publisher.RemoteReadbackContracts.test_regular_git_objects_require_pinned_download_and_sha256) ... ok
+2026-12-27T17:14:24.9089504Z test_wrong_metadata_is_rejected_before_download (test_publisher.RemoteReadbackContracts.test_wrong_metadata_is_rejected_before_download) ... ok
+2026-12-27T17:14:24.9106437Z test_http_failure_retains_status_without_disclosing_exception_details (test_publisher_receipt.ReceiptInputProtection.test_http_failure_retains_status_without_disclosing_exception_details) ... ok
+2026-12-27T17:14:24.9117130Z test_invalid_manifest_cannot_overwrite_source_with_failure_receipt (test_publisher_receipt.ReceiptInputProtection.test_invalid_manifest_cannot_overwrite_source_with_failure_receipt) ... ok
+2026-12-27T17:14:24.9133597Z test_valid_dry_run_writes_safe_receipt_and_preserves_source (test_publisher_receipt.ReceiptInputProtection.test_valid_dry_run_writes_safe_receipt_and_preserves_source) ... ok
+2026-12-27T17:14:24.9145122Z test_valid_manifest_cannot_overwrite_source_with_failure_receipt (test_publisher_receipt.ReceiptInputProtection.test_valid_manifest_cannot_overwrite_source_with_failure_receipt) ... ok
+2026-12-27T17:14:24.9209001Z test_an_allowlisted_url_cannot_be_substituted_for_another_original (test_pxd_preservation.PxdPreservationTests.test_an_allowlisted_url_cannot_be_substituted_for_another_original) ... ok
+2026-12-27T17:14:24.9544679Z test_companion_failure_cannot_rewrite_successful_twelve_object_result (test_pxd_preservation.PxdPreservationTests.test_companion_failure_cannot_rewrite_successful_twelve_object_result) ... ok
+2026-12-27T17:14:24.9631277Z test_coverage_binds_nested_receipt_and_both_contracts (test_pxd_preservation.PxdPreservationTests.test_coverage_binds_nested_receipt_and_both_contracts) ... ok
+2026-12-27T17:14:24.9694928Z test_coverage_requires_the_exact_release_identity (test_pxd_preservation.PxdPreservationTests.test_coverage_requires_the_exact_release_identity) ... ok
+2026-12-27T17:14:24.9806930Z test_data_and_deposit_denominators_stay_distinct (test_pxd_preservation.PxdPreservationTests.test_data_and_deposit_denominators_stay_distinct) ... ok
+2026-12-27T17:14:24.9872924Z test_data_denominator_cannot_replace_deposit_object_denominator (test_pxd_preservation.PxdPreservationTests.test_data_denominator_cannot_replace_deposit_object_denominator) ... ok
+2026-12-27T17:14:24.9935207Z test_duplicate_data_attempt_does_not_supply_the_missing_original (test_pxd_preservation.PxdPreservationTests.test_duplicate_data_attempt_does_not_supply_the_missing_original) ... ok
+2026-12-27T17:14:25.0001105Z test_historical_article_rights_cannot_be_inferred_from_cc0_data (test_pxd_preservation.PxdPreservationTests.test_historical_article_rights_cannot_be_inferred_from_cc0_data) ... ok
+2026-12-27T17:14:25.0054626Z test_missing_companion_is_not_a_complete_deposit (test_pxd_preservation.PxdPreservationTests.test_missing_companion_is_not_a_complete_deposit) ... ok
+2026-12-27T17:14:25.0478108Z test_original_measurements_compatibility_and_cleanup_are_required (test_pxd_preservation.PxdPreservationTests.test_original_measurements_compatibility_and_cleanup_are_required) ... ok
+2026-12-27T17:14:25.0517691Z test_other_seventeen_source_decisions_cannot_change (test_pxd_preservation.PxdPreservationTests.test_other_seventeen_source_decisions_cannot_change) ... ok
+2026-12-27T17:14:25.0573947Z test_project_terms_must_match_the_reviewed_deposit (test_pxd_preservation.PxdPreservationTests.test_project_terms_must_match_the_reviewed_deposit) ... ok
+2026-12-27T17:14:25.0635242Z test_rebinding_both_receipts_cannot_change_the_qualified_source (test_pxd_preservation.PxdPreservationTests.test_rebinding_both_receipts_cannot_change_the_qualified_source) ... ok
+2026-12-27T17:14:25.0818863Z test_receiving_identity_and_admission_flags_are_required (test_pxd_preservation.PxdPreservationTests.test_receiving_identity_and_admission_flags_are_required) ... ok
+2026-12-27T17:14:25.0876687Z test_transient_byte_success_does_not_supply_public_copy_approval (test_pxd_preservation.PxdPreservationTests.test_transient_byte_success_does_not_supply_public_copy_approval) ... ok
+2026-12-27T17:14:33.3375137Z test_actual_current_receiver_accepts_all_public_held_exports_and_three_outer_sidecars (test_rare_disease_evidence.BundleReceivingTests.test_actual_current_receiver_accepts_all_public_held_exports_and_three_outer_sidecars) ... ok
+2026-12-27T17:14:33.6828607Z test_catalogue_amendment_preserves_historical_and_exact_successor_only (test_rare_disease_evidence.BundleReceivingTests.test_catalogue_amendment_preserves_historical_and_exact_successor_only) ... ok
+2026-12-27T17:14:33.8718010Z test_closed_inventory_rejects_unreviewed_fields_and_incomplete_scope (test_rare_disease_evidence.BundleReceivingTests.test_closed_inventory_rejects_unreviewed_fields_and_incomplete_scope) ... ok
+2026-12-27T17:14:34.1311859Z test_current_verifiers_reject_resealed_scientific_execution_claims (test_rare_disease_evidence.BundleReceivingTests.test_current_verifiers_reject_resealed_scientific_execution_claims) ... ok
+2026-12-27T17:14:34.5595883Z test_future_approved_run_uses_its_own_identity_without_rewriting_the_seed (test_rare_disease_evidence.BundleReceivingTests.test_future_approved_run_uses_its_own_identity_without_rewriting_the_seed) ... ok
+2026-12-27T17:14:34.7198921Z test_historical_scoped_receipts_use_pure_verification_and_keep_checkout_guard (test_rare_disease_evidence.BundleReceivingTests.test_historical_scoped_receipts_use_pure_verification_and_keep_checkout_guard) ... ok
+2026-12-27T17:14:35.3799041Z test_outer_inventory_whole_receipt_and_derived_index_must_all_remain_bound (test_rare_disease_evidence.BundleReceivingTests.test_outer_inventory_whole_receipt_and_derived_index_must_all_remain_bound) ... ok
+2026-12-27T17:14:43.3237962Z test_parallel_source_receiving_preserves_exact_union_and_always_removes_worktree (test_rare_disease_evidence.BundleReceivingTests.test_parallel_source_receiving_preserves_exact_union_and_always_removes_worktree) ... ok
+2026-12-27T17:14:43.3587942Z test_private_modes_stop_before_the_private_receiver_or_native_data (test_rare_disease_evidence.BundleReceivingTests.test_private_modes_stop_before_the_private_receiver_or_native_data) ... ok
+2026-12-27T17:14:43.7295667Z test_reviewed_rights_pin_cannot_be_rebound_as_mutable_code (test_rare_disease_evidence.BundleReceivingTests.test_reviewed_rights_pin_cannot_be_rebound_as_mutable_code) ... ok
+2026-12-27T17:14:44.5990134Z test_source_attempt_and_seed_manifest_bindings_cannot_be_substituted (test_rare_disease_evidence.BundleReceivingTests.test_source_attempt_and_seed_manifest_bindings_cannot_be_substituted) ... ok
+2026-12-27T17:14:45.3029589Z test_source_byte_drift_and_missing_attribution_leave_no_source_companion (test_rare_disease_evidence.BundleReceivingTests.test_source_byte_drift_and_missing_attribution_leave_no_source_companion) ... ok
+2026-12-27T17:14:53.5674431Z test_successor_receipt_includes_exact_amendment_and_preserves_seed_profile (test_rare_disease_evidence.BundleReceivingTests.test_successor_receipt_includes_exact_amendment_and_preserves_seed_profile) ... ok
+2026-12-27T17:14:53.5702393Z test_discover_runs_records_non_success_exclusions (test_rare_disease_evidence.OfflineCoverageTests.test_discover_runs_records_non_success_exclusions) ... ok
+2026-12-27T17:14:53.5704772Z test_payload_inventory_extracts_exact_descriptors (test_rare_disease_evidence.OfflineCoverageTests.test_payload_inventory_extracts_exact_descriptors) ... ok
+2026-12-27T17:14:53.5782391Z test_preserve_dry_run_upload_and_already_published_paths (test_rare_disease_evidence.OfflineCoverageTests.test_preserve_dry_run_upload_and_already_published_paths) ... ok
+2026-12-27T17:14:53.5808198Z test_receive_run_dry_and_retained_companion_success (test_rare_disease_evidence.OfflineCoverageTests.test_receive_run_dry_and_retained_companion_success) ... ok
+2026-12-27T17:14:53.5821670Z test_receive_run_retained_and_private_mode_hold (test_rare_disease_evidence.OfflineCoverageTests.test_receive_run_retained_and_private_mode_hold) ... ok
+2026-12-27T17:14:53.5831357Z test_retained_source_returns_none_when_absent_and_validates_when_present (test_rare_disease_evidence.OfflineCoverageTests.test_retained_source_returns_none_when_absent_and_validates_when_present) ... ok
+2026-12-27T17:14:53.5894805Z test_validate_inventories_requires_canonical_known_output_ids (test_rare_disease_evidence.OfflineCoverageTests.test_validate_inventories_requires_canonical_known_output_ids) ... ok
+2026-12-27T17:14:53.5940400Z test_verify_canonical_run_matches_expected_bytes (test_rare_disease_evidence.OfflineCoverageTests.test_verify_canonical_run_matches_expected_bytes) ... ok
+2026-12-27T17:14:53.5947529Z test_verify_source_archive_accepts_exact_and_rejects_mismatches (test_rare_disease_evidence.OfflineCoverageTests.test_verify_source_archive_accepts_exact_and_rejects_mismatches) ... ok
+2026-12-27T17:14:53.5951615Z test_artifact_identity_is_complete_and_seed_cannot_be_replaced (test_rare_disease_evidence.ProfileAndProviderTests.test_artifact_identity_is_complete_and_seed_cannot_be_replaced) ... ok
+2026-12-27T17:14:53.5979770Z test_artifact_partial_listing_expiry_foreign_source_and_seed_drift_reject (test_rare_disease_evidence.ProfileAndProviderTests.test_artifact_partial_listing_expiry_foreign_source_and_seed_drift_reject) ... ok
+2026-12-27T17:14:53.5982319Z test_attribution_already_in_frozen_sources_is_retained_once (test_rare_disease_evidence.ProfileAndProviderTests.test_attribution_already_in_frozen_sources_is_retained_once) ... ok
+2026-12-27T17:14:53.5984695Z test_bounded_discovery_keeps_future_successes_and_omits_failed_or_older_runs (test_rare_disease_evidence.ProfileAndProviderTests.test_bounded_discovery_keeps_future_successes_and_omits_failed_or_older_runs) ... ok
+2026-12-27T17:14:53.5995322Z test_checked_profile_and_synthetic_profile_are_finite_public_metadata (test_rare_disease_evidence.ProfileAndProviderTests.test_checked_profile_and_synthetic_profile_are_finite_public_metadata) ... ok
+2026-12-27T17:14:53.6005090Z test_discovery_never_silently_truncates_duplicates_or_admits_foreign_rows (test_rare_disease_evidence.ProfileAndProviderTests.test_discovery_never_silently_truncates_duplicates_or_admits_foreign_rows) ... ok
+2026-12-27T17:14:53.6009389Z test_file_reader_rejects_missing_and_linked_documents (test_rare_disease_evidence.ProfileAndProviderTests.test_file_reader_rejects_missing_and_linked_documents) ... ok
+2026-12-27T17:14:53.6011496Z test_json_rejects_duplicate_nested_keys_nonfinite_arrays_and_oversized_documents (test_rare_disease_evidence.ProfileAndProviderTests.test_json_rejects_duplicate_nested_keys_nonfinite_arrays_and_oversized_documents) ... ok
+2026-12-27T17:14:53.6013673Z test_path_inventory_rejects_ambiguity_aliases_empty_and_excessive_members (test_rare_disease_evidence.ProfileAndProviderTests.test_path_inventory_rejects_ambiguity_aliases_empty_and_excessive_members) ... ok
+2026-12-27T17:14:53.6036623Z test_profile_holds_invalid_status_rights_discovery_seed_and_member_scope (test_rare_disease_evidence.ProfileAndProviderTests.test_profile_holds_invalid_status_rights_discovery_seed_and_member_scope) ... ok
+2026-12-27T17:14:53.6043256Z test_provider_api_is_read_only_bounded_and_uses_the_fixed_repository (test_rare_disease_evidence.ProfileAndProviderTests.test_provider_api_is_read_only_bounded_and_uses_the_fixed_repository) ... ok
+2026-12-27T17:14:53.6046465Z test_provider_run_is_public_same_repository_successful_manual_main (test_rare_disease_evidence.ProfileAndProviderTests.test_provider_run_is_public_same_repository_successful_manual_main) ... ok
+2026-12-27T17:15:01.5783254Z test_absent_reviewed_seed_cannot_claim_a_complete_empty_retention (test_rare_disease_evidence.PublicationBoundaryTests.test_absent_reviewed_seed_cannot_claim_a_complete_empty_retention) ... ok
+2026-12-27T17:15:25.9141439Z test_archive_drift_cas_failure_and_postcommit_readback_failure_are_explicit (test_rare_disease_evidence.PublicationBoundaryTests.test_archive_drift_cas_failure_and_postcommit_readback_failure_are_explicit) ... ok
+2026-12-27T17:15:42.2245754Z test_archive_rejects_changed_producer_projection_during_immutable_readback (test_rare_disease_evidence.PublicationBoundaryTests.test_archive_rejects_changed_producer_projection_during_immutable_readback) ... ok
+2026-12-27T17:15:59.1383745Z test_archive_uses_producer_files_after_the_publisher_projection_changes (test_rare_disease_evidence.PublicationBoundaryTests.test_archive_uses_producer_files_after_the_publisher_projection_changes) ... ok
+2026-12-27T17:16:23.5664847Z test_changed_existing_object_is_not_overwritten (test_rare_disease_evidence.PublicationBoundaryTests.test_changed_existing_object_is_not_overwritten) ... ok
+2026-12-27T17:16:31.6619329Z test_dry_run_has_no_writer_and_keeps_complete_original_and_source_inventory (test_rare_disease_evidence.PublicationBoundaryTests.test_dry_run_has_no_writer_and_keeps_complete_original_and_source_inventory) ... ok
+2026-12-27T17:16:56.6184660Z test_exact_existing_objects_are_verified_without_overwrite (test_rare_disease_evidence.PublicationBoundaryTests.test_exact_existing_objects_are_verified_without_overwrite) ... ok
+2026-12-27T17:16:56.6259129Z test_existing_work_private_target_and_low_disk_space_stop_without_publication (test_rare_disease_evidence.PublicationBoundaryTests.test_existing_work_private_target_and_low_disk_space_stop_without_publication) ... ok
+2026-12-27T17:17:29.6952960Z test_expired_artifact_recovers_exact_retained_bytes_with_explicit_provider_hold (test_rare_disease_evidence.PublicationBoundaryTests.test_expired_artifact_recovers_exact_retained_bytes_with_explicit_provider_hold) ... ok
+2026-12-27T17:18:02.9513116Z test_expired_future_provider_identity_must_match_its_retained_identity (test_rare_disease_evidence.PublicationBoundaryTests.test_expired_future_provider_identity_must_match_its_retained_identity) ... ok
+2026-12-27T17:18:02.9545612Z test_expired_seed_without_retained_bytes_cannot_claim_success (test_rare_disease_evidence.PublicationBoundaryTests.test_expired_seed_without_retained_bytes_cannot_claim_success) ... ok
+2026-12-27T17:18:11.1235130Z test_future_private_status_is_excluded_without_blocking_verified_public_seed (test_rare_disease_evidence.PublicationBoundaryTests.test_future_private_status_is_excluded_without_blocking_verified_public_seed) ... ok
+2026-12-27T17:18:35.8952245Z test_partial_existing_evidence_can_only_add_missing_objects_after_verification (test_rare_disease_evidence.PublicationBoundaryTests.test_partial_existing_evidence_can_only_add_missing_objects_after_verification) ... ok
+2026-12-27T17:18:52.1022753Z test_postcommit_reads_complete_zip_bytes_even_when_member_contents_are_unchanged (test_rare_disease_evidence.PublicationBoundaryTests.test_postcommit_reads_complete_zip_bytes_even_when_member_contents_are_unchanged) ... ok
+2026-12-27T17:19:00.1842389Z test_provider_change_since_dry_receiving_stops_before_a_writer (test_rare_disease_evidence.PublicationBoundaryTests.test_provider_change_since_dry_receiving_stops_before_a_writer) ... ok
+2026-12-27T17:19:24.9847273Z test_retained_identity_ambiguity_and_corrupted_source_companion_fail_closed (test_rare_disease_evidence.PublicationBoundaryTests.test_retained_identity_ambiguity_and_corrupted_source_companion_fail_closed) ... ok
+2026-12-27T17:19:41.4107395Z test_retained_seed_cannot_swap_its_zip_carrier_with_identical_member_bytes (test_rare_disease_evidence.PublicationBoundaryTests.test_retained_seed_cannot_swap_its_zip_carrier_with_identical_member_bytes) ... ok
+2026-12-27T17:19:57.7457199Z test_upload_requires_exact_successful_dry_source_profile_and_payloads (test_rare_disease_evidence.PublicationBoundaryTests.test_upload_requires_exact_successful_dry_source_profile_and_payloads) ... ok
+2026-12-27T17:20:14.5623405Z test_upload_reuses_guarded_publisher_and_full_immutable_receiving (test_rare_disease_evidence.PublicationBoundaryTests.test_upload_reuses_guarded_publisher_and_full_immutable_receiving) ... ok
+2026-12-27T17:20:14.5717595Z test_cli_cleanup_failure_retains_earlier_failure_stage (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_cli_cleanup_failure_retains_earlier_failure_stage) ... ok
+2026-12-27T17:20:14.5749770Z test_cli_cleanup_failure_retains_failure_stage (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_cli_cleanup_failure_retains_failure_stage) ... ok
+2026-12-27T17:20:14.5851291Z test_cli_failure_receipt_reports_finite_processing_stage (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_cli_failure_receipt_reports_finite_processing_stage) ... ok
+2026-12-27T17:20:14.5882668Z test_cli_receipt_must_be_new_external_regular_path (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_cli_receipt_must_be_new_external_regular_path) ... ok
+2026-12-27T17:20:14.5905021Z test_cli_success_and_failure_receipts_never_expose_arbitrary_exception_details (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_cli_success_and_failure_receipts_never_expose_arbitrary_exception_details) ... ok
+2026-12-27T17:20:14.5923004Z test_cli_upload_passes_exact_prior_receipt_without_choosing_other_inputs (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_cli_upload_passes_exact_prior_receipt_without_choosing_other_inputs) ... ok
+2026-12-27T17:20:14.5964043Z test_receiver_binds_current_imports_checkout_review_and_hosted_authority (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_receiver_binds_current_imports_checkout_review_and_hosted_authority) ... ok
+2026-12-27T17:20:14.5984937Z test_retained_hub_download_requires_one_regular_file_with_exact_bounded_size (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_retained_hub_download_requires_one_regular_file_with_exact_bounded_size) ... ok
+2026-12-27T17:20:14.6066117Z test_review_hash_and_accepted_scope_are_checked_before_writer_authority (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_review_hash_and_accepted_scope_are_checked_before_writer_authority) ... ok
+2026-12-27T17:20:14.6078893Z test_target_requires_existing_public_immutable_hub (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_target_requires_existing_public_immutable_hub) ... ok
+2026-12-27T17:20:14.6174371Z test_wrong_root_module_runner_source_or_private_repository_cannot_authorize_upload (test_rare_disease_evidence.SourceAuthorityAndCliTests.test_wrong_root_module_runner_source_or_private_repository_cannot_authorize_upload) ... ok
+2026-12-27T17:20:14.6196581Z test_archive_missing_extra_alias_link_and_directory_members_reject_before_extraction (test_rare_disease_evidence.SourcePinAndArchiveTests.test_archive_missing_extra_alias_link_and_directory_members_reject_before_extraction) ... ok
+2026-12-27T17:20:14.6207854Z test_archive_retains_every_original_member_and_exact_bytes (test_rare_disease_evidence.SourcePinAndArchiveTests.test_archive_retains_every_original_member_and_exact_bytes) ... ok
+2026-12-27T17:20:14.6211626Z test_disagreeing_size_hash_unknown_path_or_missing_source_cannot_enter_union (test_rare_disease_evidence.SourcePinAndArchiveTests.test_disagreeing_size_hash_unknown_path_or_missing_source_cannot_enter_union) ... ok
+2026-12-27T17:20:14.6219317Z test_duplicate_and_encrypted_archive_members_are_not_received (test_rare_disease_evidence.SourcePinAndArchiveTests.test_duplicate_and_encrypted_archive_members_are_not_received) ... ok
+2026-12-27T17:20:14.6222428Z test_frozen_bytes_and_code_size_bytes_form_one_sorted_verified_union (test_rare_disease_evidence.SourcePinAndArchiveTests.test_frozen_bytes_and_code_size_bytes_form_one_sorted_verified_union) ... ok
+2026-12-27T17:20:14.6233909Z test_member_and_expanded_limits_reject_before_allocating_output (test_rare_disease_evidence.SourcePinAndArchiveTests.test_member_and_expanded_limits_reject_before_allocating_output) ... ok
+2026-12-27T17:20:14.6236842Z test_metadata_size_limits_apply_to_unique_source_union (test_rare_disease_evidence.SourcePinAndArchiveTests.test_metadata_size_limits_apply_to_unique_source_union) ... ok
+2026-12-27T17:20:14.6463796Z test_command_failure_propagates_without_fabricating_a_publication_receipt (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_command_failure_propagates_without_fabricating_a_publication_receipt) ... ok
+2026-12-27T17:20:14.6471058Z test_exact_checkout_current_main_and_enforced_runtime_gates_precede_receiving (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_exact_checkout_current_main_and_enforced_runtime_gates_precede_receiving) ... ok
+2026-12-27T17:20:14.6899075Z test_frozen_runtime_install_and_audit_fail_closed (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_frozen_runtime_install_and_audit_fail_closed) ... ok
+2026-12-27T17:20:14.6956149Z test_initialized_cache_and_cleanup_stay_in_one_ephemeral_root (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_initialized_cache_and_cleanup_stay_in_one_ephemeral_root) ... ok
+2026-12-27T17:20:14.7188270Z test_install_failure_stops_audit_and_every_gate_failure_stops_the_writer (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_install_failure_stops_audit_and_every_gate_failure_stops_the_writer) ... ok
+2026-12-27T17:20:14.7617386Z test_literal_commands_bind_one_selection_with_distinct_ephemeral_work_and_receipts (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_literal_commands_bind_one_selection_with_distinct_ephemeral_work_and_receipts) ... ok
+2026-12-27T17:20:14.7623649Z test_only_receipts_are_retained_even_after_failure (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_only_receipts_are_retained_even_after_failure) ... ok
+2026-12-27T17:20:14.7642393Z test_only_scheduled_or_explicit_main_publisher_with_successful_strict_is_admitted (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_only_scheduled_or_explicit_main_publisher_with_successful_strict_is_admitted) ... ok
+2026-12-27T17:20:14.9481631Z test_planning_snapshot_passes_the_unmodified_regular_file_verifier (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_planning_snapshot_passes_the_unmodified_regular_file_verifier) ... ok
+2026-12-27T17:20:14.9488209Z test_scheduled_writer_waits_for_existing_writers_without_requiring_their_success (test_rare_disease_evidence_workflow.HostedRareDiseaseWorkflow.test_scheduled_writer_waits_for_existing_writers_without_requiring_their_success) ... ok
+2026-12-27T17:20:14.9550080Z test_hosted_checkout_guards_and_current_main_gate (test_reference_evidence.RealContractAndSourceTests.test_hosted_checkout_guards_and_current_main_gate) ... ok
+2026-12-27T17:20:14.9554263Z test_real_notice_manifest_and_source_specific_hold (test_reference_evidence.RealContractAndSourceTests.test_real_notice_manifest_and_source_specific_hold) ... ok
+2026-12-27T17:20:14.9607591Z test_accepted_synthetic_release_uses_existing_publisher_with_six_exact_payloads (test_reference_evidence.ReferenceEvidenceTests.test_accepted_synthetic_release_uses_existing_publisher_with_six_exact_payloads) ... ok
+2026-12-27T17:20:14.9705372Z test_archive_identity_bounds_support_and_unsafe_names_fail (test_reference_evidence.ReferenceEvidenceTests.test_archive_identity_bounds_support_and_unsafe_names_fail) ... ok
+2026-12-27T17:20:14.9744400Z test_changed_member_identity_admission_notice_and_review_fail (test_reference_evidence.ReferenceEvidenceTests.test_changed_member_identity_admission_notice_and_review_fail) ... ok
+2026-12-27T17:20:14.9773789Z test_cli_emits_bounded_failure_and_success_receipts (test_reference_evidence.ReferenceEvidenceTests.test_cli_emits_bounded_failure_and_success_receipts) ... ok
+2026-12-27T17:20:14.9844656Z test_comparison_command_excludes_upload_and_unknown_producers (test_reference_evidence.ReferenceEvidenceTests.test_comparison_command_excludes_upload_and_unknown_producers) ... ok
+2026-12-27T17:20:14.9890151Z test_comparison_must_stay_on_manually_selected_current_main (test_reference_evidence.ReferenceEvidenceTests.test_comparison_must_stay_on_manually_selected_current_main) ... ok
+2026-12-27T17:20:14.9928101Z test_comparison_rejects_unsafe_unselected_entries (test_reference_evidence.ReferenceEvidenceTests.test_comparison_rejects_unsafe_unselected_entries) ... ok
+2026-12-27T17:20:15.0030052Z test_comparison_requires_exact_producer_inventory_and_resource_receipt (test_reference_evidence.ReferenceEvidenceTests.test_comparison_requires_exact_producer_inventory_and_resource_receipt) ... ok
+2026-12-27T17:20:15.0073429Z test_dry_qualification_has_no_authentication_and_cleans_carrier (test_reference_evidence.ReferenceEvidenceTests.test_dry_qualification_has_no_authentication_and_cleans_carrier) ... ok
+2026-12-27T17:20:15.0093501Z test_exclusive_receipt_open_preserves_file_created_after_final_check (test_reference_evidence.ReferenceEvidenceTests.test_exclusive_receipt_open_preserves_file_created_after_final_check) ... ok
+2026-12-27T17:20:15.0126274Z test_existing_remote_release_is_verified_without_expired_source_download (test_reference_evidence.ReferenceEvidenceTests.test_existing_remote_release_is_verified_without_expired_source_download) ... ok
+2026-12-27T17:20:15.0170136Z test_external_work_and_receipt_paths_protect_sources_and_owner_files (test_reference_evidence.ReferenceEvidenceTests.test_external_work_and_receipt_paths_protect_sources_and_owner_files) ... ok
+2026-12-27T17:20:15.0217998Z test_failures_never_publish_and_clean_only_created_work (test_reference_evidence.ReferenceEvidenceTests.test_failures_never_publish_and_clean_only_created_work) ... ok
+2026-12-27T17:20:15.0236080Z test_fixed_contract_and_independent_hold_are_bound (test_reference_evidence.ReferenceEvidenceTests.test_fixed_contract_and_independent_hold_are_bound) ... ok
+2026-12-27T17:20:15.0259796Z test_held_upload_stops_before_hub_download_or_strict_wait (test_reference_evidence.ReferenceEvidenceTests.test_held_upload_stops_before_hub_download_or_strict_wait) ... ok
+2026-12-27T17:20:15.0281319Z test_import_order_preserves_the_canonical_replay_error_identity (test_reference_evidence.ReferenceEvidenceTests.test_import_order_preserves_the_canonical_replay_error_identity) ... ok
+2026-12-27T17:20:15.0335005Z test_independent_comparison_reads_only_four_members_and_never_publishes (test_reference_evidence.ReferenceEvidenceTests.test_independent_comparison_reads_only_four_members_and_never_publishes) ... ok
+2026-12-27T17:20:15.0356159Z test_only_two_exact_members_leave_carrier (test_reference_evidence.ReferenceEvidenceTests.test_only_two_exact_members_leave_carrier) ... ok
+2026-12-27T17:20:15.0387315Z test_partial_or_conflicting_remote_release_cannot_fall_back_to_replacement (test_reference_evidence.ReferenceEvidenceTests.test_partial_or_conflicting_remote_release_cannot_fall_back_to_replacement) ... ok
+2026-12-27T17:20:15.0442802Z test_private_readback_in_place_is_offline_bounded_and_cannot_grant_rights (test_reference_evidence.ReferenceEvidenceTests.test_private_readback_in_place_is_offline_bounded_and_cannot_grant_rights) ... ok
+2026-12-27T17:20:15.0575803Z test_private_readback_rejects_repacked_or_misplaced_zip_ci_and_checkout_drift (test_reference_evidence.ReferenceEvidenceTests.test_private_readback_rejects_repacked_or_misplaced_zip_ci_and_checkout_drift) ... ok
+2026-12-27T17:20:15.0586326Z test_producer_run_and_repository_must_match (test_reference_evidence.ReferenceEvidenceTests.test_producer_run_and_repository_must_match) ... ok
+2026-12-27T17:20:15.0611491Z test_publisher_loader_rejects_a_cached_module_from_a_different_source (test_reference_evidence.ReferenceEvidenceTests.test_publisher_loader_rejects_a_cached_module_from_a_different_source) ... ok
+2026-12-27T17:20:15.0665945Z test_readback_preserves_a_missing_input_path_and_rechecks_original_bytes (test_reference_evidence.ReferenceEvidenceTests.test_readback_preserves_a_missing_input_path_and_rechecks_original_bytes) ... ok
+2026-12-27T17:20:15.0682890Z test_receipt_created_during_work_is_preserved (test_reference_evidence.ReferenceEvidenceTests.test_receipt_created_during_work_is_preserved) ... ok
+2026-12-27T17:20:15.0700202Z test_receipt_parent_symlink_introduced_during_work_is_rejected (test_reference_evidence.ReferenceEvidenceTests.test_receipt_parent_symlink_introduced_during_work_is_rejected) ... ok
+2026-12-27T17:20:15.0742572Z test_reference_fields_reject_participant_columns_order_duplicates_and_counts (test_reference_evidence.ReferenceEvidenceTests.test_reference_fields_reject_participant_columns_order_duplicates_and_counts) ... ok
+2026-12-27T17:20:15.0788805Z test_source_drift_after_qualification_prevents_commit_and_cleans_files (test_reference_evidence.ReferenceEvidenceTests.test_source_drift_after_qualification_prevents_commit_and_cleans_files) ... ok
+2026-12-27T17:20:15.0816610Z test_command_receipts_retain_failures_without_overwriting_source (test_silver_release.SilverPublication.test_command_receipts_retain_failures_without_overwriting_source) ... ok
+2026-12-27T17:20:15.0885898Z test_dry_run_and_identical_release_do_not_write (test_silver_release.SilverPublication.test_dry_run_and_identical_release_do_not_write) ... ok
+2026-12-27T17:20:15.0913919Z test_exact_generated_family_uses_existing_payload_verification (test_silver_release.SilverPublication.test_exact_generated_family_uses_existing_payload_verification) ... ok
+2026-12-27T17:20:15.0946264Z test_failed_strict_gate_never_calls_writer (test_silver_release.SilverPublication.test_failed_strict_gate_never_calls_writer) ... ok
+2026-12-27T17:20:15.0971797Z test_limits_and_invalid_generated_identity_fail_closed (test_silver_release.SilverPublication.test_limits_and_invalid_generated_identity_fail_closed) ... ok
+2026-12-27T17:20:15.1006669Z test_partial_or_changed_remote_release_is_never_replaced (test_silver_release.SilverPublication.test_partial_or_changed_remote_release_is_never_replaced) ... ok
+2026-12-27T17:20:15.1038135Z test_private_target_does_not_expand_access (test_silver_release.SilverPublication.test_private_target_does_not_expand_access) ... ok
+2026-12-27T17:20:15.1048408Z test_receipt_created_during_work_is_preserved (test_silver_release.SilverPublication.test_receipt_created_during_work_is_preserved) ... ok
+2026-12-27T17:20:15.1058527Z test_receipt_parent_symlink_is_rechecked_after_work (test_silver_release.SilverPublication.test_receipt_parent_symlink_is_rechecked_after_work) ... ok
+2026-12-27T17:20:15.1063420Z test_rejects_existing_output_and_source_overlap (test_silver_release.SilverPublication.test_rejects_existing_output_and_source_overlap) ... ok
+2026-12-27T17:20:15.1122698Z test_rejects_extra_missing_symlink_and_modified_bytes (test_silver_release.SilverPublication.test_rejects_extra_missing_symlink_and_modified_bytes) ... ok
+2026-12-27T17:20:15.1212996Z test_rejects_wrong_namespace_external_source_and_false_hash (test_silver_release.SilverPublication.test_rejects_wrong_namespace_external_source_and_false_hash) ... ok
+2026-12-27T17:20:15.1233408Z test_remote_qualification_requires_actual_complete_bounded_receiving (test_silver_release.SilverPublication.test_remote_qualification_requires_actual_complete_bounded_receiving) ... ok
+2026-12-27T17:20:15.1252589Z test_reviewed_module_loading_and_remote_receipt_contract (test_silver_release.SilverPublication.test_reviewed_module_loading_and_remote_receipt_contract) ... ok
+2026-12-27T17:20:15.1265905Z test_source_guard_requires_clean_tracked_exact_revision_and_context (test_silver_release.SilverPublication.test_source_guard_requires_clean_tracked_exact_revision_and_context) ... ok
+2026-12-27T17:20:15.1279127Z test_source_identity_and_dirty_checkout_fail_before_generation (test_silver_release.SilverPublication.test_source_identity_and_dirty_checkout_fail_before_generation) ... ok
+2026-12-27T17:20:15.1315313Z test_upload_requires_context_and_strict_before_existing_client (test_silver_release.SilverPublication.test_upload_requires_context_and_strict_before_existing_client) ... ok
+2026-12-27T17:20:15.1345798Z test_carrier_inspection_requires_manual_main_and_successful_strict (test_silver_workflow.ReferenceWorkflowBoundaryTests.test_carrier_inspection_requires_manual_main_and_successful_strict) ... ok
+2026-12-27T17:20:15.1351699Z test_current_main_failure_blocks_carrier_and_keeps_aggregate_receipts (test_silver_workflow.ReferenceWorkflowBoundaryTests.test_current_main_failure_blocks_carrier_and_keeps_aggregate_receipts) ... ok
+2026-12-27T17:20:15.1356116Z test_fixed_adapter_receives_no_publication_or_source_selection_authority (test_silver_workflow.ReferenceWorkflowBoundaryTests.test_fixed_adapter_receives_no_publication_or_source_selection_authority) ... ok
+2026-12-27T17:20:15.1406355Z test_actual_audit_snippet_inventories_all_installation_paths_and_blocks_failure (test_silver_workflow.SilverWorkflowBoundaryTests.test_actual_audit_snippet_inventories_all_installation_paths_and_blocks_failure) ... ok
+2026-12-27T17:20:15.1601150Z test_cpic_and_expression_are_separate_fixed_families_under_the_same_trust_boundary (test_silver_workflow.SilverWorkflowBoundaryTests.test_cpic_and_expression_are_separate_fixed_families_under_the_same_trust_boundary) ... ok
+2026-12-27T17:20:15.1626510Z test_every_audit_or_dry_failure_prevents_write_and_retains_evidence (test_silver_workflow.SilverWorkflowBoundaryTests.test_every_audit_or_dry_failure_prevents_write_and_retains_evidence) ... ok
+2026-12-27T17:20:15.1686180Z test_methylation_is_a_separate_fixed_family_under_the_same_trust_boundary (test_silver_workflow.SilverWorkflowBoundaryTests.test_methylation_is_a_separate_fixed_family_under_the_same_trust_boundary) ... ok
+2026-12-27T17:20:15.1714703Z test_only_explicit_manual_main_repository_can_reach_publication (test_silver_workflow.SilverWorkflowBoundaryTests.test_only_explicit_manual_main_repository_can_reach_publication) ... ok
+2026-12-27T17:20:15.1768040Z test_overlay_cache_initialization_and_cleanup_use_only_the_fixed_ephemeral_root (test_silver_workflow.SilverWorkflowBoundaryTests.test_overlay_cache_initialization_and_cleanup_use_only_the_fixed_ephemeral_root) ... ok
+2026-12-27T17:20:15.1772932Z test_publication_reuses_pinned_runtime_and_separate_generated_directories (test_silver_workflow.SilverWorkflowBoundaryTests.test_publication_reuses_pinned_runtime_and_separate_generated_directories) ... ok
+2026-12-27T17:20:15.1778786Z test_changed_current_publisher_is_rejected_before_execution (test_verifier_pins.PublisherPins.test_changed_current_publisher_is_rejected_before_execution) ... ok
+2026-12-27T17:20:15.1797716Z test_current_reviewed_implementation_loads (test_verifier_pins.PublisherPins.test_current_reviewed_implementation_loads) ... ok
+2026-12-27T17:20:15.1802241Z test_historical_pin_requires_original_bytes_and_exact_revision (test_verifier_pins.PublisherPins.test_historical_pin_requires_original_bytes_and_exact_revision) ... ok
+2026-12-27T17:20:15.1809095Z test_unavailable_module_loader_never_executes_reviewed_source (test_verifier_pins.PublisherPins.test_unavailable_module_loader_never_executes_reviewed_source) ... ok
+2026-12-27T17:20:15.1810011Z 
+2026-12-27T17:20:15.1810302Z ----------------------------------------------------------------------
+2026-12-27T17:20:15.1811085Z Ran 593 tests in 372.241s
+2026-12-27T17:20:15.1811355Z 
+2026-12-27T17:20:15.1811490Z OK
+2026-12-27T17:20:15.2843966Z ##[group]Run set -euo pipefail
+2026-12-27T17:20:15.2844334Z [36;1mset -euo pipefail[0m
+2026-12-27T17:20:15.2844782Z [36;1mtest "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"[0m
+2026-12-27T17:20:15.2845253Z [36;1mselection=()[0m
+2026-12-27T17:20:15.2845526Z [36;1mif [[ "$BRONZE_SCOPE" == archive ]]; then[0m
+2026-12-27T17:20:15.2846041Z [36;1m  flags=$(jq -er 'select(type == "array" and length > 0) | .[] | "--release=" + .' <<< "$ARCHIVE_RELEASES")[0m
+2026-12-27T17:20:15.2846548Z [36;1m  mapfile -t selection <<< "$flags"[0m
+2026-12-27T17:20:15.2846838Z [36;1melse[0m
+2026-12-27T17:20:15.2847066Z [36;1m  test "$BRONZE_SCOPE" = registered[0m
+2026-12-27T17:20:15.2847383Z [36;1mfi[0m
+2026-12-27T17:20:15.2847887Z [36;1muv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs "${selection[@]}" \[0m
+2026-12-27T17:20:15.2848635Z [36;1m  --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \[0m
+2026-12-27T17:20:15.2849196Z [36;1m  --data-root "$PIPELINE_WORK/source-cache" --fetch-sources --upload \[0m
+2026-12-27T17:20:15.2849633Z [36;1m  --discard-verified-source-cache \[0m
+2026-12-27T17:20:15.2850032Z [36;1m  --receipt "$PIPELINE_WORK/receipts/input-publication.json"[0m
+2026-12-27T17:20:15.2892970Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:20:15.2893325Z env:
+2026-12-27T17:20:15.2893604Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:20:15.2893966Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:20:15.2894273Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:20:15.2894596Z   BRONZE_SCOPE: registered
+2026-12-27T17:20:15.2895092Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:20:15.2895433Z   ARCHIVE_RELEASES: 
+2026-12-27T17:20:15.2895710Z   PIPELINE_WORK: /home/runner/work/_temp/atlas-pipeline
+2026-12-27T17:20:15.2896093Z   HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+2026-12-27T17:20:15.2896413Z ##[endgroup]
+2026-12-27T17:20:16.3394364Z Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-27T17:53:29.0523961Z ##[error]Process completed with exit code 1.
+2026-12-27T17:53:29.0577326Z ##[group]Run set -euo pipefail
+2026-12-27T17:53:29.0577682Z [36;1mset -euo pipefail[0m
+2026-12-27T17:53:29.0577940Z [36;1mselection=()[0m
+2026-12-27T17:53:29.0578225Z [36;1mif [[ "$BRONZE_SCOPE" == archive ]]; then[0m
+2026-12-27T17:53:29.0578746Z [36;1m  flags=$(jq -er 'select(type == "array" and length > 0) | .[] | "--release=" + .' <<< "$ARCHIVE_RELEASES")[0m
+2026-12-27T17:53:29.0579258Z [36;1m  mapfile -t selection <<< "$flags"[0m
+2026-12-27T17:53:29.0579551Z [36;1melse[0m
+2026-12-27T17:53:29.0579781Z [36;1m  test "$BRONZE_SCOPE" = registered[0m
+2026-12-27T17:53:29.0580058Z [36;1mfi[0m
+2026-12-27T17:53:29.0580940Z [36;1muv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py inventory-inputs "${selection[@]}" \[0m
+2026-12-27T17:53:29.0581680Z [36;1m  --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \[0m
+2026-12-27T17:53:29.0582177Z [36;1m  --receipt "$PIPELINE_WORK/receipts/inventory.json"[0m
+2026-12-27T17:53:29.0624583Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:53:29.0624939Z env:
+2026-12-27T17:53:29.0625211Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:53:29.0625554Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:53:29.0625860Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:53:29.0626193Z   BRONZE_SCOPE: registered
+2026-12-27T17:53:29.0626511Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:53:29.0626883Z   ARCHIVE_RELEASES: 
+2026-12-27T17:53:29.0627164Z   PIPELINE_WORK: /home/runner/work/_temp/atlas-pipeline
+2026-12-27T17:53:29.0627483Z ##[endgroup]
+2026-12-27T17:53:33.3192612Z Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-27T17:54:27.5146137Z ##[group]Run set -euo pipefail
+2026-12-27T17:54:27.5146475Z [36;1mset -euo pipefail[0m
+2026-12-27T17:54:27.5146961Z [36;1muv run --project tools/hf-release --frozen --python 3.15.2 python scripts/bronze_reconcile.py \[0m
+2026-12-27T17:54:27.5147763Z [36;1m  --scope "$BRONZE_SCOPE" --source-revision "$SOURCE_REVISION" --receipts "$RUNNER_TEMP/atlas-pipeline/receipts" \[0m
+2026-12-27T17:54:27.5148493Z [36;1m  --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_STEP_SUMMARY"[0m
+2026-12-27T17:54:27.5190195Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:54:27.5190755Z env:
+2026-12-27T17:54:27.5191035Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:54:27.5191391Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:54:27.5191705Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:54:27.5192035Z   BRONZE_SCOPE: registered
+2026-12-27T17:54:27.5192392Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:54:27.5192748Z ##[endgroup]
+2026-12-27T17:54:28.2617766Z ##[error]Process completed with exit code 1.
+2026-12-27T17:54:28.2710142Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-27T17:54:28.2710870Z with:
+2026-12-27T17:54:28.2711270Z   name: bronze-reconciliation-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1
+2026-12-27T17:54:28.2712400Z   path: /home/runner/work/_temp/atlas-pipeline/receipts/bronze-reconciliation.json
+/home/runner/work/_temp/atlas-pipeline/receipts/input-publication.json
+/home/runner/work/_temp/atlas-pipeline/receipts/inventory.json
+
+2026-12-27T17:54:28.2713568Z   if-no-files-found: error
+2026-12-27T17:54:28.2713814Z   retention-days: 90
+2026-12-27T17:54:28.2714043Z   compression-level: 6
+2026-12-27T17:54:28.2714270Z   overwrite: false
+2026-12-27T17:54:28.2714499Z   include-hidden-files: false
+2026-12-27T17:54:28.2714745Z   archive: true
+2026-12-27T17:54:28.2714945Z env:
+2026-12-27T17:54:28.2715208Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:54:28.2715555Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:54:28.2715907Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:54:28.2716245Z   BRONZE_SCOPE: registered
+2026-12-27T17:54:28.2716562Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:54:28.2716911Z ##[endgroup]
+2026-12-27T17:54:28.4252198Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-27T17:54:28.4254464Z The least common ancestor is /home/runner/work/_temp/atlas-pipeline/receipts. This will be the root directory of the artifact
+2026-12-27T17:54:28.4255624Z With the provided path, there will be 3 files uploaded
+2026-12-27T17:54:28.4256490Z Artifact name is valid!
+2026-12-27T17:54:28.4256900Z Root directory input is valid!
+2026-12-27T17:54:28.6239160Z Uploading artifact: bronze-reconciliation-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1.zip
+2026-12-27T17:54:28.6281491Z Beginning upload of artifact content to blob storage
+2026-12-27T17:54:28.7233306Z Uploaded bytes 113372
+2026-12-27T17:54:28.7378599Z Finished uploading artifact content to blob storage!
+2026-12-27T17:54:28.7380108Z SHA256 digest of uploaded artifact is 437dec43603c32b952454de0262453fa3cfe2735cf2fc9e8c72ec2c7ace8d79d
+2026-12-27T17:54:28.7381653Z Finalizing artifact upload
+2026-12-27T17:54:29.0337275Z Artifact bronze-reconciliation-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1 successfully finalized. Artifact ID 17991945341
+2026-12-27T17:54:29.0339634Z Artifact bronze-reconciliation-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1 has been successfully uploaded! Final size is 113372 bytes. Artifact ID is 17991945341
+2026-12-27T17:54:29.0341939Z Artifact download URL: https://github.com/edithatogo/rare-venomics/actions/runs/52141100796/artifacts/17991945341
+2026-12-27T17:54:29.0495798Z ##[group]Run set -euo pipefail
+2026-12-27T17:54:29.0496142Z [36;1mset -euo pipefail[0m
+2026-12-27T17:54:29.0496403Z [36;1mfailed=0[0m
+2026-12-27T17:54:29.0496655Z [36;1mwhile IFS= read -r release; do[0m
+2026-12-27T17:54:29.0497388Z [36;1m  if jq -e --arg release "$release" 'any(.releases[]; .release_id == $release and .status == "remote_verified")' "$PIPELINE_WORK/receipts/inventory.json" >/dev/null; then[0m
+2026-12-27T17:54:29.0498354Z [36;1m    uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py download-input \[0m
+2026-12-27T17:54:29.0499033Z [36;1m      --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \[0m
+2026-12-27T17:54:29.0499633Z [36;1m      --inventory "$PIPELINE_WORK/receipts/inventory.json" --release "$release" \[0m
+2026-12-27T17:54:29.0500159Z [36;1m      --destination "$PIPELINE_WORK/inputs/$release" \[0m
+2026-12-27T17:54:29.0500923Z [36;1m      --receipt "$PIPELINE_WORK/receipts/arrival-$release.json" || failed=1[0m
+2026-12-27T17:54:29.0501345Z [36;1m  fi[0m
+2026-12-27T17:54:29.0502029Z [36;1mdone < <(jq -r '[.stages[] | select(.adapter == "t07-synthetic-native-receiving" or .adapter == "catalogue-metadata-audit") | .input_release] | unique[]' "$PIPELINE_CONFIG")[0m
+2026-12-27T17:54:29.0502778Z [36;1mexit "$failed"[0m
+2026-12-27T17:54:29.0544721Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:54:29.0545084Z env:
+2026-12-27T17:54:29.0545375Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:54:29.0545735Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:54:29.0546051Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:54:29.0546386Z   BRONZE_SCOPE: registered
+2026-12-27T17:54:29.0546715Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:54:29.0547300Z   PIPELINE_WORK: /home/runner/work/_temp/atlas-pipeline
+2026-12-27T17:54:29.0547647Z ##[endgroup]
+2026-12-27T17:54:29.8928856Z ##[group]Run set -euo pipefail
+2026-12-27T17:54:29.8929219Z [36;1mset -euo pipefail[0m
+2026-12-27T17:54:29.8929475Z [36;1marrivals=()[0m
+2026-12-27T17:54:29.8929810Z [36;1mfor receipt in "$PIPELINE_WORK"/receipts/arrival-*.json; do[0m
+2026-12-27T17:54:29.8930383Z [36;1m  if test -f "$receipt" && jq -e '.status == "downloaded_verified"' "$receipt" >/dev/null; then[0m
+2026-12-27T17:54:29.8931151Z [36;1m    arrivals+=(--arrivals "$receipt")[0m
+2026-12-27T17:54:29.8931453Z [36;1m  fi[0m
+2026-12-27T17:54:29.8931658Z [36;1mdone[0m
+2026-12-27T17:54:29.8932074Z [36;1muv run --project tools/hf-release --frozen python scripts/experiment_pipeline.py run \[0m
+2026-12-27T17:54:29.8932671Z [36;1m  --config "$PIPELINE_CONFIG" --source-revision "$SOURCE_REVISION" \[0m
+2026-12-27T17:54:29.8933158Z [36;1m  --input-root "$PIPELINE_WORK/inputs" "${arrivals[@]}" \[0m
+2026-12-27T17:54:29.8933626Z [36;1m  --known-outputs "$PIPELINE_WORK/receipts/inventory.json" \[0m
+2026-12-27T17:54:29.8934212Z [36;1m  --output-dir "$PIPELINE_WORK/output" --standards-root "$PIPELINE_WORK/standards" \[0m
+2026-12-27T17:54:29.8934779Z [36;1m  --evidence-python "$PIPELINE_WORK/evidence-env/bin/python"[0m
+2026-12-27T17:54:29.8977200Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:54:29.8977566Z env:
+2026-12-27T17:54:29.8977855Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:54:29.8978211Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:54:29.8978532Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:54:29.8978880Z   BRONZE_SCOPE: registered
+2026-12-27T17:54:29.8979218Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:54:29.8979633Z   PIPELINE_WORK: /home/runner/work/_temp/atlas-pipeline
+2026-12-27T17:54:29.8979962Z ##[endgroup]
+2026-12-27T17:54:30.1799001Z {"analysis_id": "c145c0b1a3d4e4d03ff6e4a1d574b28aefbfc2311dbb946643529b12907c0eb8", "output": "/home/runner/work/_temp/atlas-pipeline/output"}
+2026-12-27T17:54:30.1989903Z ##[group]Run set -euo pipefail
+2026-12-27T17:54:30.1990270Z [36;1mset -euo pipefail[0m
+2026-12-27T17:54:30.1990861Z [36;1mif test -f "$PIPELINE_WORK/output/skip.json"; then[0m
+2026-12-27T17:54:30.1991329Z [36;1m  cat "$PIPELINE_WORK/output/skip.json"[0m
+2026-12-27T17:54:30.1991642Z [36;1m  exit 0[0m
+2026-12-27T17:54:30.1991862Z [36;1mfi[0m
+2026-12-27T17:54:30.1992154Z [36;1mtest -f "$PIPELINE_WORK/output/output-manifest.json"[0m
+2026-12-27T17:54:30.1992698Z [36;1mtest "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"[0m
+2026-12-27T17:54:30.1993310Z [36;1marrivals=()[0m
+2026-12-27T17:54:30.1993642Z [36;1mfor receipt in "$PIPELINE_WORK"/receipts/arrival-*.json; do[0m
+2026-12-27T17:54:30.1994197Z [36;1m  if test -f "$receipt" && jq -e '.status == "downloaded_verified"' "$receipt" >/dev/null; then[0m
+2026-12-27T17:54:30.1994720Z [36;1m    arrivals+=(--input-receipt "$receipt")[0m
+2026-12-27T17:54:30.1995036Z [36;1m  fi[0m
+2026-12-27T17:54:30.1995278Z [36;1mdone[0m
+2026-12-27T17:54:30.1995724Z [36;1muv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-bundle \[0m
+2026-12-27T17:54:30.1996425Z [36;1m  --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \[0m
+2026-12-27T17:54:30.1997007Z [36;1m  --bundle "$PIPELINE_WORK/output" "${arrivals[@]}" --upload \[0m
+2026-12-27T17:54:30.1997493Z [36;1m  --receipt "$PIPELINE_WORK/receipts/output-publication.json"[0m
+2026-12-27T17:54:30.2049771Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T17:54:30.2050403Z env:
+2026-12-27T17:54:30.2051074Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:54:30.2051707Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:54:30.2052267Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:54:30.2053158Z   BRONZE_SCOPE: registered
+2026-12-27T17:54:30.2053728Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:54:30.2054485Z   PIPELINE_WORK: /home/runner/work/_temp/atlas-pipeline
+2026-12-27T17:54:30.2055169Z   HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+2026-12-27T17:54:30.2055756Z ##[endgroup]
+2026-12-27T17:54:31.8434914Z Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-27T17:54:32.9057016Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-27T17:54:32.9057461Z with:
+2026-12-27T17:54:32.9057873Z   name: hf-experiment-pipeline-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1
+2026-12-27T17:54:32.9058603Z   path: /home/runner/work/_temp/atlas-pipeline/receipts/*.json
+/home/runner/work/_temp/atlas-pipeline/output
+
+2026-12-27T17:54:32.9059140Z   if-no-files-found: error
+2026-12-27T17:54:32.9059397Z   retention-days: 14
+2026-12-27T17:54:32.9059653Z   compression-level: 6
+2026-12-27T17:54:32.9059888Z   overwrite: false
+2026-12-27T17:54:32.9060119Z   include-hidden-files: false
+2026-12-27T17:54:32.9060370Z   archive: true
+2026-12-27T17:54:32.9060898Z env:
+2026-12-27T17:54:32.9061178Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:54:32.9061536Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:54:32.9061859Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:54:32.9062241Z   BRONZE_SCOPE: registered
+2026-12-27T17:54:32.9062569Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:54:32.9062926Z ##[endgroup]
+2026-12-27T17:54:33.0595009Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-27T17:54:33.0597480Z The least common ancestor is /home/runner/work/_temp/atlas-pipeline. This will be the root directory of the artifact
+2026-12-27T17:54:33.0598651Z With the provided path, there will be 26 files uploaded
+2026-12-27T17:54:33.0603206Z Artifact name is valid!
+2026-12-27T17:54:33.0604039Z Root directory input is valid!
+2026-12-27T17:54:33.2576363Z Uploading artifact: hf-experiment-pipeline-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1.zip
+2026-12-27T17:54:33.2615434Z Beginning upload of artifact content to blob storage
+2026-12-27T17:54:33.3832483Z Uploaded bytes 171519
+2026-12-27T17:54:33.3967456Z Finished uploading artifact content to blob storage!
+2026-12-27T17:54:33.3969257Z SHA256 digest of uploaded artifact is bc3479fe7c0de1b982577b9cc0aaff298a14516044595226ec8962d67f5b7735
+2026-12-27T17:54:33.3970899Z Finalizing artifact upload
+2026-12-27T17:54:33.7033789Z Artifact hf-experiment-pipeline-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1 successfully finalized. Artifact ID 17991448032
+2026-12-27T17:54:33.7035315Z Artifact hf-experiment-pipeline-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1 has been successfully uploaded! Final size is 171519 bytes. Artifact ID is 17991448032
+2026-12-27T17:54:33.7037309Z Artifact download URL: https://github.com/edithatogo/rare-venomics/actions/runs/52141100796/artifacts/17991448032
+2026-12-27T17:54:33.7174414Z ##[group]Run exit 1
+2026-12-27T17:54:33.7174718Z [36;1mexit 1[0m
+2026-12-27T17:54:33.7216320Z shell: /usr/bin/bash -e {0}
+2026-12-27T17:54:33.7216591Z env:
+2026-12-27T17:54:33.7216880Z   SOURCE_REVISION: b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4
+2026-12-27T17:54:33.7217254Z   HF_HUB_DISABLE_TELEMETRY: 1
+2026-12-27T17:54:33.7217582Z   PIPELINE_CONFIG: research/experiments/pipeline.json
+2026-12-27T17:54:33.7217939Z   BRONZE_SCOPE: registered
+2026-12-27T17:54:33.7218284Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-27T17:54:33.7218641Z ##[endgroup]
+2026-12-27T17:54:33.7281425Z ##[error]Process completed with exit code 1.
+2026-12-27T17:54:33.7373174Z Post job cleanup.
+2026-12-27T17:54:33.8245391Z [command]/usr/bin/git version
+2026-12-27T17:54:33.8295994Z git version 2.56.1
+2026-12-27T17:54:33.8339292Z Temporarily overriding HOME='/home/runner/work/_temp/1bb0b222-39bb-481a-a094-9102706a336c' before making global git config changes
+2026-12-27T17:54:33.8341506Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T17:54:33.8345198Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T17:54:33.8385030Z Removing SSH command configuration
+2026-12-27T17:54:33.8392484Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T17:54:33.8459938Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T17:54:33.8751861Z Removing HTTP extra header
+2026-12-27T17:54:33.8763119Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T17:54:33.8809948Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T17:54:33.9090282Z Removing includeIf entries pointing to credentials config files
+2026-12-27T17:54:33.9098965Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T17:54:33.9150094Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T17:54:33.9627606Z Cleaning up orphan processes

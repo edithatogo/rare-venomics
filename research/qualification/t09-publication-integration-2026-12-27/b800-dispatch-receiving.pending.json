@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "record_type": "actual_bounded_qualification_dispatch",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "source_tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "workflow": ".github/workflows/reusable-discovery-intake.yml",
+  "workflow_git_blob": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+  "admission_blob": "d6a00cd898e250758ff0df67b9573757ca7dc38b",
+  "independent_main_receiving_blob": "3bbeef7a836f1e43ed3ec41f7369cfdc93b963a3",
+  "dispatches": [
+    {
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "created_at": "2026-12-27T17:18:33Z",
+      "head_sha": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "event": "workflow_dispatch",
+      "inputs": {
+        "retry_public_study_files": false,
+        "recovery_start": "0",
+        "verify_public_study_files": false,
+        "inspect_proteomexchange_source_metadata": false,
+        "inspect_iprox_file_headers": true,
+        "inspect_ena_source_metadata": false,
+        "qualify_pxd016503_bytes": false,
+        "recover_pxd016503_object": "all",
+        "qualify_pxd021561_bytes": false,
+        "inspect_bronze_source_metadata": false,
+        "inspect_pride_search_evidence": true,
+        "inspect_pmc_supplement_members": false,
+        "qualify_pmc_supplements": false
+      },
+      "actual_receiving": null
+    },
+    {
+      "run_id": 52143976483,
+      "run_attempt": 1,
+      "created_at": "2026-12-27T17:19:06Z",
+      "head_sha": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "event": "workflow_dispatch",
+      "inputs": {
+        "retry_public_study_files": false,
+        "recovery_start": "0",
+        "verify_public_study_files": false,
+        "inspect_proteomexchange_source_metadata": false,
+        "inspect_iprox_file_headers": false,
+        "inspect_ena_source_metadata": false,
+        "qualify_pxd016503_bytes": false,
+        "recover_pxd016503_object": "disabled",
+        "qualify_pxd021561_bytes": true,
+        "inspect_bronze_source_metadata": false,
+        "inspect_pride_search_evidence": false,
+        "inspect_pmc_supplement_members": false,
+        "qualify_pmc_supplements": false
+      },
+      "actual_receiving": null
+    }
+  ],
+  "delivery": "GitHub authenticated workflow form, exact main selected, inputs reviewed, both success notifications and run identities received.",
+  "receiving_status": "pending_actual_jobs_and_artifacts",
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}

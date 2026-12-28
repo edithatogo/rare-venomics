@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_pxd021561_receiving_fixture_source_correction",
+  "status": "prepared_for_independent_source_review_and_fresh_hosted_validation",
+  "repository": "edithatogo/rare-venomics",
+  "intended_path": "research/qualification/t09-source-integration-2026-12-27/pxd021561-receiving-fixture-correction-06f53cd8.json",
+  "author": "/root/t09_scope_review",
+  "base": {
+    "commit": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+    "tree": "ca02dacadb296dc00bf824cab1933f23343032bf"
+  },
+  "contribution": {
+    "commit": "c109b91569f95d73d2768aedd75ab4f0347ef37e",
+    "tree": "91ff262bfaa1ff07e61fb54b8e757065018d4cd0",
+    "parent_commits": [
+      "06f53cd87574b0b6421e0ecda4d9bcde34e14288"
+    ],
+    "unreferenced": true
+  },
+  "diagnosis": {
+    "method": "Read-only comparison of the actual receiving fixture, unchanged receiver return order and pinned qualification contract.",
+    "test": "TestPxd021561MatrixReceiving.test_both_provider_manifests_remain_distinct_from_32_indexed_objects",
+    "confirmed_mismatch": "The fixture selects the last two received objects but expects the two provider manifests. The receiver preserves the frozen contract order: provider manifests occupy indices 8 and 21; indices 32 and 33 are RAW originals.",
+    "objects": [
+      {
+        "object_index": 8,
+        "opaque_object_id": "1e3fa0cc6466075df8d61daf7605032f7176635952bbc754c3f0efd6fd5598db",
+        "role": "provider_manifest",
+        "source_size_bytes": 4466
+      },
+      {
+        "object_index": 21,
+        "opaque_object_id": "7f580a0c092fa0a1cc9a16c6ed56b5eea29c5dc94b8ab4d7286996772f88ba5f",
+        "role": "provider_manifest",
+        "source_size_bytes": 3896
+      },
+      {
+        "object_index": 32,
+        "opaque_object_id": "e3a245581f991751434505093730f4b6d62f7ccc54ff5e0e43d630720e7e7ab0",
+        "role": "raw_original",
+        "source_size_bytes": 347635010
+      },
+      {
+        "object_index": 33,
+        "opaque_object_id": "eb26d0d43ce72a3972beda258f246b9ce133032a4d52f111020cc183affb768d",
+        "role": "raw_original",
+        "source_size_bytes": 155191734
+      }
+    ],
+    "correction": "Select the existing received objects at indices 8 and 21; retain every subsequent assertion and all 18 cases.",
+    "diagnostic_limit": "The prior publisher-test and python-types detailed logs were not received for this assessment. This source-supported mismatch is not attributed to an unseen hosted diagnostic. The current native run must finish and its actual outcome must be retained before root integrates this correction."
+  },
+  "inputs": [
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    {
+      "path": "tools/hf-release/pride_preservation_receiving.py",
+      "git_blob": "0e49ea74f2934f46eac1b3f09a6f896da8e38838",
+      "size_bytes": 38919,
+      "sha256": "c9a6872793fc4fad0ee11a7cba191fc577a4219f569a01654d60819b16d2088d"
+    }
+  ],
+  "files": [
+    {
+      "path": "tools/hf-release/tests/test_pxd021561_matrix_receiving.py",
+      "before": {
+        "git_blob": "e723b1e5d7446844a1d4a02283fc7b1774a9de45",
+        "size_bytes": 17725,
+        "sha256": "c27968f64b92e309cfc00d4974a35cddf90bb8206d1b45ce818389db0a4e58aa"
+      },
+      "after": {
+        "git_blob": "fcf4060ce056a88e9c949f72ef896273c23c3797",
+        "size_bytes": 17750,
+        "sha256": "4ca17f63871a4f66ada743d6392fd502b435e23cda0071f7d16f3c200256d6f2"
+      },
+      "old_line": "        notices = result[\"objects\"][-2:]",
+      "new_line": "        notices = [result[\"objects\"][index] for index in (8, 21)]",
+      "exact_reverse_reconstruction": true,
+      "authored_case_count": 18
+    }
+  ],
+  "preservation": {
+    "parent_tree": "ca02dacadb296dc00bf824cab1933f23343032bf",
+    "tree": "91ff262bfaa1ff07e61fb54b8e757065018d4cd0",
+    "total_leaves": 4083,
+    "added_paths": [],
+    "removed_paths": [],
+    "modified_paths": [
+      "tools/hf-release/tests/test_pxd021561_matrix_receiving.py"
+    ],
+    "unchanged_leaf_count": 4082
+  },
+  "validation": {
+    "new_blob_remote_readback_exact": true,
+    "complete_remote_tree_received": true,
+    "exact_one_line_text_reconstruction": true,
+    "project_code_executed": false,
+    "tests_executed": false,
+    "formatter_or_typechecker_executed": false,
+    "source_payload_requested": false,
+    "hosted_result_for_correction": null,
+    "receiving_or_publication_credit": false,
+    "unchanged_assertions_and_all_other_test_text": true,
+    "retained_test_case_count": 18
+  },
+  "independent_review": {
+    "requested_reviewer": "/root/t09_candidate_review",
+    "status": "pending_at_preparation",
+    "actual_review_record": null
+  },
+  "ownership": {
+    "branch_writer": "/root",
+    "refs_changed": false,
+    "canonical_configuration_changed": false,
+    "current_source_or_contract_changed": false
+  },
+  "integration": "Root may serially integrate the reviewed one-file correction after preserving the ongoing native run outcome, then require fresh hosted validation. This standalone diagnosis/map is not part of the one-file source commit."
+}

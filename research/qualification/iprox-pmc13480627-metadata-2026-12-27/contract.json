@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "inventory_id": "iprox-pmc13480627-fixed-project-metadata-2026-12-27",
+  "record_type": "fixed_iprox_public_project_metadata_contract",
+  "status": "inactive_source_preparation",
+  "spec": {
+    "source_id": "PMC13480627",
+    "project": "PXD080530",
+    "provider_project": "IPX0018067000",
+    "provider_subproject": "IPX0018067004",
+    "metadata_url": "https://www.iprox.cn/proxi/datasets/PXD080530",
+    "metadata_method": "GET",
+    "original_requests": false,
+    "original_headers": false,
+    "redirects": false,
+    "project_projection_fields": [
+      "accession",
+      "title",
+      "datasetLink",
+      "species",
+      "instruments",
+      "publications"
+    ],
+    "project_projection": {
+      "accession": {
+        "accession": "MS:1001919",
+        "name": "ProteomeXchange accession number",
+        "value": "PXD080530"
+      },
+      "title": "Geographic heterogeneity of Deinagkistrodon acutus venom: A multi-regional study of toxicity, proteomics, and antivenom efficacy",
+      "datasetLink": {
+        "accession": "MS:1002837",
+        "name": "iProX dataset URI",
+        "value": "https://www.iprox.org/page/project.html?id=IPX0018067000"
+      },
+      "species": [
+        {
+          "accession": "MS:1001469",
+          "name": "Viperidae"
+        },
+        {
+          "accession": "MS:1001467",
+          "name": "8689"
+        }
+      ],
+      "instruments": [
+        {
+          "accession": "MS:1000658",
+          "name": "4800 Proteomics Analyzer"
+        }
+      ],
+      "publications": [
+        {
+          "publicationProperties": [
+            {
+              "accession": "MS:1000879",
+              "name": "PubMed identifier",
+              "value": "10.1371/journal.pntd.0014640"
+            }
+          ]
+        }
+      ]
+    },
+    "project_projection_sha256": "71b26d799202f1e662a0200cb9a2fa3d73411fd8c3b4b6803e416358b80943b5",
+    "declarations": [
+      {
+        "accession": "MS:1002846",
+        "name": "Associated raw file URI",
+        "value": "https://download.iprox.org/IPX0018067000/IPX0018067004/raw.zip"
+      },
+      {
+        "accession": "MS:1002849",
+        "name": "Search engine output file URI",
+        "value": "https://download.iprox.org/IPX0018067000/IPX0018067004/result.zip"
+      }
+    ],
+    "declared_category_counts": {
+      "RAW": 1,
+      "SEARCH": 1
+    },
+    "declared_file_count": 2,
+    "declaration_projection_sha256": "02037e167751dd54423ddf6c2231a36a3df8b6c708f18a8fcf6f854788c5d3b4",
+    "projection_convention": "Sort JSON object keys; preserve array order except exact file declarations sorted by value; UTF-8 compact ASCII-escaped JSON without a trailing newline.",
+    "displayed_ui_file_count": 3,
+    "unbound_ui_xml_count": 1,
+    "displayed_sizes_are_exact_bytes": false,
+    "exact_original_bytes": null,
+    "provider_original_checksums": null,
+    "instrument_discrepancy": true,
+    "maximum_release_bytes": 4000000000,
+    "displayed_raw_original_over_bound": true,
+    "dataset_licence_basis": "dated_individual_project_submission_after_2023_03_23_CC0_cutoff",
+    "article_licence_separate": true,
+    "source_inventory_complete": false,
+    "contents_reviewed": false,
+    "disclosure_approved": false,
+    "publication": false,
+    "scientific_admission": false,
+    "limits": {
+      "max_object_bytes": 1048576,
+      "timeout_seconds": 60,
+      "total_timeout_seconds": 90,
+      "retries": 0,
+      "max_receipt_bytes": 1048576,
+      "reserve_bytes": 2000000000
+    }
+  },
+  "upstream_bindings": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/iprox-pmc13480627-source-review-2026-12-27.json",
+      "git_blob": "7ab604d71e535a5c6953badaa2fa634a28093e52",
+      "size_bytes": 11332,
+      "sha256": "35d1756c0f6e6299ef77709929d7eaa24e5231b2775f7d6b9b183768b17371df"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "size_bytes": 42766,
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+      "git_blob": "ae285b7b5032aa829e26b432898c0ce37e3487c6",
+      "size_bytes": 28508,
+      "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b"
+    }
+  ],
+  "preparation_observations": {
+    "connector_returned_proxi_text": {
+      "url": "https://www.iprox.cn/proxi/datasets/PXD080530",
+      "size_bytes": 2890,
+      "sha256": "838dee51a5d21e55c265e33c3389d7a4dbf33ffa99a2a89df53d94c99acab8c8",
+      "raw_wire_bytes_verified": false,
+      "observed_on": "2026-12-27"
+    },
+    "earlier_source_reader_timeout_preserved": true,
+    "project_public_page": {
+      "url": "https://www.iprox.cn/page/project.html?id=IPX0018067000",
+      "connector_text_sha256": "07f665907a7c6d7509e6ce9e76b26575324d442f356d8e2b64b329c4cdcc376d",
+      "submission_date_supported": "2026-07-03",
+      "displayed_timezone": null,
+      "timestamps_not_normalized": true
+    },
+    "dataset_policy": {
+      "url": "https://www.iprox.cn/page/iproxDataLisence.html",
+      "connector_text_sha256": "3ea035c08740b1357e84deeb1d3b89925cec88c283babc80723e6ee92bcdd00a",
+      "submission_cutoff": "2023-03-23",
+      "applicable_term": "CC0",
+      "article_terms_not_applied_to_dataset": true
+    },
+    "separate_announcement_metadata": {
+      "url": "https://www.iprox.cn/FAF016Controller/readXml.jsonp?fileId=file_1783065053886_xml",
+      "raw_bytes_received": false,
+      "selected_for_this_mode": false,
+      "inference_limit": "The transformed reader response is not an exact XML declaration. It is distinct from the third displayed subproject file."
+    },
+    "article_supplements": {
+      "listing_path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "listing_sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5",
+      "listed_count": 3,
+      "declared_bytes": 1448094,
+      "previously_byte_qualified_count_in_reviewed_repository": 0,
+      "selected_for_this_mode": false
+    },
+    "source_reader_contact_or_method_text_in_contract": false
+  },
+  "boundaries": {
+    "fixed_public_metadata_endpoint_only": true,
+    "arbitrary_url_or_project_argument": false,
+    "no_original_body_or_head_requests": true,
+    "no_download_link_following": true,
+    "metadata_response_digest_is_not_original_file_integrity": true,
+    "declared_two_file_scope_is_not_complete_three_row_ui_inventory": true,
+    "third_xml_filename_does_not_supply_a_public_locator": true,
+    "no_checksum_algorithm_guessed": true,
+    "existing_raw_oversize_hold_retained": true,
+    "source_instrument_and_article_instrument_discrepancy_retained": true,
+    "hosted_source_before_and_after_main_checks_required": true,
+    "raw_metadata_cleanup_required": true,
+    "publication": false,
+    "scientific_admission": false,
+    "complete_dataset_backup": false
+  }
+}

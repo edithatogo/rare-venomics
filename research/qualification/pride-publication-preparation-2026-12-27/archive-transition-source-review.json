@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "record_type": "pride_archive_transition_source_preparation",
+  "prepared_on": "2026-12-27",
+  "author": "/root/t07_next_ready",
+  "integrator": "/root",
+  "status": "independently_source_reviewed_inactive_preparation",
+  "scope": "Inactive finite coverage receiving for five already approved selected PRIDE sources; no payload acquisition, active selection, publication or scientific admission.",
+  "assembly": {
+    "base_commit": "7a5680a492c555d185ab15f8d00ed52d658a84d8",
+    "base_tree": "bef786703cd64558e08f2cd7d68ce5c4f7f6919c",
+    "second_parent": "373fa63afc1864ea787998803f9d29a7959f00b6",
+    "second_parent_tree": "d298570d718d680789b7d40a94f8fb483f561e6e",
+    "method": "Preserve base entries; add 15 approved non-archive PXD prerequisites, the archive successor and four focused preparation files.",
+    "root_authorized_unreferenced_union": true,
+    "expected_new_paths": 19,
+    "expected_modified_paths": 1,
+    "expected_deleted_paths": 0,
+    "expected_unchanged_base_leaves": 3868
+  },
+  "archive_predecessor": {
+    "path": "tools/hf-release/envenomation_archive.py",
+    "git_blob": "c93fe6824c0c9a1a7df4b0dd4200cc3fa67bbfb6",
+    "size_bytes": 90260,
+    "sha256": "176b45ef637a69ff46d6357bcb38681b1f8b218a7778b8c3ea4283990271deac",
+    "source_only_approval": "/root/t09_scope_review",
+    "commit": "373fa63afc1864ea787998803f9d29a7959f00b6"
+  },
+  "implementation_bindings": [
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "git_blob": "9f8e3d9f5e54eb4c2f5a88252986ecf21de3f810",
+      "size_bytes": 112954,
+      "sha256": "78e4115d3ae80e799a2dcb27de43fc320e7127d5d2547ee11e3fcf78af5d8268"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pride_preservation_transition.py",
+      "git_blob": "72d83a54c75ee761d691adbceb1cc0f7a2692f6c",
+      "size_bytes": 31485,
+      "sha256": "06055ed7e0dbf52b89d9789fd33c2a1d22dde90284fe9af86146e8c1528636db"
+    },
+    {
+      "path": "research/qualification/pride-publication-preparation-2026-12-27/archive-transition-template.json",
+      "git_blob": "2896122d55ab54480d3bf5f1bdeffa0684b11b5b",
+      "size_bytes": 54855,
+      "sha256": "804a25337b0d3b0103a3fb5c147ea1432df60a2f1568c916e070de82cd7345f4"
+    },
+    {
+      "path": "research/qualification/pride-publication-preparation-2026-12-27/archive-transition-README.md",
+      "git_blob": "21fb2a367b92b86171de6caef0694be3bb42bee8",
+      "size_bytes": 3353,
+      "sha256": "3456cfde14018092ac2924b29c0d7dbe59819500b4f8d717af9293b45cbab58c"
+    }
+  ],
+  "unchanged_pxd_prerequisites": [
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-contract.json",
+      "git_blob": "2fe7a71486110ce282d88aa5e6bc2dc8eb1273e7",
+      "size_bytes": 22517,
+      "sha256": "471d6a75f2275debb21daae092e91c758b40c1c42bbcb84d2c5b09dd0e6d94c9"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-template.json",
+      "git_blob": "307b2426f263f2d14aac2a11405fe2d05dec3c5b",
+      "size_bytes": 17603,
+      "sha256": "de8f1de0fc7128d235f25f351a54db559f0a7550f7e3fd4def352c12163ee7d4"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receive.py",
+      "git_blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+      "size_bytes": 25314,
+      "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/test_receive.py",
+      "git_blob": "d4575b27c9fd23217e51aab6cf1832be03c4ff5e",
+      "size_bytes": 27734,
+      "sha256": "cabf4509c610ecbb1672cfea2bfb34247e83d6bab81808197f94ace962010310"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/implementation-plan.json",
+      "git_blob": "41494cf90e88dd02b309dd03b565669266813ab5",
+      "size_bytes": 18139,
+      "sha256": "e8bc3bef509e65c94afdcb9f6e405cd912c524363a9817198fee2aa58e0727b6"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/implementation-review.json",
+      "git_blob": "4e1949bb6990c22abb9475c89b095b3fab0edea7",
+      "size_bytes": 7480,
+      "sha256": "87239eec485559606697b2a613730075522fac1a7ad2197b628e3b7003dacab8"
+    },
+    {
+      "path": "tools/hf-release/pxd016503_recovery_receiving.py",
+      "git_blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+      "size_bytes": 25314,
+      "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pxd016503_recovery_receiving.py",
+      "git_blob": "cfaacef148ea1458b59461da3ff759236e8c362d",
+      "size_bytes": 27752,
+      "sha256": "aa024c1e0c542e1349926594d55b98c20d316e538d184765c7e35e9cfb8cd207"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/promotion-review.json",
+      "git_blob": "5b96c6f88cf9e79f9f901647c228f10a4c0cb923",
+      "size_bytes": 6646,
+      "sha256": "10d442f281e376ebd30bb7e30f7ece781b17c02ff624ac4175b3cd3e7f22be0c"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pxd016503_recovery_transition.py",
+      "git_blob": "ee38b6d5aa9b9fdc69fa0e2adf84456febdfa9e1",
+      "size_bytes": 16921,
+      "sha256": "bff212f3c6b6667363b97c1d9dd560653ae21d36e642d88d02a262092cac65b6",
+      "store_key": "test"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/archive-transition.pending.json",
+      "git_blob": "9505e47046122ce9872dc97d0cea68ec6084eddf",
+      "size_bytes": 2648,
+      "sha256": "64e4b182e06d8bfc2fcc5e9c6e98912d7de749113a2af60529837810b6db54a3",
+      "store_key": "transition_template_text"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/file-release-review.pending.json",
+      "git_blob": "46eb172be31f168a455e9a9d09f8c77d7b9d737a",
+      "size_bytes": 1439,
+      "sha256": "1e51e5ae0dd12caa06d18cdbae59804a3849cb31f90d75101332509562c98f9f",
+      "store_key": "approval_template_text"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/archive-transition-README.md",
+      "git_blob": "a3471e3248b8ba9d484bf069d50c8d2a70b1ed27",
+      "size_bytes": 5869,
+      "sha256": "6d627835e41f85d823f433c68e6292f8c742f173551ef2356a62eff56191fd2a",
+      "store_key": "readme"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/manifest-template.json",
+      "git_blob": "4126872bbd2370be806059be5ff219aaef25af88",
+      "size_bytes": 14735,
+      "sha256": "eb54824647a652c0c0e06828489c5ee12735068a31b737a9a428300f9bf99256",
+      "store_key": "text:manifest"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/archive-transition-source-review.json",
+      "git_blob": "ef1dd1eeb59a413b77cfa7a77f380391bf7dd2b2",
+      "size_bytes": 14771,
+      "sha256": "a7735f5f8af6abe9314d808ad5ee59da83e8777cbbff57b5d60d353ad7574830",
+      "store_key": "review_text"
+    }
+  ],
+  "unchanged_pride_receiver": {
+    "commit": "7a5680a492c555d185ab15f8d00ed52d658a84d8",
+    "independent_reviewer": "/root/t09_candidate_review",
+    "module": {
+      "path": "tools/hf-release/pride_preservation_receiving.py",
+      "git_blob": "c667cb4edeb3c13b74d4ad3dbf86ec64ca046706",
+      "size_bytes": 35456,
+      "sha256": "e8e7937881e9b0efc87ac9b8741b4355037e211266951e49bab117cb5ffa0bf5"
+    }
+  },
+  "frozen_manifest_templates": {
+    "path": "research/qualification/pride-publication-preparation-2026-12-27/manifest-templates.json",
+    "git_blob": "77fc16a74f74197f117200a9a9ddca1560136c98",
+    "size_bytes": 281818,
+    "sha256": "915642906db56b526ee28155684d050c39ea2cacf481e09e4817bc8d5712f46a"
+  },
+  "frozen_scope": [
+    {
+      "source_id": "PXD021561",
+      "contract": {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+        "size_bytes": 23240,
+        "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+      },
+      "selected_count": 34,
+      "selected_bytes": 5325693582,
+      "group_count": 2
+    },
+    {
+      "source_id": "PXD021060",
+      "contract": {
+        "path": "research/qualification/pxd021060-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "1c3b3ac6f37e9864bfabaf54c975ecb0cf7c6763",
+        "size_bytes": 29470,
+        "sha256": "67c3180e8cfb14abe58102dc75caf0d9d8d33bf312dc57c0f1e43739c26e0fdf"
+      },
+      "selected_count": 34,
+      "selected_bytes": 25685635044,
+      "group_count": 8
+    },
+    {
+      "source_id": "PXD056368",
+      "contract": {
+        "path": "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "a775cf416c53fd239ac029083c1c7983730bdd54",
+        "size_bytes": 30923,
+        "sha256": "bb4bc8a7fe812726b0146bb19b5a317e9fc55fc18bd082a09cd082e06746cdbe"
+      },
+      "selected_count": 35,
+      "selected_bytes": 5704471862,
+      "group_count": 2
+    },
+    {
+      "source_id": "PXD066016",
+      "contract": {
+        "path": "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "6917fcd0e1aa2ef79ac851f4408803cb2d940412",
+        "size_bytes": 25982,
+        "sha256": "6425452d16f173162c198b916871b7b34d9a531ee2d6b83deb8950772fb65827"
+      },
+      "selected_count": 27,
+      "selected_bytes": 28222763663,
+      "group_count": 9
+    },
+    {
+      "source_id": "PXD073641",
+      "contract": {
+        "path": "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "dc49c10804b78f24ae058bdd1e000ee21de9a965",
+        "size_bytes": 36179,
+        "sha256": "abb23698a32d2a1ff6e2ba4c53755b4d446c47591b63bf3005c74401861c1fcc"
+      },
+      "selected_count": 42,
+      "selected_bytes": 11323829425,
+      "group_count": 4
+    }
+  ],
+  "totals": {
+    "selected_originals": 172,
+    "selected_original_bytes": 76262393576,
+    "frozen_groups": 25,
+    "actual_selected_here": 0,
+    "actual_original_bytes_received_here": 0
+  },
+  "preservation": {
+    "exact_c93_reconstruction": true,
+    "all_old_functions_except_reader_byte_identical": true,
+    "reader_change": "Finite latest-transition validation and priority branch only; old branches unchanged.",
+    "historical_pxd_single_job_unchanged": true,
+    "recovery_pxd_transition_unchanged": true,
+    "raw_transitions_unchanged": true,
+    "all_incumbent_test_files_unchanged": true,
+    "active_manifests_unchanged": true,
+    "current_coverage_unchanged": true,
+    "publisher_unchanged": true,
+    "registry_unchanged": true,
+    "workflow_unchanged": true
+  },
+  "runtime_boundaries": {
+    "one_complete_source_per_transition": true,
+    "complete_group_closure_required": true,
+    "actual_source_admission_required": true,
+    "no_current_producer_hash_fallback": true,
+    "separate_immutable_publisher_review_required": true,
+    "existing_publisher_literal_validator_required": true,
+    "immediate_predecessor_bound_and_recursively_validated": true,
+    "prior_counts_derived": true,
+    "all_prior_references_preserved": true,
+    "all_other_source_rows_preserved": true,
+    "prior_rights_and_unresolved_fields_preserved": true,
+    "group_and_object_order_fixed": true,
+    "whole_source_completion": false,
+    "whole_archive_completion": false,
+    "notice_max_bytes": 65536,
+    "release_max_bytes": 4000000000,
+    "actual_size_sha256_duplicates_rejected": true
+  },
+  "pending_actual_fields": {
+    "predecessor": null,
+    "producer_admission": null,
+    "hosted_byte_receiving": null,
+    "publisher_source_receipt": null,
+    "locator_review": null,
+    "file_release_review": null,
+    "notice_bindings": null,
+    "manifests": null,
+    "transition_approval": null,
+    "immutable_publication_readback": null
+  },
+  "held_declarations": [
+    {
+      "source_id": "PXD056368",
+      "opaque_object_id": "20811561dd0221335160d271c544fffb5a47f6e6e7b501007cd3e49d43c5ab9f",
+      "declared_bytes": 3976,
+      "status": "held_public_route_unresolved",
+      "public_locator": null,
+      "selected": false
+    },
+    {
+      "source_id": "PXD066016",
+      "opaque_object_id": "29f160685998be519c49efc6395ee37713aedf67fafef5c05b50610811849168",
+      "declared_bytes": 5175,
+      "status": "held_public_route_unresolved",
+      "public_locator": null,
+      "selected": false
+    },
+    {
+      "source_id": "PXD073641",
+      "opaque_object_id": "abc17bd74d44d8d1585dc8446e2f7e3e709cde0c052f9132fd9f41f558923818",
+      "declared_bytes": 10369,
+      "status": "held_public_route_unresolved",
+      "public_locator": null,
+      "selected": false
+    }
+  ],
+  "retained_holds": [
+    {
+      "source_id": "PXD056368",
+      "holds": {
+        "linked_modality": {
+          "source_id": "MTBLS11304",
+          "historical_observation": {
+            "observed": "2026-12-26T01:11:46+00:00",
+            "url": "https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS11304",
+            "status": 401
+          },
+          "accession_belongs_to_same_study": true,
+          "membership_known": false,
+          "rights_known": false,
+          "complete_source_inventory": false,
+          "new_request_performed": false,
+          "authentication_attempted": false,
+          "inference_limit": "Historical unauthenticated HTTP 401 on 2026-12-26 does not establish current private status, absence or public file membership. PRIDE project CC0 is not applied to this modality."
+        },
+        "taxonomy": null
+      }
+    },
+    {
+      "source_id": "PXD066016",
+      "holds": {
+        "linked_modality": null,
+        "taxonomy": null
+      }
+    },
+    {
+      "source_id": "PXD073641",
+      "holds": {
+        "linked_modality": null,
+        "taxonomy": {
+          "status": "unresolved_source_discrepancy",
+          "retained_statement": "Repository taxonomy discrepancy: the primary ProteomeXchange Species List identifies Trimeresurus (taxon 8764), while the project title, description and linked publication concern Naja cobra venoms. The catalogue follows the publication and project description and preserves this unresolved source-metadata inconsistency.",
+          "primary_reference": "https://proteomecentral.proteomexchange.org/?pxid=PXD073641",
+          "new_taxonomy_reassessment": false,
+          "source_labels_corrected": false,
+          "scientific_admission": false
+        }
+      }
+    }
+  ],
+  "validation": {
+    "authored_test_count": 28,
+    "tests_executed": false,
+    "project_execution": false,
+    "provider_requests": false,
+    "original_requests": false,
+    "fixture": "Real approved PRIDE receiver and PXD016503 transition builder; per-source synthetic metadata paths; only future publisher literal registration simulated.",
+    "source_static_review_completed": true,
+    "remote_blob_readbacks_exact": true,
+    "combined_tree_hosted_validation": "pending"
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_scope_review",
+    "status": "approved_for_inactive_integration_and_hosted_validation",
+    "actual_independent_review": true,
+    "scope": "Final four implementation bindings, all 28 authored cases, five pending examples, real receiver/template joins and legacy body preservation.",
+    "findings_remaining": [],
+    "execution_claim": false,
+    "receiving_claim": false,
+    "publication_claim": false
+  },
+  "review_history": [
+    {
+      "reviewer": "/root/t09_scope_review",
+      "source_blob": "3f50d3ae204807aac6d00605c85a6767a8bbcf86",
+      "result": "Functional and type review complete; three source formatting corrections requested.",
+      "corrections": [
+        "Standard-library import order",
+        "97-column directory assignment",
+        "95-column records comprehension"
+      ]
+    },
+    {
+      "reviewer": "/root/t09_scope_review",
+      "source_blob": "9f8e3d9f5e54eb4c2f5a88252986ecf21de3f810",
+      "test_blob": "f2aacd81f34bb4b56473a12967b7e5ba784d9554",
+      "result": "All 28 cases reviewed; one 100-column list comprehension collapse requested."
+    },
+    {
+      "reviewer": "/root/t09_scope_review",
+      "source_blob": "9f8e3d9f5e54eb4c2f5a88252986ecf21de3f810",
+      "test_blob": "72d83a54c75ee761d691adbceb1cc0f7a2692f6c",
+      "template_blob": "2896122d55ab54480d3bf5f1bdeffa0684b11b5b",
+      "readme_blob": "21fb2a367b92b86171de6caef0694be3bb42bee8",
+      "result": "Exact final implementation boundary approved. No concrete functional, type, fixture or formatting defect. No execution or receiving credit."
+    }
+  ],
+  "integration_requirements": {
+    "active_owner": "/root",
+    "source_pin": {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "sha256": "78e4115d3ae80e799a2dcb27de43fc320e7127d5d2547ee11e3fcf78af5d8268"
+    },
+    "sast": "Root refreshes only the current exact archive pin after final serial integration; no current scan outcome, fingerprint or disposition is inferred.",
+    "publisher": "Exact approved URL literals and manifests remain separately root-owned, source-bound changes after actual receiving.",
+    "registry": "No release is registered by this contribution.",
+    "current_coverage": "No actual transition marker or file selection is added.",
+    "workflow": "No new dispatch or transport mode.",
+    "historical_preparation": "The six approved preparation files and four approved receiver files remain unchanged."
+  },
+  "registration": false,
+  "publication": false,
+  "scientific_admission": false,
+  "whole_archive_complete": false
+}

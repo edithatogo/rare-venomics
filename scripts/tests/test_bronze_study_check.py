@@ -54,7 +54,14 @@ class StudyPlanTests(unittest.TestCase):
         self.assertNotIn("recovery_start", inputs.split("  workflow_dispatch:")[0])
         for value in [
             "github.event_name == 'workflow_dispatch'",
-            "(inputs.verify_public_study_files || inputs.retry_public_study_files)",
+            "(inputs.verify_public_study_files || inputs.retry_public_study_files ||\n"
+            "      (inputs.review_mtbls9306_zip_members && "
+            "inputs.review_mtbls9306_zip_members != 'disabled') ||\n"
+            "      (inputs.qualify_remaining_article_files && "
+            "inputs.qualify_remaining_article_files != 'disabled') ||\n"
+            "      (inputs.inspect_investigation_contacts && "
+            "inputs.inspect_investigation_contacts != 'disabled') ||\n"
+            "      inputs.qualify_pxd021561_supplements)",
             "github.repository == 'edithatogo/rare-venomics'",
             "github.repository_id == '1467227964'",
             "github.ref == 'refs/heads/main'",
@@ -65,7 +72,21 @@ class StudyPlanTests(unittest.TestCase):
             "max-parallel: 2",
             "fail-fast: false",
             "needs: discovery-intake",
-            "batch: ${{ fromJSON(!inputs.retry_public_study_files && "
+            "batch: ${{ fromJSON(inputs.qualify_pxd021561_supplements && "
+            "'[\"acs021561\"]' || inputs.inspect_investigation_contacts == 'all' && "
+            '\'["r36", "r153"]\' || '
+            "inputs.inspect_investigation_contacts == 'r36' && '[\"r36\"]' || "
+            "inputs.inspect_investigation_contacts == 'r153' && '[\"r153\"]' || "
+            "inputs.qualify_remaining_article_files == 'all' && "
+            '\'["a0", "a1", "a2", "a3"]\' || '
+            "inputs.qualify_remaining_article_files == '0' && '[\"a0\"]' || "
+            "inputs.qualify_remaining_article_files == '1' && '[\"a1\"]' || "
+            "inputs.qualify_remaining_article_files == '2' && '[\"a2\"]' || "
+            "inputs.qualify_remaining_article_files == '3' && '[\"a3\"]' || "
+            "inputs.review_mtbls9306_zip_members == 'all' && "
+            "'[\"z0\", \"z1\"]' || inputs.review_mtbls9306_zip_members == '0' && "
+            "'[\"z0\"]' || inputs.review_mtbls9306_zip_members == '1' && "
+            "'[\"z1\"]' || !inputs.retry_public_study_files && "
             "'[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]' "
             "|| needs.discovery-intake.outputs.recovery-batches) }}",
             "path: ${{ runner.temp }}/study-receipt.json",
@@ -859,3 +880,318 @@ class StudyCheckTests(unittest.TestCase):
             self.path.write_bytes(payload)
             result = study.document_review(self.path, ".zip")
             self.assertEqual(result, dict(directory_supported=False, contents_reviewed=False))
+
+
+class StudyZipMemberTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.folder = Path(temporary.name)
+        self.path = self.folder / "synthetic.zip"
+        self.output = self.folder / "receipt.json"
+        self.marker = "SYNTHETIC-RAW-MEMBER"
+        self.make_archive()
+
+    def make_archive(self, *, directory=False):
+        pairs = []
+        with zipfile.ZipFile(self.path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+            for index in range(6):
+                if directory and index == 0:
+                    archive.writestr("synthetic-directory/", b"")
+                    continue
+                payload = f"ordinary synthetic RAW identity {index}".encode()
+                archive.writestr(f"{self.marker}-{index}.raw", payload)
+                pairs.append(
+                    {
+                        "size_bytes": len(payload),
+                        "sha256": hashlib.sha256(payload).hexdigest(),
+                        "locator_sha256s": [f"{index + 1:064x}"],
+                    }
+                )
+        self.payload = self.path.read_bytes()
+        self.contract = {
+            "raw_pairs": pairs,
+            "raw_locator_count": len(pairs),
+            "raw_distinct_size_hash_pairs": len(pairs),
+            "upstream_bindings": [],
+            "archives": [],
+        }
+        self.sources = []
+        for index in range(2):
+            source = example(self.payload, name=f"synthetic-{index}.zip")
+            source = replace(source, previous_sha256=source.expected_sha256)
+            self.sources.append(source)
+            self.contract["archives"].append(
+                {
+                    "index": index,
+                    "locator_sha256": study.acq.digest(source.url.encode()),
+                    "size_bytes": len(self.payload),
+                    "sha256": hashlib.sha256(self.payload).hexdigest(),
+                    "expected_directory_entries": 6,
+                    "actual_prior_receipt": {
+                        "run_id": 10 + index,
+                        "run_attempt": 1,
+                        "job_id": 20 + index,
+                        "artifact_id": 30 + index,
+                        "batch": index,
+                    },
+                    "previous_receipt": None,
+                    "prior_screen": {"container": "opaque", "contents_reviewed": False},
+                    "prior_directory_review": study.directory_indicators(self.path),
+                }
+            )
+
+    def inspect(self):
+        result = {}
+        with (
+            patch.object(zipfile.ZipFile, "extract", side_effect=AssertionError("extraction")),
+            patch.object(zipfile.ZipFile, "extractall", side_effect=AssertionError("extraction")),
+        ):
+            matched = study.inspect_zip_member_identity(
+                self.path, self.contract, self.contract["archives"][0], result
+            )
+        self.assertNotIn(self.marker, json.dumps(result))
+        return matched, result
+
+    def run_zip(self, *, payload=None, source=None, guard=None):
+        payload = self.payload if payload is None else payload
+        sources = self.sources if source is None else [source, self.sources[1]]
+
+        def download(selected, path, batch, *, observations):
+            self.assertEqual(batch.batch_id, "public-study-check")
+            self.assertEqual(batch.adapter, "fixed-version")
+            self.assertEqual(batch.limits, study.LIMITS)
+            observations.append({"number": 1, "received_bytes": len(payload)})
+            path.write_bytes(payload)
+            return selected.url
+
+        with (
+            patch.object(study, "zip_member_contract", return_value=(self.contract, sources)),
+            patch.object(study.pmc, "require_source", side_effect=guard) as checked,
+            patch.object(study.subprocess, "run"),
+            patch.object(study.subprocess, "check_output", return_value="b" * 40),
+            patch.object(study.acq, "download", side_effect=download) as get,
+        ):
+            code = study.main(
+                [
+                    "--source-revision",
+                    "a" * 40,
+                    "--batch",
+                    "z0",
+                    "--receipt",
+                    str(self.output),
+                ]
+            )
+        return code, json.loads(self.output.read_bytes()), checked, get
+
+    def test_fixed_contract_joins_two_archives_and_all_sixty_reviewed_aliases(self):
+        with patch.object(study.acq, "download") as download:
+            contract, sources = study.zip_member_contract()
+        download.assert_not_called()
+        self.assertEqual(len(sources), 2)
+        self.assertEqual([row["index"] for row in contract["archives"]], [0, 1])
+        self.assertEqual(len(contract["raw_pairs"]), 54)
+        self.assertEqual(sum(len(row["locator_sha256s"]) for row in contract["raw_pairs"]), 60)
+        self.assertEqual(sum(row["size_bytes"] for row in contract["archives"]), 794_561_024)
+        self.assertEqual(
+            [source.expected_sha256 for source in sources],
+            [row["sha256"] for row in contract["archives"]],
+        )
+        self.assertTrue(all(source.expected_sha256 == source.previous_sha256 for source in sources))
+        self.assertFalse(contract["interpretation"]["publication"])
+        self.assertFalse(contract["interpretation"]["original_contents_reviewed"])
+
+    def test_all_regular_members_match_without_extraction_or_decoding(self):
+        matched, result = self.inspect()
+        self.assertTrue(matched)
+        self.assertEqual(result["regular_file_count"], 6)
+        self.assertEqual(result["directory_count"], 0)
+        self.assertEqual(result["matched_file_count"], 6)
+        self.assertTrue(result["member_inventory_complete"])
+        self.assertEqual(
+            [row["observed_sha256"] for row in result["members"]],
+            [row["sha256"] for row in self.contract["raw_pairs"]],
+        )
+        self.assertFalse(result["contents_reviewed"])
+        self.assertFalse(result["disclosure_approved"])
+        self.assertFalse(result["publication"])
+        self.assertFalse(result["scientific_admission"])
+
+    def test_identical_raw_payload_retains_every_reviewed_alias(self):
+        aliases = ["1" * 64, "2" * 64]
+        self.contract["raw_pairs"][0]["locator_sha256s"] = aliases
+        matched, result = self.inspect()
+        self.assertTrue(matched)
+        self.assertEqual(result["members"][0]["matched_raw_locator_sha256s"], aliases)
+        self.assertEqual(result["matched_file_count"], 6)
+
+    def test_unmatched_member_is_measured_but_remains_unreviewed(self):
+        expected = self.contract["raw_pairs"][-1]["sha256"]
+        self.contract["raw_pairs"][-1]["sha256"] = "f" * 64
+        matched, result = self.inspect()
+        self.assertFalse(matched)
+        self.assertTrue(result["member_inventory_complete"])
+        self.assertEqual((result["matched_file_count"], result["unmatched_file_count"]), (5, 1))
+        self.assertEqual(result["members"][-1]["observed_sha256"], expected)
+        self.assertEqual(result["members"][-1]["matched_raw_locator_sha256s"], [])
+        self.assertEqual(result["members"][-1]["status"], "unmatched")
+        self.assertFalse(result["contents_reviewed"])
+
+    def test_directory_entries_do_not_receive_raw_identity_credit(self):
+        self.make_archive(directory=True)
+        matched, result = self.inspect()
+        self.assertTrue(matched)
+        self.assertEqual((result["directory_count"], result["regular_file_count"]), (1, 5))
+        self.assertEqual(result["matched_file_count"], 5)
+        directory = result["members"][0]
+        self.assertEqual(directory["status"], "directory")
+        self.assertEqual(directory["observed_size_bytes"], 0)
+        self.assertIsNone(directory["observed_sha256"])
+        self.assertEqual(directory["matched_raw_locator_sha256s"], [])
+
+    def test_member_comments_are_counted_without_claiming_they_were_reviewed(self):
+        with zipfile.ZipFile(self.path, "w") as archive:
+            for index, _pair in enumerate(self.contract["raw_pairs"]):
+                info = zipfile.ZipInfo(f"{self.marker}-{index}.raw")
+                if index == 0:
+                    info.comment = b"synthetic retained container comment"
+                archive.writestr(info, f"ordinary synthetic RAW identity {index}".encode())
+        matched, result = self.inspect()
+        self.assertTrue(matched)
+        self.assertGreater(result["member_comment_bytes"], 0)
+        self.assertFalse(result["container_comments_reviewed"])
+        self.assertNotIn("synthetic retained container comment", json.dumps(result))
+
+    def test_successful_mode_records_current_source_and_cleans_the_original(self):
+        code, report, checked, get = self.run_zip()
+        self.assertEqual(code, 0)
+        self.assertEqual(checked.call_count, 2)
+        self.assertEqual(get.call_count, 1)
+        self.assertEqual(report["status"], "members_matched")
+        self.assertTrue(report["source_before_validated"])
+        self.assertTrue(report["source_after_validated"])
+        self.assertTrue(report["archive_bytes_verified"])
+        self.assertTrue(report["temporary_originals_cleanup_complete"])
+        self.assertEqual(report["transferred_bytes"], len(self.payload))
+        self.assertEqual(report["file_bytes_at_cleanup"], len(self.payload))
+        self.assertFalse(report["raw_retained"])
+        self.assertFalse(list(self.folder.glob("mtbls9306-zip-*")))
+        self.assertNotIn(self.marker, json.dumps(report))
+        for field in (
+            "contents_reviewed",
+            "disclosure_approved",
+            "publication",
+            "scientific_admission",
+        ):
+            self.assertFalse(report[field])
+
+    def test_failed_archive_hash_stops_before_any_member_comparison(self):
+        source = replace(self.sources[0], expected_sha256="f" * 64)
+        with patch.object(study, "inspect_zip_member_identity") as inspect:
+            code, report, _, _ = self.run_zip(source=source)
+        inspect.assert_not_called()
+        self.assertEqual(code, 1)
+        self.assertEqual(report["failure_type"], "StudyDigestMismatch")
+        self.assertFalse(report["archive_bytes_verified"])
+        self.assertIsNone(report["member_observation"])
+        self.assertTrue(report["temporary_originals_cleanup_complete"])
+        self.assertFalse(report["raw_retained"])
+
+    def test_incomplete_archive_preserves_transfer_count_without_member_credit(self):
+        with patch.object(study, "inspect_zip_member_identity") as inspect:
+            code, report, _, _ = self.run_zip(payload=self.payload[:-1])
+        inspect.assert_not_called()
+        self.assertEqual(code, 1)
+        self.assertEqual(report["failure_type"], "StudySizeMismatch")
+        self.assertEqual(report["transferred_bytes"], len(self.payload) - 1)
+        self.assertEqual(report["file_bytes_at_cleanup"], len(self.payload) - 1)
+        self.assertFalse(report["archive_bytes_verified"])
+        self.assertTrue(report["temporary_originals_cleanup_complete"])
+
+    def test_current_main_change_keeps_the_observation_without_aggregate_acceptance(self):
+        code, report, checked, _ = self.run_zip(guard=[None, ValueError("current main advanced")])
+        self.assertEqual(code, 1)
+        self.assertEqual(checked.call_count, 2)
+        self.assertTrue(report["archive_bytes_verified"])
+        self.assertTrue(report["member_observation"]["all_regular_members_match"])
+        self.assertTrue(report["source_before_validated"])
+        self.assertFalse(report["source_after_validated"])
+        self.assertEqual(report["status"], "incomplete")
+        self.assertTrue(report["temporary_originals_cleanup_complete"])
+
+    def test_actual_member_deadline_restores_handler_and_cleans_the_original(self):
+        previous = study.signal.getsignal(study.signal.SIGALRM)
+        original_open = zipfile.ZipFile.open
+
+        class SlowMember:
+            def __init__(self, member):
+                self.member = member
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                self.member.close()
+
+            def read(self, size):
+                study.time.sleep(0.1)
+                return self.member.read(size)
+
+        def slow_open(archive, *args, **kwargs):
+            return SlowMember(original_open(archive, *args, **kwargs))
+
+        with (
+            patch.dict(study.ZIP_LIMITS, {"total_wall_seconds": 0.05}),
+            patch.object(zipfile.ZipFile, "open", slow_open),
+        ):
+            code, report, _, _ = self.run_zip()
+        self.assertEqual(code, 1)
+        self.assertEqual(report["failure_type"], "ZipMemberDeadline")
+        self.assertTrue(report["temporary_originals_cleanup_complete"])
+        self.assertFalse(report["raw_retained"])
+        self.assertEqual(study.signal.getitimer(study.signal.ITIMER_REAL), (0.0, 0.0))
+        self.assertEqual(study.signal.getsignal(study.signal.SIGALRM), previous)
+
+    def test_cleanup_error_prevents_acceptance_even_after_matching_members(self):
+        original_unlink = Path.unlink
+
+        def unlink(path, *args, **kwargs):
+            if path.name == "temporary-object":
+                raise OSError("synthetic cleanup failure")
+            return original_unlink(path, *args, **kwargs)
+
+        with patch.object(Path, "unlink", unlink):
+            code, report, _, _ = self.run_zip()
+        self.assertEqual(code, 1)
+        self.assertTrue(report["member_observation"]["all_regular_members_match"])
+        self.assertFalse(report["temporary_originals_cleanup_complete"])
+        self.assertTrue(report["cleanup_failed"])
+        self.assertFalse(report["raw_retained"])
+        self.assertEqual(report["status"], "incomplete")
+
+    def test_manual_zip_selector_preserves_existing_study_modes(self):
+        text = (ROOT / study.pmc.WORKFLOW_PATH).read_text()
+        workflow = yaml.safe_load(text)
+        triggers = workflow.get("on") or workflow[True]
+        field = triggers["workflow_dispatch"]["inputs"]["review_mtbls9306_zip_members"]
+        self.assertEqual(field["type"], "choice")
+        self.assertEqual(field["default"], "disabled")
+        self.assertEqual(field["options"], ["disabled", "all", "0", "1"])
+        self.assertNotIn("review_mtbls9306_zip_members", triggers["workflow_call"]["inputs"])
+        job = text.split("\n  public-study-check:\n", 1)[1]
+        for selection, value in (("all", '["z0", "z1"]'), ("0", '["z0"]'), ("1", '["z1"]')):
+            self.assertIn(f"inputs.review_mtbls9306_zip_members == '{selection}' && '{value}'", job)
+        for value in (
+            "needs.discovery-intake.outputs.recovery-batches",
+            "max-parallel: 2",
+            "fail-fast: false",
+            "timeout-minutes: 55",
+            "github.ref == 'refs/heads/main'",
+            'case "$ZIP_MEMBERS" in disabled|all|0|1)',
+            '"$VERIFY_STUDY" == "true" || "$RETRY_STUDY" == "true"',
+            'python scripts/bronze_study_check.py --batch "$BATCH"',
+            "if: always()",
+            "path: ${{ runner.temp }}/study-receipt.json",
+        ):
+            self.assertIn(value, job)
+        self.assertEqual(job.count("path:"), 1)

@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd021561_receiving_fixture_independent_source_review",
+  "repository": "edithatogo/rare-venomics",
+  "prepared_on": "2026-12-27",
+  "reviewer": "/root/t09_candidate_review",
+  "status": "approved_for_serial_integration_and_fresh_hosted_validation",
+  "contribution": {
+    "commit": "c109b91569f95d73d2768aedd75ab4f0347ef37e",
+    "tree": "91ff262bfaa1ff07e61fb54b8e757065018d4cd0",
+    "parent": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+    "parent_tree": "ca02dacadb296dc00bf824cab1933f23343032bf"
+  },
+  "reviewed_map": {
+    "path": "research/qualification/t09-source-integration-2026-12-27/pxd021561-receiving-fixture-correction-06f53cd8.json",
+    "git_blob": "42b53ace6a9ba755d89d2b2ce2c778207d44a1db",
+    "size_bytes": 5311,
+    "sha256": "d808cf966a3eeac073630d1d35f1f41c8a43aa537234296147350f0b49e65cf8"
+  },
+  "file": {
+    "path": "tools/hf-release/tests/test_pxd021561_matrix_receiving.py",
+    "before": {
+      "git_blob": "e723b1e5d7446844a1d4a02283fc7b1774a9de45",
+      "size_bytes": 17725,
+      "sha256": "c27968f64b92e309cfc00d4974a35cddf90bb8206d1b45ce818389db0a4e58aa"
+    },
+    "after": {
+      "git_blob": "fcf4060ce056a88e9c949f72ef896273c23c3797",
+      "size_bytes": 17750,
+      "sha256": "4ca17f63871a4f66ada743d6392fd502b435e23cda0071f7d16f3c200256d6f2"
+    }
+  },
+  "finding": {
+    "test": "TestPxd021561MatrixReceiving.test_both_provider_manifests_remain_distinct_from_32_indexed_objects",
+    "line": 162,
+    "before": "notices = result[\"objects\"][-2:]",
+    "after": "notices = [result[\"objects\"][index] for index in (8, 21)]",
+    "contract": {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    "receiver": {
+      "path": "tools/hf-release/pride_preservation_receiving.py",
+      "git_blob": "0e49ea74f2934f46eac1b3f09a6f896da8e38838",
+      "size_bytes": 38919,
+      "sha256": "c9a6872793fc4fad0ee11a7cba191fc577a4219f569a01654d60819b16d2088d"
+    },
+    "order_evidence": "The receiver builds declarations from data.objects and returns objects by that exact declaration order at line 1016. The matrix fixture enumerates the same ordered contract.",
+    "expected": [
+      {
+        "object_index": 8,
+        "role": "provider_manifest",
+        "size_bytes": 4466
+      },
+      {
+        "object_index": 21,
+        "role": "provider_manifest",
+        "size_bytes": 3896
+      }
+    ],
+    "previous_selection": [
+      {
+        "object_index": 32,
+        "role": "raw_original",
+        "size_bytes": 347635010
+      },
+      {
+        "object_index": 33,
+        "role": "raw_original",
+        "size_bytes": 155191734
+      }
+    ],
+    "conclusion": "The old selection is independently inconsistent with its existing size, role and null-source-identity assertions. The exact one-line replacement selects the intended two fixed provider manifests."
+  },
+  "verification": {
+    "remote_blobs_rehashed": true,
+    "complete_remote_commit_and_trees_received": true,
+    "forward_and_reverse_full_text_reconstruction": true,
+    "retained_test_case_count": 18,
+    "all_assertions_unchanged": true,
+    "all_other_test_text_unchanged": true,
+    "modified_paths": 1,
+    "added_paths": 0,
+    "deleted_paths": 0,
+    "other_leaves_exact": 4082,
+    "total_leaves": 4083,
+    "production_sources_contracts_and_canonical_records_unchanged": true,
+    "final_map_delta_verified": "Only the overly broad validation label was replaced by the accurate all-other-text label and retained case count."
+  },
+  "limits": {
+    "source_only": true,
+    "project_code_executed": false,
+    "tests_executed": false,
+    "formatter_executed": false,
+    "source_payload_requests": false,
+    "refs_changed": false,
+    "hosted_result_for_correction": null,
+    "unreceived_publisher_log_cause_inferred": false,
+    "sole_failure_cause_claimed": false,
+    "receiving_or_publication_credit": false
+  },
+  "integration": "Preserve the ongoing native run and its actual outcome. Root may then serially integrate this exact one-file correction and require fresh ordinary hosted validation."
+}

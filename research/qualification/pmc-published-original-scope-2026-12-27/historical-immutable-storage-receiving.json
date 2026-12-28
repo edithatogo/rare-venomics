@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "record_type": "historical_immutable_storage_receiving_for_three_pmc_originals",
+  "repository": "edithatogo/rare-venomics",
+  "scope_review_blob": "e6e2043b5cbede170d9fad27e3c86cf1f064f4b9",
+  "scope_review_sha256": "697a19dca29042bd3380357353c5cda506b29aa4d2b816d79c1b6fddf2943108",
+  "run_id": 52125943722,
+  "run_attempt": 1,
+  "job_id": 161188634085,
+  "source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+  "hub_revision": "71000bfb57dd0a192c900e46519caeb1390fa7a5",
+  "plan_sha256": "7727af6c9ba1da1a046bae74a53dcadd81ef5d14a03f289971451c118c9dba28",
+  "artifact": {
+    "id": 17983348550,
+    "size_bytes": 109453,
+    "sha256": "cc4446a79690df1a92a24efbd7a1dcb9d596ca07e0b2fd88dad0f9298bca4232",
+    "all_crc_passed": true,
+    "all_member_hashes_matched_prior_receiving": true,
+    "members": [
+      {
+        "name": "bronze-reconciliation.json",
+        "size_bytes": 61943,
+        "sha256": "aab180fb9278b122033195bb9b4c213bc7147459efb91f9fd5ef84ffd438cd5d"
+      },
+      {
+        "name": "input-publication.json",
+        "size_bytes": 69914,
+        "sha256": "5a5b7b94682374d9019a0b73195523a3b194188102a1c3a7b6ed5d8e2a049881"
+      },
+      {
+        "name": "inventory.json",
+        "size_bytes": 759508,
+        "sha256": "4d385d29605f2a07b0dd1c79f2651075922c99435e9e47af4cf0756ee6289f62"
+      }
+    ]
+  },
+  "inventory_status": "complete",
+  "files": [
+    {
+      "source_id": "PMC6563188",
+      "release_id": "2026-12-18-envenomation-omics-intake",
+      "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+      "size_bytes": 92224,
+      "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+      "observed_status": "verified",
+      "verification_method": "lfs_sha256",
+      "observed_hash": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e"
+    },
+    {
+      "source_id": "PMC8618272",
+      "release_id": "2026-12-18-envenomation-omics-intake",
+      "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+      "size_bytes": 62439,
+      "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+      "observed_status": "verified",
+      "verification_method": "lfs_sha256",
+      "observed_hash": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc"
+    },
+    {
+      "source_id": "PMC8473211",
+      "release_id": "2026-12-25-pmc-supplements",
+      "path_in_repo": "bronze/toxinology/mdpi/toxins13090654/toxins-13-00654-s001.zip",
+      "size_bytes": 1985647,
+      "sha256": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae",
+      "observed_status": "verified",
+      "verification_method": "lfs_sha256",
+      "observed_hash": "488d46fa3559ff650d0f2347df4738e0aca8f43be578b7692da760638b477bae"
+    }
+  ],
+  "matched_originals": 3,
+  "total_bytes": 2140310,
+  "limits": {
+    "record_only": true,
+    "historical_main_receiving": true,
+    "new_original_payload_requests": 0,
+    "original_bytes_downloaded_by_this_review": 0,
+    "new_publication": false,
+    "new_scientific_admission": false,
+    "current_coverage_changed": false,
+    "final_archive_run_receiving": false,
+    "meaning": "The actual immutable inventory reports LFS SHA-256 verification for each existing original. This repeat artifact receiving is not a fresh original payload download or the final hosted-archive reconciliation."
+  }
+}

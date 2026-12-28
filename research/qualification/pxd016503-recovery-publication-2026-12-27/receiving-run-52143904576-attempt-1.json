@@ -1,0 +1,1421 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_independent_completed_attempt_receiving",
+  "status": "independently_received_completed_attempt_with_partial_qualification",
+  "prepared_on": "2026-12-27",
+  "reviewer": "/root/t07_next_ready",
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "git_tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+  "source_admission": {
+    "git_blob": "d6a00cd898e250758ff0df67b9573757ca7dc38b",
+    "size_bytes": 26775,
+    "sha256": "98dd3c51f7999634babe396f688c1eeb8159c084329dc2fa0ec3ba7849956efa"
+  },
+  "qualification_source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+  "qualification_source_bindings": {
+    ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba",
+    "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f",
+    "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf",
+    "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258",
+    "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+    "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+    "scripts/bronze_source_inventory.py": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610",
+    "tools/catalogue/Cargo.lock": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+    "tools/catalogue/Cargo.toml": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+    "tools/catalogue/src/lib.rs": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450",
+    "tools/catalogue/src/main.rs": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d"
+  },
+  "source_tree_files": [
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "c82dddee32509063ce0219c61ffd6e8e27916ed7",
+      "size_bytes": 22984,
+      "sha256": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+      "git_blob": "b578183db0a6b3161efe2b8341f898f968c400b8",
+      "size_bytes": 1235,
+      "sha256": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba"
+    },
+    {
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+      "git_blob": "66d28f2058c8bca55485f441d1d3df90d16531ae",
+      "size_bytes": 22422,
+      "sha256": "10bd6cd93aab3881019bf87cb16bc34683113ef65c4c9c21cf9c8caf69381df7"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/companion-contract.json",
+      "git_blob": "ae9ed4a06298ff7f7de7542c2a0a0733553614fc",
+      "size_bytes": 1970,
+      "sha256": "4562fc6a0c62cadea8d2f9a73d288133963b9c54d6e744e46c5bb10afa33ebf0"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "c2c0fe65d48e2882fb33023417dc84d9548346a0",
+      "size_bytes": 9229,
+      "sha256": "c3e9ef4fb7610d8ad8b8aa011cdf501780379a729dc58bdffe39a0009141861f"
+    },
+    {
+      "path": "research/qualification/pxd016503-byte-qualification-2026-12-27/recovery-contract.json",
+      "git_blob": "76eaa05b020b8ffff741a6d65e7e74753d219a43",
+      "size_bytes": 2533,
+      "sha256": "1904bb7803a47d316477543d7f463c9c64dfcf5b23eee3c08b7a8e97da9656bf"
+    },
+    {
+      "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "79f495fe9e1f49419268f471eb0da1766b6698aa",
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "size_bytes": 42766,
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "2f8cf9a8451aec0ada55bf6d0f4a7a2ad36434e7",
+      "size_bytes": 31797,
+      "sha256": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "6b995f297dbab571208d728199cebb469aca9ada",
+      "size_bytes": 79662,
+      "sha256": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610"
+    },
+    {
+      "path": "tools/catalogue/Cargo.lock",
+      "git_blob": "89ace256d32e0abdbf751b39fc32d6d8485abe08",
+      "size_bytes": 43571,
+      "sha256": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794"
+    },
+    {
+      "path": "tools/catalogue/Cargo.toml",
+      "git_blob": "28dfd2c595c710c3d3775848a96b9e85bff075ea",
+      "size_bytes": 501,
+      "sha256": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b"
+    },
+    {
+      "path": "tools/catalogue/src/lib.rs",
+      "git_blob": "7536e5f207dd2b3bfe41fb2c8a13de8b1b4449ae",
+      "size_bytes": 12028,
+      "sha256": "4c9f349029f6a4e5be33c6552f9e18d1ca7a56285c536de814ee6d70712ee450"
+    },
+    {
+      "path": "tools/catalogue/src/main.rs",
+      "git_blob": "cda727b998cf7ed2bf75fd37ed2743647661b4e6",
+      "size_bytes": 14304,
+      "sha256": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d"
+    }
+  ],
+  "source_tree_join": "All 14 path/blob/size/SHA256 bindings match the admitted actual b800 source map and the complete c6fc03c8 Git tree. Current future-source files are not substituted for the historical producer.",
+  "inactive_receiver_contract": {
+    "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-contract.json",
+    "git_blob": "2fe7a71486110ce282d88aa5e6bc2dc8eb1273e7",
+    "size_bytes": 22517,
+    "sha256": "471d6a75f2275debb21daae092e91c758b40c1c42bbcb84d2c5b09dd0e6d94c9"
+  },
+  "prior_independent_receiving": {
+    "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-indices-0-4-attempt-1.json",
+    "git_blob": "dd148295b8ac51c6bdca08192e4ec587d512d063",
+    "size_bytes": 21346,
+    "sha256": "f415397926ef3aef39c4976e19f1bc376909505f3701c3004f05b230df89b43c",
+    "unchanged": true
+  },
+  "run_metadata": {
+    "run_id": 52143904576,
+    "run_attempt": 1,
+    "event": "workflow_dispatch",
+    "branch": "main",
+    "status": "completed",
+    "conclusion": "failure",
+    "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+    "created_at": "2026-12-27T17:18:33Z",
+    "started_at": "2026-12-27T17:18:33Z",
+    "updated_at": "2026-12-27T17:39:09Z",
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52143904576",
+    "received_run_metadata": {
+      "representation": "received connector JSON text encoded as UTF-8",
+      "size_bytes": 13504,
+      "sha256": "f28eaa5058a8a361a4acf83da957949dc5fec7c64b73a28425862cb16fc58233"
+    },
+    "received_job_metadata": {
+      "representation": "compact JSON serialization of received connector structuredContent",
+      "size_bytes": 20309,
+      "sha256": "7ad2ec3a0f4aaff79798975d00479d0af05a3d6dd2ce50021650ffc0b74456d3"
+    },
+    "attempt_boundary": "These are the actual first-attempt job IDs, artifact names and receipt run_attempt values. Later API carried-forward statuses or new job IDs are not treated as fresh execution. Later retry artifacts require separate receiving."
+  },
+  "method": {
+    "complete_archive_verification": "Bounded RAM-only Python standard-library ZIP streaming; no extraction or project execution.",
+    "maximum_archive_bytes": 16777216,
+    "maximum_members": 256,
+    "maximum_member_bytes": 16777216,
+    "maximum_expanded_bytes": 83886080,
+    "all_twelve_archive_sizes_and_sha256_verified": true,
+    "all_twelve_complete_member_sizes_crc32_sha256_verified": true,
+    "all_twelve_raw_receipts_remotely_read_back_exact": true,
+    "actual_job_and_upload_attribution_verified": true,
+    "all_native_source_metadata_and_checksum_declaration_joins_verified": true,
+    "all_before_after_source_and_cleanup_checks_verified": true,
+    "all_readme_identities_agree": true,
+    "project_or_test_execution_by_reviewer": false,
+    "local_repository_or_dataset_files_created": false,
+    "original_payload_requests_by_reviewer": 0
+  },
+  "rows": [
+    {
+      "object_index": 0,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238978068,
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17990465175,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-0",
+        "size_bytes": 27640,
+        "sha256": "04aecd8e59ffa5605baf4b34e6206e7ca935d1cf319d0a422ce506ab4e8fc7e0"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-0.json",
+        "git_blob": "b0e3838db23317b6ff09553b8e8188476a81f3c0",
+        "size_bytes": 149998,
+        "sha256": "d143a941952a37f00d6c6d63f972ee51e843356d934348b64ad84da50a2b378a",
+        "crc32": 2038796571,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "qualified",
+      "qualified_count": 1,
+      "qualified_bytes": 270146282,
+      "measurement": {
+        "computed_sha1": "dbbc5351e267463be7c3caefe67d80921244363a",
+        "declared_bytes": 270146282,
+        "download_attempted": true,
+        "file_bytes_at_cleanup": 270146282,
+        "observed_sha256": "938a9010b440245f82b1203f10c08671a0645e6ba8a2fe5726f7a57987269be4",
+        "opaque_object_id": "b34f498a9101d8296ea3e39733538a983647c46e4a33067f1505e64a32fb56e0",
+        "provider_literal_matches_computed_sha1": true,
+        "source_checksum": "dbbc5351e267463be7c3caefe67d80921244363a",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "d0e59685974db3ac5dfd282973327b35de625ce36dd7998e490b7519c7fd7163",
+        "status": "qualified",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 174505,
+            "number": 1,
+            "outcome": "complete",
+            "received_bytes": 270146282,
+            "response_content_length": 270146282,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 270146282
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "size_bytes": 25593,
+          "sha256": "74248229609fd7d8ba7fc3d6c34e06dba27b2c580dd96587156b7deb105b1ba0",
+          "representation": "received_job_log_text_encoded_as_utf8"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (0)"
+    },
+    {
+      "object_index": 1,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238977912,
+      "job_status": "completed",
+      "job_conclusion": "failure",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17990275233,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-1",
+        "size_bytes": 27680,
+        "sha256": "4f04078ba0ea973a615b8cb578addd61d8db3e5d7e6c695e7f4b134f2ac7566d"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-1.json",
+        "git_blob": "15cc395cc124ce6443d30d536451bbda48d2f0c2",
+        "size_bytes": 150179,
+        "sha256": "6f0321530b79b58ba18b69f261d6dfe5acb1b0c02ab48bf826f753657380f354",
+        "crc32": 3888468001,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "failed",
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "measurement": {
+        "declared_bytes": 251352395,
+        "download_attempted": true,
+        "error_code": "payload_short_response",
+        "failure_stage": "payload_measurement",
+        "file_bytes_at_cleanup": 108111762,
+        "opaque_object_id": "64d660e87cf2b9001a00346ea9850711b6b78b03f88f811e00394252498b239c",
+        "source_checksum": "7b5594d9bca65c16f32b6743938102dc3637667c",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "9bc1b46bbc833a9bfe425764b4c4d1f330dd40d04d6202c8729650ed620b462b",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 416,
+            "number": 1,
+            "outcome": "transport_error",
+            "received_bytes": 0,
+            "response_content_length": null,
+            "response_status": null
+          },
+          {
+            "elapsed_milliseconds": 106219,
+            "number": 2,
+            "outcome": "short_response",
+            "received_bytes": 108111762,
+            "response_content_length": 251352395,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 108111762
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 0
+          },
+          {
+            "number": 2,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "size_bytes": 25521,
+          "sha256": "9488e63647a8a3ee60a28bd093f641d4b5b6cc2bdd8cadc1ff48efee5c6b754a",
+          "representation": "received_job_log_text_encoded_as_utf8"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (1)"
+    },
+    {
+      "object_index": 2,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238977959,
+      "job_status": "completed",
+      "job_conclusion": "failure",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17989933787,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-2",
+        "size_bytes": 27669,
+        "sha256": "c0a685d189388b6c5f14e69d91f36a5eec131680f3626e3f52057ea6df7d7c99"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-2.json",
+        "git_blob": "55fee36347755348a00b83cb71a681b1cdc84b74",
+        "size_bytes": 150113,
+        "sha256": "93bbecc6340c639c96f2f6c1aa812ae3f366588c8cbaf229a5ce9f2d11dc63e9",
+        "crc32": 2023409779,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "failed",
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "measurement": {
+        "declared_bytes": 256607913,
+        "download_attempted": true,
+        "error_code": "payload_short_response",
+        "failure_stage": "payload_measurement",
+        "file_bytes_at_cleanup": 219103762,
+        "opaque_object_id": "98a42377c699bb79b5d2f2c8d046bc9f97e52f7557cfa63329cd8cf2ceabab99",
+        "source_checksum": "0a3bc8baac0389bd221f23fe1b5730d7d6b12e9a",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "aab4377ab9ccaca051285b37db6e9232ed6753ff59260cf5e0522888f285561f",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 460,
+            "number": 1,
+            "outcome": "transport_error",
+            "received_bytes": 0,
+            "response_content_length": null,
+            "response_status": null
+          },
+          {
+            "elapsed_milliseconds": 130902,
+            "number": 2,
+            "outcome": "short_response",
+            "received_bytes": 219103762,
+            "response_content_length": 256607913,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 219103762
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "size_bytes": 25513,
+          "sha256": "00924a34e2ec24b94d5fd110e18c06ba36938309c3090260809f0d0b789bf5e3",
+          "representation": "received_job_log_text_encoded_as_utf8"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (2)"
+    },
+    {
+      "object_index": 3,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238978014,
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17989479121,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-3",
+        "size_bytes": 27695,
+        "sha256": "7a14b5c6b3cd970c427d881a0ac1db74aea09cd6065f3b99ee156c7b11b6fdd2"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-3.json",
+        "git_blob": "a85ffe5461114cb4c1edc7b667e0e718e6b5db60",
+        "size_bytes": 150241,
+        "sha256": "95ca766890da83662c8123e4d44ec2c049544da11a18d41c2f1adc9c84f973fd",
+        "crc32": 2251793078,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "qualified",
+      "qualified_count": 1,
+      "qualified_bytes": 60689752,
+      "measurement": {
+        "computed_sha1": "5cda35d8f18784257e71aae39740652bc073bf37",
+        "declared_bytes": 60689752,
+        "download_attempted": true,
+        "file_bytes_at_cleanup": 60689752,
+        "observed_sha256": "422cfbbe260589ded48e128e196d4d78696854e9e08f348331dbb2a8458885f3",
+        "opaque_object_id": "affed1a13f5036950a9a79782c089cc10ae28eda0d557f5af40801e3a7d0300d",
+        "provider_literal_matches_computed_sha1": true,
+        "source_checksum": "5cda35d8f18784257e71aae39740652bc073bf37",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "12f9ae113839e90754c1df578025d337649b4500c0aeeae9875595d45dcfb131",
+        "status": "qualified",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 809,
+            "number": 1,
+            "outcome": "transport_error",
+            "received_bytes": 0,
+            "response_content_length": null,
+            "response_status": null
+          },
+          {
+            "elapsed_milliseconds": 66619,
+            "number": 2,
+            "outcome": "complete",
+            "received_bytes": 60689752,
+            "response_content_length": 60689752,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 60689752
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "size_bytes": 25595,
+          "sha256": "440d6a7e3ec9ddcba689094d0d55849e4fd099be4b9b4b483d5298b8b0c56718",
+          "representation": "received_job_log_text_encoded_as_utf8"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (3)"
+    },
+    {
+      "object_index": 4,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238977950,
+      "job_status": "completed",
+      "job_conclusion": "failure",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17989004730,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-4",
+        "size_bytes": 27666,
+        "sha256": "14f01e35f7d29d02f809e0b6eac399a985d223e43eb68620ec361f79e36e7d44"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-4.json",
+        "git_blob": "f8719a069db7cf4e9542eb8728d405752ac33d19",
+        "size_bytes": 150068,
+        "sha256": "f59229c493a450ac7accdace9dd126e620dbf90a3dd855e35d7863fc9f68fccf",
+        "crc32": 4023542774,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "failed",
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "measurement": {
+        "declared_bytes": 279922303,
+        "download_attempted": true,
+        "error_code": "payload_transport_error",
+        "failure_stage": "payload_measurement",
+        "opaque_object_id": "7d2a5d812c43ac93d29281ae5dbc4678b20781385369240e498b2926223c3dd4",
+        "source_checksum": "1ea2d421b3bedd850742156c802211adc51c82dd",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "0bee746e60a037c97c56ad8045ee7aef70975d0aacb29a4b986966fb2845ca79",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 32270,
+            "number": 1,
+            "outcome": "short_response",
+            "received_bytes": 44847761,
+            "response_content_length": 279922303,
+            "response_status": 200
+          },
+          {
+            "elapsed_milliseconds": 2014,
+            "number": 2,
+            "outcome": "transport_error",
+            "received_bytes": 0,
+            "response_content_length": null,
+            "response_status": null
+          }
+        ],
+        "transferred_bytes": 44847761
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 25515,
+          "sha256": "e853a16e005c3105a75b7fa441867ae9fb27bb4fd67bbe56533c7671c803980a"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (4)"
+    },
+    {
+      "object_index": 5,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238978078,
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17991135174,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-5",
+        "size_bytes": 27694,
+        "sha256": "c987e9e749388d81c1e86b51d6b9cf24c04026066d01b707b9e5b18cd3f11a35"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-5.json",
+        "git_blob": "146bf399399fbff1cc2e4ef2f5962a7f29ab3fdf",
+        "size_bytes": 150259,
+        "sha256": "f5081de07e6276b725ed4af4ed356098b9abf2dddd0e3788f36ed82377f72b5e",
+        "crc32": 3746007429,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "qualified",
+      "qualified_count": 1,
+      "qualified_bytes": 251745202,
+      "measurement": {
+        "computed_sha1": "b176b65341158e7fea5bcc41559320b3d6ac2adc",
+        "declared_bytes": 251745202,
+        "download_attempted": true,
+        "file_bytes_at_cleanup": 251745202,
+        "observed_sha256": "f579ed02e41ff10d5061107781171359dacaa294287087304381008a3ee8a294",
+        "opaque_object_id": "b20d073048177536bba3b1a8e80298339e8eaf90145b3d8be52d34a7aab49737",
+        "provider_literal_matches_computed_sha1": true,
+        "source_checksum": "b176b65341158e7fea5bcc41559320b3d6ac2adc",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "52ab698c1c8280d87717a341e1aac227e03acd01327b5f748dc42691ead17abe",
+        "status": "qualified",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 176176,
+            "number": 1,
+            "outcome": "short_response",
+            "received_bytes": 233271762,
+            "response_content_length": 251745202,
+            "response_status": 200
+          },
+          {
+            "elapsed_milliseconds": 211914,
+            "number": 2,
+            "outcome": "complete",
+            "received_bytes": 251745202,
+            "response_content_length": 251745202,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 485016964
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 25595,
+          "sha256": "bb352f26736cd8116e31e7a996f16ac8b6bc468b4ca72dd68357718e4780f6e5"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (5)"
+    },
+    {
+      "object_index": 6,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238978050,
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17989524740,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-6",
+        "size_bytes": 27649,
+        "sha256": "78d19ee97f31c6c85f838812498c49a98547495d9907a499f8b19825da05f975"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-6.json",
+        "git_blob": "ac15ff5e242b9dac217273020f22b925d45bc17b",
+        "size_bytes": 149994,
+        "sha256": "2427858fd2b140d5d654fdf442b7e0de04fb410cb55b7afced576a2496d4254c",
+        "crc32": 63513165,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "qualified",
+      "qualified_count": 1,
+      "qualified_bytes": 58093516,
+      "measurement": {
+        "computed_sha1": "770db15202fa9a91279a9f447f65ace9907be382",
+        "declared_bytes": 58093516,
+        "download_attempted": true,
+        "file_bytes_at_cleanup": 58093516,
+        "observed_sha256": "99b11831c0a66c66fae07e629a82f47baacc1eae439110de1d86ffd8794ba440",
+        "opaque_object_id": "1787d2981c06804cba27ea9cbeb7b31a1a130569f4490f63d9b56ee68e5adb40",
+        "provider_literal_matches_computed_sha1": true,
+        "source_checksum": "770db15202fa9a91279a9f447f65ace9907be382",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "fe6543871a2b63e4757732c1aa49dd46297542ad72b14b6160d4544f12be4052",
+        "status": "qualified",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 85868,
+            "number": 1,
+            "outcome": "complete",
+            "received_bytes": 58093516,
+            "response_content_length": 58093516,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 58093516
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 25595,
+          "sha256": "46f4a1a18d1ac74fbf0391eafb6bc1aafb49b6bb55554d7352e2ee0895ff629d"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (6)"
+    },
+    {
+      "object_index": 7,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238977886,
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17990662504,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-7",
+        "size_bytes": 27647,
+        "sha256": "391fa9400b42c66e60cee5ed0e023977b02d9c68c9d706a00a02429885521c0c"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-7.json",
+        "git_blob": "8b53930ad72900b04aabed63901a17df6605d143",
+        "size_bytes": 149998,
+        "sha256": "6b671ba6f23d0f432f990b0f8cee60d22cc63a3892c3203ab87e42f87e033fd1",
+        "crc32": 1044027955,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "qualified",
+      "qualified_count": 1,
+      "qualified_bytes": 269869156,
+      "measurement": {
+        "computed_sha1": "f02a75ff01ce6a563b3c3130d12d8db4428f5e94",
+        "declared_bytes": 269869156,
+        "download_attempted": true,
+        "file_bytes_at_cleanup": 269869156,
+        "observed_sha256": "18b3951e7e9e24581898fd05d0444e39a9e8b756ffbed682b76e53fa585a2d78",
+        "opaque_object_id": "d78159a0dccec4408fc8efdb016a4a77f4dbb155f3537f3a5e44568663bbe5f5",
+        "provider_literal_matches_computed_sha1": true,
+        "source_checksum": "f02a75ff01ce6a563b3c3130d12d8db4428f5e94",
+        "source_checksum_algorithm": null,
+        "source_file_category": "RAW",
+        "source_record_sha256": "38d2a1ee597180cb930c0b59fa9fb1932eb5c3ff44597946465acd8250a7d28a",
+        "status": "qualified",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 132213,
+            "number": 1,
+            "outcome": "complete",
+            "received_bytes": 269869156,
+            "response_content_length": 269869156,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 269869156
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 25593,
+          "sha256": "2ed3948b33edda5ac7ee77bbc891efe84f10489d8cb8fd0f0dc22e80d3c0baf1"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (7)"
+    },
+    {
+      "object_index": 8,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238977996,
+      "job_status": "completed",
+      "job_conclusion": "failure",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17990157597,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-8",
+        "size_bytes": 27637,
+        "sha256": "ce737f714f2a7424d1476e2dfe4cbcd62c6b20a2b5f91195f4888ea137636b20"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-8.json",
+        "git_blob": "71c23f62e07eaa594eae6f5ce47b092f884882ba",
+        "size_bytes": 150053,
+        "sha256": "3420ab228564bd6ad5a27862ad3b551ba4990e1bb2b2e01abbe6003168e20188",
+        "crc32": 1257298748,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "failed",
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "measurement": {
+        "declared_bytes": 42456534,
+        "download_attempted": true,
+        "error_code": "payload_transport_error",
+        "failure_stage": "payload_measurement",
+        "opaque_object_id": "a1be79bf500b6be0d5c192c6d37a986721e421c477cd9973358c62dc68b8e838",
+        "source_checksum": "0a82438fe40fd172f398916caf4ca4c524cda9c5",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "419c4fbfdc5dba8df33a411eaa1e6d8d14b40d9f8b2bb1afd58adeaf7282686f",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 1190,
+            "number": 1,
+            "outcome": "transport_error",
+            "received_bytes": 0,
+            "response_content_length": null,
+            "response_status": null
+          },
+          {
+            "elapsed_milliseconds": 13408,
+            "number": 2,
+            "outcome": "transport_error",
+            "received_bytes": 0,
+            "response_content_length": null,
+            "response_status": null
+          }
+        ],
+        "transferred_bytes": 0
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 25514,
+          "sha256": "bdf805d2cfcf13564b3b72ff3603342f730f750807acfa1fbc1bc3dd22e35f91"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (8)"
+    },
+    {
+      "object_index": 9,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238977871,
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17990622064,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-9",
+        "size_bytes": 27649,
+        "sha256": "0bfb5a53e942a1e7feaaa772f2cff5b93f0bf859c81507a7f5f1c4aff0e37665"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-9.json",
+        "git_blob": "7687675fe2eaa24ba8e247a68eb74f11345f6ca0",
+        "size_bytes": 149993,
+        "sha256": "d142099160ce9ae1dc890b2c846ccf4508c9af922789b8d33d2d024b9a927a41",
+        "crc32": 3505237139,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "qualified",
+      "qualified_count": 1,
+      "qualified_bytes": 49817573,
+      "measurement": {
+        "computed_sha1": "27ddb7905cef9ef0011c61a309c17c536fc44932",
+        "declared_bytes": 49817573,
+        "download_attempted": true,
+        "file_bytes_at_cleanup": 49817573,
+        "observed_sha256": "126cd928576aa3872f5c26d8e66a17d2f3603c0669a06b56c44d53feb52c78f6",
+        "opaque_object_id": "9d64a89d7ca2cad4b00d678a0991e63ba2afe50b62419bd15f01c70945a7b08d",
+        "provider_literal_matches_computed_sha1": true,
+        "source_checksum": "27ddb7905cef9ef0011c61a309c17c536fc44932",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "25402b8ae1428f06dda8edfd2c45f0059b88bd286ac980a498019cf15eb8764d",
+        "status": "qualified",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 4027,
+            "number": 1,
+            "outcome": "complete",
+            "received_bytes": 49817573,
+            "response_content_length": 49817573,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 49817573
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 25593,
+          "sha256": "a4733e6172679354a60d8c74b2cd33e204c4d4c5871d9b1d561df4c3c3d01c36"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (9)"
+    },
+    {
+      "object_index": 10,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238977946,
+      "job_status": "completed",
+      "job_conclusion": "failure",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17991315031,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-10",
+        "size_bytes": 27659,
+        "sha256": "5987a6d35bbba2cbeda6d05d250fbf57d8b60d59c2b9e8eebe10191555ad521e"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-10.json",
+        "git_blob": "0a75246fcd727928bf6c70e67a3c3739b8ce8993",
+        "size_bytes": 150119,
+        "sha256": "22b8b65d9d1d1949872751f12293b16492fa19a3ce6b7f37b58f6bbb9c331b0b",
+        "crc32": 679011507,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "failed",
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "measurement": {
+        "declared_bytes": 64821287,
+        "download_attempted": true,
+        "error_code": "payload_short_response",
+        "failure_stage": "payload_measurement",
+        "file_bytes_at_cleanup": 4511763,
+        "opaque_object_id": "980a166d0aca59553ab6ea33837e88f5fca9798e0c693224ddd3922badb8bd4b",
+        "source_checksum": "f1fad39d950315a5316f7ced89c0bf2e63d4fc4b",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "44afd249d763f78cb5c679d690b2d7a30b6b4b46baa1e96506271bbffaf54fe3",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 14749,
+            "number": 1,
+            "outcome": "short_response",
+            "received_bytes": 7063763,
+            "response_content_length": 64821287,
+            "response_status": 200
+          },
+          {
+            "elapsed_milliseconds": 17678,
+            "number": 2,
+            "outcome": "short_response",
+            "received_bytes": 4511763,
+            "response_content_length": 64821287,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 11575526
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 25526,
+          "sha256": "8983becee99ed83966ccaf1a6ecc633a395044008026b25d1cf7e6d7cdb4702a"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (10)"
+    },
+    {
+      "object_index": 11,
+      "run_id": 52143904576,
+      "run_attempt": 1,
+      "job_id": 161238977962,
+      "job_status": "completed",
+      "job_conclusion": "failure",
+      "actual_source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "artifact": {
+        "id": 17990583864,
+        "name": "bronze-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1-pxd016503-11",
+        "size_bytes": 27662,
+        "sha256": "10f7c711f4dab86b007e0de7258416aa6977542b874fbc733605b21633b5ca4b"
+      },
+      "receipt": {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receipts/run-52143904576-attempt-1-index-11.json",
+        "git_blob": "7dd716262c55f2cf1e3c209c7f86fbeeb21d0d63",
+        "size_bytes": 150112,
+        "sha256": "a97027b52bde8be8b09ccd0571f4b081c6368153a91e9ac3caa991905ba7c4a3",
+        "crc32": 709690301,
+        "member_name": "bronze-source-inventory-receipt.json"
+      },
+      "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "source_before_validated": true,
+      "source_after_validated": true,
+      "complete_primary_response_count": 7,
+      "native_runtime": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "raw_metadata_cleanup_complete": true,
+      "temporary_originals_cleanup_complete": true,
+      "provider_checksum_algorithm_explicit": false,
+      "recovery_status": "failed",
+      "qualified_count": 0,
+      "qualified_bytes": 0,
+      "measurement": {
+        "declared_bytes": 44533352,
+        "download_attempted": true,
+        "error_code": "payload_short_response",
+        "failure_stage": "payload_measurement",
+        "file_bytes_at_cleanup": 87763,
+        "opaque_object_id": "7ad3873c909384f5ded2d5421d92fc138b1def0be89e553856cd3762636f469f",
+        "source_checksum": "b0286bf046d8817ad2d20400cbd1d1fbc882da3a",
+        "source_checksum_algorithm": null,
+        "source_file_category": "SEARCH",
+        "source_record_sha256": "0d56c5a2392450106116440e37794bf7c95e47da226574ccb19f047d9a7def2b",
+        "status": "failed",
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "elapsed_milliseconds": 13724,
+            "number": 1,
+            "outcome": "short_response",
+            "received_bytes": 9215763,
+            "response_content_length": 44533352,
+            "response_status": 200
+          },
+          {
+            "elapsed_milliseconds": 678,
+            "number": 2,
+            "outcome": "short_response",
+            "received_bytes": 87763,
+            "response_content_length": 44533352,
+            "response_status": 200
+          }
+        ],
+        "transferred_bytes": 9303526
+      },
+      "companion": {
+        "status": "qualified",
+        "observed_bytes": 1330,
+        "observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+        "source_checksum_algorithm": "MD5",
+        "source_checksum": "d33a73f7ca8250b3c79be407f4da89e8",
+        "declared_md5_matches": true,
+        "source_file_credit": 0,
+        "temporary_object_removed": true,
+        "transfer_attempts": [
+          {
+            "number": 1,
+            "received_bytes": 1330
+          }
+        ],
+        "transferred_bytes": 1330
+      },
+      "upload_step": {
+        "conclusion": "success",
+        "artifact_id_size_sha256_match": true,
+        "evidence": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 25519,
+          "sha256": "7bff07790105f46a3c1b23fd8974fe2cf85343bf7e26f3aa5ec37c3d18a406b3"
+        }
+      },
+      "independent_observation_verified": true,
+      "publication": false,
+      "scientific_admission": false,
+      "full_source_backup_complete": false,
+      "run_status": "completed",
+      "run_conclusion": "failure",
+      "job_name": "Receive fixed Bronze source metadata (11)"
+    }
+  ],
+  "summary": {
+    "received_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "successful_indices": [
+      0,
+      3,
+      5,
+      6,
+      7,
+      9
+    ],
+    "failed_indices": [
+      1,
+      2,
+      4,
+      8,
+      10,
+      11
+    ],
+    "unreceived_indices": [],
+    "successful_data_objects": 6,
+    "failed_data_objects": 6,
+    "declared_data_bytes": 1900055265,
+    "qualified_data_bytes": 960361481,
+    "data_transferred_bytes_including_failed_prefixes": 1586575580,
+    "data_transfer_attempt_count": 20,
+    "readme_qualified_job_observations": 12,
+    "readme_distinct_observed_identity_count": 1,
+    "readme_declared_bytes": 1330,
+    "readme_observed_sha256": "28ab76cc2a368e36069341b07cb904c66fe1bfe1c8561b134594346f95a1a321",
+    "readme_observed_md5": "d33a73f7ca8250b3c79be407f4da89e8",
+    "readme_transferred_bytes_all_jobs": 15960,
+    "readme_source_file_credit": 0,
+    "all_twelve_actual_receipts_received": true,
+    "all_twelve_data_objects_qualified": false,
+    "full_matrix_accepted": false,
+    "publication": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false
+  },
+  "interpretation": {
+    "native_enumeration_status_is_separate_from_byte_qualification": true,
+    "provider_data_checksum_algorithm": null,
+    "provider_data_algorithm_explicit": false,
+    "computed_sha1_is_compared_to_provider_literal": "A matching computed SHA1 is retained without relabeling the unlabeled provider declaration as an explicit algorithm.",
+    "readme_checksum_algorithm": "MD5",
+    "failed_transfer_credit": 0,
+    "failed_and_partial_observations_preserved": true,
+    "phase_deadlines_and_retries_not_waived": true,
+    "final_twelve_success_receiving_pending": true,
+    "publication_and_coverage_transition_not_performed": true,
+    "source_inventory_or_file_release_approval_not_inferred": true
+  },
+  "publication": false,
+  "scientific_admission": false,
+  "full_source_backup_complete": false
+}

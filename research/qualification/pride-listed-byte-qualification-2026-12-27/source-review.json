@@ -1,0 +1,789 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_pride_listed_subset_source_preparation_review",
+  "source_ids": [
+    "PXD056368",
+    "PXD066016",
+    "PXD073641"
+  ],
+  "status": "independently_source_reviewed_inactive_awaiting_hosted_validation",
+  "prepared_on": "2026-12-27",
+  "scope": "One bounded listed object per explicit manual job for three fixed public PRIDE subsets, using the existing acquisition helper and declaration parser. This record binds source preparation, not original-byte, publication, full-source-completeness or scientific acceptance.",
+  "implementation_parent": "72860e14c146e8d77ca2c8353f84f90c1a3ec400",
+  "implementation_parent_tree": "8c46d6f00e0c2a36c55860d89a2c3bf416340c80",
+  "parent_integration_boundary": {
+    "parent_is_inactive_source_preparation": true,
+    "parent_receiving_base": "13a0363f698f349f1d32fdc1277ac8cb6233e79a",
+    "preserve_later_current_branch_changes": true,
+    "root_serial_integration_required": true,
+    "receiving_main_revision": null,
+    "no_branch_or_workflow_activation_by_this_contribution": true
+  },
+  "preparation_sources": {
+    "census": {
+      "path": "research/qualification/pride-remaining-source-census-2026-12-27/census.json",
+      "git_blob": "11a75253cdf718412ac638def0e1f80781185a20",
+      "size_bytes": 313611,
+      "sha256": "580dcc458ba5393c9bdb77611b668fc805532d44193ceacf6be89081553c9100"
+    },
+    "administrative_rights_review": {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+      "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68"
+    },
+    "native_metadata_receipt": {
+      "run_id": 52112616047,
+      "artifact_id": 17978106876,
+      "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+      "outer_conclusion": "failure",
+      "new_source_original_byte_credit": 0
+    },
+    "metadata_read_scope": "Six fixed official project and files/all endpoints were read through the connected source reader. Received text identities match the retained census/native response bindings. No originals were requested or repository programs executed."
+  },
+  "source_scopes": [
+    {
+      "source_id": "PXD056368",
+      "contract": {
+        "path": "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "a775cf416c53fd239ac029083c1c7983730bdd54",
+        "size_bytes": 30923,
+        "sha256": "bb4bc8a7fe812726b0146bb19b5a317e9fc55fc18bd082a09cd082e06746cdbe",
+        "readback_exact": true
+      },
+      "indexed_objects": 35,
+      "selected_objects": 35,
+      "selected_bytes": 5704471862,
+      "declared_checksum_objects": 36,
+      "declared_checksum_bytes": 5704475838,
+      "groups": [
+        {
+          "group_id": "group-01",
+          "selected_count": 28,
+          "selected_bytes": 3920612856
+        },
+        {
+          "group_id": "group-02",
+          "selected_count": 7,
+          "selected_bytes": 1783859006
+        }
+      ],
+      "role_counts": {
+        "raw_original": 20,
+        "peak_original": 11,
+        "other_deposit_object": 2,
+        "search_original": 1,
+        "experimental_design": 1
+      },
+      "limits": {
+        "max_group_bytes": 4000000000,
+        "max_object_bytes": 654167191,
+        "max_metadata_bytes": 16384,
+        "reserve_bytes": 2000000000,
+        "qualification_timeout_seconds": 960,
+        "object_timeout_seconds": 900,
+        "metadata_timeout_seconds": 60,
+        "retries": 1,
+        "max_parallel": 2
+      },
+      "project_selection": {
+        "accession": "PXD056368",
+        "license": "Creative Commons Public Domain (CC0)",
+        "organisms": [
+          {
+            "@type": "CvParam",
+            "cvLabel": "NEWT",
+            "accession": "NEWT:7446",
+            "name": "Vespa mandarinia"
+          }
+        ]
+      },
+      "rights": {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+        "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+        "label": "Creative Commons Public Domain (CC0)",
+        "human_clinical_source": false,
+        "cohort_class": "venom_only",
+        "catalogue_taxa": [
+          "Vespa mandarinia"
+        ]
+      },
+      "metadata_reference": {
+        "observed_on": "2026-12-27",
+        "representation": "Connector-returned source metadata text; not a new original-byte receipt",
+        "wire_bytes_verified": false,
+        "project": {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD056368",
+          "size_bytes": 3160,
+          "sha256": "7f3930cdfb75164a15b5e546729ce139f0543d91a1158899cbd2ab401a205082"
+        },
+        "files": {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD056368/files/all",
+          "size_bytes": 38176,
+          "sha256": "6c68e1ec6b4d9a114e54c1f04b1ba5e9ae889720dbf26944d104244c08714fba"
+        },
+        "checksum_inventory": {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD056368",
+          "size_bytes": 2218,
+          "sha256": "2c733ac641328ec5486bf3c07924ea70109dd03bbe45a74af512522fd1bc7a75"
+        },
+        "native_receipt_context": {
+          "run_id": 52112616047,
+          "artifact_id": 17978106876,
+          "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+          "outer_conclusion": "failure",
+          "metadata_records_received": 35,
+          "original_objects_qualified_for_this_source": 0
+        },
+        "source_identity_fields": [
+          "projectAccessions",
+          "fileName",
+          "fileSizeBytes",
+          "category",
+          "checksum",
+          "locations"
+        ],
+        "source_identity_rule": "Canonical JSON using sorted keys, two-space indentation and a final newline; location values sorted. Current complete response hashes and native row hashes remain independently bound; mutable counters are not fixed identity fields."
+      },
+      "unlocated_declarations": [
+        {
+          "opaque_object_id": "20811561dd0221335160d271c544fffb5a47f6e6e7b501007cd3e49d43c5ab9f",
+          "name_sha256": "ae3ad87ff7685309b3696afe115735e2d8954d5915df54d0543c87dbc824ae63",
+          "source_size_bytes": 3976,
+          "declared_md5": "f6f15427465ade16ac894b5411d21131",
+          "role": "unlocated_checksum_declaration",
+          "source_file_category": null,
+          "source_identity_sha256": null,
+          "historical_source_record_sha256": null,
+          "checksum_inventory_position": 35,
+          "confirmed_public_locator": null,
+          "selected_for_bytes": false,
+          "original_bytes_verified": false,
+          "status": "held_public_route_unresolved",
+          "inference_limit": "The checksum inventory declares this object. Its absence from the observed directory does not establish deletion, privacy status, or a usable alternate route. No route was invented or probed."
+        }
+      ],
+      "retained_holds": {
+        "linked_modality": {
+          "source_id": "MTBLS11304",
+          "historical_observation": {
+            "observed": "2026-12-26T01:11:46+00:00",
+            "url": "https://www.ebi.ac.uk/metabolights/ws/studies/MTBLS11304",
+            "status": 401
+          },
+          "accession_belongs_to_same_study": true,
+          "membership_known": false,
+          "rights_known": false,
+          "complete_source_inventory": false,
+          "new_request_performed": false,
+          "authentication_attempted": false,
+          "inference_limit": "Historical unauthenticated HTTP 401 on 2026-12-26 does not establish current private status, absence or public file membership. PRIDE project CC0 is not applied to this modality."
+        },
+        "taxonomy": null
+      }
+    },
+    {
+      "source_id": "PXD066016",
+      "contract": {
+        "path": "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "6917fcd0e1aa2ef79ac851f4408803cb2d940412",
+        "size_bytes": 25982,
+        "sha256": "6425452d16f173162c198b916871b7b34d9a531ee2d6b83deb8950772fb65827",
+        "readback_exact": true
+      },
+      "indexed_objects": 27,
+      "selected_objects": 27,
+      "selected_bytes": 28222763663,
+      "declared_checksum_objects": 28,
+      "declared_checksum_bytes": 28222768838,
+      "groups": [
+        {
+          "group_id": "group-01",
+          "selected_count": 3,
+          "selected_bytes": 3197578838
+        },
+        {
+          "group_id": "group-02",
+          "selected_count": 3,
+          "selected_bytes": 3248841107
+        },
+        {
+          "group_id": "group-03",
+          "selected_count": 4,
+          "selected_bytes": 3191585773
+        },
+        {
+          "group_id": "group-04",
+          "selected_count": 3,
+          "selected_bytes": 3298818343
+        },
+        {
+          "group_id": "group-05",
+          "selected_count": 3,
+          "selected_bytes": 3244121287
+        },
+        {
+          "group_id": "group-06",
+          "selected_count": 3,
+          "selected_bytes": 3245088891
+        },
+        {
+          "group_id": "group-07",
+          "selected_count": 3,
+          "selected_bytes": 3481180539
+        },
+        {
+          "group_id": "group-08",
+          "selected_count": 3,
+          "selected_bytes": 3162002455
+        },
+        {
+          "group_id": "group-09",
+          "selected_count": 2,
+          "selected_bytes": 2153546430
+        }
+      ],
+      "role_counts": {
+        "raw_original": 25,
+        "search_original": 1,
+        "sequence_reference": 1
+      },
+      "limits": {
+        "max_group_bytes": 4000000000,
+        "max_object_bytes": 1288292561,
+        "max_metadata_bytes": 16384,
+        "reserve_bytes": 2000000000,
+        "qualification_timeout_seconds": 960,
+        "object_timeout_seconds": 900,
+        "metadata_timeout_seconds": 60,
+        "retries": 1,
+        "max_parallel": 2
+      },
+      "project_selection": {
+        "accession": "PXD066016",
+        "license": "Creative Commons Public Domain (CC0)",
+        "organisms": [
+          {
+            "@type": "CvParam",
+            "cvLabel": "NEWT",
+            "accession": "NEWT:30195",
+            "name": "Bombus terrestris (buff-tailed bumblebee) (apis terrestris)"
+          }
+        ]
+      },
+      "rights": {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+        "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+        "label": "Creative Commons Public Domain (CC0)",
+        "human_clinical_source": false,
+        "cohort_class": "venom_apparatus",
+        "catalogue_taxa": [
+          "Bombus terrestris"
+        ]
+      },
+      "metadata_reference": {
+        "observed_on": "2026-12-27",
+        "representation": "Connector-returned source metadata text; not a new original-byte receipt",
+        "wire_bytes_verified": false,
+        "project": {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD066016",
+          "size_bytes": 4678,
+          "sha256": "d1dd07f626e8d377e69347ec8a6e777cc6989651f4bcc007c7adb4e7d664857d"
+        },
+        "files": {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD066016/files/all",
+          "size_bytes": 31533,
+          "sha256": "425ea63228c145594b76e48e08c2b5a07faf5c91c6ac621e1ca37805b3fcb490"
+        },
+        "checksum_inventory": {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD066016",
+          "size_bytes": 2445,
+          "sha256": "0f126af31313d47a79f1db99a0b9c463cf4876bec87a5ba7da0fc6ae2cdb94eb"
+        },
+        "native_receipt_context": {
+          "run_id": 52112616047,
+          "artifact_id": 17978106876,
+          "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+          "outer_conclusion": "failure",
+          "metadata_records_received": 27,
+          "original_objects_qualified_for_this_source": 0
+        },
+        "source_identity_fields": [
+          "projectAccessions",
+          "fileName",
+          "fileSizeBytes",
+          "category",
+          "checksum",
+          "locations"
+        ],
+        "source_identity_rule": "Canonical JSON using sorted keys, two-space indentation and a final newline; location values sorted. Current complete response hashes and native row hashes remain independently bound; mutable counters are not fixed identity fields."
+      },
+      "unlocated_declarations": [
+        {
+          "opaque_object_id": "29f160685998be519c49efc6395ee37713aedf67fafef5c05b50610811849168",
+          "name_sha256": "ae3ad87ff7685309b3696afe115735e2d8954d5915df54d0543c87dbc824ae63",
+          "source_size_bytes": 5175,
+          "declared_md5": "67a190217aa23d83e283972a505c4f44",
+          "role": "unlocated_checksum_declaration",
+          "source_file_category": null,
+          "source_identity_sha256": null,
+          "historical_source_record_sha256": null,
+          "checksum_inventory_position": 28,
+          "confirmed_public_locator": null,
+          "selected_for_bytes": false,
+          "original_bytes_verified": false,
+          "status": "held_public_route_unresolved",
+          "inference_limit": "The checksum inventory declares this object. Its absence from the observed directory does not establish deletion, privacy status, or a usable alternate route. No route was invented or probed."
+        }
+      ],
+      "retained_holds": {
+        "linked_modality": null,
+        "taxonomy": null
+      }
+    },
+    {
+      "source_id": "PXD073641",
+      "contract": {
+        "path": "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json",
+        "git_blob": "dc49c10804b78f24ae058bdd1e000ee21de9a965",
+        "size_bytes": 36179,
+        "sha256": "abb23698a32d2a1ff6e2ba4c53755b4d446c47591b63bf3005c74401861c1fcc",
+        "readback_exact": true
+      },
+      "indexed_objects": 41,
+      "selected_objects": 42,
+      "selected_bytes": 11323829425,
+      "declared_checksum_objects": 43,
+      "declared_checksum_bytes": 11323839794,
+      "groups": [
+        {
+          "group_id": "group-01",
+          "selected_count": 14,
+          "selected_bytes": 3885825403
+        },
+        {
+          "group_id": "group-02",
+          "selected_count": 15,
+          "selected_bytes": 2874109353
+        },
+        {
+          "group_id": "group-03",
+          "selected_count": 8,
+          "selected_bytes": 3447383086
+        },
+        {
+          "group_id": "group-04",
+          "selected_count": 5,
+          "selected_bytes": 1116511583
+        }
+      ],
+      "role_counts": {
+        "search_original": 8,
+        "raw_original": 18,
+        "other_deposit_object": 13,
+        "sequence_reference": 1,
+        "experimental_design": 1,
+        "provider_checksum_inventory": 1
+      },
+      "limits": {
+        "max_group_bytes": 4000000000,
+        "max_object_bytes": 1298700042,
+        "max_metadata_bytes": 16384,
+        "reserve_bytes": 2000000000,
+        "qualification_timeout_seconds": 960,
+        "object_timeout_seconds": 900,
+        "metadata_timeout_seconds": 60,
+        "retries": 1,
+        "max_parallel": 2
+      },
+      "project_selection": {
+        "accession": "PXD073641",
+        "license": "Creative Commons Public Domain (CC0)",
+        "organisms": [
+          {
+            "@type": "CvParam",
+            "cvLabel": "NEWT",
+            "accession": "NEWT:3123106",
+            "name": "Naja sp."
+          },
+          {
+            "@type": "CvParam",
+            "cvLabel": "NEWT",
+            "accession": "NEWT:8764",
+            "name": "Trimeresurus"
+          }
+        ]
+      },
+      "rights": {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/administrative-review-2026-12-26.json",
+        "sha256": "f648b1a745333db221612c9d9dbf4afc0d432c572230d220ee84b8ea8ef5df68",
+        "label": "Creative Commons Public Domain (CC0)",
+        "human_clinical_source": false,
+        "cohort_class": "venom_only",
+        "catalogue_taxa": [
+          "Naja kaouthia",
+          "Naja fuxi",
+          "Naja spp."
+        ]
+      },
+      "metadata_reference": {
+        "observed_on": "2026-12-27",
+        "representation": "Connector-returned source metadata text; not a new original-byte receipt",
+        "wire_bytes_verified": false,
+        "project": {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD073641",
+          "size_bytes": 9126,
+          "sha256": "10519d8803a559be83cb8d3ade71b98382ce233ca71e8b54d58273151e36c352"
+        },
+        "files": {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/projects/PXD073641/files/all",
+          "size_bytes": 46465,
+          "sha256": "a4b761ed5d8731db5b2d588bb7f6224709069082ef6036e1ce6a68590cf90a08"
+        },
+        "checksum_inventory": {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v3/files/checksum/PXD073641",
+          "size_bytes": 3157,
+          "sha256": "5f77e74ccb043061cb17e7f2ecd742955976f60207f24f2a9d03f79c27d38b6c"
+        },
+        "native_receipt_context": {
+          "run_id": 52112616047,
+          "artifact_id": 17978106876,
+          "source_revision": "cf892d9e737730cc55844e115ca044b9c10dae51",
+          "outer_conclusion": "failure",
+          "metadata_records_received": 41,
+          "original_objects_qualified_for_this_source": 0
+        },
+        "source_identity_fields": [
+          "projectAccessions",
+          "fileName",
+          "fileSizeBytes",
+          "category",
+          "checksum",
+          "locations"
+        ],
+        "source_identity_rule": "Canonical JSON using sorted keys, two-space indentation and a final newline; location values sorted. Current complete response hashes and native row hashes remain independently bound; mutable counters are not fixed identity fields."
+      },
+      "unlocated_declarations": [
+        {
+          "opaque_object_id": "abc17bd74d44d8d1585dc8446e2f7e3e709cde0c052f9132fd9f41f558923818",
+          "name_sha256": "ae3ad87ff7685309b3696afe115735e2d8954d5915df54d0543c87dbc824ae63",
+          "source_size_bytes": 10369,
+          "declared_md5": "b919d01c55e79167d3446864cd43f7c0",
+          "role": "unlocated_checksum_declaration",
+          "source_file_category": null,
+          "source_identity_sha256": null,
+          "historical_source_record_sha256": null,
+          "checksum_inventory_position": 42,
+          "confirmed_public_locator": null,
+          "selected_for_bytes": false,
+          "original_bytes_verified": false,
+          "status": "held_public_route_unresolved",
+          "inference_limit": "The checksum inventory declares this object. Its absence from the observed directory does not establish deletion, privacy status, or a usable alternate route. No route was invented or probed."
+        }
+      ],
+      "retained_holds": {
+        "linked_modality": null,
+        "taxonomy": {
+          "status": "unresolved_source_discrepancy",
+          "retained_statement": "Repository taxonomy discrepancy: the primary ProteomeXchange Species List identifies Trimeresurus (taxon 8764), while the project title, description and linked publication concern Naja cobra venoms. The catalogue follows the publication and project description and preserves this unresolved source-metadata inconsistency.",
+          "primary_reference": "https://proteomecentral.proteomexchange.org/?pxid=PXD073641",
+          "new_taxonomy_reassessment": false,
+          "source_labels_corrected": false,
+          "scientific_admission": false
+        }
+      }
+    }
+  ],
+  "aggregate_scope": {
+    "indexed_objects": 103,
+    "selected_objects": 104,
+    "checksum_declared_objects": 107,
+    "selected_bytes": 45251064950,
+    "whole_file_groups": 15,
+    "unlocated_objects": 3,
+    "unlocated_declared_bytes": 19520,
+    "unlocated_routes_constructed": false,
+    "unlocated_file_credit": 0,
+    "companion_count": 1,
+    "companion_scope": "The separately listed 6,011-byte PXD073641 checksum inventory is index 41, without an invented native file-row identity or category.",
+    "complete_public_deposit": false,
+    "complete_original_study": false
+  },
+  "additional_integration_input": {
+    "path": "research/qualification/mtbls11304-public-access-2026-12-27/observation.json",
+    "git_blob": "3e94dbcc1ecefc407768c8bfff99ab5df654a36b",
+    "size_bytes": 1657,
+    "sha256": "b275a672fe87c462671cc32ee8b5127ab82ad142daf727c245dab322f74ab1f8",
+    "author": "/root",
+    "staging": "Separate root-owned unreferenced observation; not part of the implementation parent or this source overlay.",
+    "meaning": "The official public MetaboLights page now reports MTBLS11304 as not yet complete and owner-restricted. Preserve this dated observation alongside the earlier unauthenticated HTTP 401. It supplies no public inventory, original-byte or scientific credit and does not constrain the independently public PXD056368 subset.",
+    "historical_census_or_contract_rewritten": false,
+    "live_page_independently_reopened_by_this_reviewer": false,
+    "record_bytes_independently_rehashed": true
+  },
+  "implementation_files": [
+    {
+      "path": "research/qualification/pxd056368-listed-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "a775cf416c53fd239ac029083c1c7983730bdd54",
+      "size_bytes": 30923,
+      "sha256": "bb4bc8a7fe812726b0146bb19b5a317e9fc55fc18bd082a09cd082e06746cdbe"
+    },
+    {
+      "path": "research/qualification/pxd066016-listed-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "6917fcd0e1aa2ef79ac851f4408803cb2d940412",
+      "size_bytes": 25982,
+      "sha256": "6425452d16f173162c198b916871b7b34d9a531ee2d6b83deb8950772fb65827"
+    },
+    {
+      "path": "research/qualification/pxd073641-listed-byte-qualification-2026-12-27/contract.json",
+      "git_blob": "dc49c10804b78f24ae058bdd1e000ee21de9a965",
+      "size_bytes": 36179,
+      "sha256": "abb23698a32d2a1ff6e2ba4c53755b4d446c47591b63bf3005c74401861c1fcc"
+    },
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "0e8cf41b976ac33dd42f9827ecbf4234566785e5",
+      "size_bytes": 33593,
+      "sha256": "289e52eaa6ee4886123565e1e09f691c54f82131dcd9caba41bb305e8870cc05"
+    },
+    {
+      "path": "scripts/pmc_supplement_members.py",
+      "git_blob": "bde16e341a71d6db32afe1a7974affe80a4fd9ec",
+      "size_bytes": 19733,
+      "sha256": "69d5c0cd9a00660a99167e77d7e6d18487283179a0c6549b3d14f6f138b0e68f"
+    },
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "git_blob": "d99d310c5d2d1868ccafc4d89307645c93775281",
+      "size_bytes": 126519,
+      "sha256": "05efccd99e8ca55b93119d24dc0932904565843e6c58926487d008d62d4e283f"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "67a3835a86247488142fa92aa9c602b234077a66",
+      "size_bytes": 39136,
+      "sha256": "b4ffe802a1c0fa5475662d3935334a8d34b50ce76e0a0d7126813c4f77426e33"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "git_blob": "6c9def30bdf5a73d636377ee6396e5cabbdcec66",
+      "size_bytes": 158417,
+      "sha256": "32c2135519c4ccd5d349d7cb310e4fbcef0dc9b94c0f7cf5e5071c7c30ff36ed"
+    },
+    {
+      "path": "scripts/tests/test_pxd021060_qualification.py",
+      "git_blob": "73cc6527ca6aa0a6872ce5c898e22781984c79a4",
+      "size_bytes": 32378,
+      "sha256": "de40ba68dacaee64be936ad6cd2775d1244ca32293d5312dd1526ef645a7cec1"
+    },
+    {
+      "path": "scripts/tests/test_pride_listed_qualification.py",
+      "git_blob": "9db2d37a0ac2328f5dbc8246a94c2c20e986ecb7",
+      "size_bytes": 45287,
+      "sha256": "b6f07a5b380f0c719ca05b380a2a61f8d906845f78ab0e2636149e374b726273"
+    },
+    {
+      "path": "research/qualification/pride-listed-byte-qualification-2026-12-27/README.md",
+      "git_blob": "f5d3f39534fe42b1de46b1b71c1059b84ed4e33f",
+      "size_bytes": 6690,
+      "sha256": "e9d5b4b741fe69f1b2680cb3503d33b4b7a6739094e7ef61d0176ac4f1e83353"
+    }
+  ],
+  "implementation_boundary": {
+    "shared_new_functions": [
+      "load_pride_listed_contract",
+      "select_pride_listed_source",
+      "qualify_pride_listed_object"
+    ],
+    "finite_project_constants": true,
+    "arbitrary_project_or_route_argument": false,
+    "previous_inventory_functions_unchanged_except": [
+      "enumerate_sources",
+      "main"
+    ],
+    "existing_explicit_md5_parser_reused": "pxd021561_checksum_names",
+    "complete_declared_md5_set_validated": true,
+    "source_construction_uses_only_fixed_selected_objects": true,
+    "helper_change": "Three literal batch/accession/provider-prefix/maximum-size bindings extend the existing opt-in exact-size-restart guard. The complete transfer body and preceding source implementations remain unchanged.",
+    "historical_receipts_and_contracts_unchanged": true,
+    "legacy_global_source_binding_path_list_unchanged": true,
+    "selected_contract_added_only_for_its_new_mode": true,
+    "existing_pxd016503_pxd021561_pxd021060_modes_preserved": true,
+    "current_main_checks_before_and_after_retained": true,
+    "metadata_source_rights_taxonomy_and_membership_checks_precede_original": true,
+    "one_temporary_original": true,
+    "fixed_https_no_redirects_no_range": true,
+    "actual_size_sha256_and_explicit_md5_required": true,
+    "md5_functional_integrity_only_usedforsecurity_false": true,
+    "cleanup_failure_prevents_byte_credit": true,
+    "per_object_receipt_has_no_raw_contents_filenames_locators_or_error_strings": true,
+    "independently_failed_jobs_do_not_cancel_other_objects": true,
+    "one_object_success_does_not_credit_unattempted_objects_groups_or_deposits": true,
+    "pipeline_studies_catalogue_publisher_and_release_manifests_unchanged": true
+  },
+  "manual_choices": [
+    {
+      "input": "qualify_pxd056368_object",
+      "default": "disabled",
+      "fixed_indices": [
+        0,
+        34
+      ],
+      "all_choice": true,
+      "workflow_call_input_added": false
+    },
+    {
+      "input": "qualify_pxd066016_object",
+      "default": "disabled",
+      "fixed_indices": [
+        0,
+        26
+      ],
+      "all_choice": true,
+      "workflow_call_input_added": false
+    },
+    {
+      "input": "qualify_pxd073641_object",
+      "default": "disabled",
+      "fixed_indices": [
+        0,
+        41
+      ],
+      "all_choice": true,
+      "workflow_call_input_added": false
+    }
+  ],
+  "operational_limits": {
+    "reserve_bytes": 2000000000,
+    "max_group_bytes": 4000000000,
+    "checksum_metadata_max_bytes": 16384,
+    "metadata_alarm_seconds": 60,
+    "original_alarm_max_seconds": 900,
+    "qualification_budget_seconds": 960,
+    "qualification_elapsed_selection_time_deducted": true,
+    "restart_retries": 1,
+    "restart_and_digest_reads_inside_original_deadline": true,
+    "max_parallel": 2,
+    "job_timeout_minutes": 55,
+    "outer_cleanup_retained": true,
+    "read_only_workflow_token": true,
+    "raw_payload_upload": false
+  },
+  "source_hash_coupling": {
+    "acquisition_current_sha256": "289e52eaa6ee4886123565e1e09f691c54f82131dcd9caba41bb305e8870cc05",
+    "current_pmc_helper_pin_updated": true,
+    "historical_pmc_bindings_unchanged": true,
+    "historical_receipt_hashes_not_relabelled": true,
+    "integrate_only_after_root_allows_current_main_bound_jobs_to_finish": true,
+    "future_observations_require_actual_current_source_bindings": true
+  },
+  "authored_regressions": {
+    "file": "scripts/tests/test_pride_listed_qualification.py",
+    "count": 25,
+    "names": [
+      "test_real_contracts_preserve_all_listed_objects_and_unlocated_declarations",
+      "test_each_source_qualifies_only_its_selected_object",
+      "test_checksum_companion_keeps_separate_role_and_no_native_identity",
+      "test_changed_terms_taxonomy_or_accession_stop_before_requests",
+      "test_changed_native_identity_stops_before_checksum_or_original_request",
+      "test_mutable_counter_is_received_without_changing_frozen_identity",
+      "test_explicit_md5_inventory_requires_every_fixed_name_size_and_checksum",
+      "test_wrong_size_and_wrong_md5_fail_and_cleanup",
+      "test_existing_helper_restarts_short_object_without_range_or_losing_bytes",
+      "test_existing_transport_rejects_redirected_original_without_retry",
+      "test_real_alarm_interrupts_blocked_object_and_preserves_cleanup",
+      "test_disk_reserve_and_remaining_deadline_stop_before_original",
+      "test_preexisting_original_is_not_overwritten_or_attributed",
+      "test_cleanup_failure_prevents_object_credit",
+      "test_independent_success_does_not_rewrite_prior_failed_receipt",
+      "test_three_restart_identities_reject_cross_source_routes_and_limits",
+      "test_default_off_and_conflicting_modes_cannot_enter_any_listed_qualification",
+      "test_main_requires_selected_success_and_both_current_source_checks",
+      "test_native_wrapper_cleans_owned_originals_after_selected_failure",
+      "test_fixed_workflow_choices_keep_manual_scope_and_distinct_receipts",
+      "test_complete_declarations_do_not_construct_unlocated_routes",
+      "test_missing_or_changed_unlocated_declaration_stops_original_request",
+      "test_scientific_and_linked_modality_holds_do_not_grant_or_remove_byte_credit",
+      "test_source_and_indices_are_finite_before_any_acquisition",
+      "test_metadata_cleanup_failure_prevents_original_request"
+    ],
+    "focused_tests_executed": false,
+    "legacy_tests_preserved": true,
+    "existing_test_changes": [
+      "The workflow-condition assertion includes the three new finite selectors.",
+      "The PXD021060 choice block is delimited by the next new input; its original 34-object boundary assertions remain unchanged."
+    ],
+    "formatting_review": "Five exact source-review whitespace corrections were applied to the focused suite; no formatter was executed."
+  },
+  "test_discovery_integration": {
+    "runner": {
+      "path": "scripts/run_harness_tests.py",
+      "git_blob": "842b4e5f2f21f957d7f0dd463fa78d99d7dc84a4"
+    },
+    "verification": {
+      "path": "scripts/verify.py",
+      "git_blob": "f90b75702fd4ac17ac8c2ff611e7f3aedf932133"
+    },
+    "tooling_configuration": {
+      "path": "pyproject.toml",
+      "git_blob": "fce4cbb7acd4cb9fae4494b7acdc313ca0b70ea9"
+    },
+    "discovery": "The unchanged SharedTestLoader discovers scripts/tests/test_pride_listed_qualification.py and the retained 20-case PXD021060 suite through the existing unittest pattern.",
+    "runner_change_required": false,
+    "new_dependencies_required": false,
+    "formatting_and_lint": "The existing scripts/*.py and scripts/tests/*.py Ruff includes cover all authored Python changes.",
+    "production_type_check": "Existing strict Pyright includes scripts and excludes scripts/tests; production qualifier/helper/PMC changes remain included.",
+    "coverage": "The existing shared harness is run under coverage, and the unchanged patch-coverage gate applies.",
+    "observation_kind": "Remote source inspection and authored fixtures only; no local execution.",
+    "current_strict_and_workflow_validation": "Required on the final integrated current-base candidate."
+  },
+  "independent_reviews": [
+    {
+      "reviewer": "/root/t07_next_ready",
+      "status": "approved_for_integration_and_hosted_validation",
+      "scope": "The exact three fixed contracts, helper restart-guard extension and current PMC pin.",
+      "git_blobs": [
+        "a775cf416c53fd239ac029083c1c7983730bdd54",
+        "6917fcd0e1aa2ef79ac851f4408803cb2d940412",
+        "dc49c10804b78f24ae058bdd1e000ee21de9a965",
+        "0e8cf41b976ac33dd42f9827ecbf4234566785e5",
+        "bde16e341a71d6db32afe1a7974affe80a4fd9ec"
+      ],
+      "findings": "All 103 native rows, 104 selected objects, explicit MD5/size/name/stable identities and 15 original-order groups match retained evidence. All three unlocated declarations and linked-modality/taxonomy holds remain exact. The transfer body is unchanged.",
+      "execution_performed": false,
+      "originals_requested": false,
+      "publication_approved": false
+    },
+    {
+      "reviewer": "/root/t09_scope_review",
+      "status": "approved_for_integration_and_hosted_validation",
+      "runtime_blob": "d99d310c5d2d1868ccafc4d89307645c93775281",
+      "workflow_blob": "67a3835a86247488142fa92aa9c602b234077a66",
+      "focused_test_blob": "9db2d37a0ac2328f5dbc8246a94c2c20e986ecb7",
+      "existing_test_blobs": [
+        "6c9def30bdf5a73d636377ee6396e5cabbdcec66",
+        "73cc6527ca6aa0a6872ce5c898e22781984c79a4"
+      ],
+      "parent": "72860e14c146e8d77ca2c8353f84f90c1a3ec400",
+      "authored_cases_read": 25,
+      "tests_executed": false,
+      "original_requests": false,
+      "publication": false,
+      "scope": "The final inventory, workflow, 25 focused fixture bodies and two bounded existing-test changes.",
+      "findings": "No remaining concrete functional, type or fixture defect found. Five whitespace edits reconstruct exactly; finite source/project/rights/declaration/route guards and independent per-index accounting are retained. Exact helper/contract/PMC pins agree with the complementary review."
+    }
+  ],
+  "receiving": {
+    "final_integrated_source_validation": null,
+    "receiving_main_revision": null,
+    "original_observation_runs": null,
+    "per_object_observed_identities": null,
+    "source_specific_publication_reviews": null,
+    "publication_manifests": null,
+    "immutable_readbacks": null,
+    "prior_same_provider_failures_preserved": true
+  },
+  "publication": false,
+  "contents_reviewed": false,
+  "disclosure_approved": false,
+  "full_source_backup_complete": false,
+  "scientific_admission": false
+}

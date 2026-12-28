@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_current_base_v5_independent_assembly_review",
+  "repository": "edithatogo/rare-venomics",
+  "intended_path": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-5591b776.json",
+  "reviewer": "/root/t09_scope_review",
+  "observed_at_utc": "2026-12-27 20:55:05 UTC",
+  "status": "approved_for_draft_source_integration_and_fresh_hosted_validation",
+  "source": {
+    "commit": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+    "tree": "5698e160e14405476ffcbd064b6f9e69b07e8ab1",
+    "ordered_parents": [
+      "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+      "c109b91569f95d73d2768aedd75ab4f0347ef37e"
+    ],
+    "base_commit": "621ffdcd80c463ba699364dd240fad8809282955",
+    "base_tree": "1204673aa58c7d5b633afa9fc6ca39bd0ded0c92",
+    "manifest": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json",
+      "git_blob": "37b62c648c34d8078f80e4389d2e778e03f9a60e",
+      "size_bytes": 113294,
+      "sha256": "27099414c9fba515d5d1b2bf9d141525052ec948521fe0f5176c74b6ab3e54a8"
+    },
+    "prior_completed_review": {
+      "commit": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+      "tree": "ca02dacadb296dc00bf824cab1933f23343032bf",
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-06f53cd8.json",
+      "git_blob": "7cb9889d89a33dd005cd2b00303ce2b13218dc94",
+      "size_bytes": 20184,
+      "sha256": "72aa88830960d39f7032d025b76e8cdabeddbb0de98952337129fde09f7c225c"
+    }
+  },
+  "method": {
+    "read_only_source_receiving": "Received immutable commit and complete recursive tree through the GitHub connector. Reused the completed V4 full-source review for unchanged identities.",
+    "changed_objects": "Independently received and SHA-256 rehashed all twelve new or changed UTF-8 blobs, totaling 354940 bytes; checked every V5 map row against the complete tree and accepted main.",
+    "duplicate_source_review_avoided": true,
+    "project_code_tests_formatters_or_typecheckers_executed": false,
+    "artifact_zip_bytes_received_for_this_review": false,
+    "original_payload_requests": false,
+    "filesystem_retention": false,
+    "refs_or_canonical_paths_changed": false
+  },
+  "assembly": {
+    "candidate_leaves": 4091,
+    "main_leaves": 3867,
+    "delta_from_v4": {
+      "modified": 4,
+      "added": 8,
+      "deleted": 0,
+      "unchanged_leaves": 4079
+    },
+    "delta_from_main": {
+      "modified": 14,
+      "added": 224,
+      "deleted": 0,
+      "unchanged_leaves": 3853
+    },
+    "manifest_paths": 233,
+    "mapped_added": 219,
+    "mapped_modified": 14,
+    "mapped_bytes": 8665596,
+    "exact_v4_rows_reused": 223,
+    "changed_v4_map_rows": 2,
+    "newly_mapped_rows": 8,
+    "omitted_current_dynamic_paths": [
+      "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json",
+      "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+      "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+      "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+      "research/qualification/t09-source-integration-2026-12-27/serial-handoff.json"
+    ],
+    "every_map_tree_blob_mode_type_size_and_base_binding_matches": true,
+    "all_new_or_changed_map_hashes_match": true,
+    "no_duplicate_map_paths": true,
+    "seven_new_evidence_records_and_prior_v4_map_bound": true,
+    "all_ten_previously_received_pr527_paths_preserved": true,
+    "all_pr524_paths_continue_to_follow_accepted_main": true,
+    "all_v4_canonical_and_planning_boundaries_preserved": true
+  },
+  "reviewed_changes": [
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/coordination-record-editorial-correction.json",
+      "git_blob": "de2cf2d357d41903647bb6c291ec53d3f22d3789",
+      "size_bytes": 2343,
+      "sha256": "c0cf50c49579214a1523c5fd5f4991b4744948e980fe1c5e6b848d9e3a5903fd"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-06f53cd8.json",
+      "git_blob": "7cb9889d89a33dd005cd2b00303ce2b13218dc94",
+      "size_bytes": 20184,
+      "sha256": "72aa88830960d39f7032d025b76e8cdabeddbb0de98952337129fde09f7c225c"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json",
+      "git_blob": "37b62c648c34d8078f80e4389d2e778e03f9a60e",
+      "size_bytes": 113294,
+      "sha256": "27099414c9fba515d5d1b2bf9d141525052ec948521fe0f5176c74b6ab3e54a8"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/main-621ffd-reconciliation.json",
+      "git_blob": "de9c2d4e36725c25f5c49b8ba327918437782a79",
+      "size_bytes": 5839,
+      "sha256": "ed79d9189cfeb29c3594cdab3fd498864f6b2122c7663f1e481de70a288899e3"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/parallel-pr526-reconciliation-1709a5f3.json",
+      "git_blob": "fb028d84128e35e6809963dc9a269d3cfbed26f1",
+      "size_bytes": 6238,
+      "sha256": "74f2f1e1c2c4cded9491e5a5f3ecbf524da69376ab59ed253de8790f537ea9d9"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+      "git_blob": "bb6e726a20143dcd3f03016d2037f6830f2f199d",
+      "size_bytes": 130299,
+      "sha256": "81b78bae09ee926b9402f99a998781538d6ae3c645823e20f21f5fc0e8a138f1"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-06f53cd8-independent-review.json",
+      "git_blob": "d8bec1fc91e5782d66df0c63147ef23546a41c51",
+      "size_bytes": 11842,
+      "sha256": "852f5c0748003daf46554f44f73e8be38bdd86299300f807828c5383f439068e"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-06f53cd8.json",
+      "git_blob": "0318aa750d44d63703cdd17f5b6a579ba5724f5e",
+      "size_bytes": 19097,
+      "sha256": "b924666456fbada6453272da9ea2d5045ea0df3e14f295e34ce82524b0671320"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pxd021561-receiving-fixture-correction-06f53cd8.json",
+      "git_blob": "42b53ace6a9ba755d89d2b2ce2c778207d44a1db",
+      "size_bytes": 5311,
+      "sha256": "d808cf966a3eeac073630d1d35f1f41c8a43aa537234296147350f0b49e65cf8"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/pxd021561-receiving-fixture-independent-review.json",
+      "git_blob": "ef983c2f5c9e93fc01d8d3267ce0e2452c863b49",
+      "size_bytes": 4302,
+      "sha256": "c4f1af045e760bf5b40fbc3ce2a619f8f5b1f5ded38690e6234becd8bb99432a"
+    },
+    {
+      "path": "research/qualification/t09-source-integration-2026-12-27/serial-handoff.json",
+      "git_blob": "465dcd3e461a9038dbf8a9c519275f88713e7dcb",
+      "size_bytes": 18441,
+      "sha256": "e6b483d7d448318a59bba6d207da49740f9ea8d270ee91e4089e605ebcedae54"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pxd021561_matrix_receiving.py",
+      "git_blob": "fcf4060ce056a88e9c949f72ef896273c23c3797",
+      "size_bytes": 17750,
+      "sha256": "4ca17f63871a4f66ada743d6392fd502b435e23cda0071f7d16f3c200256d6f2"
+    }
+  ],
+  "exact_source_deltas": {
+    "receiving_fixture": {
+      "path": "tools/hf-release/tests/test_pxd021561_matrix_receiving.py",
+      "git_blob": "fcf4060ce056a88e9c949f72ef896273c23c3797",
+      "source_commit": "c109b91569f95d73d2768aedd75ab4f0347ef37e",
+      "exact_approved_one_line": true,
+      "retained_cases": 18,
+      "every_assertion_and_all_other_test_text_exact": true,
+      "independent_review_git_blob": "ef983c2f5c9e93fc01d8d3267ce0e2452c863b49",
+      "unseen_publisher_diagnostic_cause_inferred": false
+    },
+    "coordination_text": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/main-621ffd-reconciliation.json",
+      "before_git_blob": "68ab97cb8922be916068d606f7ec296edf6fcf45",
+      "after_git_blob": "de9c2d4e36725c25f5c49b8ba327918437782a79",
+      "sole_json_field": "/observations_preserved/2",
+      "change": "One ASCII space between record and the unchanged bbc2d636371883b947bb054b6ad9ba49241dcec4 identity.",
+      "forward_and_reverse_reconstruction_exact": true,
+      "all_other_observations_and_fields_exact": true,
+      "historical_v4_binding_preserved": true
+    }
+  },
+  "current_metadata": {
+    "pending_t09_diff": [
+      {
+        "path": "/evidence/289/path",
+        "before": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v4.json",
+        "after": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json"
+      },
+      {
+        "path": "/evidence/289/sha256",
+        "before": "80f85e5b89a52cdd240c911d009a678be76e316001b0dc72c1b23f4ee468aa2d",
+        "after": "27099414c9fba515d5d1b2bf9d141525052ec948521fe0f5176c74b6ab3e54a8"
+      }
+    ],
+    "pending_sast_and_pending_t08_exact_to_v4": true,
+    "handoff_manifest_and_three_proposal_bindings": [
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json",
+        "valid": true
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+        "valid": true
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+        "valid": true
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+        "valid": true
+      },
+      {
+        "path": ".github/opengrep-reviewed-findings.json",
+        "expected_base_valid": true
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "expected_base_valid": true
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "expected_base_valid": true
+      }
+    ],
+    "current_canonical_conductor_sast_spelling_ci_hooks_publisher_workflow_pipeline_studies_and_coverage_exact": true,
+    "all_fourteen_observed_t09_mismatches_join_canonical_expected_candidate_observed_and_inactive_proposal": true,
+    "changed_receipt_field_join_count": 14,
+    "dynamic_binding_graph_acyclic": true,
+    "graph": {
+      "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json": [
+        "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+        "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json"
+      ],
+      "research/qualification/t09-source-integration-2026-12-27/pending-sast.json": [],
+      "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json": [
+        "research/qualification/t09-source-integration-2026-12-27/pending-sast.json"
+      ],
+      "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json": [
+        "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json",
+        "research/qualification/t09-source-integration-2026-12-27/pending-sast.json"
+      ],
+      "research/qualification/t09-source-integration-2026-12-27/serial-handoff.json": [
+        "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v5.json",
+        "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+        "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+        "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json"
+      ]
+    },
+    "historical_maps_keep_their_recorded_revision_scope": true,
+    "repo_path_references_considered": 252,
+    "explicit_external_pr526_paths_not_adopted": [
+      "research/qualification/bronze-transfer-recovery-2026-12-27/README.md",
+      "research/qualification/bronze-transfer-recovery-2026-12-27/qualification.json",
+      "research/qualification/bronze-transfer-recovery-2026-12-27/review.json"
+    ],
+    "unresolved_local_references": []
+  },
+  "actual_receiving_boundaries": {
+    "retained_failed_head": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+    "retained_evaluation_commit": "302dfdf559a80ae100460ddc147533f384849f80",
+    "retained_run_id": 52166046794,
+    "retained_job_id": 161309873849,
+    "retained_checks": {
+      "passed": 40,
+      "total": 44,
+      "failed": [
+        "contracts",
+        "python-types",
+        "harness-tests",
+        "publisher-tests"
+      ]
+    },
+    "retained_shared_harness": {
+      "tests": 3603,
+      "failures": 1,
+      "errors": 0,
+      "skips": 5,
+      "sole_visible_failure": "current work-package receiving audit",
+      "current_t09_hash_mismatches": 14
+    },
+    "retained_privacy_and_native_history_success_is_source_specific": true,
+    "root_receipt": {
+      "git_blob": "0318aa750d44d63703cdd17f5b6a579ba5724f5e",
+      "sha256": "b924666456fbada6453272da9ea2d5045ea0df3e14f295e34ce82524b0671320"
+    },
+    "independent_receiving_record": {
+      "reviewer": "/root/t07_next_ready",
+      "git_blob": "d8bec1fc91e5782d66df0c63147ef23546a41c51",
+      "sha256": "852f5c0748003daf46554f44f73e8be38bdd86299300f807828c5383f439068e"
+    },
+    "assembly_scope": "Compared the received component records and their exact source, run, check and artifact identities. Root separately reported Candidate's completed receipt review. This assembly review did not rereceive their full logs or ZIP.",
+    "component_source_tree_and_artifact_metadata_joins_match": true,
+    "artifact_zip_and_member_receiving_remain_false": true,
+    "omitted_type_and_publisher_logs_remain_unreceived": true,
+    "previous_failed_outcomes_and_incomplete_source_publication_receiving_retained": true,
+    "actual_v5_hosted_result": null,
+    "no_prospective_native_publication_or_complete_backup_credit": true
+  },
+  "parallel_work": {
+    "main_rechecked": "621ffdcd80c463ba699364dd240fad8809282955",
+    "parallel_merge_observed": false,
+    "pr525": {
+      "state": "open",
+      "draft": true,
+      "observed_head": "06f53cd87574b0b6421e0ecda4d9bcde34e14288"
+    },
+    "pr521": {
+      "state": "open",
+      "draft": false,
+      "observed_head": "847ce1b3215e939d8da66a5be8538a033d0ed4eb",
+      "adopted": false
+    },
+    "pr526": {
+      "state": "open",
+      "draft": true,
+      "recorded_observation_head": "1709a5f305ef780a94d91fd159cc661b37773b69",
+      "recorded_observation_time_utc": "2026-12-27T20:39:14Z",
+      "latest_observed_head": "5cdecb31a26a17b4eb80c5a35a006d2c53bd6919",
+      "latest_observed_updated_at": "2026-12-27T20:49:36Z",
+      "latest_delta_paths": [
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/review.json"
+      ],
+      "latest_delta": "Adds the external review follow-up and updates its T08 evidence pin. It retains zero integration credit for a prior-base native observation and requires a fresh current-base replay.",
+      "latest_delta_changes_runtime_or_ownership": false,
+      "current_v5_changed_path_intersection": [],
+      "source_or_tests_adopted": false,
+      "dated1709_observation_preserved": true
+    }
+  },
+  "ownership": {
+    "current_main_ci_and_assurance_t07_t08_package_owner": "WP-ASSURANCE-01/root",
+    "current_main_sast_and_t09_package_owner": "WP-T07-PERFORMANCE-RUST-01/root",
+    "current_main_spelling_owner": "WP-T08-MEDALLION-CONTRACTS-01/root",
+    "external_pr526_named_handoff": "Its own existing WP-T08/root integrator, not this T09 session.",
+    "canonical_shared_paths_unmodified": true,
+    "inactive_proposals_require_actual_received_base_and_named_owner_handback": true,
+    "later_reconciliation_must_preserve_pr526_pipeline_publisher_workflow_reconciliation_tests_and_findings": true
+  },
+  "decision": {
+    "findings": [],
+    "approval": "Exact source/evidence assembly is approved for root's draft ref update and fresh ordinary hosted validation.",
+    "limits": "This is not protected merge approval, canonical metadata activation, artifact-byte receiving, source admission, publication or T09 completion. The incomplete diagnostic and source-receiving boundaries remain explicit.",
+    "source_or_test_edits_by_reviewer": false,
+    "execution_or_new_review_of_component_functionality": false
+  }
+}

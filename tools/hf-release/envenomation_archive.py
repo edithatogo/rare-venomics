@@ -41,6 +41,39 @@ MTBLS5430_RAW_ONLY_REVIEW_PATH = (
     "mtbls5430-raw-only-inventory-review-2026-12-27.json"
 )
 MTBLS5430_ACTIVE_MAP_SHA256 = "eb43b336c46998b988546ec4f6fe212abc1df5768d0f799314868f937249ec65"
+PXD016503_RECOVERY_REVIEW_PATH = (
+    "research/qualification/pxd016503-recovery-publication-2026-12-27/"
+    "archive-transition-review.json"
+)
+PXD016503_RECOVERY_UNRESOLVED = (
+    "Thirteen exact public PRIDE deposit objects are selected after independent recovery "
+    "receiving: twelve data originals and one provider file-manifest companion. Actual "
+    "publication and whole-source coverage remain separate; article scope is unchanged."
+)
+PRIDE_PRESERVATION_DIRECTORY = "research/qualification/pride-publication-preparation-2026-12-27/"
+PRIDE_PRESERVATION_SOURCES = (
+    "PXD021561",
+    "PXD021060",
+    "PXD056368",
+    "PXD066016",
+    "PXD073641",
+)
+PRIDE_MANIFEST_TEMPLATES = {
+    "path": PRIDE_PRESERVATION_DIRECTORY + "manifest-templates.json",
+    "size_bytes": 281818,
+    "sha256": "915642906db56b526ee28155684d050c39ea2cacf481e09e4817bc8d5712f46a",
+}
+PMC_SCOPE_DIRECTORY = "research/qualification/pmc-published-original-scope-2026-12-27/"
+PMC_SCOPE_SOURCES = ("PMC6563188", "PMC8618272", "PMC8473211")
+PMC_SCOPE_NAME = "published_non_image_original_files_at_exact_article_version"
+PMC_SCOPE_REVIEW_PATH = PMC_SCOPE_DIRECTORY + "scope-adoption.json"
+PMC_SCOPE_PREDECESSOR_PATH = PMC_SCOPE_DIRECTORY + "predecessor-receiving.json"
+PMC_SCOPE_TEMPLATE = {
+    "path": PMC_SCOPE_DIRECTORY + "scope-adoption.pending.json",
+    "git_blob": "3ed8a6c0a2e2e38fb4e5cc1ea9a737f5269878ca",
+    "size_bytes": 56972,
+    "sha256": "c7c14f3e70ee3c0a96e1a925b684717f49d2c367f33f65c0ebb09b5790e066f4",
+}
 BATCH_LIMIT = 4_000_000_000
 # The manual publisher may select only these reviewed, preservation-only manifests.
 # This also pins any notice and metadata in the batches, not just original files.
@@ -490,6 +523,293 @@ def pxd016503_transition(
         "historical_state": "pending",
         "historical_expected_files": None,
         "inventory_complete": complete,
+    }, list(dict.fromkeys(paths))
+
+
+def pxd016503_recovery_transition(
+    root: Path, coverage: list[Record], review: Record
+) -> tuple[Record, list[str]]:
+    """Join actual twelve-job recovery to the unchanged 255-object RAW predecessor."""
+    import pipeline
+    import publisher as pub
+    import pxd016503_recovery_receiving as recovery
+
+    require, same = recovery.require, recovery.same
+    directory = recovery.DIRECTORY
+    prior_path = (
+        "research/qualification/envenomation-archive-2026-12-18/"
+        "coverage-metabolights-raw-2026-12-27.json"
+    )
+    source_id = "PXD016503"
+    release_id = "2026-12-27-pxd016503-originals"
+    paths: list[str] = []
+    require(
+        same(review.get("schema_version"), 1)
+        and review.get("record_type") == "pxd016503_recovery_preservation_transition"
+        and review.get("source_id") == source_id
+        and review.get("status") == "approved_exact_public_preservation"
+        and all(
+            review.get(key) is False
+            for key in ("publication", "scientific_admission", "whole_archive_complete")
+        ),
+        "pxd_recovery_transition_pending",
+    )
+    frozen: dict[str, Record] = {
+        "prior_coverage": {
+            "path": prior_path,
+            "size_bytes": 115003,
+            "sha256": "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87",
+        },
+        "source_review": {
+            "path": (
+                "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json"
+            ),
+            "size_bytes": 20037,
+            "sha256": "61d6964ab24c95abbc5a49b125605a87bb759532cb022e4ae02f5e3128f96db9",
+        },
+        "source_map": {
+            "path": "research/qualification/pxd016503-publication-2026-12-27/source-map.json",
+            "size_bytes": 13147,
+            "sha256": "632b2030e1c19e78bb3d202f968bc8e20c49d61164d6e88fa8364ffc7a237486",
+        },
+        "manifest_template": {
+            "path": directory + "manifest-template.json",
+            "size_bytes": 14735,
+            "sha256": "eb54824647a652c0c0e06828489c5ee12735068a31b737a9a428300f9bf99256",
+        },
+    }
+    basis: dict[str, Record] = {}
+    for key, binding in frozen.items():
+        require(same(review.get(key), binding), "pxd_recovery_frozen_basis")
+        basis[key] = recovery.bound(root, binding, paths, binding["path"])
+    previous_rows, previous_paths = read_coverage(
+        root,
+        pub.local_path(root, CATALOGUE_PATH).read_bytes(),
+        pub.local_path(root, prior_path).read_bytes(),
+    )
+    paths.extend(previous_paths)
+    old, current = unique(previous_rows, "source_id"), unique(coverage, "source_id")
+    require(
+        len(current) == 18
+        and current.keys() == old.keys()
+        and sum(len(row["files"]) for row in previous_rows) == 255
+        and old[source_id]["state"] == "pending"
+        and old[source_id]["files"] == []
+        and all(same(row, current[key]) for key, row in old.items() if key != source_id)
+        and same(
+            review["source_catalogue"],
+            {"path": CATALOGUE_PATH, "sha256": basis["prior_coverage"]["catalogue_sha256"]},
+        ),
+        "pxd_recovery_predecessor",
+    )
+    proof, received_paths = recovery.receive(root, review["byte_receiving"])
+    paths.extend(received_paths)
+    measured = unique(pipeline.records(proof["objects"]), "opaque_object_id")
+    reviewed = unique(pipeline.records(basis["source_review"]["files"]), "opaque_object_id")
+    mapping = pipeline.records(basis["source_map"]["objects"])
+    require(
+        len(mapping) == 13 and len(measured) == 12 and measured.keys() == reviewed.keys(),
+        "pxd_recovery_object_closure",
+    )
+    manifest = recovery.bound(
+        root, review["manifest"], paths, f"research/releases/{release_id}/manifest.json"
+    )
+    expected_manifest = basis["manifest_template"]
+    expected_manifest["preparation_status"] = "source_qualified_awaiting_publication"
+    expected_objects = expected_manifest["objects"]
+    require(
+        len(expected_objects) == 14
+        and [row["path_in_repo"] for row in expected_objects[:13]]
+        == [row["path_in_repo"] for row in mapping],
+        "pxd_recovery_manifest_template",
+    )
+    selected: list[Record] = []
+    decisions: list[Record] = []
+    for index, original in enumerate(mapping):
+        if index < 12:
+            opaque = original["review_binding"]["opaque_object_id"]
+            observed = measured[opaque]
+            require(
+                original["review_binding"]["source_record_sha256"]
+                == observed["source_record_sha256"]
+                == reviewed[opaque]["source_record_sha256"]
+                and original["review_binding"]["source_file_category"]
+                == observed["source_file_category"]
+                == reviewed[opaque]["source_file_category"]
+                and same(
+                    [original["size_bytes"], reviewed[opaque]["declared_size_bytes"]],
+                    [observed["size_bytes"], observed["size_bytes"]],
+                ),
+                "pxd_recovery_reviewed_original",
+            )
+            role, size, checksum = "data_original", observed["size_bytes"], observed["sha256"]
+        else:
+            companion = proof["companion"]
+            opaque = companion["opaque_object_id"]
+            role, size, checksum = (
+                "provider_file_manifest_companion",
+                companion["declared_bytes"],
+                companion["observed_sha256"],
+            )
+            require(
+                original["review_binding"]["role"] == "provider_file_manifest"
+                and same(original["size_bytes"], size)
+                and original["md5"] == companion["declared_checksum"],
+                "pxd_recovery_reviewed_companion",
+            )
+        expected_objects[index].update(size_bytes=size, sha256=checksum)
+        selected.append(
+            {
+                "release_id": release_id,
+                "path_in_repo": original["path_in_repo"],
+                "size_bytes": size,
+                "sha256": checksum,
+            }
+        )
+        decisions.append(
+            {
+                "opaque_object_id": opaque,
+                "role": role,
+                "path_in_repo": original["path_in_repo"],
+                "size_bytes": size,
+                "sha256": checksum,
+                "contents_reviewed": False,
+                "public_copy_approved": True,
+            }
+        )
+    require(same(manifest, expected_manifest), "pxd_recovery_manifest_identity")
+    pub.validate_manifest(manifest)
+    require(
+        sum(row["size_bytes"] for row in manifest["objects"]) <= BATCH_LIMIT,
+        "pxd_recovery_release_budget",
+    )
+    notice = manifest["objects"][-1]
+    notice_file = pub.local_path(root, notice["source_path"])
+    require(notice_file.stat().st_size == 1404, "pxd_recovery_notice_size")
+    with notice_file.open("rb") as stream:
+        notice_raw = stream.read(1405)
+    require(
+        len(notice_raw) == 1404 and pipeline.digest(notice_raw) == notice["sha256"],
+        "pxd_recovery_notice_digest",
+    )
+    paths.append(notice["source_path"])
+    scope = {
+        "data_originals": 12,
+        "provider_manifest_companions": 1,
+        "deposit_objects": 13,
+        "declared_data_bytes": 1_900_055_265,
+        "declared_companion_bytes": 1330,
+        "declared_deposit_bytes": 1_900_056_595,
+    }
+    approval = recovery.bound(
+        root, review["file_review"], paths, directory + "file-release-review.json"
+    )
+    require(
+        same(approval.get("schema_version"), 1)
+        and approval.get("record_type") == "pxd016503_recovery_file_release_review"
+        and approval.get("source_id") == source_id
+        and approval.get("status") == "approved_exact_public_preservation"
+        and approval.get("public_copy_approved") is True
+        and same(approval.get("scope"), scope)
+        and same(review.get("scope"), scope)
+        and same(approval.get("source_review"), frozen["source_review"])
+        and same(approval.get("source_map"), frozen["source_map"])
+        and same(approval.get("byte_receiving"), review["byte_receiving"])
+        and same(approval.get("manifest"), review["manifest"])
+        and same(approval.get("objects"), decisions)
+        and same(
+            approval.get("provider_checksum_algorithms"),
+            {"data_originals": None, "provider_manifest_companion": "MD5"},
+        )
+        and approval.get("qualification_source_bindings_sha256") == proof["source_bindings_sha256"]
+        and all(
+            approval.get(key) is False
+            for key in (
+                "contents_reviewed",
+                "publication",
+                "scientific_admission",
+                "full_source_backup_complete",
+            )
+        ),
+        "pxd_recovery_file_release_decision",
+    )
+    independent = approval["independent_review"]
+    preparer, reviewer = approval.get("prepared_by"), independent.get("reviewer")
+    require(
+        isinstance(preparer, str)
+        and 0 < len(preparer) <= 128
+        and isinstance(reviewer, str)
+        and 0 < len(reviewer) <= 128
+        and reviewer != preparer
+        and independent.get("status") == "approved_exact_public_preservation"
+        and independent.get("approved_projection_sha256")
+        == pipeline.digest(
+            recovery.encoded(
+                {key: value for key, value in approval.items() if key != "independent_review"}
+            )
+        ),
+        "pxd_recovery_independent_release_review",
+    )
+    row = current[source_id]
+    expected_row = {
+        **old[source_id],
+        "evidence": PXD016503_RECOVERY_REVIEW_PATH,
+        "evidence_sha256": row["evidence_sha256"],
+        "files": selected,
+        "inventory": {
+            **old[source_id]["inventory"],
+            "known_registered_files": 13,
+            "unresolved": PXD016503_RECOVERY_UNRESOLVED,
+        },
+    }
+    require(
+        same(row, expected_row) and sum(len(entry["files"]) for entry in coverage) == 268,
+        "pxd_recovery_selected_source",
+    )
+    require(
+        same(
+            review.get("source_coverage"),
+            [
+                {
+                    "source_id": source_id,
+                    "state": "pending",
+                    "full_source_inventory_complete": False,
+                    "source_file_count": None,
+                    "known_registered_originals": 13,
+                    "selected_files": selected,
+                    "rights_scope": row["inventory"]["rights_scope"],
+                    "unresolved": PXD016503_RECOVERY_UNRESOLVED,
+                }
+            ],
+        )
+        and review.get("published_supplement_inventories") == []
+        and review.get("reviewed_pending_supplements") == [],
+        "pxd_recovery_inventory_review_scope",
+    )
+    review_file = pub.local_path(root, PXD016503_RECOVERY_REVIEW_PATH)
+    received_review = recovery.bound(
+        root,
+        {
+            "path": PXD016503_RECOVERY_REVIEW_PATH,
+            "size_bytes": review_file.stat().st_size,
+            "sha256": row["evidence_sha256"],
+        },
+        paths,
+        PXD016503_RECOVERY_REVIEW_PATH,
+    )
+    require(same(received_review, review), "pxd_recovery_transition_binding")
+    return {
+        **scope,
+        "historical_selected": 255,
+        "historical_source_selected": 0,
+        "selected": 13,
+        "archive_selected": 268,
+        "selected_bytes": 1_900_056_595,
+        "inventory_complete": False,
+        "initial_failed_receipt_credit": 0,
+        "publication": False,
+        "scientific_admission": False,
+        "whole_archive_complete": False,
     }, list(dict.fromkeys(paths))
 
 
@@ -1357,6 +1677,855 @@ def _mtbls5430_transition(
     }, list(dict.fromkeys(paths))
 
 
+def pride_preservation_transition(
+    root: Path, coverage: Record, review: Record
+) -> tuple[Record, list[str]]:
+    """Admit one complete frozen PRIDE subset without changing its prior coverage."""
+    from urllib.parse import quote, unquote
+
+    import pipeline
+    import pride_preservation_receiving as receiving
+    import publisher as pub
+
+    require, same = receiving.require, receiving.same
+    source_id = review.get("source_id")
+    require(source_id in PRIDE_PRESERVATION_SOURCES, "pride_archive_source")
+    directory = PRIDE_PRESERVATION_DIRECTORY
+    review_path = directory + str(source_id).lower() + "-archive-transition-review.json"
+    paths: list[str] = []
+
+    def approved(value: Record, kind: str) -> None:
+        independent = receiving.record(value["independent_review"])
+        preparer, reviewer = value.get("prepared_by"), independent.get("reviewer")
+        require(
+            receiving.matches(
+                value,
+                {
+                    "schema_version": 1,
+                    "record_type": kind,
+                    "source_id": source_id,
+                    "status": "approved_exact_public_preservation",
+                    "publication": False,
+                    "scientific_admission": False,
+                    "full_source_backup_complete": False,
+                    "contents_reviewed": False,
+                },
+            )
+            and isinstance(preparer, str)
+            and 0 < len(preparer) <= 160
+            and preparer.isprintable()
+            and isinstance(reviewer, str)
+            and 0 < len(reviewer) <= 160
+            and reviewer.isprintable()
+            and reviewer != preparer
+            and receiving.matches(
+                independent,
+                {
+                    "status": "approved_exact_public_preservation",
+                    "actual_independent_review": True,
+                    "approved_projection_sha256": pipeline.digest(
+                        receiving.encoded(
+                            {
+                                key: item
+                                for key, item in value.items()
+                                if key != "independent_review"
+                            }
+                        )
+                    ),
+                },
+            ),
+            "pride_archive_independent_review",
+        )
+
+    approved(review, "pride_selected_preservation_transition")
+    marker = receiving.record(coverage["pride_preservation_transition"])
+    require(marker["path"] == review_path, "pride_archive_marker")
+    actual_review = receiving.bound(root, marker, paths, expected_path=review_path)
+    require(same(actual_review, review), "pride_archive_review_identity")
+    prior_binding = receiving.record(review["prior_coverage"])
+    prior_path = prior_binding["path"]
+    require(
+        isinstance(prior_path, str)
+        and prior_path.startswith("research/qualification/")
+        and prior_path.endswith(".json")
+        and prior_path != review_path,
+        "pride_archive_prior_path",
+    )
+    previous = receiving.bound(root, prior_binding, paths, expected_path=prior_path)
+    previous_evidence = pipeline.records(previous["evidence_files"])
+    review_paths = {
+        directory + value.lower() + "-archive-transition-review.json"
+        for value in PRIDE_PRESERVATION_SOURCES
+    }
+    require(
+        review_path not in {row["path"] for row in previous_evidence}
+        and len([row for row in previous_evidence if row["path"] in review_paths]) < 5
+        and same(
+            coverage["evidence_files"],
+            [
+                *previous_evidence,
+                {"path": review_path, "sha256": marker["sha256"]},
+            ],
+        ),
+        "pride_archive_history_append",
+    )
+    predecessor = receiving.bound(root, receiving.record(review["predecessor_receipt"]), paths)
+    approved(predecessor, "pride_archive_predecessor_receiving")
+    require(
+        receiving.matches(
+            predecessor,
+            {
+                "repository": "edithatogo/rare-venomics",
+                "coverage": prior_binding,
+                "actual_immutable_source_received": True,
+                "actual_immediate_predecessor_received": True,
+            },
+        ),
+        "pride_archive_actual_predecessor",
+    )
+    for key in ("source_revision", "source_tree", "coverage_git_blob"):
+        pipeline.hex_value(predecessor[key], 40)
+    catalogue_raw = pub.local_path(root, CATALOGUE_PATH).read_bytes()
+    require(
+        same(
+            review["source_catalogue"],
+            {"path": CATALOGUE_PATH, "sha256": pipeline.digest(catalogue_raw)},
+        ),
+        "pride_archive_catalogue",
+    )
+    previous_rows, previous_paths = read_coverage(
+        root, catalogue_raw, pub.local_path(root, prior_path).read_bytes()
+    )
+    paths.extend(previous_paths)
+    old = unique(previous_rows, "source_id")
+    old_row = old[source_id]
+    require(
+        old_row["state"] == "pending"
+        and old_row["inventory"]["complete"] is False
+        and old_row["inventory"]["expected_files"] is None,
+        "pride_archive_prior_disposition",
+    )
+    proof, received_paths = receiving.receive(
+        root, source_id, review["source_admission"], review["byte_receiving"]
+    )
+    paths.extend(received_paths)
+    data = receiving.bound(
+        root,
+        proof["qualification_contract"],
+        paths,
+        expected_path=proof["qualification_contract"]["path"],
+    )
+    require(
+        same(review["qualification_contract"], proof["qualification_contract"])
+        and same(review["manifest_templates"], PRIDE_MANIFEST_TEMPLATES),
+        "pride_archive_fixed_basis",
+    )
+    templates = receiving.bound(root, PRIDE_MANIFEST_TEMPLATES, paths)
+    manifests = [
+        row for row in pipeline.records(templates["releases"]) if row["source_id"] == source_id
+    ]
+    groups = pipeline.records(data["groups"])
+    measured = unique(pipeline.records(proof["objects"]), "opaque_object_id")
+    require(
+        [row["original_group_id"] for row in manifests] == [row["group_id"] for row in groups]
+        and len(manifests) == len(proof["groups"])
+        and len(measured) == data["selected_count"],
+        "pride_archive_fixed_groups",
+    )
+    common = {
+        "source_admission": review["source_admission"],
+        "byte_receiving": review["byte_receiving"],
+        "qualification_contract": proof["qualification_contract"],
+        "received_identity_sha256": pipeline.digest(receiving.encoded(proof)),
+    }
+    locators = receiving.bound(root, receiving.record(review["reviewed_locator_map"]), paths)
+    approved(locators, "pride_selected_locator_review")
+    decision = receiving.bound(root, receiving.record(review["file_release_review"]), paths)
+    approved(decision, "pride_selected_file_preservation_review")
+    require(
+        receiving.matches(locators, common)
+        and receiving.matches(decision, common)
+        and decision.get("rights_and_disclosure_reviewed") is True
+        and decision.get("public_copy_approved") is True
+        and same(decision.get("rights_review_binding"), data["rights"])
+        and same(decision.get("reviewed_locator_map"), review["reviewed_locator_map"])
+        and same(decision.get("held_checksum_declarations"), proof["held_checksum_declarations"])
+        and same(decision.get("retained_holds"), proof["retained_holds"])
+        and same(review.get("held_checksum_declarations"), proof["held_checksum_declarations"])
+        and same(review.get("retained_holds"), proof["retained_holds"]),
+        "pride_archive_file_review",
+    )
+    basis = decision["redistribution_basis"]
+    require(
+        isinstance(basis, str) and 0 < len(basis.strip()) <= 4096,
+        "pride_archive_redistribution_basis",
+    )
+    publisher_binding = receiving.record(review["approved_publisher_source"])
+    require(
+        set(publisher_binding) == {"path", "git_blob", "size_bytes", "sha256"}
+        and publisher_binding["path"] == "tools/hf-release/publisher.py"
+        and same(decision.get("approved_publisher_source"), publisher_binding)
+        and same(locators.get("approved_publisher_source"), publisher_binding),
+        "pride_archive_publisher_binding",
+    )
+    pipeline.hex_value(publisher_binding["git_blob"], 40)
+    pipeline.hex_value(publisher_binding["sha256"])
+    receiving.integer(publisher_binding["size_bytes"], 1, 2 * 1024 * 1024)
+    publisher_review = receiving.bound(
+        root, receiving.record(review["publisher_source_receipt"]), paths
+    )
+    approved(publisher_review, "pride_archive_publisher_source_review")
+    require(
+        receiving.matches(
+            publisher_review,
+            {
+                "repository": "edithatogo/rare-venomics",
+                "source_binding": publisher_binding,
+                "actual_immutable_source_received": True,
+                "exact_locator_and_manifest_boundary_reviewed": True,
+            },
+        ),
+        "pride_archive_publisher_source",
+    )
+    for key in ("source_revision", "source_tree"):
+        pipeline.hex_value(publisher_review[key], 40)
+    locator_rows = pipeline.records(locators["objects"])
+    declarations = pipeline.records(data["objects"])
+    require(
+        [row["opaque_object_id"] for row in locator_rows]
+        == [row["opaque_object_id"] for row in declarations],
+        "pride_archive_locator_closure",
+    )
+    by_locator = unique(locator_rows, "opaque_object_id")
+    urls: set[str] = set()
+    for declared in declarations:
+        opaque = declared["opaque_object_id"]
+        locator = by_locator[opaque]
+        url = locator["source_url"]
+        require(
+            isinstance(url, str) and url.startswith(data["provider_base_url"]),
+            "pride_archive_locator_source",
+        )
+        suffix = url[len(data["provider_base_url"]) :]
+        name = unquote(suffix, errors="strict")
+        require(
+            0 < len(name) <= 512
+            and name not in (".", "..")
+            and name.isprintable()
+            and not any(value in name for value in ("/", "\\", "?", "#"))
+            and suffix in (name, quote(name, safe="-._~"))
+            and pipeline.digest(name.encode()) == declared["name_sha256"]
+            and url not in urls
+            and same(
+                locator,
+                {
+                    "opaque_object_id": opaque,
+                    "name_sha256": declared["name_sha256"],
+                    "source_url": url,
+                    "cache_path": f"pride/{source_id}/{opaque}",
+                    "local_path": f"pride/{source_id}/{opaque}",
+                    "path_in_repo": f"bronze/pride/{source_id}/{opaque}",
+                    "source_url_reviewed": True,
+                    "destination_reviewed": True,
+                    "public_label_reviewed": True,
+                },
+            ),
+            "pride_archive_reviewed_locator",
+        )
+        urls.add(url)
+    release_decisions = pipeline.records(decision["groups"])
+    manifest_bindings = pipeline.records(review["group_manifests"])
+    require(
+        [row["group_id"] for row in release_decisions]
+        == [row["group_id"] for row in manifest_bindings]
+        == [row["group_id"] for row in groups],
+        "pride_archive_complete_manifests",
+    )
+    existing_files = [item for row in previous_rows for item in pipeline.records(row["files"])]
+    old_destinations = {row["path_in_repo"] for row in existing_files}
+    old_releases = {row["release_id"] for row in existing_files}
+    old_identities = {(row["size_bytes"], row["sha256"]) for row in existing_files}
+    selected_by_id: dict[str, Record] = {}
+    expected_decisions: dict[str, Record] = {}
+    new_identities: set[tuple[int, str]] = set()
+    release_proofs: list[Record] = []
+    for template, group, release_decision, manifest_binding in zip(
+        manifests, groups, release_decisions, manifest_bindings, strict=True
+    ):
+        group_id, release_id = group["group_id"], template["release_id"]
+        manifest_path = f"research/releases/{release_id}/manifest.json"
+        require(
+            release_id not in old_releases
+            and release_decision["release_id"] == release_id
+            and release_decision["manifest_path"] == manifest_path
+            and release_decision["public_copy_approved"] is True
+            and release_decision["notice_reviewed"] is True
+            and same(release_decision["original_count"], group["selected_count"])
+            and same(release_decision["original_bytes"], group["selected_bytes"]),
+            "pride_archive_release_approval",
+        )
+        notice = receiving.record(release_decision["notice"])
+        notice_path = f"research/releases/{release_id}/NOTICE.md"
+        require(
+            set(notice) == {"path", "size_bytes", "sha256", "redistribution_basis"}
+            and notice["path"] == notice_path
+            and isinstance(notice["redistribution_basis"], str)
+            and 0 < len(notice["redistribution_basis"].strip()) <= 4096,
+            "pride_archive_notice_review",
+        )
+        notice_size = receiving.integer(notice["size_bytes"], 1, 65536)
+        notice_digest = pipeline.hex_value(notice["sha256"])
+        notice_file = pub.local_path(root, notice_path)
+        require(notice_file.stat().st_size == notice_size, "pride_archive_notice_size")
+        with notice_file.open("rb") as stream:
+            notice_raw = stream.read(notice_size + 1)
+        require(
+            len(notice_raw) == notice_size
+            and pipeline.digest(notice_raw) == notice_digest
+            and group["selected_bytes"] + notice_size <= BATCH_LIMIT,
+            "pride_archive_notice_digest_or_budget",
+        )
+        notice_raw.decode("utf-8", errors="strict")
+        paths.append(notice_path)
+        expected_manifest = pipeline.load_json(receiving.encoded(template))
+        expected_manifest.update(
+            preparation_status="source_qualified_awaiting_publication",
+            locator_and_destination_review_approved=True,
+        )
+        originals = pipeline.records(expected_manifest["objects"])[:-1]
+        require(
+            [item["review_binding"]["opaque_object_id"] for item in originals]
+            == group["opaque_object_ids"],
+            "pride_archive_manifest_group",
+        )
+        for obj in originals:
+            identity = obj["review_binding"]
+            opaque = identity["opaque_object_id"]
+            observed = measured[opaque]
+            locator = by_locator[opaque]
+            size, checksum = observed["size_bytes"], observed["sha256"]
+            actual_identity = (size, checksum)
+            require(
+                opaque not in selected_by_id
+                and obj["path_in_repo"] == locator["path_in_repo"]
+                and obj["path_in_repo"] not in old_destinations
+                and actual_identity not in old_identities
+                and actual_identity not in new_identities
+                and obj["md5"] == observed["computed_md5"]
+                and same(obj["declared_size_bytes"], size),
+                "pride_archive_duplicate_or_object_identity",
+            )
+            new_identities.add(actual_identity)
+            obj.update(
+                source_url=locator["source_url"],
+                size_bytes=size,
+                sha256=checksum,
+                redistribution_basis=basis,
+            )
+            identity.update(
+                actual_byte_receiving=review["byte_receiving"],
+                file_release_review=review["file_release_review"],
+                reviewed_locator_map=review["reviewed_locator_map"],
+            )
+            selected_by_id[opaque] = file_reference({**obj, "release_id": release_id})
+            expected_decisions[opaque] = {
+                "opaque_object_id": opaque,
+                "name_sha256": observed["name_sha256"],
+                "source_identity_sha256": observed["source_identity_sha256"],
+                "role": observed["role"],
+                "source_file_category": observed["source_file_category"],
+                "group_id": group_id,
+                "release_id": release_id,
+                "path_in_repo": obj["path_in_repo"],
+                "size_bytes": size,
+                "sha256": checksum,
+                "provider_checksum_algorithm": "MD5",
+                "computed_md5": observed["computed_md5"],
+                "contents_reviewed": False,
+                "public_copy_approved": True,
+            }
+        expected_manifest["objects"][-1].update(
+            source_path=notice_path,
+            size_bytes=notice_size,
+            sha256=notice_digest,
+            redistribution_basis=notice["redistribution_basis"],
+        )
+        manifest = receiving.bound(
+            root, receiving.record(manifest_binding["binding"]), paths, expected_path=manifest_path
+        )
+        require(same(manifest, expected_manifest), "pride_archive_manifest_identity")
+        pub.validate_manifest(manifest)
+        require(
+            sum(item["size_bytes"] for item in manifest["objects"]) <= BATCH_LIMIT,
+            "pride_archive_release_budget",
+        )
+        release_proofs.append(
+            {
+                "group_id": group_id,
+                "release_id": release_id,
+                "manifest": manifest_binding["binding"],
+                "original_count": group["selected_count"],
+                "original_bytes": group["selected_bytes"],
+                "notice_bytes": notice_size,
+                "release_bytes": group["selected_bytes"] + notice_size,
+                "publication": False,
+                "scientific_admission": False,
+            }
+        )
+    selected = [selected_by_id[row["opaque_object_id"]] for row in declarations]
+    require(
+        same(
+            decision["objects"],
+            [expected_decisions[row["opaque_object_id"]] for row in declarations],
+        )
+        and len(selected) == proof["selected_count"]
+        and sum(row["size_bytes"] for row in selected) == proof["selected_bytes"],
+        "pride_archive_complete_file_decisions",
+    )
+    prior_files = pipeline.records(old_row["files"])
+    target_files = [*prior_files, *selected]
+    catalogue = pipeline.load_json(catalogue_raw)
+    catalogue_source = unique(pipeline.records(catalogue["records"]), "source_id")[source_id]
+    known = len(
+        {
+            row["path_in_repo"]
+            for row in [*pipeline.records(catalogue_source["archive_objects"]), *target_files]
+        }
+    )
+    target = {
+        **old_row,
+        "evidence": review_path,
+        "evidence_sha256": marker["sha256"],
+        "files": target_files,
+        "inventory": {**old_row["inventory"], "known_registered_files": known},
+    }
+    expected_coverage = {
+        **previous,
+        "records": [target if row["source_id"] == source_id else row for row in previous_rows],
+        "evidence_files": [
+            *previous_evidence,
+            {"path": review_path, "sha256": marker["sha256"]},
+        ],
+        "pride_preservation_transition": marker,
+    }
+    require(same(coverage, expected_coverage), "pride_archive_predecessor_preservation")
+    inventory = target["inventory"]
+    supplement = inventory["published_supplement_inventory"]
+    require(
+        same(
+            review["source_coverage"],
+            [
+                {
+                    "source_id": source_id,
+                    "state": old_row["state"],
+                    "full_source_inventory_complete": False,
+                    "source_file_count": None,
+                    "known_registered_originals": known,
+                    "selected_files": target_files,
+                    "rights_scope": inventory["rights_scope"],
+                    "unresolved": inventory["unresolved"],
+                }
+            ],
+        )
+        and same(review["published_supplement_inventories"], [supplement] if supplement else [])
+        and same(
+            review["reviewed_pending_supplements"],
+            inventory["pending_supplement_qualification"],
+        )
+        and same(
+            review["scope"],
+            {
+                "selected_original_count": proof["selected_count"],
+                "selected_original_bytes": proof["selected_bytes"],
+                "complete_frozen_group_count": len(groups),
+                "notice_count": len(groups),
+                "historical_receipt_credit": 0,
+            },
+        )
+        and review.get("whole_archive_complete") is False,
+        "pride_archive_selected_scope",
+    )
+    historical_count = sum(len(row["files"]) for row in previous_rows)
+    return {
+        "source_id": source_id,
+        "status": "selected_source_preservation_identity_received",
+        "historical_selected": historical_count,
+        "historical_source_selected": len(prior_files),
+        "selected_added": len(selected),
+        "source_selected": len(target_files),
+        "archive_selected": historical_count + len(selected),
+        "selected_bytes": proof["selected_bytes"],
+        "groups": release_proofs,
+        "held_checksum_declarations": proof["held_checksum_declarations"],
+        "retained_holds": proof["retained_holds"],
+        "historical_receipt_credit": 0,
+        "inventory_complete": False,
+        "publication": False,
+        "scientific_admission": False,
+        "full_source_backup_complete": False,
+        "whole_archive_complete": False,
+    }, list(dict.fromkeys(paths))
+
+
+def pmc_published_original_scope_transition(
+    root: Path, coverage: Record, review: Record
+) -> tuple[Record, list[str]]:
+    """Adopt three exact public inventories without claiming unknown study outputs."""
+    import pipeline
+    import pride_preservation_receiving as receiving
+    import publisher as pub
+
+    require, same = receiving.require, receiving.same
+    paths: list[str] = []
+    template = receiving.bound(
+        root, PMC_SCOPE_TEMPLATE, paths, expected_path=PMC_SCOPE_TEMPLATE["path"]
+    )
+    require(
+        set(review) == set(template)
+        and receiving.matches(
+            review,
+            {
+                "schema_version": 1,
+                "record_type": "pmc_published_original_scope_adoption",
+                "status": "approved_exact_published_original_scope",
+                "pending_fields": [],
+                "publication": False,
+                "scientific_admission": False,
+                "broader_study_inventory_complete": False,
+                "current_source_count_changes": 0,
+                "new_qualified_files": 0,
+                "new_verified_bytes": 0,
+            },
+        )
+        and review["scope_review"]["root_scope_adoption"] is True
+        and review["adoption_boundary"]["record_is_inactive"] is False
+        and review["adoption_boundary"]["current_archive_runtime_accepts_this_record"] is True,
+        "pmc_scope_not_adopted",
+    )
+    normalized = pipeline.load_json(receiving.encoded(review))
+    for key in (
+        "status",
+        "pending_fields",
+        "prior_coverage",
+        "predecessor_receiving",
+        "predecessor_commit",
+        "predecessor_tree",
+        "immutable_readback",
+        "independent_review",
+    ):
+        normalized[key] = template[key]
+    normalized["scope_review"]["root_scope_adoption"] = False
+    normalized["adoption_boundary"]["record_is_inactive"] = True
+    normalized["adoption_boundary"]["current_archive_runtime_accepts_this_record"] = False
+    normalized["other_source_preservation"]["immediate_predecessor_rows"] = None
+    normalized["immutable_readback_requirement"]["hub_revision"] = None
+    require(same(normalized, template), "pmc_scope_frozen_proposal")
+
+    def approved(value: Record, status: str, preparer: object) -> Record:
+        independent = receiving.record(value["independent_review"])
+        reviewer = independent.get("reviewer")
+        require(
+            isinstance(preparer, str)
+            and 0 < len(preparer) <= 160
+            and preparer.isprintable()
+            and isinstance(reviewer, str)
+            and 0 < len(reviewer) <= 160
+            and reviewer.isprintable()
+            and reviewer != preparer
+            and receiving.matches(
+                independent,
+                {
+                    "status": status,
+                    "actual_independent_review": True,
+                    "approved_projection_sha256": pipeline.digest(
+                        receiving.encoded(
+                            {
+                                key: item
+                                for key, item in value.items()
+                                if key != "independent_review"
+                            }
+                        )
+                    ),
+                },
+            ),
+            "pmc_scope_independent_review",
+        )
+        return independent
+
+    independent = approved(
+        review, "approved_exact_published_original_scope", review["preparation_review"]["author"]
+    )
+    marker = receiving.record(coverage["pmc_published_original_scope"])
+    actual_review = receiving.bound(root, marker, paths, expected_path=PMC_SCOPE_REVIEW_PATH)
+    require(same(actual_review, review), "pmc_scope_review_identity")
+    catalogue = receiving.bound(
+        root, receiving.record(review["source_catalogue"]), paths, expected_path=CATALOGUE_PATH
+    )
+    scope_binding = receiving.record(review["scope_review"])
+    scope = receiving.bound(root, scope_binding, paths, expected_path=scope_binding["path"])
+    scope_original = scope_binding["historical_representation"]
+    require(
+        pipeline.digest(
+            pub.local_path(root, scope_binding["path"])
+            .read_bytes()
+            .replace(b'"biostudies_record_id":', b'"biostudies_accession":')
+        )
+        == scope_original["sha256"],
+        "pmc_scope_representation",
+    )
+    historical_binding = receiving.record(review["historical_source_inventory"]["binding"])
+    historical = receiving.bound(
+        root, historical_binding, paths, expected_path=historical_binding["path"]
+    )
+    require(
+        scope["decision"]["source_specific_inventory_closure_supported"] is True
+        and same(
+            historical["source_coverage"],
+            template["historical_source_inventory"]["source_coverage"],
+        )
+        and same([row["source_id"] for row in scope["records"]], list(PMC_SCOPE_SOURCES)),
+        "pmc_scope_historical_basis",
+    )
+    prior_binding = receiving.record(review["prior_coverage"])
+    prior_path = prior_binding["path"]
+    require(
+        isinstance(prior_path, str)
+        and prior_path.startswith("research/qualification/")
+        and prior_path.endswith(".json")
+        and prior_path not in {PMC_SCOPE_REVIEW_PATH, PMC_SCOPE_PREDECESSOR_PATH},
+        "pmc_scope_prior_path",
+    )
+    previous = receiving.bound(root, prior_binding, paths, expected_path=prior_path)
+    previous_evidence = pipeline.records(previous["evidence_files"])
+    require(
+        "pmc_published_original_scope" not in previous
+        and PMC_SCOPE_REVIEW_PATH not in {row["path"] for row in previous_evidence}
+        and not any(row.get("evidence") == PMC_SCOPE_REVIEW_PATH for row in previous["records"]),
+        "pmc_scope_duplicate_transition",
+    )
+    predecessor = receiving.bound(
+        root,
+        receiving.record(review["predecessor_receiving"]),
+        paths,
+        expected_path=PMC_SCOPE_PREDECESSOR_PATH,
+    )
+    approved(predecessor, "received", predecessor.get("prepared_by"))
+    require(
+        receiving.matches(
+            predecessor,
+            {
+                "schema_version": 1,
+                "record_type": "pmc_scope_predecessor_receiving",
+                "status": "received",
+                "repository": "edithatogo/rare-venomics",
+                "coverage": prior_binding,
+                "source_revision": review["predecessor_commit"],
+                "source_tree": review["predecessor_tree"],
+                "actual_immutable_source_received": True,
+                "actual_immediate_predecessor_received": True,
+                "publication": False,
+                "scientific_admission": False,
+                "broader_study_inventory_complete": False,
+            },
+        ),
+        "pmc_scope_actual_predecessor",
+    )
+    for key in ("source_revision", "source_tree", "coverage_git_blob"):
+        require(
+            pipeline.hex_value(predecessor[key], 40) != "0" * 40,
+            "pmc_scope_predecessor_identity",
+        )
+    source_bindings = receiving.record(predecessor["source_bindings"])
+    archive_source = receiving.record(source_bindings["archive_source"])
+    require(
+        set(source_bindings) == {"catalogue", "coverage", "archive_source"}
+        and same(source_bindings["catalogue"], review["source_catalogue"])
+        and same(
+            source_bindings["coverage"],
+            {**prior_binding, "git_blob": predecessor["coverage_git_blob"]},
+        )
+        and set(archive_source) == {"path", "git_blob", "size_bytes", "sha256"}
+        and archive_source["path"] == "tools/hf-release/envenomation_archive.py"
+        and pipeline.hex_value(archive_source["git_blob"], 40) != "0" * 40
+        and pipeline.hex_value(archive_source["sha256"]) != "0" * 64,
+        "pmc_scope_predecessor_source_bindings",
+    )
+    receiving.integer(archive_source["size_bytes"], 1, 2 * 1024 * 1024)
+    root_adoption = receiving.record(independent.get("root_adoption"))
+    storage_binding = {
+        key: template["historical_immutable_storage"][key]
+        for key in ("path", "git_blob", "size_bytes", "sha256")
+    }
+    require(
+        independent["reviewer"] != "/root"
+        and receiving.matches(
+            root_adoption,
+            {
+                "reviewer": "/root",
+                "status": "approved_exact_published_original_scope",
+                "actual_root_adoption": True,
+                "approved_projection_sha256": independent["approved_projection_sha256"],
+                "source_ids": list(PMC_SCOPE_SOURCES),
+                "finite_scope_explicit": True,
+                "clinical_and_rights_unchanged": True,
+                "broader_study_inventory_complete": False,
+                "source_bindings": {
+                    "pending_template": PMC_SCOPE_TEMPLATE,
+                    "catalogue": review["source_catalogue"],
+                    "scope_review": scope_binding,
+                    "historical_storage": storage_binding,
+                    "prior_coverage": prior_binding,
+                    "predecessor_receiving": review["predecessor_receiving"],
+                    "predecessor_commit": review["predecessor_commit"],
+                    "predecessor_tree": review["predecessor_tree"],
+                    "predecessor_source_bindings": source_bindings,
+                },
+            },
+        ),
+        "pmc_scope_root_adoption",
+    )
+    require(same(review["immutable_readback"], storage_binding), "pmc_scope_readback_binding")
+    storage = receiving.bound(root, storage_binding, paths, expected_path=storage_binding["path"])
+    revision = pipeline.hex_value(storage["hub_revision"], 40)
+    require(
+        revision != "0" * 40
+        and review["immutable_readback_requirement"]["hub_revision"] == revision
+        and storage["scope_review_sha256"] == scope_original["sha256"]
+        and storage["inventory_status"] == "complete"
+        and storage["matched_originals"] == 3
+        and storage["total_bytes"] == 2_140_310
+        and storage["limits"]["historical_main_receiving"] is True
+        and storage["limits"]["final_archive_run_receiving"] is False,
+        "pmc_scope_historical_immutable_readback",
+    )
+    selected = unique(pipeline.records(review["source_coverage"]), "source_id")
+    stored = unique(pipeline.records(storage["files"]), "source_id")
+    require(
+        selected.keys() == stored.keys() == set(PMC_SCOPE_SOURCES),
+        "pmc_scope_original_closure",
+    )
+    for source_id in PMC_SCOPE_SOURCES:
+        obj = selected[source_id]["selected_files"][0]
+        require(
+            receiving.matches(
+                stored[source_id],
+                {
+                    "source_id": source_id,
+                    **obj,
+                    "observed_status": "verified",
+                    "verification_method": "lfs_sha256",
+                    "observed_hash": obj["sha256"],
+                },
+            ),
+            "pmc_scope_original_readback",
+        )
+    catalogue_raw = pub.local_path(root, CATALOGUE_PATH).read_bytes()
+    previous_rows, previous_paths = read_coverage(
+        root, catalogue_raw, pub.local_path(root, prior_path).read_bytes()
+    )
+    paths.extend(previous_paths)
+    old = unique(previous_rows, "source_id")
+    require(
+        (
+            old["PXD016503"]["evidence"] == PXD016503_RECOVERY_REVIEW_PATH
+            and len(old["PXD016503"]["files"]) == 13
+        )
+        or (
+            same(
+                prior_binding,
+                {
+                    "path": (
+                        "research/qualification/envenomation-archive-2026-12-18/"
+                        "coverage-metabolights-raw-2026-12-27.json"
+                    ),
+                    "size_bytes": 115003,
+                    "sha256": ("b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"),
+                },
+            )
+            and old["PXD016503"]["state"] == "pending"
+            and old["PXD016503"]["files"] == []
+        ),
+        "pmc_scope_received_predecessor",
+    )
+    current = unique(pipeline.records(coverage["records"]), "source_id")
+    catalogue_rows = unique(pipeline.records(catalogue["records"]), "source_id")
+    other_rows = [row for row in previous_rows if row["source_id"] not in PMC_SCOPE_SOURCES]
+    require(
+        len(old) == 18
+        and old.keys() == current.keys() == catalogue_rows.keys()
+        and [row["source_id"] for row in other_rows] == review["other_source_ids"]
+        and same(
+            review["other_source_preservation"]["immediate_predecessor_rows"],
+            other_rows,
+        )
+        and all(same(row, current[row["source_id"]]) for row in other_rows),
+        "pmc_scope_other_sources",
+    )
+    historical_rows = unique(pipeline.records(historical["source_coverage"]), "source_id")
+    targets: dict[str, Record] = {}
+    for source_id in PMC_SCOPE_SOURCES:
+        row, declared = old[source_id], selected[source_id]
+        inventory = receiving.record(row["inventory"])
+        require(
+            row["state"] == "pending"
+            and inventory["complete"] is False
+            and inventory["expected_files"] is None
+            and same(row["files"], declared["selected_files"])
+            and len(row["files"]) == 1
+            and same(inventory["rights_scope"], historical_rows[source_id]["rights_scope"]),
+            "pmc_scope_prior_disposition",
+        )
+        targets[source_id] = {
+            **row,
+            "state": "complete",
+            "evidence": PMC_SCOPE_REVIEW_PATH,
+            "evidence_sha256": marker["sha256"],
+            "inventory": {
+                "complete": True,
+                "expected_files": 1,
+                "known_registered_files": 1,
+                "scope": PMC_SCOPE_NAME,
+                "article_version": declared["article_version"],
+                "rights_scope": inventory["rights_scope"],
+                "published_supplement_inventory": inventory["published_supplement_inventory"],
+                "pending_supplement_qualification": inventory["pending_supplement_qualification"],
+                "unresolved": (
+                    "No named public original remains unaccounted for within the "
+                    "reviewed article-version scope."
+                ),
+                "broader_study_inventory": inventory,
+                "scope_review": scope_binding,
+                "immutable_storage": storage_binding,
+                "scientific_admission": False,
+            },
+        }
+    expected = {
+        **previous,
+        "records": [targets.get(row["source_id"], row) for row in previous_rows],
+        "evidence_files": [
+            *previous_evidence,
+            {"path": PMC_SCOPE_REVIEW_PATH, "sha256": marker["sha256"]},
+        ],
+        "pmc_published_original_scope": marker,
+    }
+    require(same(coverage, expected), "pmc_scope_exact_successor")
+    return {
+        "source_ids": list(PMC_SCOPE_SOURCES),
+        "status": "published_original_inventory_scope_received",
+        "inventory_scope": PMC_SCOPE_NAME,
+        "complete_published_original_sources": 3,
+        "published_original_count": 3,
+        "published_original_bytes": 2_140_310,
+        "archive_selected": sum(len(row["files"]) for row in previous_rows),
+        "selected_added": 0,
+        "historical_hub_revision": revision,
+        "broader_study_inventory_complete": False,
+        "publication": False,
+        "scientific_admission": False,
+        "whole_archive_complete": False,
+    }, list(dict.fromkeys(paths))
+
+
 def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[Record], list[str]]:
     """Bind every source disposition to the exact catalogue and reviewed inventory evidence."""
     import pipeline
@@ -1389,6 +2558,41 @@ def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[
         if value.get("source_catalogue", {}).get("sha256") != catalogue_sha:
             raise ValueError("inventory evidence belongs to a different catalogue")
         evidence[path] = value
+    pmc_paths: list[str] = []
+    pmc_applied = "pmc_published_original_scope" in coverage
+    pmc_latest = False
+    if (
+        any(row.get("evidence") == PMC_SCOPE_REVIEW_PATH for row in records.values())
+        and not pmc_applied
+    ):
+        raise ValueError("PMC scope selection lacks its transition marker")
+    if pmc_applied:
+        marker = coverage["pmc_published_original_scope"]
+        if (
+            not isinstance(marker, dict)
+            or cast(Record, marker).get("path") != PMC_SCOPE_REVIEW_PATH
+        ):
+            raise ValueError("PMC scope transition lacks its fixed review")
+        if PMC_SCOPE_REVIEW_PATH not in evidence:
+            raise ValueError("PMC scope transition lacks its bound review")
+        latest_path = list(references)[-1] if references else None
+        pmc_latest = latest_path == PMC_SCOPE_REVIEW_PATH
+        if pmc_latest:
+            _, pmc_paths = pmc_published_original_scope_transition(
+                root, coverage, evidence[PMC_SCOPE_REVIEW_PATH]
+            )
+        else:
+            later_marker = coverage.get("pride_preservation_transition")
+            later_paths = {
+                PRIDE_PRESERVATION_DIRECTORY + source_id.lower() + "-archive-transition-review.json"
+                for source_id in PRIDE_PRESERVATION_SOURCES
+            }
+            if (
+                latest_path not in later_paths
+                or not isinstance(later_marker, dict)
+                or cast(Record, later_marker).get("path") != latest_path
+            ):
+                raise ValueError("PMC scope ancestor lacks its received later transition")
     for source_id, row in records.items():
         path = row.get("evidence")
         if (
@@ -1402,6 +2606,8 @@ def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[
         if source_id not in reviewed:
             raise ValueError("source disposition is absent from its inventory review")
         original = reviewed[source_id]
+        if pmc_applied and source_id in PMC_SCOPE_SOURCES:
+            continue
         if (row["state"] == "source_unavailable" or "state" in original) and original.get(
             "state"
         ) != row["state"]:
@@ -1455,10 +2661,34 @@ def read_coverage(root: Path, catalogue_bytes: bytes, raw: bytes) -> tuple[list[
         ):
             raise ValueError("supplement subset evidence differs")
     paths = list(references)
+    if pmc_latest:
+        return list(records.values()), list(dict.fromkeys([*paths, *pmc_paths]))
     grouped_target = records.get("MTBLS5430")
     raw_target = records.get("MTBLS9306")
     target = records.get("PXD016503")
-    if grouped_target is not None and grouped_target["evidence"] == MTBLS5430_RAW_ONLY_REVIEW_PATH:
+    pride_reviews = {
+        PRIDE_PRESERVATION_DIRECTORY + source_id.lower() + "-archive-transition-review.json"
+        for source_id in PRIDE_PRESERVATION_SOURCES
+    }
+    if (
+        any(row["evidence"] in pride_reviews for row in records.values())
+        and "pride_preservation_transition" not in coverage
+    ):
+        raise ValueError("PRIDE selection lacks its latest transition marker")
+    if "pride_preservation_transition" in coverage:
+        marker = coverage["pride_preservation_transition"]
+        if not isinstance(marker, dict) or marker.get("path") not in evidence:
+            raise ValueError("PRIDE transition lacks its bound latest review")
+        _, bound = pride_preservation_transition(root, coverage, evidence[marker["path"]])
+        paths.extend(bound)
+    elif target is not None and target["evidence"] == PXD016503_RECOVERY_REVIEW_PATH:
+        _, bound = pxd016503_recovery_transition(
+            root, list(records.values()), evidence[target["evidence"]]
+        )
+        paths.extend(bound)
+    elif (
+        grouped_target is not None and grouped_target["evidence"] == MTBLS5430_RAW_ONLY_REVIEW_PATH
+    ):
         _, bound = mtbls5430_raw_only_transition(
             root, list(records.values()), evidence[grouped_target["evidence"]]
         )

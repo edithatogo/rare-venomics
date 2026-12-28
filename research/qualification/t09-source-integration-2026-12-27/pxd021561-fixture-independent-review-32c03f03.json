@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_fixture_correction_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root/t07_next_ready",
+  "status": "approved_for_integration_and_hosted_validation",
+  "intended_path": "research/qualification/t09-source-integration-2026-12-27/pxd021561-fixture-independent-review-32c03f03.json",
+  "commit": "c92d046cd72f8a0e261e4b7ff9946bc5390d7b94",
+  "tree": "eae5281327bafd0e266d3b52164b7f5fe063cc53",
+  "parent": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+  "author": "/root/t09_scope_review",
+  "map": {
+    "git_blob": "e3ec92ef3e4db4d915c70dce51b33fdccdfaa301",
+    "size_bytes": 8870,
+    "sha256": "87909f51baf7306cb2bb118accb0f5e5b4c5b295ff791617e83c52b589827976"
+  },
+  "files": [
+    {
+      "path": "scripts/tests/test_pxd021561_recovery.py",
+      "git_blob": "c6d3de90d2034cbaf03a0638ba56a0bd86c31b98",
+      "size_bytes": 33792,
+      "sha256": "5d143154b59783013704ccee2ab38693a30dbba69fa583eae197a6271cbcb763"
+    },
+    {
+      "path": "scripts/tests/test_pxd021561_publisher_supplements.py",
+      "git_blob": "d5d2c92ea957aaea2cfe2db3717e7819a77b91e9",
+      "size_bytes": 20677,
+      "sha256": "846788ccf05878850ba1efd3c9519c4b7c8fb838f97c55ca02cf1564ba312cf8"
+    }
+  ],
+  "actual_log": {
+    "run_id": 52159778274,
+    "attempt": 1,
+    "job_id": 161289764910,
+    "size_bytes": 183695,
+    "sha256": "2bc70f96e3c8e09a87c3050d2c4eddcd0bf85b6cebca21612182b0c534e2da74",
+    "complete_decoded_text_received": true,
+    "artifact_zip_received": false
+  },
+  "findings": [],
+  "verified": {
+    "all_three_hunks_reconstruct_complete_successor_texts": true,
+    "provider_contract": {
+      "size_bytes": 23240,
+      "sha256": "8fa7f2cc12b88f697ac38925771c8507eb9b73007d93eaafe0e8c7e196356258"
+    },
+    "recovery_contract": {
+      "size_bytes": 6312,
+      "sha256": "95c1a22e31c7817ec2b55dbd2fdd8c7caf56a2056a77ebb696cc88e970f582ea"
+    },
+    "actual_provider_manifest_index_size_pairs": [
+      [
+        8,
+        4466
+      ],
+      [
+        21,
+        3896
+      ]
+    ],
+    "old_assumed_indices_32_33_are_raw_originals": true,
+    "fixed_34_objects_5325693582_bytes_and_two_groups_unchanged": true,
+    "cleanup_fixture": "The unchanged real downloader first unlinks the absent destination. The added path.exists() condition permits that preparation and injects the existing error on the real post-measurement cleanup. All original negative assertions remain.",
+    "test_counts_before_after": {
+      "recovery": [
+        20,
+        20
+      ],
+      "supplements": [
+        18,
+        18
+      ]
+    },
+    "production_contracts_workflows_and_configuration_unchanged": true,
+    "remote_blobs_commit_and_complete_tree_read_back": true,
+    "preservation": {
+      "modified": [
+        "scripts/tests/test_pxd021561_publisher_supplements.py",
+        "scripts/tests/test_pxd021561_recovery.py"
+      ],
+      "added": [],
+      "deleted": [],
+      "unchanged_leaves": 4065,
+      "leaves": 4067
+    }
+  },
+  "limits": {
+    "source_review_only": true,
+    "project_or_test_execution": false,
+    "provider_or_original_requests": false,
+    "new_hosted_pass_claim": false,
+    "refs_changed": false,
+    "workflow_dispatch": false,
+    "other_native_failures_resolved": false
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "computed_sha1": "8a0e0cc403326e7be2e15983053636eefcee0a24",
+  "consumer_stages": [],
+  "filename_and_locations_disclosed": false,
+  "manifest_sha256": "f90a83c81d1582c02eea4a6fefecaede0102ba068f8ec8f3633e115ad4e556db",
+  "payload_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+  "payload_size_bytes": 21493014,
+  "prepared_objects": [
+    {
+      "path_in_repo": "bronze/toxinology/pride/PXD041548/2026-12-19-pride-opaque-search/selected-search.ctxt",
+      "sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+      "size_bytes": 21493014
+    },
+    {
+      "path_in_repo": "releases/2026-12-19-pride-opaque-search/NOTICE.txt",
+      "sha256": "4517ad3e56370a544228fa910d18d68cd9387a614175539c4f80e6a1b5b229a8",
+      "size_bytes": 837
+    },
+    {
+      "path_in_repo": "releases/2026-12-19-pride-opaque-search/source-review.json",
+      "sha256": "f02cca310c3c01807f1ff586726b3740574e8341a07b3f4bd8bf4e1898a181d9",
+      "size_bytes": 1548
+    },
+    {
+      "path_in_repo": "releases/2026-12-19-pride-opaque-search/manifest.json",
+      "sha256": "f90a83c81d1582c02eea4a6fefecaede0102ba068f8ec8f3633e115ad4e556db",
+      "size_bytes": 1562
+    },
+    {
+      "path_in_repo": "releases/2026-12-19-pride-opaque-search/provenance.json",
+      "sha256": "367129ce9dab781bad15268652f1dbca1aa614ec4c7225d3f1bdcd631c7dcb12",
+      "size_bytes": 1560
+    }
+  ],
+  "production_accepted": false,
+  "provider_checksum_algorithm_explicit": false,
+  "publication": false,
+  "publication_attempted": false,
+  "publication_verified": false,
+  "raw_category_objects_downloaded": 0,
+  "release_id": "2026-12-19-pride-opaque-search",
+  "review_decision": "held_pending_actual_qualification_and_disclosure",
+  "run_attempt": "1",
+  "run_id": "52143904576",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "selected_provider_digest_match": true,
+  "selected_search_objects_qualified": 1,
+  "selection": {
+    "filename_and_locations_disclosed": false,
+    "inventory_entries": 61,
+    "metadata_sha256": "db0c1abc8260a9c767580b6dddde0690e923f055b716515d8d4caef0c3237438",
+    "metadata_size_bytes": 69272,
+    "opaque_selector_sha256": "31f2b2389b7fc90482ad19ef089bb4bebb731c1371f2ffde6e829e99c7aba20d",
+    "raw_entries_not_downloaded": 60,
+    "search_entries": 1
+  },
+  "selector_contract_sha256": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2",
+  "source_bindings": {
+    ".github/workflows/publish-hf.yml": "fc5213c0d5af22c43bd874245e7548b9169852d8e537ad8af19d6efc6b806bc6",
+    ".github/workflows/reusable-discovery-intake.yml": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+    "research/qualification/acquisition-admission-2026-12-08/pride-search-selector-review.json": "a69afa91429a5a437f56ff935d855b9540059e89addd2ea530ab611cc4bd97c3",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2",
+    "research/qualification/t06-input-readiness-2026-12-02.json": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b",
+    "scripts/acquisition_batch.py": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+    "scripts/publisher_strict_gate.py": "e5ec1f66f75efc9989742de69bb7c5d8a904faa4246eed183869a6a8d893295c",
+    "tools/hf-release/pipeline.py": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+    "tools/hf-release/pride_search_evidence.py": "38d3856db42fa7cd983b0b5e1de8ff4f4250dc4ad233fcb911081c9742b0652d",
+    "tools/hf-release/publisher.py": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+    "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+    "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+  },
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "stage": "complete",
+  "status": "dry_run_verified",
+  "temporary_bytes_cleanup_complete": true
+}

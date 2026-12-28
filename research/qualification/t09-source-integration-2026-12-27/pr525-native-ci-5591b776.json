@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_actual_native_ci_observation",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 525,
+  "head": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+  "base": "621ffdcd80c463ba699364dd240fad8809282955",
+  "evaluation_commit": "10cef19dd06d4e3d04db8242097ce31cd99ad4cd",
+  "tree": "5698e160e14405476ffcbd064b6f9e69b07e8ab1",
+  "status": "failed_current_source_receiving",
+  "strict": {
+    "run_id": 52170343089,
+    "attempt": 1,
+    "job_id": 161323768376,
+    "completed_at_utc": "2026-12-27T21:14:19Z",
+    "conclusion": "failure",
+    "log": {
+      "decoded_utf8_size_bytes": 171109,
+      "decoded_utf8_sha256": "693bbfefd9f8ae723fbcfd53d2c68d6dde28b89e5ae85f062e2ed4abb9c1bc7b",
+      "complete_decoded_log_received": true
+    },
+    "checks_total": 44,
+    "checks_passed": 41,
+    "checks": [
+      {
+        "name": "rust-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "uv-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "cargo-llvm-cov-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "cargo-audit-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "gitleaks-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "actionlint-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "diff",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-lock",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "contracts",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "workflow-lint",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-format",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-clippy",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-test-debug",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-test-release",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-doctests",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-docs",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-format",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-clippy",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-test-debug",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-test-release",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-doctests",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-docs",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-lint",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-format",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-types",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "harness-tests",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "publisher-tests",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "limma-consumer-contract",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-coverage",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-coverage-summary",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-coverage",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-advisories",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-coverage-xml",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-coverage",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-advisories",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-coverage-xml",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-dependency-inventory",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "patch-coverage",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-advisories",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-dependency-inventory",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "source-secrets",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "complete-history",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "history-secrets",
+        "status": "passed",
+        "exit_code": 0
+      }
+    ],
+    "shared_harness": {
+      "tests": 3603,
+      "failures": 1,
+      "errors": 0,
+      "skips": 5,
+      "duration_seconds": 402.957,
+      "sole_top_level_failure": "test_work_package_receiving_audit.WorkPackageReceivingAuditTests.test_live_repository_audit_passes",
+      "visible_t09_binding_mismatches": 14,
+      "findings_identical_to_prior_receipt": {
+        "path": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-06f53cd8.json",
+        "git_blob": "0318aa750d44d63703cdd17f5b6a579ba5724f5e",
+        "sha256": "b924666456fbada6453272da9ea2d5045ea0df3e14f295e34ce82524b0671320",
+        "field": "/strict/shared_harness/findings"
+      },
+      "intentional_child_failures_not_counted_as_top_level_failures": true,
+      "individual_case_receipts_received": false
+    },
+    "isolated_harness_groups": [
+      {
+        "name": "test_t06_toxicology_reference_audit",
+        "tests": 12,
+        "result": "success"
+      },
+      {
+        "name": "test_v02_molecular_reference",
+        "tests": 16,
+        "result": "success"
+      }
+    ],
+    "publisher": {
+      "result": "passed",
+      "exit_code": 0,
+      "aggregate_check_received": true,
+      "individual_cases_and_executed_count_not_printed": true,
+      "corrected_receiver_test_blob": "fcf4060ce056a88e9c949f72ef896273c23c3797",
+      "authored_receiver_cases_retained": 18
+    },
+    "patch_coverage": {
+      "printed_percent": 96,
+      "total_lines": 2759,
+      "missing_lines": 87,
+      "result": "passed"
+    },
+    "unreceived_check_diagnostics": [
+      "contracts",
+      "python-types"
+    ],
+    "known_omitted_log_member": "python-types.log",
+    "artifact": {
+      "id": 18001535614,
+      "name": "strict-verification-10cef19dd06d4e3d04db8242097ce31cd99ad4cd",
+      "declared_zip_size_bytes": 559837,
+      "declared_zip_sha256": "40cba0c684e611b85fe5973296287e8b5c7964c3735387cb320e8d9095f62686",
+      "api_and_actual_upload_metadata_agree": true,
+      "zip_bytes_received": false,
+      "archive_digest_verified": false,
+      "member_crcs_verified": false
+    }
+  },
+  "privacy": {
+    "job_id": 161323768693,
+    "conclusion": "success",
+    "log": {
+      "decoded_utf8_size_bytes": 132224,
+      "decoded_utf8_sha256": "13e68aa336f3c9bb07e5ab7a8f91ae68585f69efa1d4d82fb6962477cdbb13a3",
+      "complete_decoded_log_received": true
+    },
+    "outcomes": [
+      {
+        "scanner": "gitleaks",
+        "status": "reviewed_nonsecret",
+        "mode": "commit_range",
+        "detected_finding_count": 2,
+        "finding_count": 0,
+        "reviewed_nonsecret_count": 2,
+        "summary_truncated": false
+      },
+      {
+        "scanner": "presidio",
+        "status": "advisory_findings",
+        "blocking_findings": 0,
+        "advisory_findings": 440,
+        "files_scanned": 238,
+        "files_selected": 238,
+        "coverage_complete": true
+      }
+    ],
+    "native_history_secrets": "passed"
+  },
+  "dependency_review": {
+    "job_id": 161323768707,
+    "conclusion": "success"
+  },
+  "health": {
+    "run_id": 52170343586,
+    "job_id": 161323770448,
+    "log": {
+      "decoded_utf8_size_bytes": 107935,
+      "decoded_utf8_sha256": "ca7d65e139808e8b80f749b1e1d8916e0c3ed947d78fc93611938976b4bca352",
+      "complete_decoded_log_received": true
+    },
+    "finding_count": 38,
+    "findings_by_file": {
+      "research/qualification/pxd016503-recovery-publication-2026-12-27/file-release-review.prepared.json": 1,
+      "research/qualification/t09-publication-integration-2026-12-27/catalogue-refresh-c85e3d2d-attempt-2.json": 1,
+      "research/qualification/t09-publication-integration-2026-12-27/pride-search-b8005e67-attempt-1.log": 8,
+      "research/qualification/t09-publication-integration-2026-12-27/publisher-b8005e67-job-161237103760.log": 4,
+      "research/qualification/t09-publication-integration-2026-12-27/sesame-failure-9cdf840a-attempt-1.log": 1,
+      "research/qualification/t09-publication-integration-2026-12-27/strict-main-independent-receiving-b8005e67.json": 1,
+      "research/qualification/t09-source-integration-2026-12-27/pending-spelling.toml": 22
+    },
+    "editorial_correction_observation": "The previous joined-identifier finding in main-621ffd-reconciliation.json is absent. The remaining 38 findings match the seven previously retained literal-evidence/proposal paths.",
+    "canonical_spelling_changed": false
+  },
+  "other_auxiliary_receiving": {
+    "deterministic_run": 52170343081,
+    "repository_assurance_run": 52170343586,
+    "conclusions": "failure",
+    "current_run_detailed_auxiliary_logs_received_in_this_record": false,
+    "prior_complete_diagnostics": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-06f53cd8.json",
+    "no_new_detailed_cause_inferred": true
+  },
+  "all_workflow_outcomes": [
+    {
+      "run_id": 52170343586,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 52170343098,
+      "name": "Medallion GraphRAG Orchestrator",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52170343080,
+      "name": "Verify six exact public GEO platform supplements",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52170343081,
+      "name": "Assurance deterministic gates",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 52170343153,
+      "name": "A07 hosted operational telemetry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52170343085,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52170343086,
+      "name": "Nextflow synthetic qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52170343088,
+      "name": "Reviewed public catalogue refresh",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52170343152,
+      "name": "Bounded public methylation source byte qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52170343082,
+      "name": "Rare Disease foundations",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52170343089,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ],
+  "comparison": {
+    "prior_head": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+    "prior_receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-06f53cd8.json",
+    "prior_checks_passed": 40,
+    "current_checks_passed": 41,
+    "publisher_improvement_observed": true,
+    "canonical_mismatch_list_unchanged": true,
+    "all_prior_failed_observations_preserved": true
+  },
+  "next_preparation": {
+    "contribution_commit": "ff4db451defd1a43d924b9b7364439b8d300461c",
+    "map": "research/qualification/t09-source-integration-2026-12-27/acs-list-typing-repair-5591b776.json",
+    "independent_review": "research/qualification/t09-source-integration-2026-12-27/acs-list-typing-independent-review.json",
+    "scope": "Explicit list element type before the existing length check.",
+    "executed_in_this_observation": false,
+    "cause_of_unreceived_type_diagnostic_claimed": false
+  },
+  "limits": {
+    "project_execution_outside_github_actions": false,
+    "original_payload_requests": false,
+    "canonical_shared_edits": false,
+    "protected_receiving_or_merge": false,
+    "zip_member_receiving": false,
+    "new_publication_credit": false,
+    "scientific_admission": false,
+    "t09_complete": false
+  }
+}

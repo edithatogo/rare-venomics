@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_parallel_publisher_receiving_observation",
+  "repository": "edithatogo/rare-venomics",
+  "observed_at_utc": "2026-12-27T20:39:14Z",
+  "status": "current_external_draft_preserved",
+  "pull_request": 526,
+  "head": "1709a5f305ef780a94d91fd159cc661b37773b69",
+  "base": "621ffdcd80c463ba699364dd240fad8809282955",
+  "state": "open",
+  "draft": true,
+  "prior_observation": {
+    "head": "3d1bf439368935fb0961062640478221e5844edd",
+    "path": "research/qualification/t09-source-integration-2026-12-27/parallel-pr526-reconciliation.json"
+  },
+  "reviewers": [
+    "/root/t09_scope_review",
+    "/root"
+  ],
+  "evidence_method": "Read the actual pull request, exact changed-file list and patches. This observation does not repeat or accept another session's local runtime or original-file observations.",
+  "changed_paths": [
+    {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "git_blob": "82eaa5eba2772bd4d0b2460f3416e7c8d966d182",
+      "status": "modified"
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "git_blob": "3358f7e253afe09fd13695b854b6f48db52ffe8c",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+      "git_blob": "d9bb777b381facbfbd2bba361d1726b7267226b2",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+      "git_blob": "f6b5710ce8d74b4289b15fb21295738c7dad8208",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "git_blob": "94ee684043d421d280612c596593162f59bd387f",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+      "git_blob": "7f39c722ef4124f1910cfcfc12b2ac07656fbb9e",
+      "status": "modified"
+    },
+    {
+      "path": "research/experiments/source-delivery.md",
+      "git_blob": "e8ec5d1ac15911426f3f392ceaa1f739ba204f51",
+      "status": "modified"
+    },
+    {
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/README.md",
+      "git_blob": "688a73b4007e9a83e6870214aab6fb9dbfbfa754",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/qualification.json",
+      "git_blob": "fa4d4f9cd25351286ba4c5120c5686ea56d61aec",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/review.json",
+      "git_blob": "8b876146111ded83adc719df9c69119fc47c9c7c",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/test_bronze_reconcile.py",
+      "git_blob": "fbf73301490567802f6e2623de905c665a2436a3",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/test_publisher_workdir.py",
+      "git_blob": "1b0cb05744683b3071e16241a8ede12d1c0501ed",
+      "status": "modified"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "git_blob": "d42461054ead8cfb738fbc3eb54d6135955c0c52",
+      "status": "modified"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "git_blob": "eafd4e84b242b11f940aa481d496a247254ce2b7",
+      "status": "modified"
+    }
+  ],
+  "current_t09_source": {
+    "head": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+    "tree": "ca02dacadb296dc00bf824cab1933f23343032bf",
+    "changed_path_intersection": []
+  },
+  "new_facts": {
+    "source_scope": "14 changed paths against main621ffd. The incoming PR527 CI and privacy changes are already on main and remain exact in this T09 source.",
+    "named_handoff": "The unmerged PR526 package changes give its existing WP-T08/root integrator the SAST declaration and Assurance, T07, T08 and T09 package records. T07 releases its SAST and T09 record reservations, and Assurance releases the shared package records. This is not a handback to the T09 PR525 session.",
+    "retained_ci_owner": "Assurance retains the native CI workflow, CI plan and prior privacy package. T08 retains spelling. Canonical main ownership remains in force until received reconciliation.",
+    "publisher_log": "The publisher's Bronze reconciliation step retains its complete step summary and displays bounded transfer totals and immutable revision through tee and awk with set -euo pipefail. It does not expose native python-types.log or publisher-tests.log.",
+    "pipeline_inventory_sha256": "f1143400d030390df5a3253c0bf3476370242d7876ce584c9d7f77e96ce6992d",
+    "sast_inventory_sha256": "b81d4ccc1cc321bdbfbd23ae83915112e4ae2a34d4e4ee8aaf80647983730adc",
+    "sast_patch": "Only the existing pipeline.py digest changes in this draft inventory. Existing paths and three findings remain unchanged.",
+    "transport_followup": "The latest pipeline change enforces actual returned path membership and exact path-set equality before accepting an already-published release."
+  },
+  "main_receiving_status": {
+    "head": "621ffdcd80c463ba699364dd240fad8809282955",
+    "strict_run": 52164473961,
+    "verified_api_jobs": [
+      {
+        "job_id": 161304793233,
+        "name": "strict-verification",
+        "conclusion": "success"
+      },
+      {
+        "job_id": 161304792844,
+        "name": "privacy-and-secrets",
+        "conclusion": "success"
+      },
+      {
+        "job_id": 161304795329,
+        "name": "dependency-review",
+        "conclusion": "skipped"
+      }
+    ],
+    "native_artifact_zip_bytes_received_by_this_session": false
+  },
+  "other_pending_pr": {
+    "pull_request": 521,
+    "head": "847ce1b3215e939d8da66a5be8538a033d0ed4eb",
+    "adopted": false
+  },
+  "required_receiving": "After actual PR526 receiving, reconcile the then-current canonical records and SAST declaration. Preserve the new pipeline, publisher workflow and reconciliation-test identities, every historical record and the named owner. Do not apply the present main621ffd pending snapshots wholesale.",
+  "limits": {
+    "refs_changed": false,
+    "canonical_paths_changed": false,
+    "pr526_tests_or_artifact_receiving_claimed": false,
+    "source_payload_requested": false,
+    "project_execution": false,
+    "shared_handback_to_this_session": false,
+    "new_publication_credit": false,
+    "t09_completion": false
+  }
+}

@@ -1180,5 +1180,576 @@ class IproxReceivingTests(unittest.TestCase):
         self.assertEqual(self.destination.read_bytes(), retained)
 
 
+MASSIVE_SYNTHETIC_RENDERER = """var downloadColumnHandler = {
+    render: function() { return "SYNTHETIC-RENDERER"; },
+    sort: plainSorter,
+    filter: plainFilter
+};"""
+
+
+def massive_fixture():
+    contract = copy.deepcopy(px.load_massive_contract(px.ROOT))
+    contract["spec"]["renderer_sha256"] = hashlib.sha256(
+        "\n".join(line.strip() for line in MASSIVE_SYNTHETIC_RENDERER.splitlines()).encode()
+    ).hexdigest()
+    tables = []
+    for selected in contract["spec"]["sources"]:
+        rows = []
+        projected = []
+        for index, original in enumerate(selected["files"]):
+            collection = original["collection"]
+            name = f"{SYNTHETIC_OPAQUE_MARKER}-{index}.raw"
+            descriptor = f"f.{selected['provider_id']}/{collection}/{name}"
+            size = original["declared_bytes"]
+            rows.append(
+                {
+                    "last_used_millis": 1,
+                    "size_MB": size / (1024 * 1024),
+                    "descendant_files": 0,
+                    "size": size,
+                    "attachment": "",
+                    "file_descriptor": descriptor,
+                    "last_used": "synthetic metadata observation",
+                    "name": name,
+                    "collection": collection,
+                    "relative_path": collection,
+                    "type": "File",
+                }
+            )
+            route = (
+                "https://massive.ucsd.edu/ProteoSAFe/DownloadResultFile?file="
+                + px.quote(descriptor, safe="~()*!.'-")
+                + "&forceDownload=true"
+                if size <= 104_857_600
+                else None
+            )
+            projected.append(
+                {
+                    "opaque_id": hashlib.sha256(
+                        (
+                            "massive-listed-file\0" + selected["provider_id"] + "\0" + descriptor
+                        ).encode()
+                    ).hexdigest(),
+                    "collection_id": hashlib.sha256(
+                        (
+                            "massive-collection\0" + selected["provider_id"] + "\0" + collection
+                        ).encode()
+                    ).hexdigest(),
+                    "collection": collection,
+                    "declared_bytes": size,
+                    "filename_sha256": hashlib.sha256(name.encode()).hexdigest(),
+                    "relative_path_sha256": hashlib.sha256(collection.encode()).hexdigest(),
+                    "https_route_sha256": (
+                        hashlib.sha256(route.encode()).hexdigest() if route is not None else None
+                    ),
+                }
+            )
+        selected["files"] = sorted(projected, key=lambda row: row["opaque_id"])
+        tables.append(
+            {
+                "compliance_threshold": "synthetic compliance metadata",
+                "total_rows": len(rows),
+                "inactive_threshold": "synthetic inactivity metadata",
+                "source": "ProteoSAFe",
+                "row_data": rows,
+            }
+        )
+    return contract, tables
+
+
+def massive_html(selected, table, *, renderer=MASSIVE_SYNTHETIC_RENDERER):
+    body = json.dumps(table, separators=(",", ":"), ensure_ascii=True)
+    return (
+        "<html><h1>MassIVE " + selected["provider_id"] + " Files</h1>"
+        '<input id="ftpLink" value="' + selected["ftp_root"] + '">'
+        "<p>" + SYNTHETIC_CONTACT + "</p><script>\n"
+        "var dataset_files = " + body + ";\n" + renderer + "\n</script></html>"
+    ).encode()
+
+
+class MassiveMetadataParserTests(unittest.TestCase):
+    def setUp(self):
+        self.contract, self.tables = massive_fixture()
+        self.spec = self.contract["spec"]
+        self.selected = self.spec["sources"][0]
+
+    def parse(self, table=None, *, selected=None, raw=None):
+        selected = self.selected if selected is None else selected
+        table = self.tables[0] if table is None else table
+        raw = massive_html(selected, table) if raw is None else raw
+        return px.parse_massive_report(raw, selected, self.spec)
+
+    def test_both_exact_inventories_project_only_opaque_metadata(self):
+        counts = []
+        for selected, table in zip(self.spec["sources"], self.tables, strict=True):
+            value = self.parse(table, selected=selected)
+            counts.append((value["declared_file_count"], value["https_route_count"]))
+            self.assertEqual(value["declared_bytes"], selected["expected_declared_bytes"])
+            self.assertEqual(
+                [row["opaque_id"] for row in value["files"]],
+                [row["opaque_id"] for row in selected["files"]],
+            )
+            for row in value["files"]:
+                for key in ("provider_checksum", "provider_checksum_algorithm", "original_sha256"):
+                    self.assertIsNone(row[key])
+                for key in (
+                    "transport_qualified",
+                    "contents_reviewed",
+                    "disclosure_approved",
+                    "publication",
+                ):
+                    self.assertFalse(row[key])
+            serialized = json.dumps(value)
+            for marker in (SYNTHETIC_OPAQUE_MARKER, SYNTHETIC_CONTACT, "DownloadResultFile"):
+                self.assertNotIn(marker, serialized)
+            self.assertFalse(value["full_source_backup_complete"])
+        self.assertEqual(counts, [(8, 6), (19, 1)])
+
+    def test_retained_oversize_object_has_no_invented_https_route(self):
+        value = self.parse()
+        oversized = [row for row in value["files"] if row["over_release_budget"]]
+        self.assertEqual(len(oversized), 1)
+        self.assertEqual(oversized[0]["declared_bytes"], 4_625_825_721)
+        self.assertIsNone(oversized[0]["https_route_sha256"])
+        self.assertEqual(value["https_route_unresolved_count"], 2)
+        in_bound = [row for row in value["files"] if not row["over_release_budget"]]
+        self.assertEqual(sum(row["declared_bytes"] for row in in_bound), 971_411_510)
+        missing = [row for row in in_bound if row["https_route_sha256"] is None]
+        self.assertEqual([row["declared_bytes"] for row in missing], [951_355_096])
+
+    def test_provider_row_order_and_dynamic_usage_metadata_do_not_change_identity(self):
+        changed = copy.deepcopy(self.tables[0])
+        changed["row_data"].reverse()
+        changed["compliance_threshold"] = "another observation"
+        for row in changed["row_data"]:
+            row["last_used_millis"] = 1000
+            row["last_used"] = "another last-use label"
+        self.assertEqual(self.parse(), self.parse(changed))
+
+    def test_page_heading_ftp_identity_and_closed_elements_are_required(self):
+        raw = massive_html(self.selected, self.tables[0])
+        changes = (
+            raw.replace(b"MassIVE MSV000096324 Files", b"MassIVE MSV000000001 Files"),
+            raw.replace(b"ftp://massive-ftp.ucsd.edu/v07/", b"ftp://foreign.invalid/v07/"),
+            raw.replace(b"</h1>", b""),
+            raw.replace(b"</script>", b""),
+            raw.replace(b"</html>", b'<input id="ftpLink" value="duplicate"></html>'),
+        )
+        for changed in changes:
+            with self.subTest(raw_bytes=len(changed)), self.assertRaises(ValueError):
+                self.parse(raw=changed)
+
+    def test_literal_and_renderer_must_be_unique_and_pinned(self):
+        raw = massive_html(self.selected, self.tables[0])
+        changes = (
+            raw.replace(b"var dataset_files =", b"var unrelated ="),
+            raw.replace(b"</script>", b"\nvar dataset_files = {};\n</script>"),
+            raw.replace(b"SYNTHETIC-RENDERER", b"changed-renderer"),
+            raw.replace(b"</script>", b"\n" + MASSIVE_SYNTHETIC_RENDERER.encode() + b"\n</script>"),
+        )
+        for changed in changes:
+            with self.subTest(raw_bytes=len(changed)), self.assertRaises(ValueError):
+                self.parse(raw=changed)
+
+    def test_renderer_interior_string_whitespace_is_not_normalized_away(self):
+        raw = massive_html(self.selected, self.tables[0])
+        with self.assertRaisesRegex(ValueError, "renderer"):
+            self.parse(raw=raw.replace(b"SYNTHETIC-RENDERER", b"SYNTHETIC- RENDERER"))
+
+    def test_json_duplicate_fields_nonfinite_values_and_nonliteral_expressions_fail(self):
+        raw = massive_html(self.selected, self.tables[0])
+        changes = (
+            raw.replace(b'"source":"ProteoSAFe"', b'"source":"wrong","source":"ProteoSAFe"'),
+            raw.replace(b'"last_used_millis":1', b'"last_used_millis":NaN', 1),
+            raw.replace(b'"last_used_millis":1', b'"last_used_millis":Infinity', 1),
+            raw.replace(b"var dataset_files = {", b"var dataset_files = function(){"),
+            raw.replace(b"};\nvar downloadColumnHandler", b"} + {};\nvar downloadColumnHandler"),
+        )
+        for changed in changes:
+            with self.subTest(raw_bytes=len(changed)), self.assertRaises((ValueError, TypeError)):
+                self.parse(raw=changed)
+
+    def test_metadata_and_row_schemas_require_exact_count_types_and_known_fields(self):
+        changes = (
+            lambda table: table.update(total_rows=True),
+            lambda table: table.update(total_rows=7),
+            lambda table: table.update(source="foreign"),
+            lambda table: table.update(row_data={}),
+            lambda table: table.update(unreviewed_checksum_algorithm="MD5"),
+            lambda table: table["row_data"][0].update(checksum="a" * 32),
+            lambda table: table["row_data"][0].update(size=True),
+            lambda table: table["row_data"][0].update(size=0),
+            lambda table: table["row_data"][0].update(type="Directory"),
+            lambda table: table["row_data"][0].update(descendant_files=1),
+            lambda table: table["row_data"][0].update(attachment="other"),
+            lambda table: table["row_data"][0].update(size_MB=float("inf")),
+            lambda table: table["row_data"].__setitem__(0, []),
+        )
+        for change in changes:
+            changed = copy.deepcopy(self.tables[0])
+            change(changed)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.parse(changed)
+
+    def test_complete_membership_size_category_and_route_projection_are_compared(self):
+        changes = (
+            lambda table: table["row_data"].__setitem__(0, table["row_data"][1]),
+            lambda table: table["row_data"][0].update(size=425),
+            lambda table: table["row_data"][0].update(collection="another"),
+            lambda table: table["row_data"][0].update(name="other.raw"),
+            lambda table: table["row_data"][0].update(relative_path="../raw"),
+            lambda table: table["row_data"][0].update(file_descriptor="f.MSV000000001/raw/a"),
+        )
+        for change in changes:
+            changed = copy.deepcopy(self.tables[0])
+            change(changed)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.parse(changed)
+        selected = copy.deepcopy(self.selected)
+        selected["files"][0]["https_route_sha256"] = "a" * 64
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            self.parse(selected=selected)
+
+    def test_parser_byte_tag_and_script_limits_are_bounded(self):
+        with self.assertRaisesRegex(ValueError, "byte budget"):
+            self.parse(raw=b"x" * (px.MASSIVE_LIMITS["max_object_bytes"] + 1))
+        with patch.dict(px.MASSIVE_LIMITS, {"max_html_tags": 1}):
+            with self.assertRaisesRegex(ValueError, "tag budget"):
+                self.parse()
+        with patch.dict(px.MASSIVE_LIMITS, {"max_inline_scripts": 0}):
+            with self.assertRaisesRegex(ValueError, "script budget"):
+                self.parse()
+        with self.assertRaises(UnicodeDecodeError):
+            self.parse(raw=b"\xff")
+
+
+class MassiveMetadataSourceTests(unittest.TestCase):
+    def test_actual_fixed_contract_and_source_closure_are_read_without_substitution(self):
+        contract = px.load_massive_contract(px.ROOT)
+        self.assertEqual(contract["inventory_id"], px.MASSIVE_INVENTORY_ID)
+        self.assertEqual(
+            hashlib.sha256((px.ROOT / px.MASSIVE_CONTRACT_PATH).read_bytes()).hexdigest(),
+            px.MASSIVE_CONTRACT_SHA256,
+        )
+        identity = px.massive_source_identity(px.ROOT)
+        self.assertEqual(identity["contract_sha256"], px.MASSIVE_CONTRACT_SHA256)
+        self.assertEqual(
+            {row["path"] for row in identity["files"]},
+            set(px.CODE) | set(px.MASSIVE_EXTRA_CODE),
+        )
+        self.assertEqual(len(identity["files"]), len(px.CODE) + len(px.MASSIVE_EXTRA_CODE))
+        self.assertEqual(sum(row["expected_file_count"] for row in contract["spec"]["sources"]), 27)
+
+    def test_contract_pin_rejects_rebinding_before_any_provider_request(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            target = root / px.MASSIVE_CONTRACT_PATH
+            target.parent.mkdir(parents=True)
+            body = json.loads((px.ROOT / px.MASSIVE_CONTRACT_PATH).read_text())
+            body["spec"]["sources"][0]["provider_task"] = "a" * 32
+            target.write_text(json.dumps(body))
+            with self.assertRaises(ValueError):
+                px.load_massive_contract(root)
+
+    def test_extra_tracking_guard_keeps_the_existing_source_guard(self):
+        with (
+            patch.object(px, "require_source") as current,
+            patch.object(px.subprocess, "run") as tracked,
+        ):
+            px.require_massive_source(px.ROOT, REVISION)
+        current.assert_called_once_with(px.ROOT, REVISION)
+        self.assertEqual(
+            tracked.call_args.args[0],
+            [
+                "git",
+                "-C",
+                str(px.ROOT),
+                "ls-files",
+                "--error-unmatch",
+                "--",
+                *px.MASSIVE_EXTRA_CODE,
+            ],
+        )
+        self.assertTrue(tracked.call_args.kwargs["check"])
+
+    def test_manual_selector_reuses_the_same_fixed_read_only_job(self):
+        workflow = (px.ROOT / px.WORKFLOW_PATH).read_text()
+        dispatch = workflow.split("  workflow_dispatch:\n", 1)[1].split("\npermissions:", 1)[0]
+        call = workflow.split("  workflow_call:\n", 1)[1].split("  workflow_dispatch:\n", 1)[0]
+        selected = px.re.split(
+            r"\n      [a-z0-9_]+:\n",
+            dispatch.split("      inspect_massive_source_metadata:\n", 1)[1],
+            maxsplit=1,
+        )[0]
+        self.assertIn("type: boolean", selected)
+        self.assertIn("default: false", selected)
+        self.assertNotIn("inspect_massive_source_metadata", call)
+        self.assertLessEqual(len(px.re.findall(r"(?m)^      [a-z0-9_]+:$", dispatch)), 25)
+        self.assertEqual(workflow.count("\n  proteomexchange-source-metadata:\n"), 1)
+        job = workflow.split("  proteomexchange-source-metadata:\n", 1)[1].split(
+            "\n  public-study-check:\n", 1
+        )[0]
+        for required in (
+            "inputs.inspect_massive_source_metadata",
+            "github.repository_id == '1467227964'",
+            "github.ref == 'refs/heads/main'",
+            "github.event_name == 'workflow_dispatch'",
+            "timeout-minutes: 15",
+            "contents: read",
+            "persist-credentials: false",
+            "submodules: false",
+            'if [[ "$source_metadata_modes" != "1" ]]',
+            "source_metadata_args+=(--inspect-massive-file-metadata)",
+            "python scripts/proteomexchange_source_inventory.py",
+            "if: always()",
+            "retention-days: 14",
+        ):
+            self.assertIn(required, job)
+        for forbidden in ("contents: write", "HF_TOKEN", "--url", "--upload", "curl ", "wget "):
+            self.assertNotIn(forbidden, job)
+
+
+class MassiveBodyResponse:
+    def __init__(self, url, raw, *, status=200, slow=False):
+        self.url, self.status, self.slow = url, status, slow
+        self.body = io.BytesIO(raw)
+        self.length = len(raw)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_args):
+        self.body.close()
+
+    def geturl(self):
+        return self.url
+
+    def getcode(self):
+        return self.status
+
+    def getheader(self, name):
+        return str(self.length) if name == "Content-Length" else None
+
+    def read(self, size):
+        if self.slow:
+            px.time.sleep(0.2)
+        return self.body.read(size)
+
+
+class MassiveMetadataMainTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.parent = Path(self.temporary.name)
+        self.work = self.parent / "work"
+        self.destination = self.parent / "receipt.json"
+        self.contract, self.tables = massive_fixture()
+        self.sources = self.contract["spec"]["sources"]
+        self.args = [
+            "--source-revision",
+            REVISION,
+            "--work-dir",
+            str(self.work),
+            "--receipt",
+            str(self.destination),
+            "--inspect-massive-file-metadata",
+        ]
+
+    def run_main(self, *, source_checks=None, open_body=None):
+        requests = []
+
+        def receive(url, **_kwargs):
+            self.assertIsInstance(url, str)
+            requests.append(url)
+            selected_index = next(
+                index for index, row in enumerate(self.sources) if row["metadata_url"] == url
+            )
+            if open_body is not None:
+                return open_body(url, selected_index)
+            return MassiveBodyResponse(
+                url, massive_html(self.sources[selected_index], self.tables[selected_index])
+            )
+
+        opener = Mock()
+        opener.open.side_effect = receive
+        with (
+            patch.dict(os.environ, context(), clear=True),
+            patch.object(px, "require_massive_source", side_effect=source_checks) as guard,
+            patch.object(px, "load_massive_contract", return_value=self.contract),
+            patch.object(
+                px,
+                "massive_source_identity",
+                return_value={"contract_sha256": "c" * 64, "files": []},
+            ),
+            patch.object(
+                px.acquisition.urllib.request, "build_opener", return_value=opener
+            ) as build,
+        ):
+            result = px.main(self.args)
+        return result, guard, requests, build
+
+    def receipt(self):
+        return json.loads(self.destination.read_text())
+
+    def test_real_acquisition_helper_makes_only_two_fixed_metadata_requests(self):
+        result, guard, requests, build = self.run_main()
+        self.assertEqual(result, 0)
+        self.assertEqual(guard.call_count, 2)
+        self.assertEqual(requests, [row["metadata_url"] for row in self.sources])
+        self.assertEqual(build.call_count, 2)
+        self.assertTrue(
+            all(
+                isinstance(call.args[0], px.acquisition.NoRedirect) for call in build.call_args_list
+            )
+        )
+        receipt = self.receipt()
+        self.assertEqual(receipt["status"], "metadata_inventory_received")
+        self.assertEqual(receipt["metadata_get_requests"], 2)
+        self.assertEqual(receipt["metadata_pages_received"], 2)
+        self.assertEqual(receipt["unattempted_pages"], 0)
+        self.assertEqual(
+            sum(row["inventory"]["declared_file_count"] for row in receipt["records"]), 27
+        )
+        for row in receipt["records"]:
+            self.assertEqual(row["metadata_transport"][0]["number"], 1)
+            self.assertEqual(
+                row["metadata_transport"][0]["received_bytes"],
+                row["metadata_response"]["size_bytes"],
+            )
+            self.assertEqual(len(row["metadata_transport"]), 1)
+            self.assertFalse(row["raw_metadata_retained_after_page_cleanup"])
+        self.assertFalse(self.work.exists())
+        self.assertFalse(receipt["raw_metadata_retained"])
+        for key in ("head_requests", "original_requests", "original_payload_bytes_read"):
+            self.assertEqual(receipt[key], 0)
+        for key in (
+            "contents_reviewed",
+            "disclosure_approved",
+            "publication",
+            "scientific_admission",
+        ):
+            self.assertFalse(receipt[key])
+        encoded = self.destination.read_text()
+        for marker in (SYNTHETIC_OPAQUE_MARKER, SYNTHETIC_CONTACT, "DownloadResultFile"):
+            self.assertNotIn(marker, encoded)
+        checksum = receipt.pop("payload_sha256")
+        self.assertEqual(checksum, hashlib.sha256(px.canonical(receipt)).hexdigest())
+
+    def test_http_failure_keeps_the_second_page_and_one_attempt_per_page(self):
+        def response(url, index):
+            if index == 0:
+                raise px.urllib.error.HTTPError(url, 503, "synthetic failure", {}, None)
+            return MassiveBodyResponse(url, massive_html(self.sources[index], self.tables[index]))
+
+        result, _, requests, _ = self.run_main(open_body=response)
+        receipt = self.receipt()
+        self.assertEqual(result, 1)
+        self.assertEqual(len(requests), 2)
+        self.assertEqual(receipt["metadata_pages_received"], 1)
+        self.assertEqual(receipt["records"][0]["http_status"], 503)
+        self.assertEqual(receipt["records"][1]["status"], "metadata_received")
+        self.assertEqual(receipt["metadata_get_requests"], 2)
+        self.assertFalse(self.work.exists())
+
+    def test_metadata_drift_retains_actual_body_identity_without_file_credit(self):
+        self.tables[0]["row_data"][0]["size"] += 1
+        result, _, requests, _ = self.run_main()
+        receipt = self.receipt()
+        self.assertEqual(result, 1)
+        self.assertEqual(len(requests), 2)
+        self.assertIsNotNone(receipt["records"][0]["metadata_response"])
+        self.assertIsNone(receipt["records"][0]["inventory"])
+        self.assertEqual(receipt["records"][0]["status"], "held")
+        self.assertEqual(receipt["records"][1]["status"], "metadata_received")
+
+    def test_redirected_response_cannot_become_a_received_inventory(self):
+        def response(_url, index):
+            return MassiveBodyResponse(
+                "https://foreign.invalid/page",
+                massive_html(self.sources[index], self.tables[index]),
+            )
+
+        result, _, requests, _ = self.run_main(open_body=response)
+        self.assertEqual(result, 1)
+        self.assertEqual(len(requests), 2)
+        self.assertEqual(self.receipt()["metadata_pages_received"], 0)
+        self.assertTrue(all(row["inventory"] is None for row in self.receipt()["records"]))
+
+    def test_current_main_checks_prevent_initial_requests_and_final_acceptance(self):
+        result, _, requests, _ = self.run_main(source_checks=ValueError("source differs"))
+        self.assertEqual(result, 1)
+        self.assertEqual(requests, [])
+        self.assertEqual(self.receipt()["metadata_get_requests"], 0)
+        self.destination.unlink()
+        result, guard, requests, _ = self.run_main(
+            source_checks=[None, ValueError("source advanced")]
+        )
+        self.assertEqual(result, 1)
+        self.assertEqual(guard.call_count, 2)
+        self.assertEqual(len(requests), 2)
+        self.assertEqual(self.receipt()["status"], "failed")
+        self.assertEqual(self.receipt()["metadata_pages_received"], 2)
+        self.assertFalse(self.work.exists())
+
+    def test_real_short_page_alarm_keeps_partial_evidence_and_restores_timer(self):
+        previous = px.signal.getsignal(px.signal.SIGALRM)
+
+        def response(url, index):
+            return MassiveBodyResponse(
+                url, massive_html(self.sources[index], self.tables[index]), slow=index == 0
+            )
+
+        with patch.dict(px.MASSIVE_LIMITS, {"timeout_seconds": 0.05}):
+            result, _, requests, _ = self.run_main(open_body=response)
+        self.assertEqual(result, 1)
+        self.assertEqual(len(requests), 2)
+        self.assertEqual(self.receipt()["records"][0]["failure_type"], "TimeoutError")
+        self.assertEqual(self.receipt()["metadata_pages_received"], 1)
+        self.assertFalse(self.work.exists())
+        self.assertEqual(px.signal.getitimer(px.signal.ITIMER_REAL), (0.0, 0.0))
+        self.assertEqual(px.signal.getsignal(px.signal.SIGALRM), previous)
+
+    def test_expired_total_budget_and_low_disk_leave_explicit_unattempted_pages(self):
+        with patch.dict(px.MASSIVE_LIMITS, {"total_timeout_seconds": 0}):
+            result, _, requests, _ = self.run_main()
+        self.assertEqual(result, 1)
+        self.assertEqual(requests, [])
+        self.assertEqual(self.receipt()["unattempted_pages"], 2)
+        self.assertTrue(
+            all(row["failure_type"] == "TotalTimeBudget" for row in self.receipt()["records"])
+        )
+        self.destination.unlink()
+        with patch.object(px.shutil, "disk_usage", return_value=Mock(free=0)):
+            result, _, requests, _ = self.run_main()
+        self.assertEqual(result, 1)
+        self.assertEqual(requests, [])
+        self.assertEqual(self.receipt()["unattempted_pages"], 2)
+        self.assertEqual(self.receipt()["metadata_get_requests"], 0)
+
+    def test_cleanup_failure_prevents_success_and_existing_receipt_is_preserved(self):
+        with patch.object(px.shutil, "rmtree", side_effect=OSError("synthetic cleanup failure")):
+            result, _, _, _ = self.run_main()
+        self.assertEqual(result, 1)
+        self.assertTrue(self.receipt()["cleanup_failed"])
+        self.assertTrue(self.receipt()["raw_metadata_retained"])
+        before = self.destination.read_bytes()
+        result, _, requests, _ = self.run_main()
+        self.assertEqual(result, 1)
+        self.assertEqual(requests, [])
+        self.assertEqual(self.destination.read_bytes(), before)
+
+    def test_cli_modes_are_exclusive_without_calling_either_receiver(self):
+        with (
+            patch.object(px, "iprox_main") as iprox,
+            patch.object(px, "massive_main") as massive,
+            redirect_stderr(io.StringIO()),
+            self.assertRaises(SystemExit) as error,
+        ):
+            px.main(self.args + ["--inspect-iprox-file-headers"])
+        self.assertEqual(error.exception.code, 2)
+        iprox.assert_not_called()
+        massive.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

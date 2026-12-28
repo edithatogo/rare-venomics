@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "record_type": "fixed_article_file_qualification_source_review",
+  "reviewed_on": "2026-12-27",
+  "qualification_id": "fixed-remaining-pmc-article-files-2026-12-27",
+  "author": "/root/t07_next_ready",
+  "status": "source_reviewed_for_integration_and_hosted_validation",
+  "base": {
+    "commit": "25471d2cae50ecc6c66c44752334cb48021417c7",
+    "tree": "e22e478acf48ef74fadbc9bc15b048ccc9028314",
+    "relationship": "Unreferenced child of reviewed iProX metadata and fixed ZIP-member contributions."
+  },
+  "scope": {
+    "groups": 4,
+    "originals": 34,
+    "declared_original_bytes": 12037762,
+    "selectors": [
+      "a0",
+      "a1",
+      "a2",
+      "a3"
+    ],
+    "manual_input": "qualify_remaining_article_files",
+    "manual_default": "disabled",
+    "existing_job": "public-study-check",
+    "new_publisher": false,
+    "arbitrary_source_arguments": false
+  },
+  "implementation_bindings": [
+    {
+      "path": "scripts/bronze_study_check.py",
+      "git_blob": "59c7cca76be4065c7346f125792d9177360e508d",
+      "size_bytes": 67560,
+      "sha256": "145d8d47014f54686c2845323c95ad821c7063228d99e41a353b1af893a0f261"
+    },
+    {
+      "path": ".github/workflows/reusable-discovery-intake.yml",
+      "git_blob": "c6008989841b117c38c914be12b5fb165dd36405",
+      "size_bytes": 42633,
+      "sha256": "efcc714155cdf346315f99ad1e0a46b2cff577f49d9c718eec0cc9448e04c768"
+    },
+    {
+      "path": "scripts/tests/test_bronze_study_check.py",
+      "git_blob": "d38915c27ffa2648a4adb603b15e5daa2612e6e8",
+      "size_bytes": 58076,
+      "sha256": "dead2b181fee323839fb926a5a19b616edf435fa4bd335d312c4c5983ea22ea4"
+    },
+    {
+      "path": "scripts/tests/test_pmc_remaining_article_files.py",
+      "git_blob": "b1a4fa40abcd63d304313ad425ce18dd4e9a8c93",
+      "size_bytes": 27240,
+      "sha256": "6e685ad9d1c5b0cf5b731c959287dfc072b7dc553330e02e8c65e16b14ef0637"
+    },
+    {
+      "path": "research/qualification/pmc-remaining-article-files-2026-12-27/contract.json",
+      "git_blob": "972c6b88a44d37783db9f1b56bf248ec4634c3b9",
+      "size_bytes": 7591,
+      "sha256": "a3d79b1a7a5aa9be841a9495db61dfeca3b730e665127295a26efd06fcb3caa6"
+    },
+    {
+      "path": "research/qualification/pmc-remaining-article-files-2026-12-27/README.md",
+      "git_blob": "ff601695ca4c25dc76c154ac067793098720de64",
+      "size_bytes": 8007,
+      "sha256": "e3c5fc155c49349a3fc3156d1f9568b1d4a4df48a2f98be35639d7a4e61bfd84"
+    }
+  ],
+  "frozen_source_bindings": [
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "git_blob": "2e721e899805c6f557fbbcc3191b1e8e40104c4a",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+      "size_bytes": 42766,
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+    }
+  ],
+  "primary_documentation": [
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/README.txt",
+      "observed_on": "2026-12-27",
+      "kind": "Official documentation only; no original requests",
+      "supports": [
+        "Exact article-version directories and media declarations",
+        "Explicit provider md5 URL query, separate from ETags",
+        "Same-key HTTPS and ListObjectsV2"
+      ],
+      "wire_body_identity_claimed": false
+    },
+    {
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputs",
+      "verified_by": "/root",
+      "maximum_inputs": 25,
+      "maximum_payload_characters": 65535,
+      "current_inputs": 21
+    }
+  ],
+  "source_selection": {
+    "fixed_contract_listing_and_nonhuman_catalogue_join_before_requests": true,
+    "raw_json_hash_before_parse": true,
+    "duplicate_keys_rejected": true,
+    "nonfinite_values_rejected": true,
+    "identity_doi_version_licence_open_nonmanuscript_nonretracted_required": true,
+    "listing": "Exact bucket/prefix, unique positive sizes, complete KeyCount, no truncation or continuation, and one-to-one core/media/JSON closure. Unknown extra or missing objects reject selection.",
+    "checksum": "Explicit MD5 from documented URL query only. ETags remain uninterpreted. Verify provider size/MD5 and compute fresh SHA-256.",
+    "omitted_original_categories": [
+      "core_article_xml",
+      "core_article_text",
+      "core_article_pdf",
+      "images",
+      "repository_accession_payloads"
+    ],
+    "source_labels_in_receipt": false,
+    "projection": "Opaque file, name and locator hashes, extension, declared size/MD5 and bounded indicators.",
+    "raw_article_json_requested_during_preparation": false,
+    "article_metadata_wire_identities_received_during_preparation": false,
+    "historical_hashes_promoted_to_fresh_wire_receiving": false,
+    "rights": "Retained article CC BY and nonhuman scope support bounded qualification only. File-specific redistribution, notice and disclosure review remain separate."
+  },
+  "transport_and_limits": {
+    "max_metadata_bytes": 524288,
+    "max_listing_bytes": 1048576,
+    "metadata_wall_seconds": 60,
+    "metadata_retries": 0,
+    "max_original_bytes": 10000000,
+    "original_wall_seconds": 180,
+    "original_retry_maximum": 1,
+    "qualification_budget_seconds": 900,
+    "elapsed_source_selection_deducted": true,
+    "whole_group_release_bytes": 4000000000,
+    "temporary_free_reserve_bytes": 2000000000,
+    "archive_max_members": 1024,
+    "archive_max_expanded_bytes": 134217728,
+    "workflow_job_timeout_minutes": 55,
+    "matrix_max_parallel": 2,
+    "fail_fast": false,
+    "no_redirects": true,
+    "no_range_requests": true,
+    "no_original_head_requests": true,
+    "explanation": "Uses existing nonredirecting/nonresumable helper behavior. One retry is a maximum under existing rules; no helper guard or downloader changes.",
+    "cleanup_after_timeout": true,
+    "previous_signal_handler_restored": true
+  },
+  "receiving": {
+    "source_revision_run_attempt_and_tree": true,
+    "source_hashes_before_and_after": true,
+    "exact_current_main_before_and_after": true,
+    "complete_selection_before_original_request": true,
+    "metadata_cleanup_before_originals": true,
+    "all_selected_files_begin_unattempted": true,
+    "per_file_transfer_attempt_numbers_and_received_bytes": true,
+    "partial_failed_verified_and_unattempted_outcomes": true,
+    "byte_success_not_aggregate_acceptance": true,
+    "cleanup_failure_prevents_acceptance": true,
+    "no_raw_payload_or_metadata_in_artifact": true
+  },
+  "document_review": {
+    "docx_xlsx": "Existing bounded container/CRC checks and administrative indicator counts; no text, cells, contacts or filenames emitted.",
+    "zip": "Bounded directory and streamed CRC/size checks without extraction; comments/extra fields counted but unreviewed.",
+    "pdf": "Opaque PDF; decoded=false and contents_reviewed=false.",
+    "zero_indicators_are_disclosure_clearance": false
+  },
+  "preservation": {
+    "source_base_blob": "4a0ecfba3e569f12ac1f6c7eb42c0544fedd0840",
+    "source_base_size_bytes": 40990,
+    "source_base_sha256": "aceb039be9bed5675f369d48d72a8650b338d382eb80e85674e9b9d9464a830e",
+    "reverse_reconstruction_of_old_source_exact": true,
+    "old_main_delta": "Only finite a0/a1/a2/a3 dispatch before the existing ZIP and historical study paths.",
+    "existing_test_base_blob": "b757f95c31b32a0aed2c7377a3c77b89534122c4",
+    "existing_test_delta": "Only the complete expected condition and matrix strings; all 42 earlier test cases retained.",
+    "workflow_base_blob": "ebdc1b95880209f68ea4852c5ac7e72bbf49f9c2",
+    "workflow_delta": "One default-disabled finite choice and same existing study job condition, matrix, environment and exclusivity check.",
+    "other_seven_jobs_exact": true,
+    "workflow_call_exact": true,
+    "acquisition_helper_unchanged": true,
+    "existing_pmc_adapter_unchanged": true,
+    "historical_qualification_maps_unchanged": true,
+    "publisher_manifests_coverage_and_publications_unchanged": true
+  },
+  "tests": {
+    "path": "scripts/tests/test_pmc_remaining_article_files.py",
+    "authored_case_count": 25,
+    "ordinary_discovery": true,
+    "actual_execution": false,
+    "coverage": [
+      "Real fixed contract join",
+      "Exact media/listing selection and explicit MD5 vs ETag",
+      "Metadata hash, licence, identity, duplicate/nonfinite JSON and listing rejection",
+      "Real measurement/Office indicators/bounded ZIP CRC",
+      "Independent MD5/size failures",
+      "Actual short metadata/original alarms",
+      "Total-budget unattempted rows",
+      "After-main and source-hash changes",
+      "Cleanup and disk-bound failures",
+      "Real helper retry/no-Range/route guard",
+      "Finite workflow"
+    ],
+    "mocks": "Main fixtures substitute external transfer and hosted source environment. Selection, measurement, document processing and acceptance remain real. A separate fixture calls the actual helper against synthetic responses.",
+    "authored_tests_not_claimed_executed": true
+  },
+  "independent_review": {
+    "reviewer": "/root/t09_scope_review",
+    "contract_and_listing": "approved",
+    "runtime_workflow_and_existing_test_delta": "approved",
+    "reviewed_runtime_blob": "59c7cca76be4065c7346f125792d9177360e508d",
+    "reviewed_workflow_blob": "c6008989841b117c38c914be12b5fb165dd36405",
+    "reviewed_existing_test_blob": "d38915c27ffa2648a4adb603b15e5daa2612e6e8",
+    "actual_review": "Independent four-source join and runtime/workflow inspection found no concrete defect. All 13 prior helper bodies, seven other jobs and workflow_call are exact.",
+    "focused_tests": {
+      "reviewer": "/root/t09_scope_review",
+      "status": "approved",
+      "reviewed_blob": "b1a4fa40abcd63d304313ad425ce18dd4e9a8c93",
+      "case_count": 25,
+      "prior_blob": "e65579c39707560293c69076106885a6a5c9ada2",
+      "only_followup": "Exact single 98-column comprehension collapse independently verified; no other test change",
+      "functional_fixture_or_format_defects_found": 0,
+      "tests_executed": false
+    },
+    "final_document_and_tree": {
+      "document_decision": "approved",
+      "reviewed_receipt_blob": "6fc6f211952a2c927b7732294e14296d493b1db4",
+      "reviewed_readme_blob": "ff601695ca4c25dc76c154ac067793098720de64",
+      "actual_decision": "Exact final source/test/document boundary approved for integration and hosted validation; no remaining concrete defect.",
+      "sealed_tree_preservation": "Recorded by immutable commit and independent readback after this noncircular source receipt is created."
+    },
+    "execution_or_receiving_claim": false
+  },
+  "integration": {
+    "root_owns_refs_and_dispatch": true,
+    "changes_unreferenced": true,
+    "no_workflow_dispatch": true,
+    "serial_parent": "25471d2cae50ecc6c66c44752334cb48021417c7",
+    "next_workflow_owner": "/root/t09_candidate_review for separately authorized finite MassIVE selector",
+    "package_and_source_pins": "Root updates current implementation bindings on final integration only. Immutable historical receipts/maps stay unchanged.",
+    "prerequisites": [
+      "Independent focused-test and final receipt review",
+      "Serial integration preserving actual current main",
+      "Fresh combined-tree hosted gates",
+      "Manual qualification on admitted source",
+      "Independent artifact receiving"
+    ],
+    "separate_future_steps": [
+      "File-specific rights/notice/disclosure review",
+      "Existing-publisher manifest",
+      "Publication and immutable remote readback"
+    ],
+    "activation": false
+  },
+  "acceptance": {
+    "tests_run": false,
+    "metadata_received": false,
+    "originals_received": false,
+    "qualified_files": 0,
+    "payloads_retained": false,
+    "registration": false,
+    "publication": false,
+    "disclosure_approved": false,
+    "scientific_admission": false,
+    "complete_source_backup": false
+  }
+}

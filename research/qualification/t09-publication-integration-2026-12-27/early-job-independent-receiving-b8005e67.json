@@ -1,0 +1,222 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_completed_job_receiving",
+  "prepared_on": "2026-12-27",
+  "reviewer": "/root/t07_next_ready",
+  "status": "independently_received_actual_success_and_failure",
+  "repository": "edithatogo/rare-venomics",
+  "workflow_path": ".github/workflows/reusable-discovery-intake.yml",
+  "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+  "git_tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "run": {
+    "id": 52143904576,
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "branch": "main",
+    "overall_conclusion": null,
+    "final_run_receiving": false,
+    "note": "Only the two completed jobs below are received here. Other matrix jobs were ongoing; no overall run success or completion is asserted."
+  },
+  "admitted_source": {
+    "git_blob": "d6a00cd898e250758ff0df67b9573757ca7dc38b",
+    "size_bytes": 26775,
+    "sha256": "98dd3c51f7999634babe396f688c1eeb8159c084329dc2fa0ec3ba7849956efa"
+  },
+  "method": {
+    "complete_archive_verification": "Bounded RAM-only Python standard-library ZIP streaming; no extraction or project execution.",
+    "maximum_archive_bytes": 16777216,
+    "maximum_members": 256,
+    "maximum_member_bytes": 16777216,
+    "maximum_expanded_bytes": 83886080,
+    "exact_download_lengths": true,
+    "complete_zip_sha256": true,
+    "every_member_size_crc32_sha256": true,
+    "unique_safe_member_paths": true,
+    "encrypted_and_symlink_members_rejected": true,
+    "project_or_test_execution": false,
+    "local_repository_or_dataset_retention": false,
+    "original_requests_by_reviewer": 0
+  },
+  "jobs": [
+    {
+      "kind": "opaque_pride_search",
+      "job_id": 161238977622,
+      "job_status": "completed",
+      "job_conclusion": "success",
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52143904576/job/161238977622",
+      "artifact": {
+        "id": 17989509507,
+        "name": "pride-search-evidence-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1",
+        "size_bytes": 1896,
+        "sha256": "4fdd83f98f51c7a9122f06396ad438e331da8c4f2c1608e36689ecfd21751300",
+        "member_count": 1,
+        "expanded_bytes": 4064
+      },
+      "members": [
+        {
+          "path": "pride-search-evidence-receipt.json",
+          "size_bytes": 4064,
+          "compressed_bytes": 1714,
+          "sha256": "cb32ef8aa5803f3289ef231fc7163b5e38540e437b72e1b881e690adc98aaed6",
+          "crc32": 728392495
+        }
+      ],
+      "upload": {
+        "status": "success",
+        "id_size_sha256_match": true,
+        "log": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 23538,
+          "sha256": "d9d7c32ff1c6a94d3c3c315855589dad9d62d9a35dab4b752a5f882a26c96daa"
+        }
+      },
+      "actual_status": "dry_run_verified",
+      "actual_stage": "complete",
+      "source_map": {
+        "paths": 12,
+        "sha256": "05c1405f11be15880d7cd5a20515adb068bc4e772dd446dc3800d8a00c204dd9",
+        "matches_admission": true,
+        "matching_source_id": "PXD041548"
+      },
+      "source_revision_matches": true,
+      "exact_main_step_passed": true,
+      "qualification": {
+        "selected_search_objects_qualified": 1,
+        "payload_size_bytes": 21493014,
+        "payload_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+        "computed_sha1": "8a0e0cc403326e7be2e15983053636eefcee0a24",
+        "selected_provider_digest_match": true,
+        "provider_checksum_algorithm_explicit": false,
+        "algorithm_limit": "The received provider checksum declaration remains unlabeled; the computed SHA1 is not relabeled as an explicit provider algorithm.",
+        "selection": {
+          "filename_and_locations_disclosed": false,
+          "inventory_entries": 61,
+          "metadata_sha256": "db0c1abc8260a9c767580b6dddde0690e923f055b716515d8d4caef0c3237438",
+          "metadata_size_bytes": 69272,
+          "opaque_selector_sha256": "31f2b2389b7fc90482ad19ef089bb4bebb731c1371f2ffde6e829e99c7aba20d",
+          "raw_entries_not_downloaded": 60,
+          "search_entries": 1
+        },
+        "selector_contract_sha256": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2",
+        "release_id": "2026-12-19-pride-opaque-search",
+        "manifest_sha256": "f90a83c81d1582c02eea4a6fefecaede0102ba068f8ec8f3633e115ad4e556db",
+        "raw_category_objects_downloaded": 0
+      },
+      "temporary_bytes_cleanup_complete": true,
+      "review_decision": "held_pending_actual_qualification_and_disclosure",
+      "filename_and_locations_disclosed": false,
+      "consumer_stages": [],
+      "publication": false,
+      "publication_attempted": false,
+      "publication_verified": false,
+      "production_accepted": false,
+      "scientific_admission": false,
+      "receiving_decision": "Accepted as actual successful dry-run byte qualification and cleanup only; no publication or final disclosure approval."
+    },
+    {
+      "kind": "iprox_fixed_original_headers",
+      "job_id": 161238977831,
+      "job_status": "completed",
+      "job_conclusion": "failure",
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52143904576/job/161238977831",
+      "artifact": {
+        "id": 17989986931,
+        "name": "proteomexchange-source-metadata-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52143904576-1",
+        "size_bytes": 3838,
+        "sha256": "d961bec1ec659b3adbc7570e9ad84e25a264ef1b8f8ad16806bdf1a81e3b1668",
+        "member_count": 1,
+        "expanded_bytes": 25272
+      },
+      "members": [
+        {
+          "path": "proteomexchange-source-inventory-receipt.json",
+          "size_bytes": 25272,
+          "compressed_bytes": 3634,
+          "sha256": "1536c1f4ad5dc027a34e3018fba2b288205c6a1d89f5276e1d2278929dc011ca",
+          "crc32": 3906012198
+        }
+      ],
+      "upload": {
+        "status": "success",
+        "id_size_sha256_match": true,
+        "log": {
+          "representation": "received_job_log_text_encoded_as_utf8",
+          "size_bytes": 24038,
+          "sha256": "468d8ee3088eb01cda97f74a5a0890d4092b6a8b707d0320525edc718901881e"
+        }
+      },
+      "actual_status": "metadata_headers_partial",
+      "source_map": {
+        "paths": 13,
+        "sha256": "10645618235c22db68cc6c979167981f6884844aa58edc87a535ee4203b69a50",
+        "matches_admission": true,
+        "matching_source_id": "PXD040300"
+      },
+      "source_revision_matches": true,
+      "exact_main_step_passed": true,
+      "project": "PXD040300",
+      "provider_project": "IPX0005955000",
+      "inventory_id": "iprox-fixed-original-headers-2026-12-27",
+      "metadata_response": {
+        "hash_meaning": "actual_metadata_response_bytes_not_original_file_content",
+        "request_url": "https://www.iprox.cn/proxi/datasets/PXD040300",
+        "sha256": "637acc07939bfe7a6d45cfd1f721b0d2e47810ad4deb7f19c19bc008f6dd85b0",
+        "size_bytes": 7161
+      },
+      "metadata_get_requests": 1,
+      "head_requests": 33,
+      "unique_opaque_file_count": 33,
+      "expected_original_file_count": 33,
+      "visible_ui_file_count": 34,
+      "metadata_companion_count": 1,
+      "metadata_companion_route": null,
+      "received_size_count": 0,
+      "held_size_count": 33,
+      "unattempted_file_count": 0,
+      "head_outcomes": {
+        "all_33_failure_type": "URLError",
+        "all_http_statuses": null,
+        "all_exact_sizes_and_checksums": null,
+        "underlying_transport_reason_not_reported": true
+      },
+      "original_payload_bytes_read": 0,
+      "raw_files_downloaded": 0,
+      "exact_declared_original_bytes": null,
+      "known_declared_bytes_sum": 0,
+      "metadata_and_head_elapsed_seconds": 35.126013,
+      "started_at_utc": "2026-12-27T17:18:44.361652+00:00",
+      "completed_at_utc": "2026-12-27T17:19:19.911283+00:00",
+      "licence": "CC-BY-4.0",
+      "source_rights_basis": "4b4ec7e15db5bdb4d2578826afa93798055165528f432f516bb0c8abc9b9626c",
+      "search_display_oversize_hold": true,
+      "declaration_projection_sha256": "a9b998feb3fc8525532079fd096b9369a39a9e05f889804d27f0b2880be3931b",
+      "receipt_self_projection": {
+        "claim": "c623bc7fec11fa85636699cbfcffe4b3c39a6f7e5787d84f91cda2dd2a86a406",
+        "actual": "c623bc7fec11fa85636699cbfcffe4b3c39a6f7e5787d84f91cda2dd2a86a406",
+        "match": true,
+        "meaning": "SHA256 of canonical receipt JSON before its payload_sha256 field is added; not an original-file identity."
+      },
+      "cleanup": {
+        "raw_metadata_retained": false,
+        "cleanup_failed_field_present": false,
+        "source_after_guard_passed_before_partial_status": true,
+        "reviewed_source_blob": "0eba6dc843b83ab87e170132f47371e66f997749",
+        "reviewed_source_sha256": "f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f"
+      },
+      "current_repository_inventory_complete": false,
+      "complete_dataset_backup": false,
+      "publication": false,
+      "production_accepted": false,
+      "scientific_admission": false,
+      "receiving_decision": "Accepted as authentic failed metadata/header qualification. All 33 original size holds, unknown checksum algorithms and the SEARCH oversize hold remain; no original bytes or complete inventory credit."
+    }
+  ],
+  "aggregate": {
+    "actual_successful_jobs": 1,
+    "actual_failed_jobs": 1,
+    "pxd016503_matrix_receiving": false,
+    "publication": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false
+  }
+}

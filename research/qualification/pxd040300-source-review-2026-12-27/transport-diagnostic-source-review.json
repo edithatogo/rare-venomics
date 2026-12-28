@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "record_type": "unreferenced_iprox_typed_head_diagnostic_overlay",
+  "repository": "edithatogo/rare-venomics",
+  "status": "source_approved_pending_hosted_validation",
+  "commit": "3d0f31dd2d8948e918e0ab6895e1eb1a64686ca9",
+  "tree": "ca2952a2c2fdf466e08d2fc49f76d1b5ee427c05",
+  "parent": "f942c2c6652affc8360956fc6ec7a86076af63af",
+  "paths": [
+    {
+      "git_blob": "a6992a36069afda66ad474067c1c26205138b644",
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "size_bytes": 114098,
+      "sha256": "4ebe7807f86c3481f8e14ec64b8c5a31396a408e1886850147565defc1d466f8",
+      "mode": "100644"
+    },
+    {
+      "git_blob": "30e2aeff781212ceee435956c6d653424dbb4254",
+      "path": "scripts/tests/test_iprox_transport_diagnostics.py",
+      "size_bytes": 13859,
+      "sha256": "82d431dbc4eeb6f17dc945096053eab0d7ddb7e6d95435d9f2b075ddd057ce17",
+      "mode": "100644"
+    }
+  ],
+  "preservation": {
+    "parent_commit": "f942c2c6652affc8360956fc6ec7a86076af63af",
+    "parent_tree": "ec9e085a00ccca708bef815b2cbc6ce09d16c42c",
+    "tree": "ca2952a2c2fdf466e08d2fc49f76d1b5ee427c05",
+    "added_paths": 1,
+    "modified_paths": 1,
+    "deleted_paths": 0,
+    "unchanged_parent_leaves": 3870,
+    "final_leaf_count": 3872,
+    "workflow_git_blob": "c9131affba4a8d29c886eb726601c0120caf443f"
+  },
+  "source_boundary": {
+    "prior_function_count": 47,
+    "changed_prior_functions": [
+      "head_iprox_object"
+    ],
+    "new_functions": [
+      "iprox_transport_diagnostic"
+    ],
+    "full_parent_reconstruction": true
+  },
+  "triggering_observation": {
+    "attribution": "Actual hosted outcome received and supplied by root; not re-executed or independently re-extracted by this author.",
+    "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "run_id": 52143904576,
+    "job_id": 161238977831,
+    "metadata_get_size_bytes": 7161,
+    "head_failures": 33,
+    "outer_failure_type": "URLError",
+    "head_http_status": null,
+    "underlying_transport_cause_not_yet_received": true,
+    "original_bodies_read": false
+  },
+  "diagnostic": {
+    "field": "transport_failure",
+    "categories": [
+      "dns",
+      "timeout",
+      "tls_certificate",
+      "tls",
+      "os_error",
+      "unknown"
+    ],
+    "code_namespaces": [
+      "gai_errno",
+      "os_errno",
+      "ssl_errno"
+    ],
+    "code_is_optional_signed_32_bit_integer": true,
+    "one_typed_reason_unwrap": true,
+    "string_or_unknown_reasons_are_not_parsed": true,
+    "exception_text_filenames_locators_contacts_not_emitted": true,
+    "success_http_error_and_validation_receipts_unchanged": true
+  },
+  "authored_tests": 13,
+  "tests_executed": false,
+  "independent_source_review": {
+    "reviewer": "/root/t09_scope_review",
+    "status": "approved_for_inactive_integration_and_hosted_validation",
+    "actual_source_inspection": true,
+    "source_git_blob": "a6992a36069afda66ad474067c1c26205138b644",
+    "test_git_blob": "30e2aeff781212ceee435956c6d653424dbb4254",
+    "finding": "No concrete functional, type or formatter finding; complete parent reconstructed and every authored fixture body reviewed.",
+    "hosted_execution_claim": false
+  },
+  "unchanged": [
+    "HEAD method and existing no-redirect opener",
+    "default TLS verification",
+    "request URLs, counts, retry and timeout limits",
+    "current-main guards and source identity maps",
+    "both consumers, timer restoration and cleanup",
+    "old PXD040300 SEARCH oversize behavior",
+    "fixed PXD080530 RAW oversize and unresolved XML holds",
+    "workflow and all 24 manual inputs"
+  ],
+  "fresh_head_requests": 0,
+  "fresh_original_requests": 0,
+  "ref_updated": false,
+  "publication": false,
+  "scientific_admission": false
+}

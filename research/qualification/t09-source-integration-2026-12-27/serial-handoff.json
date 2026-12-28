@@ -1,0 +1,351 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_serial_receiving_handoff",
+  "repository": "edithatogo/rare-venomics",
+  "issue": 398,
+  "status": "disjoint_draft_ci_repairs_pending_receiving",
+  "source": {
+    "base": "621ffdcd80c463ba699364dd240fad8809282955",
+    "reviewed_component_base_commit": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+    "reviewed_component_base_tree": "5698e160e14405476ffcbd064b6f9e69b07e8ab1",
+    "publisher_binding_overlay": "research/qualification/t09-source-integration-2026-12-27/current-publisher-formatting-binding-map.json",
+    "branch": "archive/t09-source-qualification-20261227",
+    "pull_request": 525,
+    "manifest": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v6.json",
+      "git_blob": "0f891e9c818b6a5551f22eb211f94f62fa83a6a7",
+      "size_bytes": 117917,
+      "sha256": "f1a6d78facf36576511bd3a60baf944b37d30c304efaccd33536a6e228b3e5c1"
+    },
+    "native_failure_correction_maps": [
+      "research/qualification/t09-source-integration-2026-12-27/native-fixture-correction-32c03f03.json",
+      "research/qualification/t09-source-integration-2026-12-27/pxd021561-ci-fixture-repair-52159778274.json",
+      "research/qualification/t09-source-integration-2026-12-27/iprox-typed-errno-correction.json",
+      "research/qualification/t09-source-integration-2026-12-27/pxd021561-receiving-fixture-correction-06f53cd8.json",
+      "research/qualification/t09-source-integration-2026-12-27/coordination-record-editorial-correction.json",
+      "research/qualification/t09-source-integration-2026-12-27/acs-list-typing-repair-5591b776.json"
+    ],
+    "incoming_main_tree": "1204673aa58c7d5b633afa9fc6ca39bd0ded0c92",
+    "incoming_main_reconciliation": "research/qualification/t09-source-integration-2026-12-27/main-621ffd-reconciliation.json",
+    "receiver_fixture_contribution": "c109b91569f95d73d2768aedd75ab4f0347ef37e",
+    "typed_list_contribution": "ff4db451defd1a43d924b9b7364439b8d300461c"
+  },
+  "preservation": {
+    "canonical_sast_unchanged": true,
+    "all_canonical_conductor_files_unchanged": true,
+    "pipeline_and_current_coverage_unchanged": true,
+    "historical_failures_preserved": true,
+    "all_10_incoming_pr527_paths_exact": true,
+    "pr524_paths_follow_current_accepted_main": true
+  },
+  "metadata_proposals": [
+    {
+      "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-sast.json",
+      "target_path": ".github/opengrep-reviewed-findings.json",
+      "git_blob": "3638e01354a824f21c504392cf7a66584bbac00c",
+      "size_bytes": 9811,
+      "sha256": "2a10df3559be6258d15eba658de9b82df9a0d18e66ab7042b3419404a4a996c0",
+      "active": false,
+      "required_before_application": "Named owner handback and exact current-base reconciliation. These remain main 621ffd snapshots. After PR526 receiving, retain its incoming pipeline, workflow, reconciliation-test identities and ownership records before composing the T09 proposal.",
+      "expected_base_git_blob": "d8fd6bc5257d0767fff4dc0cbfe4c14407619466",
+      "expected_base_sha256": "b7926554aa1a874aba7493861eb62facd10b63e82e9b84d2e07cc814233029a6"
+    },
+    {
+      "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-t08-package.json",
+      "target_path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "git_blob": "ef0f2a86d342e7d67baa78c0e8a7e98424c38339",
+      "size_bytes": 93240,
+      "sha256": "ad89593be52838e22137d1f57831dcd6abb3e4c2f4578a2eb3bc16bc4391e015",
+      "active": false,
+      "required_before_application": "Named owner handback and exact current-base reconciliation. These remain main 621ffd snapshots. After PR526 receiving, retain its incoming pipeline, workflow, reconciliation-test identities and ownership records before composing the T09 proposal.",
+      "expected_base_git_blob": "ac361df10e37773825fbeaca828e5fcfa32e7968",
+      "expected_base_sha256": "9b5e8e72efdd58dea3d2ef0e1a2b1c87b87d13eac69b5f71d5186b30ae090418"
+    },
+    {
+      "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-t09-package.json",
+      "target_path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+      "git_blob": "fc22fab265c2dfdfb1501eac107d96cc55bdd3bc",
+      "size_bytes": 130299,
+      "sha256": "1959de48743a775543f83b4c32547467efb2c8fcf1553538796a21af4c03ee79",
+      "active": false,
+      "required_before_application": "Named owner handback and exact current-base reconciliation. These remain main 621ffd snapshots. After PR526 receiving, retain its incoming pipeline, workflow, reconciliation-test identities and ownership records before composing the T09 proposal.",
+      "expected_base_git_blob": "8a067003f9103c94a92482a841cf23f176026330",
+      "expected_base_sha256": "6a2dbae0e73ef2a7eaabbd42391caae2eb92c7fec888e528193c8da52c05fcb6"
+    }
+  ],
+  "reviews": {
+    "source_union": "research/qualification/t09-source-integration-2026-12-27/reconstructed-source-union-independent-review.json",
+    "original_combination": "research/qualification/t09-source-integration-2026-12-27/current-base-independent-review-c83f449d.json",
+    "resolved_finding": "T09-C83-PUBLISHER-BINDINGS-01",
+    "repair_closure": "research/qualification/t09-source-integration-2026-12-27/current-publisher-binding-repair-independent-review.json",
+    "reviewers": [
+      "/root/t09_candidate_review",
+      "/root/t09_scope_review",
+      "/root/t07_next_ready"
+    ],
+    "source_only": true,
+    "formatter": "research/qualification/t09-source-integration-2026-12-27/hosted-formatting-independent-review.json",
+    "current_formatted_publisher_bindings": "research/qualification/t09-source-integration-2026-12-27/current-publisher-formatting-binding-independent-review.json",
+    "pmc_representation": {
+      "prior_finding": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-independent-review-5f99458d.json",
+      "finding_id": "T09-PMC-REPRESENTATION-STORAGE-BINDING-01",
+      "correction_review": "research/qualification/pmc-published-original-scope-2026-12-27/biostudies-representation-correction-independent-review.json",
+      "historical_storage_receipt_unchanged": true
+    },
+    "spelling_and_consumers": "research/qualification/t09-source-integration-2026-12-27/spelling-and-consumer-independent-review.json",
+    "prior_v3_assembly": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-32c03f03.json",
+    "native_failure_observation": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-32c03f03-independent-review.json",
+    "native_fixtures": "research/qualification/t09-source-integration-2026-12-27/native-fixture-correction-32c03f03.json",
+    "pxd021561_fixtures": "research/qualification/t09-source-integration-2026-12-27/pxd021561-fixture-independent-review-32c03f03.json",
+    "typed_errno": "research/qualification/t09-source-integration-2026-12-27/iprox-typed-errno-correction.json",
+    "inactive_ci_diagnostics": "research/qualification/t09-source-integration-2026-12-27/ci-diagnostics-independent-review.json",
+    "prior_v4_assembly": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-06f53cd8.json",
+    "latest_native_failure_observation": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-5591b776-independent-review.json",
+    "receiving_fixture": "research/qualification/t09-source-integration-2026-12-27/pxd021561-receiving-fixture-independent-review.json",
+    "coordination_editorial": "research/qualification/t09-source-integration-2026-12-27/coordination-record-editorial-correction.json",
+    "prior_v5_assembly": "research/qualification/t09-source-integration-2026-12-27/current-base-assembly-independent-review-5591b776.json",
+    "acs_typed_list": "research/qualification/t09-source-integration-2026-12-27/acs-list-typing-independent-review.json"
+  },
+  "actual_receiving": {
+    "prior_t09_pr": 520,
+    "prior_main": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "prior_strict_run": 52141100749,
+    "pxd016503": {
+      "received_actual_job_receipts": 17,
+      "qualified_indices": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "qualified_data_bytes": 1305105071,
+      "failed_targeted_retry_indices": [
+        1,
+        2,
+        8
+      ],
+      "index11": {
+        "run_id": 52143904576,
+        "attempt": 6,
+        "job_id": 161258345417,
+        "job_conclusion": "success",
+        "artifact_id": 17992236299,
+        "artifact_bytes": 27645,
+        "artifact_sha256": "688376a454f7a512dbc9681aefc17719da56a4874543b3a5c0dc90feaf81e052",
+        "complete_byte_receiving": false,
+        "additional_credit": 0
+      }
+    },
+    "pxd021561": {
+      "failed_grouped_run": 52143976483,
+      "qualified_count": 0,
+      "selected_count": 34,
+      "granular_successor_executed": false
+    },
+    "publisher": {
+      "run_id": 52141100796,
+      "existing_verified_releases": 51,
+      "new_releases_failed": 16,
+      "new_releases_published": 0,
+      "complete_files_fetched_inside_failed_releases": 3,
+      "complete_bytes_fetched_inside_failed_releases": 932616041,
+      "historical_failure_cause": "Generic ReleaseError does not establish the precise reason for each failure."
+    },
+    "pmc": {
+      "existing_originals_verified": 3,
+      "existing_bytes": 2140310,
+      "finite_scope_adoption": false
+    },
+    "fixed_sources": 18,
+    "complete_archive": false
+  },
+  "blocking_prerequisites": [
+    {
+      "kind": "serial_ownership",
+      "policy": "conductor/workflow.md sections3 and5",
+      "requirement": "Canonical main 621ffd still reserves CI and Assurance/T07/T08 package records with Assurance, SAST and the T09 record with T07, and spelling with T08. The unmerged PR526 changes propose a handoff of SAST and shared packages to that existing T08 integrator. Neither state assigns these paths to this T09 PR525 session. Preserve the named owner and require an explicit handback."
+    },
+    {
+      "kind": "artifact_byte_reader",
+      "observed": "Execution environment remains offline; the existing RAM-only reader recheck fails with HTTP502 before process creation.",
+      "requirement": "Restore byte receiving for ZIP/member identity and complete source-bound receipts. API success and decoded job logs are not substituted for missing ZIP bytes."
+    },
+    {
+      "kind": "source_and_transfer",
+      "requirement": "Receive the final composed source, fixed qualifications and corrected publisher. Keep disclosure, rights, source availability and oversize holds."
+    },
+    {
+      "kind": "omitted_failure_diagnostics",
+      "requirement": "The latest observed type check still failed with details unprinted. Receive the actual type diagnostic through artifact bytes or the reviewed bounded CI display patch if the source-reviewed typed-list correction does not clear it. Publisher tests passed on V5; this is separate from publisher workflow transfer and immutable archive receiving."
+    }
+  ],
+  "next_sequence": [
+    "Receive the independently reviewed typed-list expression and its current source/map bindings. Retain V5's actual 41/44 result, including the publisher pass, and require fresh ordinary hosted checks for this successor.",
+    "Restore the existing artifact reader or have the Assurance CI owner receive the reviewed bounded display patch. Receive the actual native artifact and any remaining detailed failures. The latest V5 artifact is 18001535614; do not substitute declared API identities for complete ZIP/member verification.",
+    "Receive PXD016503 index11 artifact bytes through the restored reader, with independent ZIP and member verification before adding qualification credit.",
+    "Receive PR526 through its own protected path. Reconcile T09 against its actual received source and package changes; preserve its new pipeline, publisher workflow and reconciliation-test identities.",
+    "Obtain named shared-path handbacks. Apply the reviewed current bindings, finite spelling decisions and actual scanner identities with all existing gates retained. The native harness currently identifies 14 T09 canonical hash mismatches.",
+    "After protected main receiving, execute the fixed source qualifications and corrected existing publisher. Preserve rights, disclosure, unavailable-provider and oversized-object holds, and do not repeat unchanged failures.",
+    "Adopt the three PMC article-version inventories only through the reviewed transition and immutable storage evidence. A later PXD016503 transition needs its own immediate predecessor and dispatcher rebind.",
+    "Keep #398 and T09.complete_dataset_backup open until all 18 intended inventories reconcile under the existing completion contract."
+  ],
+  "limits": {
+    "proposal_files_are_inactive_data": true,
+    "no_local_repository_or_original_retention": true,
+    "no_new_downloader_backend_secrets_or_paid_compute": true,
+    "scientific_admission": false,
+    "current_candidate_received": false,
+    "completion_claim": false
+  },
+  "preparation_validation": {
+    "component_source_reviews": true,
+    "combined_preservation_review": false,
+    "publisher_binding_finding_resolved": true,
+    "new_candidate_tests_executed_at_preparation": false,
+    "hosted_results": "Subsequent actual runs must be recorded against their exact candidate; no pass is inferred here.",
+    "hosted_formatter_patch_independently_verified": true,
+    "pmc_historical_current_binding_finding_resolved": true,
+    "spelling_proposal_independently_reviewed_but_inactive": true,
+    "prior_failed_hosted_checks_retained": true,
+    "v4_source_corrections_received": 6,
+    "v4_mapped_paths": 225,
+    "all_100_prior_affected_test_cases_retained": true,
+    "one_new_numeric_boundary_case": true,
+    "project_execution_outside_actions": false,
+    "actual_v4_hosted_result": {
+      "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-06f53cd8.json",
+      "outcome": "failure",
+      "checks_passed": 40,
+      "checks_total": 44
+    },
+    "prior_v3_combined_preservation_review": true,
+    "current_assembly_review": "Pending exact created V6 tree; completed V5 and component reviews remain separately bound.",
+    "current_main_527_source_reconciled": true,
+    "prior_v4_combined_preservation_review": true,
+    "v5_mapped_paths": 233,
+    "v5_source_changes": {
+      "receiver_fixture_one_line": true,
+      "all_18_receiver_cases_retained": true,
+      "coordination_record_one_space": true
+    },
+    "actual_v5_hosted_result": {
+      "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-5591b776.json",
+      "outcome": "failure",
+      "checks_passed": 41,
+      "checks_total": 44,
+      "publisher_tests": "passed"
+    },
+    "prior_v5_combined_preservation_review": true,
+    "v6_mapped_paths": 239,
+    "v6_source_changes": {
+      "production_files": 1,
+      "typed_list_expression_only": true,
+      "existing_runtime_guard_preserved": true,
+      "new_test_cases": 0
+    },
+    "actual_v6_hosted_result": null
+  },
+  "spelling_proposal": {
+    "data_path": "research/qualification/t09-source-integration-2026-12-27/pending-spelling.toml",
+    "git_blob": "499a44f21f741c367cf58d325ba32643c541274f",
+    "size_bytes": 1907,
+    "sha256": "d9c0a086a49f7136f24028a97a4d6b28007c6f8ef12efdf827e2ca031d1adf7c",
+    "kind": "additive_sections_only",
+    "target_path": "_typos.toml",
+    "owner": "WP-T08-MEDALLION-CONTRACTS-01",
+    "active": false,
+    "receipt": "research/qualification/t09-source-integration-2026-12-27/spelling-dispositions.pending.json",
+    "independent_review": "research/qualification/t09-source-integration-2026-12-27/spelling-and-consumer-independent-review.json"
+  },
+  "actual_hosted_checks": {
+    "prior_head": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+    "evaluation_commit": "10cef19dd06d4e3d04db8242097ce31cd99ad4cd",
+    "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-5591b776.json",
+    "git_blob": "56d598d4e3c1bd84ae6bb0c084a5a8b13dd88fb8",
+    "sha256": "e70bde827de2accf42d0fc7906fa3b034b3d6acf745d546e3e6c800990603732",
+    "strict_run": 52170343089,
+    "strict_job": 161323768376,
+    "strict_outcome": "failure",
+    "checks_passed": 41,
+    "checks_total": 44,
+    "failed_checks": [
+      "contracts",
+      "python-types",
+      "harness-tests"
+    ],
+    "publisher_tests": "passed",
+    "shared_harness": {
+      "tests": 3603,
+      "failures": 1,
+      "errors": 0,
+      "skips": 5,
+      "visible_t09_binding_mismatches": 14,
+      "earlier_functional_failure_signatures_absent": true
+    },
+    "history_secrets": "passed",
+    "privacy_job": "success",
+    "health_literal_findings": 38,
+    "editorial_finding_resolved": true,
+    "corrected_successor_pass_claimed": false,
+    "omitted_type_diagnostic_received": false,
+    "artifact_zip_received": false
+  },
+  "parallel_work": {
+    "pull_request": 526,
+    "observed_head": "1709a5f305ef780a94d91fd159cc661b37773b69",
+    "owner": "WP-T08-MEDALLION-CONTRACTS-01",
+    "reconciliation": "research/qualification/t09-source-integration-2026-12-27/parallel-pr526-reconciliation-1709a5f3.json",
+    "actual_changed_path_overlap": 0,
+    "combined_runtime_qualified": false,
+    "current_metadata_proposals_require_fresh_reconciliation_after_receiving": true,
+    "privacy_prerequisite": {
+      "pull_request": 527,
+      "observed_head": "b198d04905e4156404380a55f253acfec314afab",
+      "merge_commit": "621ffdcd80c463ba699364dd240fad8809282955",
+      "merged_at": "2026-12-27T20:07:39Z",
+      "current_main_reconciliation": "research/qualification/t09-source-integration-2026-12-27/main-621ffd-reconciliation.json",
+      "prior_premerge_record": "research/qualification/t09-source-integration-2026-12-27/parallel-pr527-and-diagnostics.pending.json",
+      "actual_changed_path_overlap": 0,
+      "protected_merge_observed": true,
+      "receiving_main_artifact_bytes_received": false,
+      "shared_handback": false,
+      "receiving_main_strict_job": 161304793233,
+      "receiving_main_strict_status": "success",
+      "receiving_main_privacy_job": 161304792844,
+      "receiving_main_privacy_status": "success"
+    },
+    "named_shared_handoff": "The external PR526 proposal assigns SAST and shared records to its own T08 integrator; no handback to this session."
+  },
+  "pending_ci_diagnostics": {
+    "patch": "research/qualification/t09-source-integration-2026-12-27/ci-diagnostics.pending.patch",
+    "review": "research/qualification/t09-source-integration-2026-12-27/ci-diagnostics-independent-review.json",
+    "active": false,
+    "target": ".github/workflows/ci.yml",
+    "incumbent_pr": 527,
+    "scope": "Existing failure-only bounded log display, with every gate and privacy pin unchanged",
+    "incumbent_package": "WP-ASSURANCE-01"
+  },
+  "resolved_prerequisites": [
+    {
+      "kind": "historical_secret_attribution",
+      "source": "06f53cd87574b0b6421e0ecda4d9bcde34e14288",
+      "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-06f53cd8.json",
+      "privacy_job": 161309873782,
+      "native_job": 161309873849,
+      "status": "actual_commit_range_privacy_and_native_history_checks_passed",
+      "scope": "Applies to the observed source. All prior failures remain historical evidence; the next source still requires ordinary fresh checks."
+    },
+    {
+      "kind": "publisher_test_check",
+      "source": "5591b776c9d8b81b791d7c76e1dbf1edc677df8e",
+      "receipt": "research/qualification/t09-source-integration-2026-12-27/pr525-native-ci-5591b776.json",
+      "native_job": 161323768376,
+      "status": "actual_aggregate_publisher_check_passed",
+      "scope": "No individual executed-case count was printed. This unit-check pass is distinct from original transfers, release publication or whole-source completion."
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_current_base_independent_integration_review",
+  "repository": "edithatogo/rare-venomics",
+  "reviewed_on": "2026-12-27",
+  "reviewer": "/root/t07_next_ready",
+  "status": "preservation_verified_with_operational_binding_finding",
+  "candidate": {
+    "commit": "c83f449d9552c76c4877328ac6a8afb92273a099",
+    "tree": "20fc37a66e39d4f11319712034963a46d027b8f3",
+    "parents": [
+      "a1a0c9ccb8b212b0749b152469af5f7362abd408"
+    ],
+    "manifest": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration.json",
+      "git_blob": "353f71b3a7696cf962ca9be9851f728ff333b605",
+      "size_bytes": 79406,
+      "sha256": "2019fb2aa5ee2f7bef1aceaec25ae244737bd26e9036cce621e716f5fd2dbedb"
+    }
+  },
+  "base": {
+    "commit": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "tree": "85f9c04f48760f11eedcc552ed0e36f382547171",
+    "leaves": 3864,
+    "incoming_pr": 524,
+    "receiving_main_acceptance_by_this_record": false
+  },
+  "methods": [
+    "Read immutable remote Git commit and complete recursive base/candidate trees; compare all leaf modes, types and blob identities in RAM.",
+    "Join every candidate manifest entry to the actual tree, including size, change class and base identity. Compare the complete 36-path PR524 increment with the candidate.",
+    "Join the five retained contribution maps in their declared serial precedence. Independently compare the previously reviewed publisher source/test and retained receiving history identities.",
+    "Read the three proposed shared metadata objects and compare their JSON changes with current base records. They are outside the candidate tree.",
+    "Rehash the received UTF-8 manifest and seven retained map/review texts using a RAM-only SHA256 utility crosschecked against empty and abc standard vectors and the known manifest identity.",
+    "Read current AGENTS.md, conductor/policy/current.md, conductor/workflow.md and current T07/T09 reservations. Inspect the actual existing publisher-verification and venomics binding consumers.",
+    "No local repository files, project execution, tests, original-provider requests, refs or workflow changes. Prior artifact-byte inspections retain their original attribution; no fresh full ZIP read is claimed."
+  ],
+  "tree_result": {
+    "candidate_leaves": 4041,
+    "changed_paths": 188,
+    "added": 177,
+    "modified": 11,
+    "deleted": 0,
+    "unchanged_base_leaves": 3853,
+    "manifest_mapped_paths": 187,
+    "manifest_mapped_bytes": 7884995,
+    "manifest_self_reference_excluded": true,
+    "all_manifest_rows_match_actual_tree": true,
+    "all_36_pr524_paths_unchanged": true,
+    "all_current_conductor_records_unchanged": true,
+    "current_sast_inventory_unchanged": true,
+    "current_pipeline_registry_and_coverage_unchanged": true
+  },
+  "contribution_join": {
+    "unique_mapped_paths": 168,
+    "matched_paths": 168,
+    "mismatches": [],
+    "intentional_later_overrides": 10,
+    "precedence": [
+      "101d35d9aa831ae86a7a7580944ee9605b5fc46d: reviewed source union",
+      "0ed7b419c70c01a322d4f60b42ac068a7e036c76: retained historical receiving",
+      "b3408ff0971122159aad84e96725546a0fdb4281: reviewed PXD021561 per-object successor",
+      "3f921f024cfea9e3660a7a11a20ba5aac619a320: reviewed fixed RAW255 PMC alternative",
+      "168fb8ba148289bd149ac58b5cbbb8c6ad76467a: exact PXD016503 receiving history"
+    ],
+    "remaining_manifest_paths": 19,
+    "remaining_scope": "Contribution maps and independent reviews, current-base reconciliation, exact publisher source/test and actual publisher receipt/log records.",
+    "fresh_text_rehashes": [
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/reconstructed-source-union.json",
+        "size_bytes": 48342,
+        "sha256": "2bfae9913cff7ccaf3c2b9880288505a915f10049cfd3b30bd7844ff6c5f8ccb",
+        "matches_manifest": true
+      },
+      {
+        "path": "research/qualification/t09-source-integration-2026-12-27/reconstructed-source-union-independent-review.json",
+        "size_bytes": 9969,
+        "sha256": "cb1add81bc2b808a7548f58eaae82dbcb18019a2da739fdcff83a433b38bb3d4",
+        "matches_manifest": true
+      },
+      {
+        "path": "research/qualification/t09-publication-integration-2026-12-27/retained-receiving-contribution-map.json",
+        "size_bytes": 14426,
+        "sha256": "05e4df39b52b9239d0944cf4063e0c457141426d0b0217e71874dfb8586ed986",
+        "matches_manifest": true
+      },
+      {
+        "path": "research/qualification/pxd021561-byte-qualification-2026-12-27/object-recovery-contribution.json",
+        "size_bytes": 6389,
+        "sha256": "eeafcfdbb12e85d7c385a0ff412405548c5560625cc56cf960d3af0dc3c90101",
+        "matches_manifest": true
+      },
+      {
+        "path": "research/qualification/pmc-published-original-scope-2026-12-27/raw255-alternative-contribution.json",
+        "size_bytes": 4098,
+        "sha256": "98ce028fcd968be5711720b246429dd48b55fcb9e8033fb569ddd69d4a4d150f",
+        "matches_manifest": true
+      },
+      {
+        "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-history-through-attempt-6-pending.json",
+        "size_bytes": 10766,
+        "sha256": "0bf5f17815643fb6e09835aa8105c78367984421ed9a9287f9203a36c8868e37",
+        "matches_manifest": true
+      },
+      {
+        "path": "research/qualification/t09-publication-integration-2026-12-27/publisher-b8005e67-receiving.json",
+        "size_bytes": 24813,
+        "sha256": "078e1be2a42d9f15c9d4611c463688b9af234f7221059552f91f1c32e631bc7d",
+        "matches_manifest": true
+      }
+    ]
+  },
+  "preserved_actual_evidence": {
+    "pxd016503": {
+      "history_commit": "168fb8ba148289bd149ac58b5cbbb8c6ad76467a",
+      "history_map_git_blob": "ecc9a13cd9d3e4b7526e1cd91be07dc1c1960c29",
+      "exact_history_files": 25,
+      "fully_received_job_receipts": 17,
+      "qualified_indices": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "qualified_data_bytes": 1305105071,
+      "failed_after_targeted_retry": [
+        1,
+        2,
+        8
+      ],
+      "index_11": "Actual successful job/upload metadata retained; full artifact-byte receiving remains pending and adds no qualification credit.",
+      "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "source_map_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+      "all_twelve_qualified": false
+    },
+    "publisher": {
+      "source_git_blob": "6c280df28d90e45f1d8d1ea7d49ec3854d04524b",
+      "source_sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615",
+      "focused_test_git_blob": "980d623e6b70b04ebc1583220d041eb27cc1b81a",
+      "authored_cases": 7,
+      "authored_cases_executed": false,
+      "independent_review_git_blob": "fe931a62be40bcd0251fc64f2a73a11a1e7796e7",
+      "actual_prior_run": 52141100796,
+      "actual_prior_job": 161237103760,
+      "actual_prior_outcome": "failure",
+      "actual_existing_tests_passed": 593,
+      "existing_verified_releases": 51,
+      "new_failed_releases": 16,
+      "new_published_releases": 0,
+      "complete_files_fetched_in_failed_releases": 3,
+      "complete_bytes_fetched_in_failed_releases": 932616041,
+      "historical_failure_cause": "The generic ReleaseError receipts do not prove every failure was a clean short EOF.",
+      "prior_full_zip_verifier": "/root",
+      "fresh_independent_full_zip_read": false,
+      "independent_retained_text_source_and_actual_log_review": true
+    }
+  },
+  "proposed_metadata": {
+    "included_in_candidate": false,
+    "sast": {
+      "git_blob": "eb68bb484f0905de8533eb47b3e836efeee127fb",
+      "size_bytes": 9811,
+      "sha256": "5cef8eba41bd48568e1892fa72fddb3ac76bf4867eab2b2e06d17050e47f9997",
+      "existing_findings_and_dispositions_unchanged": true,
+      "incoming_performance_pin_preserved": true,
+      "source_inventory_entries_before": 15,
+      "source_inventory_entries_after": 17,
+      "actual_future_scan_receiving_pending": true
+    },
+    "t08": {
+      "git_blob": "ae5cef52fb5bf057f333068f27bfd3d6cfcf1567",
+      "size_bytes": 93068,
+      "sha256": "68c135789fbc00894a6d0ecb571420687958679beefd51fb72ae1aeafb206196",
+      "sole_json_change": "Current SAST implementation hash at evidence[108].sha256.",
+      "existing_evidence_rows_preserved": 140
+    },
+    "t09": {
+      "git_blob": "fa90c7f7d628bbcf8b561d20f29832c30d310242",
+      "size_bytes": 130293,
+      "sha256": "1e859f42b18f5a794e0afc17924b870fe3c7e2aeada9329b9a37926f3d596847",
+      "prior_evidence_rows_retained_in_order": 289,
+      "current_implementation_hash_updates": 12,
+      "appended_manifest_rows": 1,
+      "historical_execution_and_acceptance_rows_unchanged": true,
+      "current_t07_transfer_notes_preserved": true,
+      "shared_reservations_reclaimed": false,
+      "finding_requires_additional_current_pin_updates": true
+    },
+    "ownership_handback_completed": false,
+    "effective_current_owner": "The incumbent WP-T07-PERFORMANCE-RUST-01 reservation; the generic owner label root does not identify this agent team as that incumbent."
+  },
+  "findings": [
+    {
+      "id": "T09-C83-PUBLISHER-BINDINGS-01",
+      "severity": "integration_blocker",
+      "status": "repair_required",
+      "summary": "The candidate publisher changed to b817d5a4..., but three unchanged current operational binding records still require the previous 370e35c6... publisher.",
+      "expected_publisher_sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615",
+      "stale_publisher_sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+      "affected": [
+        {
+          "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+          "git_blob": "208d9ab1097ebe3c5a4c8eef2e0c2557e2ac09e9",
+          "field": "REVIEWED_PUBLISHER_SHA256",
+          "effect": "load_reviewed_publisher compares the current publisher bytes and rejects the candidate before import.",
+          "required_change": "Refresh only the operational reviewed pin; preserve the original BASELINE_PUBLISHER_SHA256 and all validation."
+        },
+        {
+          "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+          "git_blob": "469a96ddbd19d89125784cd20b8d0f72312d870b",
+          "field": "reviewed_sha256[tools/hf-release/publisher.py]",
+          "effect": "scripts/venomics_requalification.py read_addendum rejects the current reviewed-code mismatch.",
+          "required_change": "Refresh only the current reviewed pin and add a source-only successor appendix if needed; retain all historical reviews, outputs and existing dated appendix."
+        },
+        {
+          "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+          "git_blob": "c33ccc2a8a531868c9acad7fe24a11cce6ae264a",
+          "field": "Both lanes' execution_changes[tools/hf-release/publisher.py].after and the dependent independent-review support hash",
+          "effect": "validate_bindings rejects the current publisher as an execution delta mismatch.",
+          "required_change": "Refresh the two after pins and dependent review hash; preserve before pins, output identities, change sets and all historical execution evidence."
+        }
+      ],
+      "current_path_owner": "WP-T09-ENVENOMATION-INTAKE-01/root",
+      "repair_writer": "/root/t09_scope_review",
+      "successor_independent_review_pending": true,
+      "required_dependent_updates": "Refresh the successor manifest and the proposed current T09 implementation evidence for these paths. Preserve this c83 review and all historical identities."
+    }
+  ],
+  "delivery_boundary": {
+    "current_rules": [
+      "AGENTS.md: Deliver a work package",
+      "conductor/workflow.md: sections 2 and 3",
+      "conductor/workflow.md: section 5",
+      "conductor/policy/current.md: Engineering, review and receiving"
+    ],
+    "all_11_modified_paths_and_3_repair_paths_match_current_t09_reservations": true,
+    "isolated_disjoint_t09_draft_candidate_permitted": true,
+    "rationale": "The current rules allow independent authorized disjoint work and isolated contributions. Source-bound receiving and serial handback are required before assigning overlapping paths; they do not require every disjoint contribution to remain unreferenced.",
+    "conditions": [
+      "The root integrator must recheck actual current main, open PRs and path overlap before staging.",
+      "Use one compatible T09 review candidate; do not create a competing successor for the same package.",
+      "Keep all incumbent T07-reserved records and SAST bytes exact; the proposed shared updates remain outside the actual tree until legitimate coordination.",
+      "Preserve ordinary hosted checks and actual failures. The unchanged source inventory cannot be treated as qualifying changed source; its legitimate owner must later receive the exact update before full acceptance.",
+      "Do not claim handback, passing CI, receiving-main acceptance, publication or scientific admission from draft staging."
+    ],
+    "ref_or_pr_changed_by_reviewer": false
+  },
+  "decision": {
+    "current_base_and_history_preservation": "verified",
+    "proposed_metadata_preservation": "verified_with_current_operational_pin_updates_still_required",
+    "unconditional_source_readiness_approved": false,
+    "bounded_next_action": "Independently review the exact three-path operational-binding repair, preserve this finding, then stage only the authorized disjoint T09 candidate for normal hosted verification.",
+    "execution_or_hosted_pass_claim": false,
+    "source_admission_or_original_qualification_added": false,
+    "publication": false,
+    "scientific_admission": false,
+    "full_source_backup_complete": false
+  }
+}

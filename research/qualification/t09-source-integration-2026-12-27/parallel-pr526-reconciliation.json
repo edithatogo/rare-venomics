@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "record_type": "t09_parallel_bronze_recovery_reconciliation",
+  "repository": "edithatogo/rare-venomics",
+  "base": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+  "t09_pr": {
+    "number": 525,
+    "observed_head": "588aaca56f36b4273045d6d74a6394957e216b38",
+    "draft": true
+  },
+  "parallel_pr": {
+    "number": 526,
+    "observed_head": "3d1bf439368935fb0961062640478221e5844edd",
+    "draft": true,
+    "owner_package": "WP-T08-MEDALLION-CONTRACTS-01",
+    "paths": [
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "git_blob": "ece7deb88b69283039483e43ed0cbabe1395bee7"
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+        "git_blob": "66a08c9d2322490871c5b53b3e104a7a1334ee1c"
+      },
+      {
+        "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "git_blob": "dd083ace5e005eb4a712bc1b9406998420f48e24"
+      },
+      {
+        "path": "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "git_blob": "fb202663ebabd962857bfb950a99bea47c5c2861"
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "git_blob": "288448ab61424285fd02d4c3de2d979012264bcc"
+      },
+      {
+        "path": "research/experiments/source-delivery.md",
+        "git_blob": "028864383b5ddf5d7d5634e9f97bd8910dc93338"
+      },
+      {
+        "path": "research/qualification/bronze-transfer-recovery-2026-12-27/README.md",
+        "git_blob": "688a73b4007e9a83e6870214aab6fb9dbfbfa754"
+      },
+      {
+        "path": "research/qualification/bronze-transfer-recovery-2026-12-27/qualification.json",
+        "git_blob": "fa4d4f9cd25351286ba4c5120c5686ea56d61aec"
+      },
+      {
+        "path": "research/qualification/bronze-transfer-recovery-2026-12-27/review.json",
+        "git_blob": "5c5865ec794233847f2c2c6d5ca7ad141364c5a5"
+      },
+      {
+        "path": "scripts/tests/test_bronze_reconcile.py",
+        "git_blob": "a558a67bce41bbd2455927503a00eb4b873f7e47"
+      },
+      {
+        "path": "scripts/tests/test_publisher_workdir.py",
+        "git_blob": "1b0cb05744683b3071e16241a8ede12d1c0501ed"
+      },
+      {
+        "path": "tools/hf-release/pipeline.py",
+        "git_blob": "7fbef45ea6d9cd66692fd904379d611b13d4e6cc"
+      },
+      {
+        "path": "tools/hf-release/tests/test_pipeline.py",
+        "git_blob": "ba4558eadadd52372f7b51f25b39db895ffb2af7"
+      }
+    ]
+  },
+  "actual_changed_path_overlap": [],
+  "shared_metadata_is_only_proposed_in_t09": true,
+  "source_interaction": {
+    "parallel_lane": "The 224 registered MetaboLights originals use the existing approved study/acquisition reader through pipeline.py; its progress receipts and workflow budget are owned by T08.",
+    "t09_lane": "Generic clean-short-EOF classification in publisher.py and fixed-source qualification/receiving preparation remain separate.",
+    "static_boundary_checked": [
+      "scripts/bronze_study_check.py plan() text is identical between accepted main and the hosted formatter successor.",
+      "BASE, INDEX, INDEX_DIGEST, ARTICLE, ARTICLE_DIGEST and RETRY_LIMITS assignments are identical."
+    ],
+    "combined_execution_observed": false
+  },
+  "ownership": {
+    "accepted_main_unchanged": true,
+    "pr526_proposes_transfer_of_package_records_to_t08": true,
+    "transfer_is_not_received_main_acceptance": true,
+    "sast_inventory_remains_with_t07": true,
+    "spelling_configuration_remains_with_t08": true,
+    "t09_canonical_files_unchanged": true
+  },
+  "receiving_requirements": [
+    "Keep PR526 with its existing integrator. Receive its exact final candidate and main result through the normal protected route.",
+    "Rebase T09 on the accepted main after the pipeline increment. Regenerate pending Conductor and SAST proposals from that actual base, preserving new T08 scope, pins and transfer notes.",
+    "Receive final combined native/hosted tests against the exact composed source; static interface equality is not combined runtime qualification.",
+    "Keep locally reported tests/source checks in PR526 separate from the Actions-only execution requirement of this T09 task.",
+    "Retain all failed transfer, rights/disclosure, source availability and complete-backup holds."
+  ],
+  "no_parallel_pr_mutation": true,
+  "no_owner_takeover": true,
+  "no_new_downloader_or_backend": true,
+  "scientific_admission": false,
+  "archive_complete": false
+}

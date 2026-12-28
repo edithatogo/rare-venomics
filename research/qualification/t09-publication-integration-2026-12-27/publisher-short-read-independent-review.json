@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "record_type": "publisher_short_read_independent_review",
+  "status": "source_and_receipt_review_approved_for_hosted_validation",
+  "reviewer": "/root/t07_next_ready",
+  "prepared_on_utc": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "implementation": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "git_blob": "6c280df28d90e45f1d8d1ea7d49ec3854d04524b",
+      "size_bytes": 89509,
+      "sha256": "b817d5a4a1e377f3c79aca277713fc33c25840dee8a4c118e1c8a513debf3615"
+    },
+    {
+      "path": "tools/hf-release/tests/test_source_short_read.py",
+      "git_blob": "980d623e6b70b04ebc1583220d041eb27cc1b81a",
+      "size_bytes": 7576,
+      "sha256": "9bea3244cd9db976a6c587fe2e9ac76108ecc41522a5aef84bf665af41e82eb0"
+    }
+  ],
+  "predecessor": {
+    "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "publisher": {
+      "git_blob": "643209a65a3ed09529bf8f6e7f0e73405ae42676",
+      "size_bytes": 89133,
+      "sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab"
+    },
+    "unchanged_pipeline": {
+      "path": "tools/hf-release/pipeline.py",
+      "git_blob": "14022f49524ef0abefe5d928b1919d0dc2d3711e",
+      "size_bytes": 42973,
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    }
+  },
+  "source_review": {
+    "exact_delta": "One IncompleteRead import and one post-EOF branch in fetch_archive; removing them reproduces the complete predecessor publisher.",
+    "reviewed_format_successor": "The final source differs from d69746620eeed67e160bd25b00ebfb02a3584676 only by joining the exact 100-column Content-Length condition.",
+    "retry_condition": "Only clean EOF with received bytes below the reviewed manifest size and Content-Length exactly equal to that size is reclassified as IncompleteRead.",
+    "exception_partial_bytes_empty": true,
+    "existing_attempt_limit": 3,
+    "pipeline_bytes_unchanged": true,
+    "preserved": [
+      "All 18 other publisher functions",
+      "Existing exact size, SHA-256, MD5 and Git checks",
+      "Oversize rejection and pre-existing cache/partial-file rejection",
+      "NoRedirect, no Range and existing 90-second request timeout",
+      "Existing nonretryable TLS, integrity and destination-race failures",
+      "Removal only of the partial file created by the current invocation"
+    ],
+    "concrete_remaining_source_findings": []
+  },
+  "authored_test_review": {
+    "method_count": 7,
+    "methods": [
+      "test_declared_short_read_closes_and_cleans_only_owned_partial",
+      "test_short_read_restarts_and_verifies_complete_second_response",
+      "test_repeated_short_reads_stop_at_existing_three_attempt_limit",
+      "test_complete_wrong_hash_remains_nonretryable",
+      "test_oversized_response_remains_nonretryable",
+      "test_missing_or_conflicting_content_length_stays_nonretryable",
+      "test_preexisting_mismatched_cache_is_untouched"
+    ],
+    "real_downloader_and_existing_retry_loop": true,
+    "mocked_boundaries": [
+      "Synthetic HTTP responses",
+      "Existing retry sleep"
+    ],
+    "cases_cover": [
+      "Typed short EOF with empty exception partial bytes",
+      "Owned partial cleanup and untouched unrelated files",
+      "Fresh complete second response and exact no-Range requests",
+      "Three-attempt exhaustion",
+      "Complete wrong digest",
+      "Oversize",
+      "Missing or conflicting Content-Length",
+      "Pre-existing mismatched cache"
+    ],
+    "tests_executed_by_reviewer": false,
+    "new_source_hosted_test_result": null
+  },
+  "actual_prior_publication": {
+    "run_id": 52141100796,
+    "run_attempt": 1,
+    "job_id": 161237103760,
+    "run_conclusion": "failure",
+    "job_conclusion": "failure",
+    "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+    "hub_revision": "8b80ce35724719fa538f3b57c60bfad8aa9cd0d3",
+    "registered_release_count": 67,
+    "inventory_status_counts": {
+      "remote_verified": 51,
+      "unavailable": 16
+    },
+    "publication_status_counts": {
+      "already_published_verified": 44,
+      "remote_verified": 7,
+      "failed": 16
+    },
+    "reconciliation": {
+      "status": "held",
+      "verified_releases": 51,
+      "newly_published": 0,
+      "whole_archive_complete": false,
+      "scientific_admission": false
+    },
+    "failed_release_ids": [
+      "2026-12-27-mtbls9306-raw-originals",
+      "2026-12-27-mtbls9306-raw-remaining",
+      "2026-12-27-mtbls5430-raw-batch-03",
+      "2026-12-27-mtbls5430-raw-batch-04",
+      "2026-12-27-mtbls5430-raw-batch-05",
+      "2026-12-27-mtbls5430-raw-batch-06",
+      "2026-12-27-mtbls5430-raw-batch-07",
+      "2026-12-27-mtbls5430-raw-batch-08",
+      "2026-12-27-mtbls5430-raw-batch-09",
+      "2026-12-27-mtbls5430-raw-batch-10",
+      "2026-12-27-mtbls5430-raw-batch-11",
+      "2026-12-27-mtbls5430-raw-batch-12",
+      "2026-12-27-mtbls5430-raw-batch-13",
+      "2026-12-27-mtbls5430-raw-batch-14",
+      "2026-12-27-mtbls5430-raw-batch-15",
+      "2026-12-27-mtbls5430-raw-batch-16"
+    ],
+    "final_failure_type": "ReleaseError",
+    "failed_release_count": 16,
+    "complete_source_files_fetched_in_failed_releases": 3,
+    "complete_source_bytes_fetched_in_failed_releases": 932616041,
+    "failed_release_cache_state": "retained_until_verified",
+    "existing_publisher_tests": {
+      "tests_run": 593,
+      "status": "passed",
+      "elapsed_seconds": 372.241,
+      "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "includes_new_seven_tests": false
+    },
+    "limitation": "The retained ReleaseError observations do not establish that every failed release ended in a clean short EOF."
+  },
+  "artifact": {
+    "id": 17991945341,
+    "name": "bronze-reconciliation-b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4-52141100796-1",
+    "size_bytes": 113372,
+    "sha256": "437dec43603c32b952454de0262453fa3cfe2735cf2fc9e8c72ec2c7ace8d79d",
+    "actual_job_upload_id_size_and_sha256_verified": true,
+    "complete_zip_and_member_crc_verification": {
+      "reviewer": "/root",
+      "status": "reported_completed_by_root_before_environment_offline",
+      "fresh_independent_byte_verification": false
+    },
+    "retained_members": [
+      {
+        "member_name": "bronze-reconciliation.json",
+        "git_blob": "3553429d2f94a4ab4b1cb63b672074632305f73c",
+        "size_bytes": 76000,
+        "sha256": "c17185ba59a6e4bec8b8a8b86412ecc577ebfc3c71e6b46ed4855103e63744af"
+      },
+      {
+        "member_name": "input-publication.json",
+        "git_blob": "60a43b99d52cbef586f18913703a7bf20e6f5f01",
+        "size_bytes": 87349,
+        "sha256": "f688b2cd431551c36168366d24b5b7b1ddaddf2ded24ae4d4746455eac496224"
+      },
+      {
+        "member_name": "inventory.json",
+        "git_blob": "2c27770f12aa8639ab9c8a9e17ec53b69ea7ed5e",
+        "size_bytes": 761782,
+        "sha256": "a2e6a808b3f71c4770d390e17caaf4727db818712877c2a8690e1a64363798bf"
+      }
+    ],
+    "retained_text_identity_method": "Received connector text encoded as UTF-8, hashed in RAM with JavaScript; crosschecked against empty/abc vectors and the accepted predecessor publisher identity.",
+    "all_three_received_json_contents_reviewed": true,
+    "matching_source_plan_hub_and_ordered_67_release_ids": true,
+    "publication_and_inventory_hashes_match_reconciliation": true,
+    "fresh_independent_zip_read_unavailable_reason": "The execution environment is offline; the bounded Python process cannot start because the exec-server connection returns HTTP 502. No replacement ZIP-verification claim is made."
+  },
+  "actual_job_log": {
+    "git_blob": "a45b028f866752922aa5e4aca4a79514e8eea2fd",
+    "size_bytes": 185929,
+    "sha256": "2fa0b22eced9151d12372b346ae531285b5966966dfa02d78791942b7744e364",
+    "independent_live_log_and_retained_blob_text_equal": true
+  },
+  "scope": {
+    "local_repository_or_dataset_files_created": false,
+    "project_or_test_execution_by_reviewer": false,
+    "original_requests_by_reviewer": 0,
+    "workflow_dispatch_by_reviewer": false,
+    "refs_changed": false,
+    "publication_credit_added": false,
+    "scientific_admission": false
+  }
+}

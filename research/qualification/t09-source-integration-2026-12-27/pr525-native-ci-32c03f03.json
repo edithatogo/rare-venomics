@@ -1,0 +1,428 @@
+{
+  "schema_version": 1,
+  "status": "failed_actual_hosted_verification",
+  "observed_at": "2026-12-27T19:55:28Z",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 525,
+  "source_commit": "32c03f03e496410fa9ffd2e707968f7225eef3b2",
+  "source_tree": "5339fa4188c6fe1c9f753c7e09ea8f972dfbb7cb",
+  "base_commit": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+  "evaluated_merge_commit": "379306058aaef454f533ed3b5afa176937c36c09",
+  "logs": [
+    {
+      "kind": "privacy",
+      "size_bytes": 130147,
+      "sha256": "814fad444cb70792c4267eec4462740933b2e8cf3d0471f0e6ebe3992a5e9bd6"
+    },
+    {
+      "kind": "health",
+      "size_bytes": 107940,
+      "sha256": "32fe340f550b2f50e9cabc7f6fd83ad26b38279d1743ffd91806a1a28cf9ac98"
+    },
+    {
+      "kind": "sast",
+      "size_bytes": 42185,
+      "sha256": "0b826000695694f768e0b208fadc8badd15920e32f1ea675a83411b5a83e584c"
+    },
+    {
+      "kind": "sast-identities",
+      "size_bytes": 37034,
+      "sha256": "c264404b054c785dec0bbcb2c8e592cf01186d8acdbcecd6fdffd40ff50f63b9"
+    },
+    {
+      "kind": "assurance",
+      "size_bytes": 26101,
+      "sha256": "dcc56093ce9ab21fe5558ac9dc9b93f379ef7fc05ffaac87da64c96aef5b91d8"
+    },
+    {
+      "kind": "native",
+      "size_bytes": 183695,
+      "sha256": "2bc70f96e3c8e09a87c3050d2c4eddcd0bf85b6cebca21612182b0c534e2da74"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": 52159778699,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 52159778241,
+      "name": "Reviewed public catalogue refresh",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52159778220,
+      "name": "Medallion GraphRAG Orchestrator",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52159778274,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 52159778248,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52159778233,
+      "name": "Nextflow synthetic qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52159778243,
+      "name": "A07 hosted operational telemetry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52159778240,
+      "name": "Assurance deterministic gates",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "run_id": 52159778304,
+      "name": "Verify six exact public GEO platform supplements",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52159778205,
+      "name": "Bounded public methylation source byte qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52159778279,
+      "name": "Rare Disease foundations",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "archive_completion": false,
+  "artifact_zip_bytes_received": false,
+  "canonical_configuration_changed": false,
+  "observations": {
+    "privacy": {
+      "run_id": 52159778274,
+      "job_id": 161289765176,
+      "conclusion": "failure",
+      "commit_range_findings": 2,
+      "reviewed_nonsecret_count": 0,
+      "exact_commit_and_value_digest_received": false,
+      "presidio_blocking_findings": 0,
+      "presidio_advisory_findings": 429
+    },
+    "health": {
+      "run_id": 52159778699,
+      "job_id": 161289766877,
+      "conclusion": "failure",
+      "spelling_diagnostics": 38,
+      "retained_evidence_diagnostics": 16,
+      "inactive_proposal_diagnostics": 22
+    },
+    "sast": {
+      "run_id": 52159778699,
+      "job_id": 161289766939,
+      "conclusion": "failure",
+      "scanned_files": 17,
+      "findings": 3,
+      "analysis_errors": 0,
+      "actual_rejection": "Reviewed source bytes changed",
+      "fresh_finding_identities_received": false
+    },
+    "finding_identity": {
+      "job_id": 161289977829,
+      "conclusion": "failure",
+      "artifact_id": 17994839597,
+      "declared_archive_size_bytes": 744,
+      "declared_archive_sha256": "612efba6fcdb749f53d1db6a4630ca088e64c38b7ec082ef1e633f76220acdb7",
+      "member_bytes_received": false
+    },
+    "deterministic_assurance": {
+      "run_id": 52159778240,
+      "job_id": 161289764617,
+      "conclusion": "failure",
+      "observed_check": "work_package_receiving_audit.py --check",
+      "exit_code": 1,
+      "detailed_receipt_received": false,
+      "harness_observation": {
+        "source": "actual native harness diagnostic",
+        "finding_code": "evidence_sha256_mismatch",
+        "package": "WP-T09-ENVENOMATION-INTAKE-01",
+        "count": 14,
+        "note": "Exact prior/current abbreviated hashes occur in native log; no separate deterministic receipt members received."
+      }
+    },
+    "native": {
+      "run_id": 52159778274,
+      "job_id": 161289764910,
+      "status": "completed",
+      "conclusion": "failure",
+      "checks": [
+        {
+          "check": "rust-version",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "python-version",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "uv-version",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "cargo-llvm-cov-version",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "cargo-audit-version",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "gitleaks-version",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "actionlint-version",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "diff",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "python-lock",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "contracts",
+          "status": "FAILED",
+          "exit_code": 1
+        },
+        {
+          "check": "workflow-lint",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-format",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-clippy",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-test-debug",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-test-release",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-doctests",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-docs",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-format",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-clippy",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-test-debug",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-test-release",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-doctests",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-docs",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "python-lint",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "python-format",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "python-types",
+          "status": "FAILED",
+          "exit_code": 1
+        },
+        {
+          "check": "harness-tests",
+          "status": "FAILED",
+          "exit_code": 1
+        },
+        {
+          "check": "publisher-tests",
+          "status": "FAILED",
+          "exit_code": 1
+        },
+        {
+          "check": "limma-consumer-contract",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "python-coverage",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "python-coverage-summary",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-coverage",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-advisories",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-coverage-xml",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-coverage",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-advisories",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-coverage-xml",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "sesame-rust-dependency-inventory",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "patch-coverage",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "python-advisories",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "rust-dependency-inventory",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "source-secrets",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "complete-history",
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "check": "history-secrets",
+          "status": "FAILED",
+          "exit_code": 1
+        }
+      ],
+      "staged_secret_scan": "clean",
+      "source_secrets": "passed",
+      "history_secrets": "failed",
+      "harness": {
+        "tests_run": 3602,
+        "failures": 8,
+        "errors": 1,
+        "skipped": 5,
+        "elapsed_seconds": 520.962
+      },
+      "patch_coverage": {
+        "covered_lines": 2666,
+        "total_lines": 2759,
+        "missing_lines": 93,
+        "reported_percent": 96
+      },
+      "artifact_id": 17997375333,
+      "declared_archive_size_bytes": 561234,
+      "declared_archive_sha256": "1f7e151a78d50226d5e487767d3a8cf43714235da978c05b2482fbe4622f4e2f",
+      "zip_bytes_received": false
+    }
+  },
+  "remaining_log_members": [
+    "python-types.log",
+    "publisher-tests.log",
+    "contracts.log",
+    "history-secrets.log"
+  ],
+  "unresolved_notes": [
+    "Diagnostic printing includes intentional child-harness failures; these are not counted as additional top-level failures.",
+    "Actual top-level type and publisher checks failed, but detailed members were not exposed by the existing bounded printer.",
+    "Project execution ran in GitHub Actions. No artifact ZIP/member receipt, source completeness, merge or scientific acceptance is inferred.",
+    "The current source representation produced zero staged secret findings. Two actual historical commit-range findings remain undisposed.",
+    "Fresh code fixes and combined-source hosted verification remain required."
+  ]
+}

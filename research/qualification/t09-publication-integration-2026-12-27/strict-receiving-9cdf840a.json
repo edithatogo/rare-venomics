@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "record_type": "complete_native_strict_receiving",
+  "reviewed_on": "2026-12-27",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 520,
+  "candidate_head": "9cdf840add0ee36784041c46fe6ade818b6c55f1",
+  "evaluation_merge": "e4ea87c2c499c35c42163a1f862642418f967888",
+  "tree": "b86596e5aed5d3fb276513f4e8f828fffa47c127",
+  "base": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+  "native_replay_commit": "031b9f0057bf55ca192bd03fe3651c74dbd60088",
+  "native_hook_passed": true,
+  "run_id": 52129649441,
+  "run_attempt": 1,
+  "job_id": 161193218248,
+  "workflow_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52129649441",
+  "artifact": {
+    "id": 17984996225,
+    "size_bytes": 638495,
+    "sha256": "78c3fb18675099f70826a58fee8b2f70e402b994668ed041a68117f290ce865a",
+    "member_count": 64,
+    "expanded_bytes": 7532533,
+    "members": [
+      {
+        "path": "actionlint-version.log",
+        "size_bytes": 132,
+        "crc32_unsigned": 1072430395,
+        "sha256": "4d306fbcc134c937d66a03cb9792d61677d902a12dd04752c5ec9d382e1ecfe3"
+      },
+      {
+        "path": "cargo-audit-version.log",
+        "size_bytes": 19,
+        "crc32_unsigned": 1440942330,
+        "sha256": "099b5e31c557b0bcbf0fc8152869301670c0fac7bf23306539fb83030a46ec54"
+      },
+      {
+        "path": "cargo-llvm-cov-version.log",
+        "size_bytes": 21,
+        "crc32_unsigned": 3813086897,
+        "sha256": "35c027b707427b0becc406096c32bd507961068f5d869735d7997da10bf44fd7"
+      },
+      {
+        "path": "complete-history.log",
+        "size_bytes": 0,
+        "crc32_unsigned": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "contracts.log",
+        "size_bytes": 65,
+        "crc32_unsigned": 1373019743,
+        "sha256": "4192d2ce8300f821b2fc1bef9f4cb199cad59d11b0ad1a96e3e34b4f3ada0f4f"
+      },
+      {
+        "path": "diff.log",
+        "size_bytes": 0,
+        "crc32_unsigned": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "gitleaks-version.log",
+        "size_bytes": 7,
+        "crc32_unsigned": 968355772,
+        "sha256": "c9fd9ccb6682c54b5fcb0363757b6c6873564e7c067f70b3b5581b611528b9f4"
+      },
+      {
+        "path": "harness-tests.log",
+        "size_bytes": 581049,
+        "crc32_unsigned": 463115443,
+        "sha256": "2af4274a7b88f374434d826afc2931e0ec5e6c186c85a36247e080326a7162f1"
+      },
+      {
+        "path": "history-secrets.log",
+        "size_bytes": 226,
+        "crc32_unsigned": 131640632,
+        "sha256": "1bfb39fd323d0d3dbef4231dce9e61f2d941ba8fa643183683ec456b7b4524f6"
+      },
+      {
+        "path": "limma-consumer-contract.log",
+        "size_bytes": 346,
+        "crc32_unsigned": 2899211265,
+        "sha256": "cdd26b8057af848c9e9a3d5da473d3c9cb027083731cf06628056db5f47ebedf"
+      },
+      {
+        "path": "limma-contract.json",
+        "size_bytes": 19281,
+        "crc32_unsigned": 3244181167,
+        "sha256": "d057320139f966bd7278e416ef0f6c7025bc355bde68c706418332f9f44ae1d6"
+      },
+      {
+        "path": "limma-exchange-pu0wi9vq/complete-log2_expression/estimates.csv",
+        "size_bytes": 50716,
+        "crc32_unsigned": 698702174,
+        "sha256": "45c2ce2cf1248213be72ee2efb8cc223f9f459f87e3b5ba637eb06be183ebcf7"
+      },
+      {
+        "path": "limma-exchange-pu0wi9vq/complete-log2_expression/metadata.json",
+        "size_bytes": 3198,
+        "crc32_unsigned": 2399277638,
+        "sha256": "ca6643efea3819e78f2916ca55b7ac1eb4714c82bc997987ffce09d2c92d02b5"
+      },
+      {
+        "path": "limma-exchange-pu0wi9vq/complete-log2_expression.log",
+        "size_bytes": 1388,
+        "crc32_unsigned": 382070531,
+        "sha256": "917055f2d37dcec72fcce2f370a35449a4624a4e2542c32812fdcbb7b1ebf9f4"
+      },
+      {
+        "path": "limma-exchange-pu0wi9vq/missing-log2_expression/estimates.csv",
+        "size_bytes": 50297,
+        "crc32_unsigned": 4017791818,
+        "sha256": "c0e9993cbc1181b7c93f13d02b6d49d9515deafb68a76a0d2d1845444637622f"
+      },
+      {
+        "path": "limma-exchange-pu0wi9vq/missing-log2_expression/metadata.json",
+        "size_bytes": 3198,
+        "crc32_unsigned": 2399277638,
+        "sha256": "ca6643efea3819e78f2916ca55b7ac1eb4714c82bc997987ffce09d2c92d02b5"
+      },
+      {
+        "path": "limma-exchange-pu0wi9vq/missing-log2_methylation_odds/estimates.csv",
+        "size_bytes": 51449,
+        "crc32_unsigned": 2947137149,
+        "sha256": "299f8a8ca4ec3cccbeb31b949570f3ab8447713da6b4512e694a12f78fab3f1b"
+      },
+      {
+        "path": "limma-exchange-pu0wi9vq/missing-log2_expression.log",
+        "size_bytes": 418,
+        "crc32_unsigned": 1991059275,
+        "sha256": "4e1769f956a491bed7d4e4af5e6b466f2effb3f14dc57f9f34f4e32f45efb757"
+      },
+      {
+        "path": "limma-exchange-pu0wi9vq/missing-log2_methylation_odds/metadata.json",
+        "size_bytes": 3204,
+        "crc32_unsigned": 981144740,
+        "sha256": "845952be3d85041ca08f51887d6057d7217484289c2ecc484a931ecba731b2c5"
+      },
+      {
+        "path": "limma-exchange-pu0wi9vq/missing-log2_methylation_odds.log",
+        "size_bytes": 430,
+        "crc32_unsigned": 1780221947,
+        "sha256": "dc8bebd84d2303a22bb89c6e87402279290ef07db43730e21ce437828e870713"
+      },
+      {
+        "path": "native-hook.log",
+        "size_bytes": 72551,
+        "crc32_unsigned": 837192758,
+        "sha256": "77e0e5df01b5ca7ee06e5019066168333f3f33c176aade019d56f3165104a55f"
+      },
+      {
+        "path": "native-hook.json",
+        "size_bytes": 235,
+        "crc32_unsigned": 1956339875,
+        "sha256": "7230d099901f6df88e9e950d26a7f47cae7edb6929f624c40d72d309f9d44eae"
+      },
+      {
+        "path": "patch-coverage.log",
+        "size_bytes": 719,
+        "crc32_unsigned": 3304303072,
+        "sha256": "3e3c86369e8865e66c7702db4b0eb8a65adde870c7a2a6de5e8b4dff0178b3fc"
+      },
+      {
+        "path": "publisher-tests.log",
+        "size_bytes": 113650,
+        "crc32_unsigned": 1855718712,
+        "sha256": "e995eb7a78aea7d9dca234c2eff266372ccbad7f949bc9cee7aa0605c348f023"
+      },
+      {
+        "path": "python-advisories.log",
+        "size_bytes": 31,
+        "crc32_unsigned": 316329674,
+        "sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+      },
+      {
+        "path": "python-coverage-summary.log",
+        "size_bytes": 22432,
+        "crc32_unsigned": 2581545401,
+        "sha256": "0d3eb1382290a3e4666526bfd7bc1e9562c5e49fac7cac8ba8d2d6466ba114f7"
+      },
+      {
+        "path": "python-coverage.log",
+        "size_bytes": 116,
+        "crc32_unsigned": 2317890287,
+        "sha256": "eef5f30064ab3bac7aa1d63a1f0c5105870d04adf77a2d31c3b162516f9d41b0"
+      },
+      {
+        "path": "python-coverage.xml",
+        "size_bytes": 2809390,
+        "crc32_unsigned": 2885432042,
+        "sha256": "fa79d70fff6a3eb14758eb0f25a70d6bf0e9313cb1e441df09401238fc6872bd"
+      },
+      {
+        "path": "python-format.log",
+        "size_bytes": 28,
+        "crc32_unsigned": 487009407,
+        "sha256": "772bc149584ab1186dca84347afc74bcd0235bab11deae3fdca6e02ae75d8326"
+      },
+      {
+        "path": "python-lint.log",
+        "size_bytes": 19,
+        "crc32_unsigned": 2609266578,
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "path": "python-lock.log",
+        "size_bytes": 31,
+        "crc32_unsigned": 3902096621,
+        "sha256": "19f80842b0d4df0290b48518a89149b4ed4375b997733ef33fc582b08b7aa463"
+      },
+      {
+        "path": "python-types.log",
+        "size_bytes": 37,
+        "crc32_unsigned": 33570968,
+        "sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+      },
+      {
+        "path": "python-sbom.json",
+        "size_bytes": 8878,
+        "crc32_unsigned": 2044592481,
+        "sha256": "31dd1567902b0547e0e765a0999a47e8f9fdf4401c225ca054443f35b0bd4910"
+      },
+      {
+        "path": "python-version.log",
+        "size_bytes": 14,
+        "crc32_unsigned": 2338257652,
+        "sha256": "b01b5da7ac6a0ecc5ff1aee7998c4ad10df616dc53585c5e44d3c6b916cfaf11"
+      },
+      {
+        "path": "receipt.json",
+        "size_bytes": 30378,
+        "crc32_unsigned": 2541650116,
+        "sha256": "a64ea63cdea70c160115e0b3b419e337c7a12825ba85a397e290dea551314207"
+      },
+      {
+        "path": "rust-advisories.log",
+        "size_bytes": 272,
+        "crc32_unsigned": 850737900,
+        "sha256": "e1be14d0977d00db80b39dbbfe4502194f97496fdc76829880bef0cb09fb2490"
+      },
+      {
+        "path": "rust-clippy.log",
+        "size_bytes": 8073,
+        "crc32_unsigned": 492582068,
+        "sha256": "4557b593cc8445852fab955927f6b0d08108f46125029aa31d7bd6a459c3dac5"
+      },
+      {
+        "path": "rust-coverage-xml.log",
+        "size_bytes": 124,
+        "crc32_unsigned": 360204781,
+        "sha256": "776382a61c8f52c2ec07b4d492b10779400361de2f9b3f8ed29e89c15ff03b81"
+      },
+      {
+        "path": "rust-coverage.xml",
+        "size_bytes": 201429,
+        "crc32_unsigned": 2060295932,
+        "sha256": "aeb612c57927ccb69f711c6067fa98df34d47bb71b5443149a7b16da8b8cf9e4"
+      },
+      {
+        "path": "rust-coverage.log",
+        "size_bytes": 8275,
+        "crc32_unsigned": 823610867,
+        "sha256": "bdbb0d365efb8bdd04d88c1746bc034bccbacd318d1e8616d0eae6a2115ed77b"
+      },
+      {
+        "path": "rust-dependency-inventory.log",
+        "size_bytes": 885080,
+        "crc32_unsigned": 1236098602,
+        "sha256": "c4ffd39397286a24e176de2252f623542fe989b5b7a06e6c4a5cce7ee7e9df3b"
+      },
+      {
+        "path": "rust-docs.log",
+        "size_bytes": 418,
+        "crc32_unsigned": 3763263593,
+        "sha256": "8e9977bd90ffe639c362b6b0da18f5a3e99f58fbfeb6d3497b857d92b11c640b"
+      },
+      {
+        "path": "rust-format.log",
+        "size_bytes": 0,
+        "crc32_unsigned": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "rust-doctests.log",
+        "size_bytes": 220,
+        "crc32_unsigned": 3132268341,
+        "sha256": "e735a3b2e35bed6989c57a59f5f8688b18befa3146f7c01992c26571766a3015"
+      },
+      {
+        "path": "rust-lcov.info",
+        "size_bytes": 58707,
+        "crc32_unsigned": 181986514,
+        "sha256": "53ee747b1f3c530f93fa36071ea90c347e0d390e5f3ff07dfedf4995f3cc64bd"
+      },
+      {
+        "path": "rust-test-debug.log",
+        "size_bytes": 7392,
+        "crc32_unsigned": 267889496,
+        "sha256": "6c8ec42a21476205d726cd7e573ed0fd29d2786ee8dbd0b85572e1fa1239410e"
+      },
+      {
+        "path": "rust-test-release.log",
+        "size_bytes": 7929,
+        "crc32_unsigned": 1422217295,
+        "sha256": "a5e4f9ca2773bb1a241bf3ec28aa21795e3c5e5ca84249f870ddee676ad88080"
+      },
+      {
+        "path": "rust-version.log",
+        "size_bytes": 196,
+        "crc32_unsigned": 1583442468,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      {
+        "path": "sbom.spdx.json",
+        "size_bytes": 1750868,
+        "crc32_unsigned": 1081705951,
+        "sha256": "cbf340eb80fe75b4a7a7dc7bfd8d740b22f9cce0c5d3ebf95f74cc90cbebb34e"
+      },
+      {
+        "path": "sesame-rust-advisories.log",
+        "size_bytes": 271,
+        "crc32_unsigned": 4171686159,
+        "sha256": "02dc1ab21d75210eb9cab8175a466c336dbd23dc02297e6426199f8535b3bce4"
+      },
+      {
+        "path": "sesame-rust-clippy.log",
+        "size_bytes": 1052,
+        "crc32_unsigned": 1777682180,
+        "sha256": "8555b2ebb8e1083a62a0ba7ba5fb70c10df215415b79345e40a586a6c53b858c"
+      },
+      {
+        "path": "sesame-rust-coverage-xml.log",
+        "size_bytes": 131,
+        "crc32_unsigned": 1391656521,
+        "sha256": "58b13a68eb76a8da8f9e1314aa380e2ed93790a9ad6095174239ad6218e1d4b2"
+      },
+      {
+        "path": "sesame-rust-coverage.log",
+        "size_bytes": 17789,
+        "crc32_unsigned": 2655962513,
+        "sha256": "666cfc7597ce18bae9082b4117587ba1eb8e14ccd0e0a4c6428d037cc773c258"
+      },
+      {
+        "path": "sesame-rust-coverage.xml",
+        "size_bytes": 518631,
+        "crc32_unsigned": 1882553952,
+        "sha256": "219b6fc6a2360c64d61d0101cc87e9d88004a78c8395c9f446c9f1a1e640e422"
+      },
+      {
+        "path": "sesame-rust-dependency-inventory.log",
+        "size_bytes": 39013,
+        "crc32_unsigned": 1363275397,
+        "sha256": "d477dc7f9da7387d098c8ed14dce7efb0d001ba17260cc25d554e4daceed3369"
+      },
+      {
+        "path": "sesame-rust-docs.log",
+        "size_bytes": 996,
+        "crc32_unsigned": 2405413337,
+        "sha256": "a5248519614dacb4cc0ba03347e643b8355772a21af5a477808cd35f45e3feb3"
+      },
+      {
+        "path": "sesame-rust-doctests.log",
+        "size_bytes": 762,
+        "crc32_unsigned": 793122355,
+        "sha256": "d9dfa3103254a216e770175699050cc87d0105ee5f48ecc23a6f42ea962b895c"
+      },
+      {
+        "path": "sesame-rust-lcov.info",
+        "size_bytes": 166454,
+        "crc32_unsigned": 1581483995,
+        "sha256": "94c221262659aa2f8a942181fca376d742da7449870f96737dc53a199d01b5a1"
+      },
+      {
+        "path": "sesame-rust-format.log",
+        "size_bytes": 0,
+        "crc32_unsigned": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "sesame-rust-test-debug.log",
+        "size_bytes": 17143,
+        "crc32_unsigned": 156404120,
+        "sha256": "0b65536bfcc3a5d942009e706190bd7940249cef07bf3e2a90681b74ea61de44"
+      },
+      {
+        "path": "sesame-rust-test-release.log",
+        "size_bytes": 17185,
+        "crc32_unsigned": 3150079585,
+        "sha256": "b226c75d3c91cea6b1ea1b52006cf243ddcea8baf842eeb305b3022689441496"
+      },
+      {
+        "path": "source-secrets.log",
+        "size_bytes": 132,
+        "crc32_unsigned": 1236114173,
+        "sha256": "ec9d2ed7871e25c787e12261352c5216bd1c2d5e3a664264a5033b92640911fa"
+      },
+      {
+        "path": "uv-version.log",
+        "size_bytes": 38,
+        "crc32_unsigned": 1109048353,
+        "sha256": "b0af8c5962b476d47da20189de9789274ad5c4a9c2b1e8a05ff3b9b4525350c1"
+      },
+      {
+        "path": "workflow-lint.log",
+        "size_bytes": 0,
+        "crc32_unsigned": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "all_member_bytes_and_crcs_received": true
+  },
+  "receipt": {
+    "path": "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-9cdf840a.json",
+    "git_blob": "834f0913d389d26a635afa4a9edf387e13bb55a6",
+    "size_bytes": 30378,
+    "crc32_unsigned": 2541650116,
+    "sha256": "a64ea63cdea70c160115e0b3b419e337c7a12825ba85a397e290dea551314207"
+  },
+  "native_hook": {
+    "base": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+    "candidate": "e4ea87c2c499c35c42163a1f862642418f967888",
+    "tree": "b86596e5aed5d3fb276513f4e8f828fffa47c127",
+    "replay_commit": "031b9f0057bf55ca192bd03fe3651c74dbd60088",
+    "hook_passed": true
+  },
+  "source_attribution": {
+    "receipt_source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+    "receipt_source_tree_sha256": "1a2f6b217f5f46815beee0fe715cca10da56f0ed8e099d41f085220762d165a7",
+    "explanation": "The installed-hook workflow soft-resets to the accepted base, stages the exact evaluation tree, runs the native hook and retains its actual replay commit. The base-valued receipt revision is expected; both receivers matched every staged path against the exact Git trees.",
+    "staged_paths": 150,
+    "additions": 115,
+    "modifications": 35,
+    "deletions": 0,
+    "omissions": 0,
+    "extras": 0
+  },
+  "outcome": {
+    "strict_status": "passed",
+    "checks_passed": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "all_check_logs_present": true,
+    "shared_harness": {
+      "cases": 3317,
+      "skips": 5,
+      "passed": true
+    },
+    "publisher": {
+      "cases": 593,
+      "passed": true
+    },
+    "isolated_groups": [
+      {
+        "cases": 12,
+        "passed": true
+      },
+      {
+        "cases": 16,
+        "passed": true
+      }
+    ],
+    "rust_tests_debug": 34,
+    "rust_tests_release": 34,
+    "sesame_tests_debug": 137,
+    "sesame_tests_release": 137,
+    "sesame_ignored": 1,
+    "patch_coverage": {
+      "percentage": 96,
+      "changed_lines": 926,
+      "missing_lines": 33
+    },
+    "native_privacy": {
+      "files_selected": 150,
+      "files_scanned": 150,
+      "coverage_complete": true,
+      "blocking_findings": 0,
+      "advisory_findings": 342
+    },
+    "native_secret_scan_findings": 0,
+    "standalone_strict_step": "skipped after the installed native hook passed"
+  },
+  "other_workflows": [
+    {
+      "run_id": 52129649844,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649444,
+      "name": "Verify six exact public GEO platform supplements",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649573,
+      "name": "A07 hosted operational telemetry",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649403,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649402,
+      "name": "Nextflow synthetic qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649428,
+      "name": "Assurance deterministic gates",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649411,
+      "name": "A07 advisory reranker pilot",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649344,
+      "name": "Reviewed public catalogue refresh",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649368,
+      "name": "Medallion GraphRAG Orchestrator",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649496,
+      "name": "Bounded public methylation source byte qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649427,
+      "name": "Rare Disease foundations",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 52129649441,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "required_external_coverage": {
+    "name": "codecov/patch",
+    "check_run_id": 161200767250,
+    "application_id": 254,
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "reference_transport_retry": {
+    "run_id": 52129649427,
+    "failed_attempt": 1,
+    "failed_artifact": 17984006780,
+    "successful_attempt": 2,
+    "successful_artifact": 17985295601,
+    "failure_log_blob": "44d6b10ea614e6220a09fb84ee6fef88a667dcae",
+    "failure_record_blob": "11c80b71166da88c659d8a6113018dfea8471de3",
+    "source_or_tolerances_changed": false,
+    "summary": "Attempt 1 stopped at HTTP 503 before numerical comparison. Unchanged attempt 2 passed both frozen technical arrays, with full families validated and numerical comparison passed; scientific, production, parity and raw-rehosting acceptance remain false."
+  },
+  "independent_receiving": {
+    "receivers": [
+      "/root",
+      "/root/t09_scope_review"
+    ],
+    "method": "Each receiver fetched the exact bounded hosted ZIP into RAM and verified every member, full receipt, native hook, actual upload identity and complete staged Git-tree delta. No extraction, local source retention, project imports or project execution.",
+    "independent_review": {
+      "agent": "/root/t09_scope_review",
+      "artifact_id": 17984996225,
+      "bytes": 638495,
+      "sha256": "78c3fb18675099f70826a58fee8b2f70e402b994668ed041a68117f290ce865a",
+      "members": 64,
+      "expanded_bytes": 7532533,
+      "receipt_sha256": "a64ea63cdea70c160115e0b3b419e337c7a12825ba85a397e290dea551314207",
+      "native_replay": "031b9f0057bf55ca192bd03fe3651c74dbd60088",
+      "checks_passed": 44,
+      "staged_paths": 150,
+      "additions": 115,
+      "modifications": 35,
+      "privacy": {
+        "selected": 150,
+        "scanned": 150,
+        "blocking": 0,
+        "advisories": 342
+      },
+      "source_revision_attribution": "replay base",
+      "successor_receiving_credit": false
+    }
+  },
+  "limits": {
+    "receiving_scope": "Only the exact 9cdf840a/e4ea87c2 evaluation boundary",
+    "protected_merge_accepted": false,
+    "receiving_main_passed": false,
+    "successor_evidence_credit": false,
+    "original_qualification": false,
+    "publication": false,
+    "scientific_admission": false,
+    "whole_archive_complete": false
+  }
+}

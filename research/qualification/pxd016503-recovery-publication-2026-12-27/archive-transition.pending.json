@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_recovery_preservation_transition",
+  "source_id": "PXD016503",
+  "status": "awaiting_actual_recovery",
+  "source_catalogue": {
+    "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+  },
+  "prior_coverage": {
+    "path": "research/qualification/envenomation-archive-2026-12-18/coverage-metabolights-raw-2026-12-27.json",
+    "size_bytes": 115003,
+    "sha256": "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"
+  },
+  "source_review": {
+    "path": "research/qualification/pxd016503-publication-2026-12-27/file-release-review.json",
+    "size_bytes": 20037,
+    "sha256": "61d6964ab24c95abbc5a49b125605a87bb759532cb022e4ae02f5e3128f96db9"
+  },
+  "source_map": {
+    "path": "research/qualification/pxd016503-publication-2026-12-27/source-map.json",
+    "size_bytes": 13147,
+    "sha256": "632b2030e1c19e78bb3d202f968bc8e20c49d61164d6e88fa8364ffc7a237486"
+  },
+  "manifest_template": {
+    "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/manifest-template.json",
+    "size_bytes": 14735,
+    "sha256": "eb54824647a652c0c0e06828489c5ee12735068a31b737a9a428300f9bf99256"
+  },
+  "scope": {
+    "data_originals": 12,
+    "provider_manifest_companions": 1,
+    "deposit_objects": 13,
+    "declared_data_bytes": 1900055265,
+    "declared_companion_bytes": 1330,
+    "declared_deposit_bytes": 1900056595
+  },
+  "byte_receiving": null,
+  "manifest": null,
+  "file_review": null,
+  "source_coverage": [],
+  "published_supplement_inventories": [],
+  "reviewed_pending_supplements": [],
+  "publication": false,
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "preparation": {
+    "record_is_actual_receiving": false,
+    "activated": false,
+    "selected_objects": 0,
+    "intended_prior_archive_selection": 255,
+    "intended_new_deposit_selection": 13,
+    "intended_future_archive_selection": 268,
+    "independent_receiving_required": true,
+    "exact_manifest_review_required": true,
+    "actual_receiving": null,
+    "actual_file_release_decision": null,
+    "null_rule": "This preparation record is rejected by the active transition. Populate actual immutable receiving, manifest and independent file-release evidence only after all twelve accepted jobs and their repeated companion measurements are independently received.",
+    "historical_transition_unchanged": true,
+    "historical_failed_receipt_credit": 0,
+    "producer_source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910"
+  }
+}

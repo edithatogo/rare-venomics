@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "record_type": "pxd016503_recovery_receiver_implementation_review",
+  "status": "inactive_source_and_fixtures_reviewed_awaiting_hosted_validation_and_actual_recovery",
+  "date": "2026-12-27",
+  "author": "/root/t09_scope_review",
+  "root_integrator": "/root",
+  "independent_receiver_reviewer": "/root/t07_next_ready",
+  "independent_receiver_decision": "approved_for_later_integration_and_hosted_validation",
+  "parent": {
+    "commit": "13a0363f698f349f1d32fdc1277ac8cb6233e79a",
+    "tree": "1c001699c2444112083402c8ca0c09db64d5d10e",
+    "all_fourteen_producer_blobs_match_reviewed_contract": true
+  },
+  "original_combined_candidate": {
+    "commit": "99b1894549d3d61789cc475054c7245686cf34e3",
+    "tree": "272aee3ffaa591a8e4f8282dcc7d8c9defa966aa",
+    "current_129_paths_unchanged_by_this_contribution": true
+  },
+  "prior_design": {
+    "commit": "51ab381296d1ce92231fdabce210e5b5c74ee06e",
+    "tree": "44b630f3311e68699a2ca1a7a9af308c712baf69",
+    "preserved": true
+  },
+  "producer_source_review": {
+    "reviewer": "/root/t07_next_ready",
+    "decision": "approved_for_integration_and_fresh_hosted_validation",
+    "reviewed_commit": "7545e86675d8ac016535d50a37dcbcb8a8efb214",
+    "source_bindings_sha256": "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910",
+    "previous_source_bindings_sha256": "77e0f757f3122175acab74eb1c46bc9ea64edfa0bccf75f07263d4d1e49df59b",
+    "actual_fourteen_git_blobs_verified": true,
+    "changed_producer_path": "scripts/bronze_source_inventory.py",
+    "change_scope": "Only actual hosted formatter whitespace changes the producer source. Test closure captures and the exact expected workflow condition are outside the producer map.",
+    "actual_formatter_log": {
+      "git_blob": "9d82acd99cc62f474d0387f6026c54710408b3a7",
+      "size_bytes": 4232,
+      "sha256": "cc611d8aada7f8ec87cb7c6c10dfc451205f34158f04068d774d352b6b96837a"
+    },
+    "earlier_source_reviews_and_failed_receipts_rewritten": false
+  },
+  "files": [
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-contract.json",
+      "blob": "2fe7a71486110ce282d88aa5e6bc2dc8eb1273e7",
+      "size_bytes": 22517,
+      "sha256": "471d6a75f2275debb21daae092e91c758b40c1c42bbcb84d2c5b09dd0e6d94c9"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-template.json",
+      "blob": "307b2426f263f2d14aac2a11405fe2d05dec3c5b",
+      "size_bytes": 17603,
+      "sha256": "de8f1de0fc7128d235f25f351a54db559f0a7550f7e3fd4def352c12163ee7d4"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receive.py",
+      "blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+      "size_bytes": 25314,
+      "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/test_receive.py",
+      "blob": "d4575b27c9fd23217e51aab6cf1832be03c4ff5e",
+      "size_bytes": 27734,
+      "sha256": "cabf4509c610ecbb1672cfea2bfb34247e83d6bab81808197f94ace962010310"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/implementation-plan.json",
+      "blob": "41494cf90e88dd02b309dd03b565669266813ab5",
+      "size_bytes": 18139,
+      "sha256": "e8bc3bef509e65c94afdcb9f6e405cd912c524363a9817198fee2aa58e0727b6"
+    }
+  ],
+  "receiving_boundary": {
+    "data_objects": 12,
+    "companion_objects": 1,
+    "declared_bytes": 1900056595,
+    "actual_qualifying_revisions": null,
+    "actual_run_job_artifact_identities": null,
+    "actual_fresh_object_sha256": null,
+    "actual_companion_sha256": null,
+    "initial_failed_receipt": {
+      "git_blob": "e92f66db830cb28e6efd7528fa8ef683fccac7a6",
+      "size_bytes": 157255,
+      "sha256": "3b96f53ea7a8b7e43a2588393a84712bd5da8f9bbf5954cbdbf48ba294807e54",
+      "accepted_credit": 0
+    },
+    "reads_only_previously_received_bounded_metadata": true,
+    "exact_independent_source_tree_and_job_upload_artifact_attribution_required": true,
+    "whole_workflow_conclusion_preserved_when_selected_jobs_succeed": true,
+    "current_source_rehash_cannot_replace_historical_receiving": true,
+    "source_checksum_algorithm_for_data": null,
+    "opaque_contents_reviewed": false,
+    "inventory_completeness_decision": null,
+    "source_scientific_admission": false,
+    "publication": false
+  },
+  "authored_validation": {
+    "focused_synthetic_case_count": 29,
+    "tests_executed": false,
+    "hosted_results": null,
+    "source_and_test_remote_readback_exact": true,
+    "automatic_current_test_discovery": false,
+    "later_existing_discovery": "Promote the reviewed module and fixtures into tools/hf-release and tools/hf-release/tests, update the root/import location, then use existing scripts/verify.py publisher-tests, lint, format, coverage and complete exact-tree gates.",
+    "new_workflow_required": false,
+    "discovery_sources": [
+      {
+        "path": "scripts/verify.py",
+        "git_blob": "f90b75702fd4ac17ac8c2ff611e7f3aedf932133"
+      },
+      {
+        "path": "scripts/run_harness_tests.py",
+        "git_blob": "842b4e5f2f21f957d7f0dd463fa78d99d7dc84a4"
+      },
+      {
+        "path": "pyproject.toml",
+        "git_blob": "fce4cbb7acd4cb9fae4494b7acdc313ca0b70ea9"
+      }
+    ]
+  },
+  "later_transition": {
+    "source_objects_before": 255,
+    "source_objects_after": 268,
+    "archive_releases_before": 21,
+    "archive_releases_after": 22,
+    "pipeline_inputs_before": 67,
+    "pipeline_inputs_after": 68,
+    "implementation_and_actual_decision_pending": true,
+    "legacy_twelve_path_validator_preserved": true,
+    "legacy_pxd_first_proposal_preserved": true,
+    "all_224_metabolights_raw_objects_preserved": true,
+    "other_source_rows_preserved": 17
+  },
+  "no_actions": {
+    "local_project_execution": false,
+    "original_requested": false,
+    "ref_updated": false,
+    "workflow_dispatched": false,
+    "release_registered": false,
+    "publication_performed": false,
+    "scientific_activation": false
+  },
+  "independent_receiver_review_scope": [
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-contract.json",
+      "blob": "2fe7a71486110ce282d88aa5e6bc2dc8eb1273e7",
+      "size_bytes": 22517,
+      "sha256": "471d6a75f2275debb21daae092e91c758b40c1c42bbcb84d2c5b09dd0e6d94c9"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receiving-template.json",
+      "blob": "307b2426f263f2d14aac2a11405fe2d05dec3c5b",
+      "size_bytes": 17603,
+      "sha256": "de8f1de0fc7128d235f25f351a54db559f0a7550f7e3fd4def352c12163ee7d4"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/receive.py",
+      "blob": "34e18461386d3d0d28abdeea70fc072d4e06a8ad",
+      "size_bytes": 25314,
+      "sha256": "3e9b4cc61d8f9fbf5f07a0bfe4d9b4ef19ef1b2072087ef1ed54986ba0b31afc"
+    },
+    {
+      "path": "research/qualification/pxd016503-recovery-publication-2026-12-27/test_receive.py",
+      "blob": "d4575b27c9fd23217e51aab6cf1832be03c4ff5e",
+      "size_bytes": 27734,
+      "sha256": "cabf4509c610ecbb1672cfea2bfb34247e83d6bab81808197f94ace962010310"
+    }
+  ],
+  "independent_receiver_review_notes": "The negative map case recomputes the changed map's claimed digest before rejection, then restores the fixed digest. All 29 cases otherwise unchanged."
+}

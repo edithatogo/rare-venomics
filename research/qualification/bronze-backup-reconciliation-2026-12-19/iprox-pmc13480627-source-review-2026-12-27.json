@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "record_type": "iprox_public_source_metadata_review",
+  "reviewed_on": "2026-12-27",
+  "observed_utc_date": "2026-12-27",
+  "source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+  "issue": "https://github.com/edithatogo/rare-venomics/issues/398",
+  "source_id": "PMC13480627",
+  "reported_accession": "IPX0018067000",
+  "observed_proteomexchange_accession": "PXD080530",
+  "status": "source_observation_awaiting_independent_receiving",
+  "preparer": "/root/t09_scope_review",
+  "independent_review": null,
+  "scope": "Dated public provider identity, submission-date terms and displayed inventory evidence only. Retain the earlier unsuccessful static lookup and frozen zero-selection decision as historical evidence.",
+  "bindings": [
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+      "source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+      "url": "https://github.com/edithatogo/rare-venomics/blob/4880b2fcef96962fed3c113f2463a3f5c1395a96/research/releases/2026-12-18-envenomation-omics-intake/sources.json"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json",
+      "sha256": "ed4f6dde2ed2d8daf2eccfdf23b3b7a4f32172c030ec916558370cb0329ed64b",
+      "source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+      "url": "https://github.com/edithatogo/rare-venomics/blob/4880b2fcef96962fed3c113f2463a3f5c1395a96/research/qualification/bronze-backup-reconciliation-2026-12-19/repository-terms-2026-12-26.json"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+      "sha256": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5",
+      "source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+      "url": "https://github.com/edithatogo/rare-venomics/blob/4880b2fcef96962fed3c113f2463a3f5c1395a96/research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json"
+    },
+    {
+      "path": "research/releases/2026-12-26-bronze-inventory/source-status.json",
+      "sha256": "303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d",
+      "source_revision": "4880b2fcef96962fed3c113f2463a3f5c1395a96",
+      "url": "https://github.com/edithatogo/rare-venomics/blob/4880b2fcef96962fed3c113f2463a3f5c1395a96/research/releases/2026-12-26-bronze-inventory/source-status.json"
+    }
+  ],
+  "primary_evidence": [
+    {
+      "url": "https://www.iprox.cn/page/SCV017.html?query=IPX0018067000",
+      "method": "live public browser UI",
+      "observed": "One matching project and one matching subproject after the exact accession query.",
+      "authentication_required": false
+    },
+    {
+      "url": "https://www.iprox.cn/page/project.html?id=IPX0018067000",
+      "method": "live public browser UI",
+      "observed": "Exact project identity, PXD cross-link, public access, submission and public-start dates.",
+      "raw_response_sha256": null
+    },
+    {
+      "url": "https://www.iprox.cn/page/subproject.html?id=IPX0018067004",
+      "method": "live public browser UI",
+      "observed": "Exact subproject identity and a public table displaying three rows.",
+      "raw_response_sha256": null
+    },
+    {
+      "url": "https://www.iprox.cn/page/iproxDataLisence.html",
+      "method": "public source reader",
+      "observed": "Official clause 1 assigns CC0 to datasets submitted from 2023-03-23 and CC BY 4.0 to earlier submissions.",
+      "raw_response_sha256": null
+    },
+    {
+      "url": "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014640",
+      "method": "primary publisher metadata and article text",
+      "observed": "Reported accession, nonhuman venom source, accompanying animal data, article terms, three supporting-information originals and article instrument description.",
+      "raw_response_sha256": null
+    }
+  ],
+  "project": {
+    "accession": "IPX0018067000",
+    "proteomexchange_accession": "PXD080530",
+    "proteomexchange_link": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD080530",
+    "title": "Geographic heterogeneity of Deinagkistrodon acutus venom: A multi-regional study of toxicity, proteomics, and antivenom efficacy",
+    "doi": "10.1371/journal.pntd.0014640",
+    "access": "Public",
+    "submission_type": "Partial",
+    "subproject_count": 1,
+    "initialization_display": "2026-06-30 11:58:01",
+    "submission_display": "2026-07-03 17:51:11",
+    "public_start_date_display": "2026-07-03",
+    "displayed_timezone": null,
+    "subproject": {
+      "accession": "IPX0018067004",
+      "title": "Mass spectrometry results of the venom",
+      "access": "Public",
+      "submission_display": "2026-07-03 17:50:56"
+    },
+    "provider_species": "Viperidae",
+    "provider_taxon_id": 8689,
+    "provider_experiment_type": "Shotgun proteomics",
+    "provider_instrument": "4800 Proteomics Analyzer"
+  },
+  "classification": {
+    "cohort_class": "venom_only_with_animal_pathology",
+    "source_subject": "Nonhuman pooled Deinagkistrodon acutus venom; accompanying experimental mouse physiological data are article materials.",
+    "human_clinical_source": false,
+    "article_reported_instrument": "Bruker timsTOF Pro",
+    "instrument_discrepancy": true,
+    "discrepancy_disposition": "Preserve both declarations. The project and article identity are supported, but the different instrument names and family-level provider taxonomy do not establish analytical equivalence or scientific admission."
+  },
+  "dataset_rights": {
+    "policy_url": "https://www.iprox.cn/page/iproxDataLisence.html",
+    "policy_clause": 1,
+    "submission_cutoff": "2023-03-23",
+    "applicable_policy": "CC0",
+    "inference": true,
+    "basis": "Actual project and subproject submission logs dated 2026-07-03 fall after the policy cutoff. The article publication date is not used as a substitute.",
+    "project_specific_exception_observed": false,
+    "exception_observation_scope": "The inspected public project, subproject and policy text; no original ZIP contents or embedded notices were inspected.",
+    "article_licence_separate": "CC BY 4.0",
+    "original_file_release_approved": false
+  },
+  "displayed_inventory": {
+    "scope": "Public subproject table; exact provider byte-level listing response has not been received.",
+    "displayed_count": 3,
+    "displayed_total_size": "16.2G",
+    "rows": [
+      {
+        "source_name": "raw.zip",
+        "category": "RAW",
+        "display_size": "16.19G",
+        "size_bytes": null,
+        "provider_checksum": null,
+        "confirmed_original_locator": null,
+        "observed_sha256": null,
+        "disposition": "held_over_current_whole_file_bound"
+      },
+      {
+        "source_name": "result.zip",
+        "category": "SEARCH",
+        "display_size": "6.79M",
+        "size_bytes": null,
+        "provider_checksum": null,
+        "confirmed_original_locator": null,
+        "observed_sha256": null,
+        "disposition": "awaiting_exact_public_file_metadata"
+      },
+      {
+        "source_name": "IPX0018067004.xml",
+        "category": "XML",
+        "display_size": "5.44K",
+        "size_bytes": null,
+        "provider_checksum": null,
+        "confirmed_original_locator": null,
+        "observed_sha256": null,
+        "disposition": "awaiting_exact_public_file_metadata"
+      }
+    ],
+    "whole_file_release_bound_bytes": 4000000000,
+    "raw_zip_bound_reason": "The displayed 16.19G exceeds the unchanged 4 GB whole-file release bound regardless of the unestablished exact bytes. No split, range request or increased bound is proposed.",
+    "displayed_sizes_are_exact_bytes": false,
+    "source_inventory_complete": false,
+    "whole_source_files": null
+  },
+  "separate_project_metadata": {
+    "displayed_name": "PX_IPX0018067000.xml",
+    "public_locator": "https://www.iprox.cn/FAF016Controller/readXml.jsonp?fileId=file_1783065053886_xml",
+    "role": "Project announcement metadata link, distinct from the subproject XML file row.",
+    "extraction_limit": "The source reader returned transformed text or HTML with attributes omitted, not the exact original XML response. No source-byte hash or complete declaration is asserted.",
+    "original_bytes_qualified": false
+  },
+  "article_supplements": {
+    "scope": "Already retained complete non-image publisher/PMC listing; separate from the iProX deposit.",
+    "article_version": "PMC13480627.1",
+    "article_licence": "CC BY 4.0",
+    "non_image_count": 3,
+    "declared_bytes": 1448094,
+    "provider_md5_declared_count": 3,
+    "previously_qualified_count": 0,
+    "excluded_figure_images": 5,
+    "rows": [
+      {
+        "doi": "10.1371/journal.pntd.0014640.s001",
+        "format": "XLSX",
+        "description": "Mouse plasma biochemical data"
+      },
+      {
+        "doi": "10.1371/journal.pntd.0014640.s002",
+        "format": "XLSX",
+        "description": "Venom proteomic quantitation"
+      },
+      {
+        "doi": "10.1371/journal.pntd.0014640.s003",
+        "format": "PDF",
+        "description": "Original gel images"
+      }
+    ],
+    "disposition": "Retain the existing three unqualified public originals for separate file-specific receiving. No supplementary object is inferred from inaccessible or hypothetical study outputs."
+  },
+  "access_limitations": {
+    "earlier_static_lookup": "The dated earlier HTTP-200 static response lacked matching project and date fields; retain that observation without rewriting it as a current access failure.",
+    "live_ui": "A public exact-accession search, project page and subproject page displayed the matching evidence. No sign-in or private session was used.",
+    "documented_provider_json_route": "https://www.iprox.cn/proxi/datasets/PXD080530",
+    "provider_json_result": "Timed out through the available public source reader; no exact JSON response or response hash was received.",
+    "proteomexchange_result": "The known observed PXD link redirected to the public UI, whose source-reader extraction did not provide complete project declarations.",
+    "original_payload_requests": 0,
+    "contact_information_retained": false,
+    "filenames_are_public_source_labels": true
+  },
+  "next_bounded_actions": [
+    "Independently receive this dated source observation alongside the earlier inventory; preserve both.",
+    "Receive exact bounded public provider metadata for the observed identifiers, including byte counts, checksum declarations and confirmed locators for the displayed files.",
+    "Keep raw.zip held under the current whole-file bound; assess only the two smaller fixed rows once their exact declarations are available.",
+    "Keep the three enumerated article originals on their separate existing qualification path and preserve the instrument discrepancy."
+  ],
+  "limits": {
+    "source_payloads_downloaded": false,
+    "original_contents_reviewed": false,
+    "new_transfer_credit": 0,
+    "repository_registration": false,
+    "publication": false,
+    "scientific_admission": false,
+    "whole_source_backup_complete": false,
+    "current_ci_files_changed": false,
+    "prior_catalogue_or_decisions_modified": false
+  }
+}

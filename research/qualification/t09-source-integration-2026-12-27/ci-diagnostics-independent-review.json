@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "record_type": "inactive_ci_diagnostics_patch_independent_review",
+  "repository": "edithatogo/rare-venomics",
+  "prepared_on": "2026-12-27",
+  "reviewer": "/root/t09_candidate_review",
+  "status": "source_approved_as_conditional_inactive_owner_handoff",
+  "patch": {
+    "path": "research/qualification/t09-source-integration-2026-12-27/ci-diagnostics.pending.patch",
+    "git_blob": "5c7f94412fb6e158330d6efc824c6f9fa90b0a08",
+    "size_bytes": 945,
+    "sha256": "a57578ac8934d4dcf28ec82cb481210d66f6f0f15d3c004f5898a864bfa891e3"
+  },
+  "decision": {
+    "source_patch_approved": true,
+    "active_ci_edit_authorized": false,
+    "application_prerequisite": "Receive PR 527 and obtain the explicit serial CI-owner handoff; re-check the then-current file and open PR 521 before application.",
+    "required_followup": "Reapply or regenerate only the diagnostic hunk against the received CI bytes, preserve all received producer/dependency pins, and obtain fresh ordinary hosted validation.",
+    "no_new_lease_claimed": true
+  },
+  "patch_verification": {
+    "path": ".github/workflows/ci.yml",
+    "hunk": {
+      "old_start": 110,
+      "old_count": 12,
+      "new_start": 110,
+      "new_count": 13,
+      "body_old": 12,
+      "body_new": 13
+    },
+    "current_before": {
+      "git_blob": "f517193c9506baf65a89f2f2cde5fb51f840e335",
+      "size_bytes": 7431,
+      "sha256": "f88c97f85bb57730951aa32031c2aaa8c0ff549c7a0e129f2d29cc3a8bea9b69"
+    },
+    "current_after": {
+      "size_bytes": 7522,
+      "sha256": "a6429151589e84ea0298db997858ad04171669a29d57fe1089a5824ae03d5605"
+    },
+    "pr527_before": {
+      "git_blob": "817365c802ebb0314fbbe8e5a3f308835c68bfd4",
+      "size_bytes": 7431,
+      "sha256": "6e14cb2d2d27fb4a4c07da4116cd81f1c6474e804a07cacbe243c5cb25275466"
+    },
+    "pr527_after": {
+      "size_bytes": 7522,
+      "sha256": "44a2c9c4c6f16742c6678a74b6daa960b39126b5cc4993c0133e15ac1c56555f"
+    },
+    "inverse_current_exact": true,
+    "inverse_pr527_exact": true,
+    "current_output_matches_full_proposal": true,
+    "diagnostic_deltas": [
+      {
+        "before_line": 113,
+        "after_line": 113,
+        "deleted": [
+          "                       \"harness-tests.log\", \"patch-coverage.log\"):"
+        ],
+        "added": [
+          "                       \"python-types.log\", \"harness-tests.log\",",
+          "                       \"publisher-tests.log\", \"patch-coverage.log\"):"
+        ]
+      },
+      {
+        "before_line": 119,
+        "after_line": 120,
+        "deleted": [
+          "              if name == \"harness-tests.log\":"
+        ],
+        "added": [
+          "              if name in (\"harness-tests.log\", \"publisher-tests.log\"):"
+        ]
+      }
+    ],
+    "nondiagnostic_deltas_between_before": [
+      {
+        "before_line": 65,
+        "after_line": 65,
+        "deleted": [
+          "          git -C \"$guard\" checkout --quiet --detach 21c97b2d69c622dde35599423f75c673e9c6e96d"
+        ],
+        "added": [
+          "          git -C \"$guard\" checkout --quiet --detach 8008037eb6c2d96091d7aa3c693f09c28ca1b516"
+        ]
+      },
+      {
+        "before_line": 165,
+        "after_line": 165,
+        "deleted": [
+          "      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@21c97b2d69c622dde35599423f75c673e9c6e96d"
+        ],
+        "added": [
+          "      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@8008037eb6c2d96091d7aa3c693f09c28ca1b516"
+        ]
+      }
+    ],
+    "nondiagnostic_deltas_between_after": [
+      {
+        "before_line": 65,
+        "after_line": 65,
+        "deleted": [
+          "          git -C \"$guard\" checkout --quiet --detach 21c97b2d69c622dde35599423f75c673e9c6e96d"
+        ],
+        "added": [
+          "          git -C \"$guard\" checkout --quiet --detach 8008037eb6c2d96091d7aa3c693f09c28ca1b516"
+        ]
+      },
+      {
+        "before_line": 166,
+        "after_line": 166,
+        "deleted": [
+          "      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@21c97b2d69c622dde35599423f75c673e9c6e96d"
+        ],
+        "added": [
+          "      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@8008037eb6c2d96091d7aa3c693f09c28ca1b516"
+        ]
+      }
+    ]
+  },
+  "behavior": {
+    "adds_exact_logs": [
+      "python-types.log",
+      "publisher-tests.log"
+    ],
+    "publisher_summary": "Apply the existing unittest failure-span extraction to publisher-tests.log as well as harness-tests.log.",
+    "unchanged": [
+      "Failure-only step condition and three-minute step timeout.",
+      "Existing read limit of 4194304 decoded text characters per file.",
+      "Existing output slice of 65536 text characters per file, with the existing per-line prefix and truncation notice.",
+      "Existing 16-line spans after FAIL, ERROR, Ran and FAILED markers for unittest logs.",
+      "ANSI stripping and the diagnostic prefix that prevents log lines from becoming workflow commands.",
+      "Every native/privacy hook, validation gate, artifact step, permission, source pin and other workflow byte outside the exact two diagnostic replacements."
+    ],
+    "scope": "Text/patch comparison only; the Python printer, workflow and tests were not executed."
+  },
+  "ownership": {
+    "observed_main": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+    "observed_main_tree": "85f9c04f48760f11eedcc552ed0e36f382547171",
+    "canonical_packages_read": 107,
+    "package_statuses": {
+      "received": 98,
+      "active": 9
+    },
+    "canonical_ci_writer_matches": [
+      {
+        "id": "WP-ASSURANCE-PRIVACY-ADOPTION-01",
+        "status": "received",
+        "git_blob": "27006dbf12e6a16e4e8baacc8e9ff3b02353fc9b",
+        "source_bound_receiving": {
+          "path": "research/qualification/wp-reconciliation-2026-12-26/WP-ASSURANCE-PRIVACY-ADOPTION-01.json",
+          "git_blob": "d3631a772dd08bede1e73c90508f5cf6243705f8",
+          "sha256": "ef6c92e614da929aa4e093267f536a5f9b7947401466eddb2312546959cf91d7",
+          "source_sha": "a1c39bd9b4a285acb6f59090e357f6094fac0a19"
+        }
+      },
+      {
+        "id": "WP-V01-CLINICAL-INFORMATION-01",
+        "status": "received",
+        "git_blob": "d7465a8c8302cf26e585a33c159f191ff4b84dc6",
+        "source_bound_receiving": {
+          "path": "research/qualification/dependency-refresh-2026-12-13/pr257-clinical-receiving.json",
+          "git_blob": "ec069f28803ef1e31d8cd98cffb93e55afa3085e",
+          "sha256": "48e35afab0eaf30426d68b2d89233783301a85d46e59af2023465b5342e51f16",
+          "source_sha": "fa1b895b8935f38b7fd8e7a636b6b58c5dd26ad5"
+        }
+      }
+    ],
+    "active_canonical_ci_writer_matches": 0,
+    "pinned_resolver": {
+      "repository": "edithatogo/repository-standards",
+      "revision": "724e194448b56edec31b384528c1d054eb419a7e",
+      "path": "scripts/work_packages.py",
+      "size_bytes": 24519,
+      "sha256": "b1fb81aed5acad32d2f351aaae32aec0bfcb05435deb6aaf48f71e8ed4e0f746",
+      "reserved_statuses": [
+        "active",
+        "review",
+        "held"
+      ],
+      "finding": "Received package writer lists retain historical evidence and are not current reservations. The resolver compares literal paths or declared directory prefixes with observed open PR paths; it has no disjoint-hunk exception and does not acquire a lease."
+    },
+    "repository_rules": {
+      "path": "conductor/workflow.md",
+      "git_blob": "c67a7922679229c5bd91b16aa3c19a9e427aae40",
+      "sha256": "e1f82784f5821938a32cda12118fb23545b2af0ed428cc73177b95a6b54fe4d4",
+      "sections": [
+        "3: coordinate active packages and open pull requests, with one writer for overlapping paths",
+        "5: source-bound receiving and explicit release preserve historical records"
+      ]
+    },
+    "open_ci_changes": [
+      {
+        "pull_request": 527,
+        "head": "b198d04905e4156404380a55f253acfec314afab",
+        "state": "open",
+        "draft": true,
+        "ci_blob": "817365c802ebb0314fbbe8e5a3f308835c68bfd4",
+        "role": "Incumbent CI/privacy producer adoption, prerequisite for PR 526; both producer pins become 8008037eb6c2d96091d7aa3c693f09c28ca1b516."
+      },
+      {
+        "pull_request": 521,
+        "head": "f0adda2bd966f2ef379f54a7532f3c553de9455d",
+        "ci_blob": "a4e2d2b0b53b291bb1d53b8a1f5b4ad1e2facdf3",
+        "role": "Separate pending uv/codecov dependency updates; preserve serial receiving despite disjoint diagnostic hunks."
+      }
+    ],
+    "conclusion": "The absence of an active canonical CI reservation does not override the explicit incumbent PR 527 work. Keep the patch inactive until ordinary receiving and owner handoff."
+  },
+  "superseded_preparation": {
+    "integrate": false,
+    "pending_privacy_history_blob": "b1e2683390cb21e504c282b266ee490c2d225e26",
+    "duplicate_t09_snapshot_blob": "f517193c9506baf65a89f2f2cde5fb51f840e335",
+    "reason": "PR 527 already contains the exact prior CI snapshot at research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/ci.yml.txt and updates its privacy package through the incumbent owner. Do not integrate the duplicate T09 snapshot or pending privacy rebind."
+  },
+  "limits": {
+    "source_only": true,
+    "local_project_execution": false,
+    "tests_executed": false,
+    "workflow_execution": false,
+    "scanner_execution": false,
+    "canonical_record_changes": false,
+    "active_workflow_changes": false,
+    "refs_changed": false,
+    "receiving_pass_claimed": false
+  }
+}

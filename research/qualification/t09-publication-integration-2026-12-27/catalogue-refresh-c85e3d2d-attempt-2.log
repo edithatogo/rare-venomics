@@ -1,0 +1,685 @@
+﻿2026-12-27T16:36:11.0807107Z Current runner version: '2.338.2'
+2026-12-27T16:36:11.0833281Z ##[group]Runner Image Provisioner
+2026-12-27T16:36:11.0834154Z Hosted Compute Agent
+2026-12-27T16:36:11.0834767Z Version: 20261111.635
+2026-12-27T16:36:11.0835486Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-27T16:36:11.0836211Z Build Date: 2026-11-11T01:49:01Z
+2026-12-27T16:36:11.0836928Z Worker ID: {ef9332eb-cfb9-45f4-bd58-3ba7cdf68fb5}
+2026-12-27T16:36:11.0837656Z Region: westus3
+2026-12-27T16:36:11.0838232Z Cloud: Azure
+2026-12-27T16:36:11.0838853Z ##[endgroup]
+2026-12-27T16:36:11.0840334Z ##[group]Operating System
+2026-12-27T16:36:11.0841327Z Ubuntu
+2026-12-27T16:36:11.0841936Z 24.04.5
+2026-12-27T16:36:11.0842490Z LTS
+2026-12-27T16:36:11.0843067Z ##[endgroup]
+2026-12-27T16:36:11.0843624Z ##[group]Runner Image
+2026-12-27T16:36:11.0844221Z Image: ubuntu-24.04
+2026-12-27T16:36:11.0844859Z Version: 20261129.29.1
+2026-12-27T16:36:11.0846125Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-27T16:36:11.0847743Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-27T16:36:11.0848703Z ##[endgroup]
+2026-12-27T16:36:11.0849916Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T16:36:11.0852066Z Contents: read
+2026-12-27T16:36:11.0852864Z Metadata: read
+2026-12-27T16:36:11.0853436Z ##[endgroup]
+2026-12-27T16:36:11.0855562Z Secret source: Actions
+2026-12-27T16:36:11.0856730Z Cache mode: write
+2026-12-27T16:36:11.0857454Z Prepare workflow directory
+2026-12-27T16:36:11.1259469Z Prepare all required actions
+2026-12-27T16:36:11.1333754Z Getting action download info
+2026-12-27T16:36:11.5378614Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-27T16:36:11.6634492Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-27T16:36:11.8390350Z Complete job name: catalogue-metadata
+2026-12-27T16:36:11.9356202Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-27T16:36:11.9357383Z with:
+2026-12-27T16:36:11.9357878Z   persist-credentials: false
+2026-12-27T16:36:11.9358424Z   submodules: false
+2026-12-27T16:36:11.9358940Z   repository: edithatogo/rare-venomics
+2026-12-27T16:36:11.9363685Z   token: ***
+2026-12-27T16:36:11.9364186Z   ssh-strict: true
+2026-12-27T16:36:11.9364665Z   ssh-user: git
+2026-12-27T16:36:11.9365121Z   clean: true
+2026-12-27T16:36:11.9365601Z   sparse-checkout-cone-mode: true
+2026-12-27T16:36:11.9366171Z   fetch-depth: 1
+2026-12-27T16:36:11.9366643Z   fetch-tags: false
+2026-12-27T16:36:11.9367146Z   show-progress: true
+2026-12-27T16:36:11.9367632Z   lfs: false
+2026-12-27T16:36:11.9368092Z   set-safe-directory: true
+2026-12-27T16:36:11.9368641Z   allow-unsafe-pr-checkout: false
+2026-12-27T16:36:11.9369522Z env:
+2026-12-27T16:36:11.9369985Z   CARGO_BUILD_JOBS: 2
+2026-12-27T16:36:11.9370494Z ##[endgroup]
+2026-12-27T16:36:12.2126248Z Syncing repository: edithatogo/rare-venomics
+2026-12-27T16:36:12.2129476Z ##[group]Getting Git version info
+2026-12-27T16:36:12.2131468Z Working directory is '/home/runner/work/rare-venomics/rare-venomics'
+2026-12-27T16:36:12.2133794Z [command]/usr/bin/git version
+2026-12-27T16:36:12.2239378Z git version 2.56.1
+2026-12-27T16:36:12.2264690Z ##[endgroup]
+2026-12-27T16:36:12.2275237Z Temporarily overriding HOME='/home/runner/work/_temp/c48f5e93-42a7-4343-b673-227e73b1aa96' before making global git config changes
+2026-12-27T16:36:12.2278131Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T16:36:12.2282368Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T16:36:12.2335120Z Deleting the contents of '/home/runner/work/rare-venomics/rare-venomics'
+2026-12-27T16:36:12.2339332Z ##[group]Determining repository object format
+2026-12-27T16:36:12.2343460Z ##[endgroup]
+2026-12-27T16:36:12.2345780Z ##[group]Initializing the repository
+2026-12-27T16:36:12.2348751Z [command]/usr/bin/git init /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T16:36:12.2469673Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T16:36:12.2472022Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T16:36:12.2473882Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T16:36:12.2475322Z hint: call:
+2026-12-27T16:36:12.2475920Z hint:
+2026-12-27T16:36:12.2477041Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T16:36:12.2478300Z hint:
+2026-12-27T16:36:12.2479518Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T16:36:12.2481758Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T16:36:12.2483357Z hint:
+2026-12-27T16:36:12.2484309Z hint: 	git branch -m <name>
+2026-12-27T16:36:12.2485293Z hint:
+2026-12-27T16:36:12.2486593Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T16:36:12.2488747Z Initialized empty Git repository in /home/runner/work/rare-venomics/rare-venomics/.git/
+2026-12-27T16:36:12.2494496Z [command]/usr/bin/git remote add origin https://github.com/edithatogo/rare-venomics
+2026-12-27T16:36:12.2565515Z ##[endgroup]
+2026-12-27T16:36:12.2566730Z ##[group]Disabling automatic garbage collection
+2026-12-27T16:36:12.2569621Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T16:36:12.2613248Z ##[endgroup]
+2026-12-27T16:36:12.2614736Z ##[group]Setting up auth
+2026-12-27T16:36:12.2615792Z Removing SSH command configuration
+2026-12-27T16:36:12.2622867Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T16:36:12.2678221Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T16:36:12.3072731Z Removing HTTP extra header
+2026-12-27T16:36:12.3079375Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T16:36:12.3147621Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T16:36:12.3395065Z Removing includeIf entries pointing to credentials config files
+2026-12-27T16:36:12.3400303Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T16:36:12.3453570Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T16:36:12.3702910Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T16:36:12.3753330Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path /home/runner/work/_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config
+2026-12-27T16:36:12.3796601Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config
+2026-12-27T16:36:12.3872018Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config
+2026-12-27T16:36:12.3915507Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config
+2026-12-27T16:36:12.3956893Z ##[endgroup]
+2026-12-27T16:36:12.3957762Z ##[group]Fetching the repository
+2026-12-27T16:36:12.3963682Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f3c198aeb0597a113f2a7e0a73bcc16b114afcad:refs/remotes/pull/520/merge
+2026-12-27T16:36:14.4287871Z From https://github.com/edithatogo/rare-venomics
+2026-12-27T16:36:14.4291818Z  * [new ref]         f3c198aeb0597a113f2a7e0a73bcc16b114afcad -> pull/520/merge
+2026-12-27T16:36:14.4298349Z ##[endgroup]
+2026-12-27T16:36:14.4301248Z ##[group]Determining the checkout info
+2026-12-27T16:36:14.4303947Z ##[endgroup]
+2026-12-27T16:36:14.4305660Z [command]/usr/bin/git sparse-checkout disable
+2026-12-27T16:36:14.4375159Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-27T16:36:14.4419247Z ##[group]Checking out the ref
+2026-12-27T16:36:14.4423052Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/520/merge
+2026-12-27T16:36:14.8137474Z Note: switching to 'refs/remotes/pull/520/merge'.
+2026-12-27T16:36:14.8137970Z 
+2026-12-27T16:36:14.8138247Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-27T16:36:14.8138864Z changes and commit them, and you can discard any commits you make in this
+2026-12-27T16:36:14.8139439Z state without impacting any branches by switching back to a branch.
+2026-12-27T16:36:14.8139781Z 
+2026-12-27T16:36:14.8140031Z If you want to create a new branch to retain commits you create, you may
+2026-12-27T16:36:14.8140530Z do so (now or later) by using -c with the switch command. Example:
+2026-12-27T16:36:14.8140827Z 
+2026-12-27T16:36:14.8141257Z   git switch -c <new-branch-name>
+2026-12-27T16:36:14.8141637Z 
+2026-12-27T16:36:14.8141891Z Or undo this operation with:
+2026-12-27T16:36:14.8142243Z 
+2026-12-27T16:36:14.8142434Z   git switch -
+2026-12-27T16:36:14.8142724Z 
+2026-12-27T16:36:14.8143204Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-27T16:36:14.8143872Z 
+2026-12-27T16:36:14.8144493Z HEAD is now at f3c198a Merge c85e3d2d337543d185b64f671b4f845700f11937 into 2e1d287149bfb5cf06594dbd46c69d8ccf146ffc
+2026-12-27T16:36:14.8165479Z ##[endgroup]
+2026-12-27T16:36:14.8234525Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T16:36:14.8274128Z f3c198aeb0597a113f2a7e0a73bcc16b114afcad
+2026-12-27T16:36:14.8284232Z ##[group]Removing auth
+2026-12-27T16:36:14.8284731Z Removing SSH command configuration
+2026-12-27T16:36:14.8288911Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T16:36:14.8332930Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T16:36:14.8581607Z Removing HTTP extra header
+2026-12-27T16:36:14.8586032Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T16:36:14.8631927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T16:36:14.8878109Z Removing includeIf entries pointing to credentials config files
+2026-12-27T16:36:14.8882182Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T16:36:14.8921766Z includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path
+2026-12-27T16:36:14.8922582Z includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path
+2026-12-27T16:36:14.8923548Z includeif.gitdir:/github/workspace/.git.path
+2026-12-27T16:36:14.8924291Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T16:36:14.8931850Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path
+2026-12-27T16:36:14.8968163Z /home/runner/work/_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config
+2026-12-27T16:36:14.8985890Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-1004f1fb\-e05b\-4fc3\-b050\-6136b0086d1f\.config
+2026-12-27T16:36:14.9038145Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path
+2026-12-27T16:36:14.9072175Z /home/runner/work/_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config
+2026-12-27T16:36:14.9081436Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/rare-venomics/rare-venomics/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-1004f1fb\-e05b\-4fc3\-b050\-6136b0086d1f\.config
+2026-12-27T16:36:14.9127160Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-27T16:36:14.9164217Z /github/runner_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config
+2026-12-27T16:36:14.9173536Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1004f1fb\-e05b\-4fc3\-b050\-6136b0086d1f\.config
+2026-12-27T16:36:14.9218091Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T16:36:14.9253876Z /github/runner_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config
+2026-12-27T16:36:14.9262407Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1004f1fb\-e05b\-4fc3\-b050\-6136b0086d1f\.config
+2026-12-27T16:36:14.9306855Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T16:36:14.9549287Z Removing credentials config '/home/runner/work/_temp/git-credentials-1004f1fb-e05b-4fc3-b050-6136b0086d1f.config'
+2026-12-27T16:36:14.9558594Z ##[endgroup]
+2026-12-27T16:36:14.9776773Z ##[group]Run set -euo pipefail
+2026-12-27T16:36:14.9777230Z [36;1mset -euo pipefail[0m
+2026-12-27T16:36:14.9777490Z [36;1mumask 077[0m
+2026-12-27T16:36:14.9852759Z [36;1mwork=$(mktemp -d)[0m
+2026-12-27T16:36:14.9853360Z [36;1mtrap 'rm -rf "$work"' EXIT[0m
+2026-12-27T16:36:14.9854145Z [36;1mreceipt="$RUNNER_TEMP/catalogue-refresh-receipt.json"[0m
+2026-12-27T16:36:14.9854907Z [36;1mretained="$RUNNER_TEMP/catalogue-refresh-tables"[0m
+2026-12-27T16:36:14.9855556Z [36;1mmkdir -p "$retained"[0m
+2026-12-27T16:36:14.9856125Z [36;1mregistry=research/registries/dataset-rights.json[0m
+2026-12-27T16:36:14.9856915Z [36;1mjq -n --arg revision "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" \[0m
+2026-12-27T16:36:14.9857841Z [36;1m  --arg registry_hash "$(sha256sum "$registry" | cut -d ' ' -f 1)" \[0m
+2026-12-27T16:36:14.9858959Z [36;1m  --arg lock_hash "$(sha256sum tools/catalogue/Cargo.lock | cut -d ' ' -f 1)" \[0m
+2026-12-27T16:36:14.9861496Z [36;1m  '{schema_version:1,scope:"reviewed_public_metadata_only",status:"not_completed",source_revision:$revision,github_run_id:$run,registry_sha256:$registry_hash,cargo_lock_sha256:$lock_hash,scientific_admission:false,publication:false,raw_cache_retained:false}' > "$receipt"[0m
+2026-12-27T16:36:14.9863778Z [36;1mtest "$(git hash-object "$registry")" = 3833dd5cc0068735a5143fd7eed30f3553134385[0m
+2026-12-27T16:36:14.9864616Z [36;1mextra=()[0m
+2026-12-27T16:36:14.9865900Z [36;1mwhile IFS= read -r accession; do extra+=(--extra "$accession"); done < <(jq -r '.catalogue_extra[]' research/qualification/bronze-methylation-acquisition-2026-12-08.json)[0m
+2026-12-27T16:36:14.9867297Z [36;1mtest "${#extra[@]}" -eq 12[0m
+2026-12-27T16:36:14.9867915Z [36;1mjq -e '.datasets | length == 29' "$registry" >/dev/null[0m
+2026-12-27T16:36:14.9868603Z [36;1mrustup toolchain install 1.95.0 --profile minimal[0m
+2026-12-27T16:36:14.9869211Z [36;1mcargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml[0m
+2026-12-27T16:36:14.9869644Z [36;1mstatus=0[0m
+2026-12-27T16:36:14.9869997Z [36;1mcargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml -- \[0m
+2026-12-27T16:36:14.9870636Z [36;1m  --registry "$registry" --out "$work/catalogue" --cache "$work/cache" --refresh "${extra[@]}" || status=$?[0m
+2026-12-27T16:36:14.9871841Z [36;1mjq --argjson status "$status" '.command_exit=$status' "$receipt" > "$work/receipt.json"[0m
+2026-12-27T16:36:14.9872345Z [36;1mmv "$work/receipt.json" "$receipt"[0m
+2026-12-27T16:36:14.9872826Z [36;1mfor name in datasets.jsonl assays.jsonl files.jsonl requests.jsonl summary.json; do[0m
+2026-12-27T16:36:14.9873290Z [36;1m  file="$work/catalogue/$name"[0m
+2026-12-27T16:36:14.9873587Z [36;1m  if ! test -s "$file"; then[0m
+2026-12-27T16:36:14.9874156Z [36;1m    jq --arg name "$name" '.outputs += [{path:$name,status:"not_produced",retention:"none"}]' "$receipt" > "$work/receipt.json"[0m
+2026-12-27T16:36:14.9874739Z [36;1m    mv "$work/receipt.json" "$receipt"[0m
+2026-12-27T16:36:14.9875047Z [36;1m    continue[0m
+2026-12-27T16:36:14.9875266Z [36;1m  fi[0m
+2026-12-27T16:36:14.9875486Z [36;1m  cp -- "$file" "$retained/$name"[0m
+2026-12-27T16:36:14.9875882Z [36;1m  jq --arg name "$name" --arg sha "$(sha256sum "$file" | cut -d ' ' -f 1)" \[0m
+2026-12-27T16:36:14.9876323Z [36;1m    --argjson bytes "$(wc -c < "$file")" \[0m
+2026-12-27T16:36:14.9877122Z [36;1m    '.outputs += [{path:$name,sha256:$sha,size_bytes:$bytes,retention:"actions_artifact",artifact_relative_path:("catalogue-refresh-tables/"+$name)}]' "$receipt" > "$work/receipt.json"[0m
+2026-12-27T16:36:14.9877907Z [36;1m  mv "$work/receipt.json" "$receipt"[0m
+2026-12-27T16:36:14.9878194Z [36;1mdone[0m
+2026-12-27T16:36:14.9878451Z [36;1mif test -f "$work/catalogue/summary.json"; then[0m
+2026-12-27T16:36:14.9879031Z [36;1m  jq --slurpfile summary "$work/catalogue/summary.json" '.summary=$summary[0]' "$receipt" > "$work/receipt.json"[0m
+2026-12-27T16:36:14.9879616Z [36;1m  mv "$work/receipt.json" "$receipt"[0m
+2026-12-27T16:36:14.9880095Z [36;1mfi[0m
+2026-12-27T16:36:14.9880315Z [36;1mtest "$status" -eq 0[0m
+2026-12-27T16:36:14.9881432Z [36;1mjq -e '.summary.status == "complete" and .summary.requested_accession_count == 35 and .summary.catalogued_accession_count == 35 and .summary.failed_accession_count == 0 and .summary.registry_sha256 == .registry_sha256' "$receipt" >/dev/null[0m
+2026-12-27T16:36:14.9882630Z [36;1mjq -e '(.outputs | length == 5) and all(.outputs[]; .retention == "actions_artifact")' "$receipt" >/dev/null[0m
+2026-12-27T16:36:14.9883289Z [36;1mjq '.status="metadata_refresh_passed"' "$receipt" > "$work/receipt.json"[0m
+2026-12-27T16:36:14.9883718Z [36;1mmv "$work/receipt.json" "$receipt"[0m
+2026-12-27T16:36:14.9884007Z [36;1mcat "$receipt"[0m
+2026-12-27T16:36:14.9933202Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T16:36:14.9933579Z env:
+2026-12-27T16:36:14.9933777Z   CARGO_BUILD_JOBS: 2
+2026-12-27T16:36:14.9934001Z ##[endgroup]
+2026-12-27T16:36:15.0613325Z info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu
+2026-12-27T16:36:15.2343470Z info: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)
+2026-12-27T16:36:15.2344295Z info: downloading 3 components
+2026-12-27T16:36:23.0000522Z 
+2026-12-27T16:36:23.0074509Z   1.95.0-x86_64-unknown-linux-gnu installed - rustc 1.95.0 (59807616e 2026-04-14)
+2026-12-27T16:36:23.0074937Z 
+2026-12-27T16:36:23.0531740Z     Updating crates.io index
+2026-12-27T16:36:23.4730417Z  Downloading crates ...
+2026-12-27T16:36:23.5168249Z   Downloaded atomic-waker v1.1.2
+2026-12-27T16:36:23.5192697Z   Downloaded futures-io v0.3.34
+2026-12-27T16:36:23.5206617Z   Downloaded clap_lex v1.1.2
+2026-12-27T16:36:23.5223380Z   Downloaded dunce v1.0.5
+2026-12-27T16:36:23.5240581Z   Downloaded sync_wrapper v1.0.2
+2026-12-27T16:36:23.5257282Z   Downloaded futures-core v0.3.34
+2026-12-27T16:36:23.5304613Z   Downloaded synstructure v0.14.0
+2026-12-27T16:36:23.5329592Z   Downloaded futures-task v0.3.34
+2026-12-27T16:36:23.5348008Z   Downloaded ipnet v2.12.2
+2026-12-27T16:36:23.5367383Z   Downloaded heck v0.5.0
+2026-12-27T16:36:23.5385286Z   Downloaded futures-sink v0.3.34
+2026-12-27T16:36:23.5401335Z   Downloaded zerofrom v0.1.8
+2026-12-27T16:36:23.5414821Z   Downloaded utf8_iter v1.1.0
+2026-12-27T16:36:23.5429697Z   Downloaded untrusted v0.9.0
+2026-12-27T16:36:23.5454396Z   Downloaded yoke-derive v0.8.4
+2026-12-27T16:36:23.5477668Z   Downloaded zmij v1.0.23
+2026-12-27T16:36:23.5525099Z   Downloaded writeable v0.6.4
+2026-12-27T16:36:23.5569341Z   Downloaded zerovec-derive v0.11.7
+2026-12-27T16:36:23.5605071Z   Downloaded yoke v0.8.4
+2026-12-27T16:36:23.5641822Z   Downloaded tokio-rustls v0.26.6
+2026-12-27T16:36:23.5673129Z   Downloaded zerotrie v0.2.5
+2026-12-27T16:36:23.5725541Z   Downloaded url v2.5.9
+2026-12-27T16:36:23.5760016Z   Downloaded typenum v1.20.1
+2026-12-27T16:36:23.5803836Z   Downloaded zerovec v0.11.9
+2026-12-27T16:36:23.5869986Z   Downloaded serde_json v1.0.157
+2026-12-27T16:36:23.5949309Z   Downloaded tower-http v0.6.11
+2026-12-27T16:36:23.6098924Z   Downloaded reqwest v0.13.5
+2026-12-27T16:36:23.6159704Z   Downloaded hyper v1.12.0
+2026-12-27T16:36:23.6231884Z   Downloaded futures-util v0.3.34
+2026-12-27T16:36:23.6368929Z   Downloaded quinn-proto v0.11.19
+2026-12-27T16:36:23.6441559Z   Downloaded idna v1.1.0
+2026-12-27T16:36:23.6483452Z   Downloaded icu_properties v2.4.0
+2026-12-27T16:36:23.6521387Z   Downloaded hyper-util v0.1.21
+2026-12-27T16:36:23.6585378Z   Downloaded tower v0.5.3
+2026-12-27T16:36:23.6686048Z   Downloaded syn v3.0.10
+2026-12-27T16:36:23.6790905Z   Downloaded rustls v0.23.46
+2026-12-27T16:36:23.6908093Z   Downloaded icu_collections v2.4.0
+2026-12-27T16:36:23.6977763Z   Downloaded http v1.5.0
+2026-12-27T16:36:23.7015062Z   Downloaded rand v0.10.4
+2026-12-27T16:36:23.7054386Z   Downloaded mio v1.2.5
+2026-12-27T16:36:23.7115648Z   Downloaded memchr v2.8.3
+2026-12-27T16:36:23.7170471Z   Downloaded tracing v0.1.44
+2026-12-27T16:36:23.7331575Z   Downloaded icu_locale_core v2.4.0
+2026-12-27T16:36:23.7404201Z   Downloaded getrandom v0.4.3
+2026-12-27T16:36:23.7443057Z   Downloaded icu_normalizer v2.4.0
+2026-12-27T16:36:23.7538163Z   Downloaded tracing-core v0.1.36
+2026-12-27T16:36:23.7564894Z   Downloaded tinyvec v1.13.3
+2026-12-27T16:36:23.7599251Z   Downloaded serde v1.0.230
+2026-12-27T16:36:23.7633332Z   Downloaded rustls-webpki v0.103.17
+2026-12-27T16:36:23.7669494Z   Downloaded quinn v0.11.12
+2026-12-27T16:36:23.7702374Z   Downloaded bytes v1.12.2
+2026-12-27T16:36:23.7739003Z   Downloaded socket2 v0.6.5
+2026-12-27T16:36:23.7757411Z   Downloaded serde_derive v1.0.230
+2026-12-27T16:36:23.7787891Z   Downloaded proc-macro2 v1.0.107
+2026-12-27T16:36:23.7816920Z   Downloaded icu_provider v2.4.0
+2026-12-27T16:36:23.7847079Z   Downloaded icu_normalizer_data v2.4.0
+2026-12-27T16:36:23.7868067Z   Downloaded unicode-ident v1.0.27
+2026-12-27T16:36:23.7896052Z   Downloaded thiserror-impl v2.0.21
+2026-12-27T16:36:23.7911586Z   Downloaded sha2 v0.11.3
+2026-12-27T16:36:23.7948114Z   Downloaded libc v0.2.191
+2026-12-27T16:36:23.8412562Z   Downloaded rustls-pki-types v1.16.0
+2026-12-27T16:36:23.8437733Z   Downloaded rustls-native-certs v0.8.5
+2026-12-27T16:36:23.8452717Z   Downloaded quinn-udp v0.5.16
+2026-12-27T16:36:23.8471190Z   Downloaded pin-project-lite v0.2.19
+2026-12-27T16:36:23.8536583Z   Downloaded log v0.4.35
+2026-12-27T16:36:23.8562526Z   Downloaded litemap v0.8.3
+2026-12-27T16:36:23.8585108Z   Downloaded httparse v1.10.1
+2026-12-27T16:36:23.8609809Z   Downloaded getrandom v0.2.17
+2026-12-27T16:36:23.8638994Z   Downloaded zeroize v1.9.2
+2026-12-27T16:36:23.8656815Z   Downloaded ring v0.17.14
+2026-12-27T16:36:23.9069021Z   Downloaded smallvec v1.16.6
+2026-12-27T16:36:23.9083651Z   Downloaded tokio v1.54.1
+2026-12-27T16:36:23.9542076Z   Downloaded slab v0.4.12
+2026-12-27T16:36:23.9554535Z   Downloaded serde_core v1.0.230
+2026-12-27T16:36:23.9581748Z   Downloaded rustls-platform-verifier v0.7.1
+2026-12-27T16:36:23.9620800Z   Downloaded rand_core v0.10.1
+2026-12-27T16:36:23.9636955Z   Downloaded quote v1.0.47
+2026-12-27T16:36:23.9664182Z   Downloaded pkg-config v0.3.34
+2026-12-27T16:36:23.9678775Z   Downloaded once_cell v1.21.4
+2026-12-27T16:36:23.9703024Z   Downloaded lru-slab v0.1.3
+2026-12-27T16:36:23.9710830Z   Downloaded itoa v1.0.19
+2026-12-27T16:36:23.9725180Z   Downloaded is_terminal_polyfill v1.70.2
+2026-12-27T16:36:23.9734189Z   Downloaded hyper-rustls v0.27.10
+2026-12-27T16:36:23.9748492Z   Downloaded hybrid-array v0.4.15
+2026-12-27T16:36:23.9769936Z   Downloaded http-body-util v0.1.5
+2026-12-27T16:36:23.9789010Z   Downloaded cfg_aliases v0.2.2
+2026-12-27T16:36:23.9798732Z   Downloaded cc v1.11.3
+2026-12-27T16:36:23.9840110Z   Downloaded utf_types v1.0.0
+2026-12-27T16:36:23.9851936Z   Downloaded tinystr v0.8.5
+2026-12-27T16:36:23.9872031Z   Downloaded thiserror v2.0.21
+2026-12-27T16:36:23.9949401Z   Downloaded subtle v2.6.1
+2026-12-27T16:36:23.9960727Z   Downloaded stable_deref_trait v1.2.1
+2026-12-27T16:36:23.9969478Z   Downloaded shlex v2.0.1
+2026-12-27T16:36:23.9982173Z   Downloaded rand_pcg v0.10.3
+2026-12-27T16:36:23.9996161Z   Downloaded potential_utf v0.1.6
+2026-12-27T16:36:24.0006890Z   Downloaded openssl-probe v0.2.2
+2026-12-27T16:36:24.0018135Z   Downloaded idna_adapter v1.2.2
+2026-12-27T16:36:24.0027207Z   Downloaded zerofrom-derive v0.1.8
+2026-12-27T16:36:24.0036937Z   Downloaded utf8parse v0.2.2
+2026-12-27T16:36:24.0046370Z   Downloaded try-lock v0.2.5
+2026-12-27T16:36:24.0055134Z   Downloaded tower-layer v0.3.3
+2026-12-27T16:36:24.0064830Z   Downloaded strsim v0.11.1
+2026-12-27T16:36:24.0077249Z   Downloaded percent-encoding v2.3.2
+2026-12-27T16:36:24.0085663Z   Downloaded http-body v1.1.0
+2026-12-27T16:36:24.0096235Z   Downloaded want v0.3.2
+2026-12-27T16:36:24.0105597Z   Downloaded tower-service v0.3.3
+2026-12-27T16:36:24.0113227Z   Downloaded rustc-hash v2.1.3
+2026-12-27T16:36:24.0125618Z   Downloaded jobserver v0.1.35
+2026-12-27T16:36:24.0143914Z   Downloaded futures-channel v0.3.34
+2026-12-27T16:36:24.0162492Z   Downloaded cpufeatures v0.3.1
+2026-12-27T16:36:24.0176029Z   Downloaded fs_extra v1.3.0
+2026-12-27T16:36:24.0191904Z   Downloaded form_urlencoded v1.2.3
+2026-12-27T16:36:24.0199558Z   Downloaded find-msvc-tools v0.1.15
+2026-12-27T16:36:24.0215951Z   Downloaded displaydoc v0.2.7
+2026-12-27T16:36:24.0235503Z   Downloaded crypto-common v0.2.2
+2026-12-27T16:36:24.0246569Z   Downloaded const-oid v0.10.3
+2026-12-27T16:36:24.0271611Z   Downloaded colorchoice v1.0.5
+2026-12-27T16:36:24.0280302Z   Downloaded clap_builder v4.6.10
+2026-12-27T16:36:24.0342435Z   Downloaded clap v4.6.10
+2026-12-27T16:36:24.0434455Z   Downloaded chacha20 v0.10.2
+2026-12-27T16:36:24.0456976Z   Downloaded aws-lc-rs v1.19.0
+2026-12-27T16:36:24.0563139Z   Downloaded icu_properties_data v2.4.0
+2026-12-27T16:36:24.0672556Z   Downloaded cmake v0.1.58
+2026-12-27T16:36:24.0685635Z   Downloaded block-buffer v0.12.1
+2026-12-27T16:36:24.0697437Z   Downloaded base64 v0.23.1
+2026-12-27T16:36:24.0735783Z   Downloaded anstyle v1.0.14
+2026-12-27T16:36:24.0749718Z   Downloaded digest v0.11.3
+2026-12-27T16:36:24.0772377Z   Downloaded clap_derive v4.6.9
+2026-12-27T16:36:24.0793321Z   Downloaded bitflags v2.13.2
+2026-12-27T16:36:24.0836744Z   Downloaded anstyle-parse v1.0.0
+2026-12-27T16:36:24.0852122Z   Downloaded cfg-if v1.0.5
+2026-12-27T16:36:24.0864708Z   Downloaded anstyle-query v1.1.5
+2026-12-27T16:36:24.0875704Z   Downloaded anstream v1.0.0
+2026-12-27T16:36:24.0999938Z   Downloaded aws-lc-sys v0.47.0
+2026-12-27T16:36:24.3984246Z    Compiling proc-macro2 v1.0.107
+2026-12-27T16:36:24.3985141Z    Compiling quote v1.0.47
+2026-12-27T16:36:24.5096879Z    Compiling unicode-ident v1.0.27
+2026-12-27T16:36:24.5672871Z    Compiling libc v0.2.191
+2026-12-27T16:36:25.1017118Z    Compiling syn v3.0.10
+2026-12-27T16:36:25.4976477Z    Compiling stable_deref_trait v1.2.1
+2026-12-27T16:36:25.5186231Z    Compiling jobserver v0.1.35
+2026-12-27T16:36:25.7110585Z    Compiling find-msvc-tools v0.1.15
+2026-12-27T16:36:25.8307533Z    Compiling shlex v2.0.1
+2026-12-27T16:36:25.9171476Z    Compiling cc v1.11.3
+2026-12-27T16:36:27.1451656Z    Compiling cmake v0.1.58
+2026-12-27T16:36:27.3614774Z    Compiling fs_extra v1.3.0
+2026-12-27T16:36:27.5138066Z    Compiling synstructure v0.14.0
+2026-12-27T16:36:27.8662466Z    Compiling dunce v1.0.5
+2026-12-27T16:36:27.8924796Z    Compiling pkg-config v0.3.34
+2026-12-27T16:36:28.1987199Z    Compiling aws-lc-sys v0.47.0
+2026-12-27T16:36:28.4679267Z    Compiling zerofrom-derive v0.1.8
+2026-12-27T16:36:28.9613959Z    Compiling yoke-derive v0.8.4
+2026-12-27T16:36:29.1993470Z    Compiling zerofrom v0.1.8
+2026-12-27T16:36:29.2526427Z    Compiling zerovec-derive v0.11.7
+2026-12-27T16:36:29.5888492Z    Compiling yoke v0.8.4
+2026-12-27T16:36:29.6802345Z    Compiling displaydoc v0.2.7
+2026-12-27T16:36:29.9079002Z    Compiling zerovec v0.11.9
+2026-12-27T16:36:30.0579587Z    Compiling pin-project-lite v0.2.19
+2026-12-27T16:36:30.0873469Z    Compiling bytes v1.12.2
+2026-12-27T16:36:30.5490106Z    Compiling futures-core v0.3.34
+2026-12-27T16:36:30.6091997Z    Compiling tinystr v0.8.5
+2026-12-27T16:36:30.7067515Z    Compiling utf_types v1.0.0
+2026-12-27T16:36:30.8381345Z    Compiling litemap v0.8.3
+2026-12-27T16:36:30.9364367Z    Compiling writeable v0.6.4
+2026-12-27T16:36:31.0652165Z    Compiling aws-lc-rs v1.19.0
+2026-12-27T16:36:31.1765175Z    Compiling smallvec v1.16.6
+2026-12-27T16:36:31.2819052Z    Compiling itoa v1.0.19
+2026-12-27T16:36:31.3671519Z    Compiling zeroize v1.9.2
+2026-12-27T16:36:31.4521607Z    Compiling icu_locale_core v2.4.0
+2026-12-27T16:36:32.2977211Z    Compiling utf8_iter v1.1.0
+2026-12-27T16:36:32.3681791Z    Compiling potential_utf v0.1.6
+2026-12-27T16:36:32.4285243Z    Compiling zerotrie v0.2.5
+2026-12-27T16:36:32.5964906Z    Compiling socket2 v0.6.5
+2026-12-27T16:36:32.9412209Z    Compiling mio v1.2.5
+2026-12-27T16:36:33.2828541Z    Compiling icu_properties_data v2.4.0
+2026-12-27T16:36:33.3477804Z    Compiling icu_normalizer_data v2.4.0
+2026-12-27T16:36:33.4078595Z    Compiling once_cell v1.21.4
+2026-12-27T16:36:33.5213318Z    Compiling tokio v1.54.1
+2026-12-27T16:36:37.0053013Z    Compiling icu_provider v2.4.0
+2026-12-27T16:36:37.1908640Z    Compiling icu_collections v2.4.0
+2026-12-27T16:36:37.5645782Z    Compiling rustls-pki-types v1.16.0
+2026-12-27T16:36:37.8894532Z    Compiling http v1.5.0
+2026-12-27T16:36:38.6319455Z    Compiling memchr v2.8.3
+2026-12-27T16:36:39.1353547Z    Compiling futures-sink v0.3.34
+2026-12-27T16:36:39.1657044Z    Compiling http-body v1.1.0
+2026-12-27T16:36:39.3310876Z    Compiling futures-task v0.3.34
+2026-12-27T16:36:39.4102446Z    Compiling rustls v0.23.46
+2026-12-27T16:36:39.4676005Z    Compiling slab v0.4.12
+2026-12-27T16:36:39.5472300Z    Compiling untrusted v0.9.0
+2026-12-27T16:36:39.5865183Z    Compiling httparse v1.10.1
+2026-12-27T16:36:39.7212260Z    Compiling percent-encoding v2.3.2
+2026-12-27T16:36:39.8090520Z    Compiling futures-io v0.3.34
+2026-12-27T16:36:39.8752235Z    Compiling futures-util v0.3.34
+2026-12-27T16:36:41.7153035Z    Compiling icu_normalizer v2.4.0
+2026-12-27T16:36:42.1090895Z    Compiling icu_properties v2.4.0
+2026-12-27T16:36:43.0812670Z    Compiling typenum v1.20.1
+2026-12-27T16:36:43.6724348Z    Compiling tower-service v0.3.3
+2026-12-27T16:36:43.6980530Z    Compiling subtle v2.6.1
+2026-12-27T16:36:43.7592320Z    Compiling try-lock v0.2.5
+2026-12-27T16:36:43.7902118Z    Compiling want v0.3.2
+2026-12-27T16:36:43.8595297Z    Compiling hybrid-array v0.4.15
+2026-12-27T16:36:44.2024852Z    Compiling idna_adapter v1.2.2
+2026-12-27T16:36:44.4229677Z    Compiling tracing-core v0.1.36
+2026-12-27T16:36:44.8096608Z    Compiling utf8parse v0.2.2
+2026-12-27T16:36:44.8418160Z    Compiling serde_core v1.0.230
+2026-12-27T16:36:44.9545610Z    Compiling atomic-waker v1.1.2
+2026-12-27T16:36:44.9938050Z    Compiling hyper v1.12.0
+2026-12-27T16:36:45.8308770Z    Compiling anstyle-parse v1.0.0
+2026-12-27T16:36:45.9102780Z    Compiling tracing v0.1.44
+2026-12-27T16:36:46.0285558Z    Compiling idna v1.1.0
+2026-12-27T16:36:46.5897776Z    Compiling form_urlencoded v1.2.3
+2026-12-27T16:36:46.6671602Z    Compiling futures-channel v0.3.34
+2026-12-27T16:36:46.7850374Z    Compiling sync_wrapper v1.0.2
+2026-12-27T16:36:46.8187465Z    Compiling anstyle v1.0.14
+2026-12-27T16:36:46.9291793Z    Compiling anstyle-query v1.1.5
+2026-12-27T16:36:46.9592894Z    Compiling is_terminal_polyfill v1.70.2
+2026-12-27T16:36:46.9846730Z    Compiling base64 v0.23.1
+2026-12-27T16:36:47.2522298Z    Compiling zmij v1.0.23
+2026-12-27T16:36:47.3496224Z    Compiling openssl-probe v0.2.2
+2026-12-27T16:36:47.4302356Z    Compiling tower-layer v0.3.3
+2026-12-27T16:36:47.5112130Z    Compiling ipnet v2.12.2
+2026-12-27T16:36:47.8533497Z    Compiling colorchoice v1.0.5
+2026-12-27T16:36:47.8867104Z    Compiling anstream v1.0.0
+2026-12-27T16:36:48.0628186Z    Compiling hyper-util v0.1.21
+2026-12-27T16:36:49.0374503Z    Compiling tower v0.5.3
+2026-12-27T16:36:49.3360500Z    Compiling rustls-native-certs v0.8.5
+2026-12-27T16:36:49.5839186Z    Compiling url v2.5.9
+2026-12-27T16:36:51.7292514Z    Compiling crypto-common v0.2.2
+2026-12-27T16:36:52.4862000Z    Compiling block-buffer v0.12.1
+2026-12-27T16:36:52.5516701Z    Compiling strsim v0.11.1
+2026-12-27T16:36:52.7941920Z    Compiling serde_json v1.0.157
+2026-12-27T16:36:52.8821692Z    Compiling log v0.4.35
+2026-12-27T16:36:52.9683296Z    Compiling heck v0.5.0
+2026-12-27T16:36:53.0725730Z    Compiling const-oid v0.10.3
+2026-12-27T16:36:53.1721527Z    Compiling serde v1.0.230
+2026-12-27T16:36:53.2845040Z    Compiling clap_lex v1.1.2
+2026-12-27T16:36:53.4042238Z    Compiling bitflags v2.13.2
+2026-12-27T16:36:53.5097865Z    Compiling tower-http v0.6.11
+2026-12-27T16:36:53.7529433Z    Compiling clap_builder v4.6.10
+2026-12-27T16:36:56.6333780Z    Compiling digest v0.11.3
+2026-12-27T16:36:56.7062368Z    Compiling clap_derive v4.6.9
+2026-12-27T16:36:58.0411297Z    Compiling http-body-util v0.1.5
+2026-12-27T16:36:58.1848218Z    Compiling serde_derive v1.0.230
+2026-12-27T16:37:00.0997439Z    Compiling cpufeatures v0.3.1
+2026-12-27T16:37:00.1212629Z    Compiling cfg-if v1.0.5
+2026-12-27T16:37:00.1408612Z    Compiling sha2 v0.11.3
+2026-12-27T16:37:00.9234049Z    Compiling rustls-webpki v0.103.17
+2026-12-27T16:37:01.9572063Z    Compiling clap v4.6.10
+2026-12-27T16:37:03.9942277Z    Compiling tokio-rustls v0.26.6
+2026-12-27T16:37:04.1353580Z    Compiling hyper-rustls v0.27.10
+2026-12-27T16:37:04.2684430Z    Compiling rustls-platform-verifier v0.7.1
+2026-12-27T16:37:04.3878378Z    Compiling reqwest v0.13.5
+2026-12-27T16:37:06.5473249Z    Compiling rare-omics-catalogue v0.1.0 (/home/runner/work/rare-venomics/rare-venomics/tools/catalogue)
+2026-12-27T16:37:12.5909676Z     Finished `test` profile [unoptimized + debuginfo] target(s) in 49.56s
+2026-12-27T16:37:12.6337455Z      Running unittests src/lib.rs (tools/catalogue/target/debug/deps/rare_omics_catalogue-b6ff37daeaeadb61)
+2026-12-27T16:37:12.6360075Z 
+2026-12-27T16:37:12.6360268Z running 0 tests
+2026-12-27T16:37:12.6360518Z 
+2026-12-27T16:37:12.6360857Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-27T16:37:12.6361538Z 
+2026-12-27T16:37:12.6364957Z      Running unittests src/bin/ontology-context.rs (tools/catalogue/target/debug/deps/ontology_context-59ca33709cb137d1)
+2026-12-27T16:37:12.6373974Z 
+2026-12-27T16:37:12.6374203Z running 0 tests
+2026-12-27T16:37:12.6374451Z 
+2026-12-27T16:37:12.6374739Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-27T16:37:12.6375147Z 
+2026-12-27T16:37:12.6377177Z      Running unittests src/bin/pgx-reference.rs (tools/catalogue/target/debug/deps/pgx_reference-e7e615c04f51f271)
+2026-12-27T16:37:12.6386981Z 
+2026-12-27T16:37:12.6387180Z running 0 tests
+2026-12-27T16:37:12.6387470Z 
+2026-12-27T16:37:12.6387823Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-27T16:37:12.6388197Z 
+2026-12-27T16:37:12.6390078Z      Running unittests src/main.rs (tools/catalogue/target/debug/deps/rare_omics_catalogue-a7d907f89097f0a5)
+2026-12-27T16:37:12.6403107Z 
+2026-12-27T16:37:12.6403301Z running 1 test
+2026-12-27T16:37:12.6623035Z test tests::corrupted_offline_cache_fails_before_parsing ... ok
+2026-12-27T16:37:12.6623503Z 
+2026-12-27T16:37:12.6623915Z      Running unittests src/bin/sample-contract.rs (tools/catalogue/target/debug/deps/sample_contract-135eee906fdd2c50)
+2026-12-27T16:37:12.6624646Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+2026-12-27T16:37:12.6625250Z 
+2026-12-27T16:37:12.6633499Z 
+2026-12-27T16:37:12.6633706Z running 0 tests
+2026-12-27T16:37:12.6633948Z 
+2026-12-27T16:37:12.6634371Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-27T16:37:12.6634921Z 
+2026-12-27T16:37:12.6636389Z      Running tests/contracts.rs (tools/catalogue/target/debug/deps/contracts-485b52ead62680ae)
+2026-12-27T16:37:12.6647491Z 
+2026-12-27T16:37:12.6647774Z running 19 tests
+2026-12-27T16:37:12.6654463Z test duplicated_sample_is_not_silently_counted_twice ... ok
+2026-12-27T16:37:12.6663387Z test html_is_not_soft ... ok
+2026-12-27T16:37:12.6670499Z test duplicate_assay_memberships_cannot_count_as_independent_samples ... ok
+2026-12-27T16:37:12.6672017Z test complete_declarations_do_not_admit_science_or_export_private_identifiers ... ok
+2026-12-27T16:37:12.6672824Z test invalid_or_duplicate_seed_fails ... ok
+2026-12-27T16:37:12.6673254Z test explicit_exclusions_do_not_block_the_remaining_selected_assay ... ok
+2026-12-27T16:37:12.6673697Z test mismatched_assay_inventories_fail ... ok
+2026-12-27T16:37:12.6674015Z test pride_wrong_file_membership_fails ... ok
+2026-12-27T16:37:12.6674395Z test published_metadata_excludes_contacts_and_personal_traits ... ok
+2026-12-27T16:37:12.6674910Z test repeated_specimens_hold_all_rows_even_with_different_declared_participants ... ok
+2026-12-27T16:37:12.6675490Z test repeated_participants_hold_every_affected_assay_and_expose_split_conflicts ... ok
+2026-12-27T16:37:12.6675979Z test search_errors_or_truncation_are_not_zero_results ... ok
+2026-12-27T16:37:12.6676338Z test source_count_disagreement_fails ... ok
+2026-12-27T16:37:12.6676930Z test malformed_or_ambiguous_sample_contracts_fail_closed ... ok
+2026-12-27T16:37:12.6677382Z test truncated_summary_keeps_complete_soft_membership ... ok
+2026-12-27T16:37:12.6677831Z test unknown_identity_diagnosis_roles_and_overlap_remain_held ... ok
+2026-12-27T16:37:12.6678271Z test source_declared_controls_and_order_are_explicit ... ok
+2026-12-27T16:37:12.6678629Z test wrong_summary_accession_fails ... ok
+2026-12-27T16:37:12.7111242Z test local_sample_review_cli_distinguishes_ready_held_and_invalid_without_writing_inputs ... ok
+2026-12-27T16:37:12.7111955Z 
+2026-12-27T16:37:12.7112373Z test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+2026-12-27T16:37:12.7113016Z 
+2026-12-27T16:37:12.7115317Z      Running tests/ontology_context.rs (tools/catalogue/target/debug/deps/ontology_context-8b7b422d33d6e726)
+2026-12-27T16:37:12.7125915Z 
+2026-12-27T16:37:12.7126061Z running 8 tests
+2026-12-27T16:37:12.7222237Z test hgnc_binding_preserves_source_assertions_and_existing_context ... ok
+2026-12-27T16:37:12.7301786Z test catalogue_identity_and_unmapped_literals_are_explicit ... ok
+2026-12-27T16:37:12.7351837Z test invalid_disease_identity_and_hpoa_semantics_are_rejected ... ok
+2026-12-27T16:37:12.7371972Z test hgnc_joins_require_exact_current_id_and_symbol_without_alias_resolution ... ok
+2026-12-27T16:37:12.7421986Z test invalid_reference_declarations_and_conflicting_mappings_fail_closed ... ok
+2026-12-27T16:37:12.7432127Z test source_context_preserves_mapping_direction_ambiguity_and_disease_scope ... ok
+2026-12-27T16:37:12.7653606Z test hgnc_declarations_reject_malformed_conflicting_and_withdrawn_records ... ok
+2026-12-27T16:37:12.7842582Z test cli_validates_all_inputs_without_overwriting_them ... ok
+2026-12-27T16:37:12.7843074Z 
+2026-12-27T16:37:12.7843389Z test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+2026-12-27T16:37:12.7843813Z 
+2026-12-27T16:37:12.7846396Z      Running tests/pgx_reference.rs (tools/catalogue/target/debug/deps/pgx_reference-e7cab94be7dba3bc)
+2026-12-27T16:37:12.7856995Z 
+2026-12-27T16:37:12.7857227Z running 6 tests
+2026-12-27T16:37:12.7903706Z test corpus_replay_aggregates_across_genes_and_holds_non_simple_tables ... ok
+2026-12-27T16:37:12.7934348Z test corpus_replay_rejects_invalid_manifest_and_mismatched_hashes ... ok
+2026-12-27T16:37:12.7968522Z test phased_diplotype_parsing_and_resolution ... ok
+2026-12-27T16:37:12.8005410Z test phased_replay_checks_exact_and_reversed_expected_results ... ok
+2026-12-27T16:37:12.8152324Z test replay_checks_complete_simple_tables_without_extending_single_call_scope ... ok
+2026-12-27T16:37:12.8460844Z test lookup_retains_unknowns_and_rejects_invalid_tables ... ok
+2026-12-27T16:37:12.8461402Z 
+2026-12-27T16:37:12.8461678Z test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+2026-12-27T16:37:12.8462084Z 
+2026-12-27T16:37:12.8463541Z    Doc-tests rare_omics_catalogue
+2026-12-27T16:37:12.9067223Z 
+2026-12-27T16:37:12.9067795Z running 0 tests
+2026-12-27T16:37:12.9068081Z 
+2026-12-27T16:37:12.9068559Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-12-27T16:37:12.9069091Z 
+2026-12-27T16:37:13.0147394Z     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s
+2026-12-27T16:37:13.0195241Z      Running `tools/catalogue/target/debug/rare-omics-catalogue --registry research/registries/dataset-rights.json --out /tmp/tmp.ynsuoDTJfP/catalogue --cache /tmp/tmp.ynsuoDTJfP/cache --refresh --extra GSE199836 --extra GSE104812 --extra GSE62219 --extra GSE132181 --extra GSE83334 --extra GSE27097`
+2026-12-27T16:37:13.0482553Z cataloguing GSE104812
+2026-12-27T16:37:14.2781890Z GSE104812: HTTP 404 or invalid metadata body from https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE104812&targ=self&form=text&view=quick
+2026-12-27T16:37:14.2787212Z cataloguing GSE116300
+2026-12-27T16:37:15.3680579Z GSE116300: HTTP 404 or invalid metadata body from https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300&targ=self&form=text&view=quick
+2026-12-27T16:37:15.3690172Z cataloguing GSE120428
+2026-12-27T16:37:17.3688132Z cataloguing GSE125367
+2026-12-27T16:37:20.8843815Z cataloguing GSE128801
+2026-12-27T16:37:22.7435817Z cataloguing GSE132181
+2026-12-27T16:37:45.1693709Z cataloguing GSE152421
+2026-12-27T16:37:47.8771293Z cataloguing GSE152427
+2026-12-27T16:37:50.9219767Z cataloguing GSE154566
+2026-12-27T16:38:39.0940342Z cataloguing GSE167230
+2026-12-27T16:38:41.1015313Z cataloguing GSE191274
+2026-12-27T16:38:43.9735795Z cataloguing GSE191276
+2026-12-27T16:38:45.9107559Z cataloguing GSE199836
+2026-12-27T16:38:49.3272014Z cataloguing GSE218186
+2026-12-27T16:38:53.5945092Z cataloguing GSE221644
+2026-12-27T16:38:55.8855710Z cataloguing GSE261305
+2026-12-27T16:39:00.9262014Z cataloguing GSE269416
+2026-12-27T16:39:13.5143398Z cataloguing GSE27097
+2026-12-27T16:39:33.0406173Z cataloguing GSE289158
+2026-12-27T16:39:35.6981539Z cataloguing GSE289159
+2026-12-27T16:39:38.4788979Z cataloguing GSE299394
+2026-12-27T16:39:41.0280186Z cataloguing GSE301386
+2026-12-27T16:39:43.5043522Z cataloguing GSE309381
+2026-12-27T16:39:46.1506699Z cataloguing GSE62219
+2026-12-27T16:39:50.2973853Z cataloguing GSE66552
+2026-12-27T16:39:53.9987484Z cataloguing GSE74432
+2026-12-27T16:40:00.4525687Z cataloguing GSE83334
+2026-12-27T16:40:03.3412787Z cataloguing GSE86829
+2026-12-27T16:40:05.9398994Z cataloguing GSE86831
+2026-12-27T16:40:08.4674597Z cataloguing GSE86833
+2026-12-27T16:40:11.5899706Z cataloguing GSE92577
+2026-12-27T16:40:14.0335189Z cataloguing GSE92579
+2026-12-27T16:40:17.3738703Z cataloguing GSE92580
+2026-12-27T16:40:21.5853405Z cataloguing GSE97362
+2026-12-27T16:40:32.8173432Z cataloguing PXD003403
+2026-12-27T16:40:34.3589908Z {
+2026-12-27T16:40:34.3590815Z   "catalogued_accession_count": 33,
+2026-12-27T16:40:34.3591973Z   "completed_at_unix_ms": 1798389634354,
+2026-12-27T16:40:34.3592763Z   "distinct_assay_accessions": 3446,
+2026-12-27T16:40:34.3593509Z   "elapsed_seconds": 201.330522341,
+2026-12-27T16:40:34.3594220Z   "extra_accessions": [
+2026-12-27T16:40:34.3594847Z     "GSE199836",
+2026-12-27T16:40:34.3595472Z     "GSE104812",
+2026-12-27T16:40:34.3596061Z     "GSE62219",
+2026-12-27T16:40:34.3596680Z     "GSE132181",
+2026-12-27T16:40:34.3597230Z     "GSE83334",
+2026-12-27T16:40:34.3600034Z     "GSE27097"
+2026-12-27T16:40:34.3600753Z   ],
+2026-12-27T16:40:34.3601307Z   "failed_accession_count": 2,
+2026-12-27T16:40:34.3601743Z   "file_metadata_rows": 5347,
+2026-12-27T16:40:34.3602216Z   "independent_cohort_count": null,
+2026-12-27T16:40:34.3602648Z   "limitations": [
+2026-12-27T16:40:34.3603118Z     "Seed inventory, not an exhaustive rare-disease survey",
+2026-12-27T16:40:34.3603562Z     "GEO assay identifiers are not independent participants",
+2026-12-27T16:40:34.3603961Z     "SuperSeries/subseries memberships can repeat assays",
+2026-12-27T16:40:34.3604393Z     "File URLs are source-declared listings, not fresh download checks",
+2026-12-27T16:40:34.3604872Z     "Scientific admission and sample phenotypes require separate curation",
+2026-12-27T16:40:34.3605474Z     "Raw API/SOFT cache is excluded from public catalogue; contacts and personal traits are not exported"
+2026-12-27T16:40:34.3605976Z   ],
+2026-12-27T16:40:34.3606308Z   "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+2026-12-27T16:40:34.3606734Z   "request_receipts": 136,
+2026-12-27T16:40:34.3606979Z   "requested_accession_count": 35,
+2026-12-27T16:40:34.3607227Z   "schema_version": 1,
+2026-12-27T16:40:34.3607461Z   "series_assay_membership_rows": 3513,
+2026-12-27T16:40:34.3607728Z   "started_at_unix_ms": 1798389433023,
+2026-12-27T16:40:34.3607997Z   "status": "complete_with_failures",
+2026-12-27T16:40:34.3608249Z   "tool_version": "0.1.0"
+2026-12-27T16:40:34.3608457Z }
+2026-12-27T16:40:34.4417109Z ##[error]Process completed with exit code 1.
+2026-12-27T16:40:34.4541878Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-27T16:40:34.4542323Z with:
+2026-12-27T16:40:34.4542636Z   name: catalogue-refresh-f3c198aeb0597a113f2a7e0a73bcc16b114afcad
+2026-12-27T16:40:34.4544218Z   path: /home/runner/work/_temp/catalogue-refresh-receipt.json
+/home/runner/work/_temp/catalogue-refresh-tables/datasets.jsonl
+/home/runner/work/_temp/catalogue-refresh-tables/assays.jsonl
+/home/runner/work/_temp/catalogue-refresh-tables/files.jsonl
+/home/runner/work/_temp/catalogue-refresh-tables/requests.jsonl
+/home/runner/work/_temp/catalogue-refresh-tables/summary.json
+
+2026-12-27T16:40:34.4545719Z   if-no-files-found: error
+2026-12-27T16:40:34.4545955Z   retention-days: 14
+2026-12-27T16:40:34.4546173Z   compression-level: 6
+2026-12-27T16:40:34.4546389Z   overwrite: false
+2026-12-27T16:40:34.4546625Z   include-hidden-files: false
+2026-12-27T16:40:34.4546862Z   archive: true
+2026-12-27T16:40:34.4547056Z env:
+2026-12-27T16:40:34.4547266Z   CARGO_BUILD_JOBS: 2
+2026-12-27T16:40:34.4547476Z ##[endgroup]
+2026-12-27T16:40:34.6093161Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-27T16:40:34.6096506Z The least common ancestor is /home/runner/work/_temp. This will be the root directory of the artifact
+2026-12-27T16:40:34.6097501Z With the provided path, there will be 6 files uploaded
+2026-12-27T16:40:34.6102679Z Artifact name is valid!
+2026-12-27T16:40:34.6103173Z Root directory input is valid!
+2026-12-27T16:40:34.9512787Z Uploading artifact: catalogue-refresh-f3c198aeb0597a113f2a7e0a73bcc16b114afcad.zip
+2026-12-27T16:40:34.9554400Z Beginning upload of artifact content to blob storage
+2026-12-27T16:40:35.3560777Z Uploaded bytes 90327
+2026-12-27T16:40:35.4186501Z Finished uploading artifact content to blob storage!
+2026-12-27T16:40:35.4187454Z SHA256 digest of uploaded artifact is 450f35bf87056bc91fcc1d30e38fde039cec80ef0bde1562de96e49b184da15c
+2026-12-27T16:40:35.4188138Z Finalizing artifact upload
+2026-12-27T16:40:35.8732302Z Artifact catalogue-refresh-f3c198aeb0597a113f2a7e0a73bcc16b114afcad successfully finalized. Artifact ID 17987682437
+2026-12-27T16:40:35.8733647Z Artifact catalogue-refresh-f3c198aeb0597a113f2a7e0a73bcc16b114afcad has been successfully uploaded! Final size is 90327 bytes. Artifact ID is 17987682437
+2026-12-27T16:40:35.8736435Z Artifact download URL: https://github.com/edithatogo/rare-venomics/actions/runs/52135978522/artifacts/17987682437
+2026-12-27T16:40:35.8965464Z Post job cleanup.
+2026-12-27T16:40:35.9855466Z [command]/usr/bin/git version
+2026-12-27T16:40:35.9938015Z git version 2.56.1
+2026-12-27T16:40:35.9979107Z Temporarily overriding HOME='/home/runner/work/_temp/bb392965-6022-4c21-82d5-257842aecb65' before making global git config changes
+2026-12-27T16:40:35.9980646Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T16:40:35.9985613Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/rare-venomics/rare-venomics
+2026-12-27T16:40:36.0025020Z Removing SSH command configuration
+2026-12-27T16:40:36.0033689Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T16:40:36.0074067Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T16:40:36.0402190Z Removing HTTP extra header
+2026-12-27T16:40:36.0403098Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T16:40:36.0443818Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T16:40:36.0729975Z Removing includeIf entries pointing to credentials config files
+2026-12-27T16:40:36.0733524Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T16:40:36.0781952Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T16:40:36.1264298Z Cleaning up orphan processes
