@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import socket
@@ -25,7 +26,7 @@ from urllib.error import HTTPError, URLError
 import publisher as pub
 from huggingface_hub import HfApi
 from huggingface_hub.errors import HfHubHTTPError
-from huggingface_hub.hf_api import RepoFile
+from huggingface_hub.hf_api import RepoFile, RepoSibling
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 import acquisition_batch as acq
@@ -238,6 +239,7 @@ def assert_checkout(plan: Plan, revision: str) -> None:
     paths = [
         plan.path,
         "tools/hf-release/pipeline.py",
+        "tools/hf-release/envenomation_archive.py",
         "tools/hf-release/publisher.py",
         "tools/hf-release/pyproject.toml",
         "tools/hf-release/uv.lock",
@@ -1033,7 +1035,48 @@ def write_input_receipt(path: Path, receipt: Record) -> None:
         staged.replace(pub.local_path(path.absolute().parent, path.name))
 
 
-def batch_revision(api: HfApi, path: Path, record: Record) -> str:
+def publication_order(selected: list[Release], listed: set[str], run_number: str) -> list[Release]:
+    """Give independent RAW groups a turn without changing the registered selection."""
+    from envenomation_archive import HOSTED_MANIFESTS
+
+    if not re.fullmatch("[1-9][0-9]{0,9}", run_number):
+        return selected
+    ids = {f"2026-12-27-mtbls5430-raw-batch-{n:02d}" for n in range(3, 17)}
+    groups = [r for r in selected if r.id in ids]
+    if len(groups) != len(ids) or any(
+        r.mode != "publish" or r.consumers or digest(r.content) != HOSTED_MANIFESTS.get(r.id)
+        for r in groups
+    ):
+        return selected
+
+    # The pinned groups have disjoint outputs. If another release shares
+    # a destination, preserve the registered order for the entire batch.
+    def destinations(r: Release) -> set[str]:
+        paths = set(pub.generated_paths(r.manifest))
+        for obj in r.manifest["objects"]:
+            paths.add(obj["path_in_repo"])
+            if "cache_path" in obj:
+                paths.add("cache:" + obj["cache_path"])
+        return paths
+
+    claimed = {path for r in groups for path in destinations(r)}
+    if any(claimed.intersection(destinations(r)) for r in selected if r.id not in ids):
+        return selected
+
+    # Five is coprime to fourteen. Every group heads the rotation once
+    # over fourteen consecutive workflow numbers. Filtering listed groups
+    # or skipping a run can repeat or miss the first pending group.
+    start = 5 * int(run_number) % len(groups)
+    pending = [
+        r
+        for r in groups[start:] + groups[:start]
+        if pub.generated_paths(r.manifest)[1] not in listed
+    ]
+    later = {r.id for r in pending}
+    return [r for r in selected if r.id not in later] + pending
+
+
+def batch_revision(api: HfApi, path: Path, record: Record) -> tuple[str, set[str]]:
     """Allow one rate-limit window before the batch starts, never replay a release."""
     try:
         info = api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset", timeout=30)
@@ -1063,7 +1106,11 @@ def batch_revision(api: HfApi, path: Path, record: Record) -> str:
         write_input_receipt(path, record)
         time.sleep(seconds)
         info = api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset", timeout=30)
-    return hex_value(info.sha, 40)
+    # Use the existing response only to prioritize rechecks. This hint
+    # never substitutes for publish_input's immutable remote verification.
+    siblings: list[RepoSibling] | None = getattr(info, "siblings", None)
+    listed = {item.rfilename for item in siblings or ()}
+    return hex_value(info.sha, 40), listed
 
 
 class Arguments(argparse.Namespace):
@@ -1142,11 +1189,14 @@ def main() -> int:
                 source_revision=args.source_revision,
                 releases=[],
             )
-            revision = (
-                hex_value(args.revision, 40)
-                if args.revision
-                else batch_revision(read_api, receipt, result)
-            )
+            if args.revision:
+                revision = hex_value(args.revision, 40)
+            else:
+                revision, listed = batch_revision(read_api, receipt, result)
+                if args.command == "publish-inputs" and args.upload and args.fetch_sources:
+                    selected = publication_order(
+                        selected, listed, os.environ.get("GITHUB_RUN_NUMBER", "")
+                    )
             result["hub_revision"] = revision
             # A stopped batch stays failed, even when its last finished release verified.
             write_input_receipt(receipt, result)

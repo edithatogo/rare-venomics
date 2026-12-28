@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Verify all sixteen published Silver table objects in the existing graph workflow. Receive technical key coverage and explicit workbook denominators separately from count-only checks. Preserve every scientific hold and the preceding source and release boundaries. Preserve per-attempt evidence and qualify a bounded retry for confirmed GEO metadata. Keep approvals moving across a temporary Hub rate limit before release processing. Bound memory during full Silver key checks and keep both Bronze readers busy within the existing transfer limits.",
+  "objective": "Verify all sixteen published Silver table objects in the existing graph workflow. Receive technical key coverage and explicit workbook denominators separately from count-only checks. Preserve every scientific hold and the preceding source and release boundaries. Preserve per-attempt evidence and qualify a bounded retry for confirmed GEO metadata. Keep approvals moving across a temporary Hub rate limit before release processing. Bound memory during full Silver key checks and keep both Bronze readers busy within the existing transfer limits. Keep later approvals reachable when repeated source failures interrupt the same registered batch.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -11,7 +11,7 @@
     "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "fix/bound-silver-key-aggregation-20261228",
+  "branch": "fix/rotate-reviewed-bronze-groups-20261228",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -75,7 +75,8 @@
     "Retry only an unpinned initial public revision read after HTTP 429, at most once. Preserve the failed checkpoint and the exact retry evidence through both planning inventories. Preserve reviewed release scope and never retry a publication.",
     "Reserve time for inventory and reconciliation after a slow acquisition. The publisher must preserve failures and current-main identity checks. Only a complete verified release earns transfer credit.",
     "Retain the failed hosted read. Join observations to each approved axis without expanding both dimensions first. Verify complete coverage and reject substituted keys under the existing budgets. Reuse each free Bronze reader, keep at most two in flight and stop new reads for a release on observed failure. Require a fresh hosted read before Gold delivery.",
-    "Restore verification on the combined main after PR #530. Keep approval holds on frozen workflows, named setup actions and the Rust toolchain. Distinguish ungated major and minor changes. Retain the issue snapshot and both original source pins."
+    "Restore verification on the combined main after PR #530. Keep approval holds on frozen workflows, named setup actions and the Rust toolchain. Distinguish ungated major and minor changes. Retain the issue snapshot and both original source pins.",
+    "For the fourteen independent MTBLS5430 preservation groups, exercise a complete turn of starting positions under interruption. Verify later approvals and already listed groups first. Reuse the exact pinned manifests, serial publication and existing limits. A listing can affect ordering only. Keep the inventory in registered order and preserve held receipts on any interruption or missing release."
   ],
   "context": [
     "AGENTS.md",
@@ -293,7 +294,9 @@
         "research/qualification/bronze-transfer-recovery-2026-12-27/hub-lookup.json",
         "research/qualification/silver-object-keys-2026-12-27/bounded-readers.json",
         "scripts/cii_renovate_readiness.py",
-        "scripts/tests/test_cii_renovate_readiness.py"
+        "scripts/tests/test_cii_renovate_readiness.py",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/rotation.json",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/rotation.md"
       ]
     },
     {
@@ -853,7 +856,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "531556790f4f460c37dc3f6a3278f2ffd177afdd4546e86e3f8c8a39ac1d20b2"
+      "sha256": "f085f2bacd2a11b052cef6acf8ebb786716f85918bdc81d5eff81adeb514ab85"
     },
     {
       "kind": "execution",
@@ -883,7 +886,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "3cbc39a035d3ee179ddcd90d0f5809ceb34e79e44e17ad2932fff5d6761aebc7"
+      "sha256": "24201018e959dcfed3d928db645582be6473cb33cc013ced7c97a8679dc71e8a"
     },
     {
       "kind": "implementation",
@@ -1015,7 +1018,7 @@
     {
       "kind": "implementation",
       "path": "research/experiments/source-delivery.md",
-      "sha256": "a223c558c13708014f948253e881d5b53ae009c0ed26cdb1ee40c5ce5a7863b0"
+      "sha256": "56fdd398e554895be7f4fad4b56251848164c5c69f20f7badb0ce1254a7a5177"
     },
     {
       "kind": "implementation",
@@ -1025,12 +1028,12 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/pipeline.py",
-      "sha256": "1fff03c18db4e414b247d742f372785b7e0f649c088efe3692c462e27846e6ae"
+      "sha256": "ed1aa9cab537dd3b6308ef3a196f839362d1d89aec696569023cbb691b864e39"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_pipeline.py",
-      "sha256": "c69af1be657c5f7b85312e7ec3423b53d5a4099610247bb2952f967b7fc2e7ba"
+      "sha256": "5344367588052c0f6f9d307d6a7316a25a157bbc7fe081d0297cf321c2362c50"
     },
     {
       "kind": "implementation",
@@ -1131,6 +1134,16 @@
       "kind": "implementation",
       "path": "scripts/tests/test_cii_renovate_readiness.py",
       "sha256": "9cbdd85a8fb7fb1a735b661e510ed4fc1facb2a85d278028d81212d239311893"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/rotation.json",
+      "sha256": "f690a5e500ee06f89e097f85932cd23cc3164adbb3772662a36b56fe23cdd53a"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/rotation.md",
+      "sha256": "56d3ac11318c6fafbd3e57d9c8249551f4c6c3fc8959adc37aea8dd3929d49e4"
     }
   ],
   "exclusions": [
@@ -1232,7 +1245,10 @@
     "PR #528 was merged at 6da23fcca82c5c42d0ed66c2ff25a3a3f06a85a3. All 35 changed blobs and tree 9e361e4fb52360a723d057f779dc68baa9aa9139 matched. Strict runs 52190604608 and 52195178876 passed all 44 checks. The first catalogue attempt on the PR returned 34 complete records. Attempt two and main run 52195178854 each received all 35. The separate manual run 52196498024 failed the protected Silver key check. No Gold credit was earned. T08 continues the repair on a fresh branch and releases the temporary reservation on the T07 record without editing it.",
     "Two Bronze scheduling tests and the Silver plan control failed on the original code. All 197 tests in the six related suites then passed. Coverage includes all 95 executable reader lines and 18 branch exits, plus 21 changed publisher lines and 12 changed exits. Three Bronze concurrency controls passed 100 repetitions each. The synthetic grids and recorded step comparison in bounded-readers.json establish neither live throughput nor transfer. The source pin changes only for the reviewed pipeline module. Retain all prior findings, access decisions and scientific holds.",
     "PR #529 supplied seven EN07 files. PR #530 added Renovate approval rules. All eight blobs stay unchanged. The strict baseline on 01f660cf failed two readiness tests because they still expected staging for an approval-gated runner and checkout action. The correction checks the proposed workflow policy as well as the committed snapshot. It grants no dashboard approval, pin change or method acceptance.",
-    "R04 verified the eight incoming files, the prior Silver and Bronze changes, and both historical source pins. R06 found that an ordinary runtime update in publish-hf.yml could escape the file approval in the advisory audit. A failing test reproduced that classification before the fix. The repair retains the file approval and distinguishes the same update in an ungated fixture."
+    "R04 verified the eight incoming files, the prior Silver and Bronze changes, and both historical source pins. R06 found that an ordinary runtime update in publish-hf.yml could escape the file approval in the advisory audit. A failing test reproduced that classification before the fix. The repair retains the file approval and distinguishes the same update in an ungated fixture.",
+    "The earlier push and scheduled run verified 53 and 54 releases respectively. Both jobs stopped during acquisition. Keep all registration, provenance, approval, reader, resource and retry boundaries unchanged. No archive completion or numerical estimate of live throughput follows from these simulations.",
+    "Independent static reviews by R04 and R06 covered code tree de6223de5b8a234eea53f5fb8aadf295c2b1096c. R06 qualified the cycle claim for missing groups and consecutive run numbers. R04 requested a cache-only collision case and a deferred import so Gold does not load an additional registry. Tree 0d70eea63b95984ed12d313b38d5201d6a038712 includes the clarification, separate cache and destination cases and deferred import. Both trees reproduced the two prior reconciliations and all 952 held interruptions.",
+    "Received PR #531 at 427d172ef75290aa8eb09c66776ab763fc49048e, tree 61bfb71a96edfb0bd1d4135967ab7e1abd2bffde. Strict PR 52206227579 and main 52208436728 passed 44 checks each. Verified all 13 changed files. Keep the live publisher and Silver results separate. R04 and R06 reviewed the revised nine files at 38ee79df545bce383b9da98a20e25e088bbc922d. All 722 related tests passed. Coverage reached all 33 changed publisher statements and 14 branch exits. Clarified the consecutive numbers and empty listing assumption in one test comment and updated the corresponding evidence pins."
   ],
   "pull_request": null
 }

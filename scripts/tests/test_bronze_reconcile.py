@@ -93,6 +93,27 @@ class ArchiveTests(unittest.TestCase):
     def check(self, pair):
         return archive.reconcile(self.plan, SOURCE, *pair)
 
+    def test_rotated_publication_is_reconciled_by_id_in_registered_order(self):
+        expected = [r.id for r in self.plan.releases]
+        turn = pipeline.publication_order(self.plan.releases, set(), "1")
+        order = [r.id for r in turn]
+        self.assertNotEqual(order, expected)
+        publication, inventory = copy.deepcopy(self.receipts)
+        by_id = {r["release_id"]: r for r in publication["releases"]}
+        publication["releases"] = [by_id[k] for k in order]
+        report = self.check((publication, inventory))
+        self.assertEqual(report["status"], "verified")
+        self.assertEqual([r["release_id"] for r in report["releases"]], expected)
+        publication["status"] = "failed"
+        kept = len(order) - 8
+        publication["releases"] = publication["releases"][:kept]
+        stopped = self.check((publication, inventory))
+        self.assertEqual(stopped["status"], "held")
+        self.assertEqual(stopped["verified_releases"], kept)
+        self.assertEqual(stopped["missing_publication"], sorted(order[kept:]))
+        self.assertNotEqual(stopped["missing_publication"], sorted(expected[kept:]))
+        self.assertFalse(stopped["whole_archive_complete"])
+
     def test_full_plan_and_new_publication(self):
         report = self.check(self.receipts)
         self.assertEqual(report["status"], "verified")
