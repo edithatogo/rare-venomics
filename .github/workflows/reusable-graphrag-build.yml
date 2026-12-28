@@ -2,6 +2,12 @@ name: Reusable GraphRAG Build
 
 on:
   workflow_call:
+    inputs:
+      qualify_gene_identifiers:
+        description: Rebuild the public identifier index for the two reviewed feature maps
+        type: boolean
+        required: false
+        default: false
     outputs:
       artifact-id:
         description: Exact same-run producer artifact
@@ -98,6 +104,43 @@ jobs:
           timeout --signal=TERM --kill-after=10s 360s \
             uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
             python "$directory/verify_public_keys.py" | tee artifacts/medallion/silver-key-check.json
+      - name: Reconstruct the two public gene identifier projections
+        id: identifiers
+        if: >-
+          inputs.qualify_gene_identifiers == true &&
+          github.event_name == 'workflow_dispatch' &&
+          github.repository == 'edithatogo/rare-venomics' &&
+          github.repository_id == '1467227964' &&
+          github.ref == 'refs/heads/main'
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          umask 077
+          receipt="$RUNNER_TEMP/public-identifiers.json"
+          test ! -e "$receipt"
+          graph=artifacts/medallion/graphrag-snapshot.json
+          digest="$(sha256sum "$graph" | cut -d ' ' -f 1)"
+          timeout --signal=TERM --kill-after=5s 210s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 \
+            python scripts/layered_hybrid_graphrag.py verify-genes --snapshot "$graph" |
+            jq -ces --arg source "$GITHUB_SHA" --argjson run "$GITHUB_RUN_ID" \
+              --argjson attempt "$GITHUB_RUN_ATTEMPT" --arg graph "$digest" '
+              select(length == 1) | .[0] |
+              select(.verified == true and .lookup == null and .matches == [] and
+                     .index.subject_linkage == false and .index.participant_measurements == false and
+                     .index.scientific_admission == false) |
+              {source_revision:$source, workflow_run_id:$run, attempt:$attempt,
+               graph_sha256:$graph, snapshot_id, input_graph_rev, index_sha256, index, verified}
+              ' > "$receipt"
+          sha256sum "$receipt"
+      - name: Retain the public identifier verification separately
+        if: steps.identifiers.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: public-identifiers-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-identifiers.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Receive the two fixed complete historical result families
         if: >-
           github.repository == 'edithatogo/rare-venomics' &&
@@ -218,6 +261,10 @@ jobs:
           git rev-parse 'HEAD^{tree}' > "$GRAPH_WORK/evidence/source-tree.txt"
           sha256sum scripts/graphrag_snapshot.py scripts/dense_encoder.py \
             scripts/layered_hybrid_graphrag.py tools/hf-release/graph_release.py \
+            scripts/silver_gene_identifiers.py scripts/expression_silver.py \
+            research/registries/hgnc-gene-references.json \
+            research/qualification/public-feature-identifiers-2026-12-28/index.json \
+            research/qualification/silver-multimodality-2026-12-26/publication-receiving-2026-12-26.json \
             research/qualification/public-graphrag-relevance-2026-12-23/{cases.json,confirmation.json,evaluate.py} \
             tools/hf-release/publisher.py tools/hf-release/pyproject.toml \
             tools/hf-release/uv.lock tools/dense-retrieval/model-lock.json \

@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import experiment_pipeline as ep
+import silver_gene_identifiers as genes
 import venomics_requalification as vreq
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +18,8 @@ SILVER_REVIEW = (
     "research/qualification/silver-multimodality-2026-12-26/bounded-read-review-2026-12-27.json"
 )
 SILVER_READER = (
+    *genes.SOURCES,
+    "scripts/dense_encoder.py",
     SILVER_REVIEW,
     "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",
     "research/qualification/methylation-silver-2026-12-26/inspect_tables.py",
@@ -32,7 +35,6 @@ CODE = (
     "research/qualification/silver-multimodality-2026-12-26/verify_public_keys.py",
     "research/qualification/methylation-silver-2026-12-26/public_projection.py",
     "research/qualification/methylation-silver-2026-12-26/matrix.py",
-    "scripts/dense_encoder.py",
     "research/qualification/silver-multimodality-2026-12-26/proteomics-publication-receiving-2026-12-27.json",
     "research/qualification/silver-multimodality-2026-12-26/proteomics-normalization.json",
     ".github/workflows/reusable-graphrag-build.yml",

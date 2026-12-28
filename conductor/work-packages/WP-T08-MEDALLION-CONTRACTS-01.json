@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Show how the current study and article selections relate to verified paths in each Bronze transfer. Reconcile the 21 fixed releases with the earlier census without changing a receipt or a source decision.",
+  "objective": "Link the two reviewed public feature maps to the pinned HGNC edition in Layer 1. Verify both full identifier projections before lookup and retain every unresolved key. Preserve search results, Silver objects and scientific holds.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -11,7 +11,7 @@
     "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "fix/t08-preservation-report-20261228",
+  "branch": "feat/check-public-identifier-index-20261228",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -52,7 +52,7 @@
     "The protected publisher on 6fd9cca998ceb7980f2213c3b24b3c8580ebc39f verified the eight approved files at e1ed5656abb5892102b2dc56f1bd9d7a497017cb in run 51935104915. Run 51935613170 verified the occupied release. Bind the immutable cell-line tables and separate factual index to their source release. Require the complete original provenance layer before ranking or scheduling. Keep all planned descriptors unverified.",
     "Review the ranking methods on a separately judged, frozen public metadata subset in the existing read-only graph qualification job. Preserve all negative cases and failures. Keep model numerics, clinical relevance, new default selection and publication authority outside this evaluation.",
     "After PR 487, use the existing read-only job to verify the generated plan against the pinned publisher evidence before reading the public addresses. Require all eight object identities, exact range response, actual Parquet source keys, the 50-file index, grouped DuckDB result and hosted receiving on main. Changes limited to the plan resolver must recheck addresses without triggering the six conversion jobs.",
-    "Normalize the 32 pinned CC0-1.0 CPIC diplotype-phenotype workbooks (16 genes, 2 editions) and VenomSeq GSE126575 raw count matrix plus 192 GSM records into deterministic, zstd-compressed Silver Parquet tables verified by full DuckDB joins and independent byte-identical dry/upload receipts inside the existing trusted publish-hf.yml hosted-silver job. Preserve gene_drug_pairs_status=held_no_gene_drug_table, unpinned HGNC holds, proteomics method holds, and scientific_admission=false.",
+    "Normalize the 32 pinned CC0-1.0 CPIC diplotype-phenotype workbooks (16 genes, 2 editions) and VenomSeq GSE126575 raw count matrix plus 192 GSM records into deterministic, zstd-compressed Silver Parquet tables verified by full DuckDB joins and independent byte-identical dry/upload receipts inside the existing trusted publish-hf.yml hosted-silver job. Preserve gene_drug_pairs_status=held_no_gene_drug_table, unpinned HGNC holds, proteomics method holds, and scientific_admission=false. Reconstruct the two public identifier relations independently of those immutable Silver publications. Require unique approved authority assignments, exact case, vetoes for retired or conflicting names and complete membership and digest checks. Bind the lookup to verified release objects, the graph and fresh cache identities. Keep these edges out of confirmed traversal and dataset pairing. Obtain the separate protected aggregate receipt and cold and warm graph evidence before claiming hosted use.",
     "PR 490 merged at f4758747620c2c81dded6dc69242c0dc7aa4f744. All eight changed blobs matched. Earlier PR run 51962200077 verified the same 72 table identities. Job 160659112872 read the public release from the generated plan and reproduced 13,922,864 joined rows on 17 technical keys. Keep the query evidence bound to its actual revision.",
     "PR 492 merged at a97322e77e5b295cda967bfcc4a57fa911ea9ef4. All 20 paths matched the reviewed PR tree. PR run 51969971608 and main run 51973030833 each passed all 44 checks. Run 51969971754 matched the 72 methylation file identities and two additional offline plans. Keep actual publication and immutable receiving separate.",
     "Consolidate the 6 unowned read-only Python qualification workflows behind reusable-python-qualification.yml with A02/A07/actionlint parity, receive verified CPIC pgx_reference (fa9721b8) and VenomSeq GSE126575 expression (d9069bf4) Silver publications on HF Hub alongside 26 December hosted-run receipts, reconcile the 4 eligible merged work packages to received while retaining active/held packages honestly, and mark T00.modular_workflows complete without promoting scientific milestones.",
@@ -117,7 +117,11 @@
     "research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json",
     "research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json",
     "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.json",
-    "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.md"
+    "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.md",
+    "research/qualification/public-feature-identifiers-2026-12-28/README.md",
+    "research/qualification/public-feature-identifiers-2026-12-28/index.json",
+    "scripts/silver_gene_identifiers.py",
+    "research/registries/hgnc-gene-references.json"
   ],
   "writers": [
     {
@@ -294,7 +298,14 @@
         "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.json",
         "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.md",
         ".github/opengrep-reviewed-findings.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "conductor/work-packages/WP-BIOMED-EMBEDDINGS-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "scripts/silver_gene_identifiers.py",
+        "scripts/tests/test_silver_gene_identifiers.py",
+        "research/qualification/public-feature-identifiers-2026-12-28/"
       ]
     },
     {
@@ -413,12 +424,12 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
-      "sha256": "d02160366cbe6e8a1da753f97297338ef6328d7f506e3f8f5bba76565e1326a5"
+      "sha256": "28b6a0e2aaaf0a98f2bbe64b7d1e166b153306134146b9673b11ce7c16904912"
     },
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-graphrag-build.yml",
-      "sha256": "810388fc8bdbffddab4f8627e4840f8a90d2c76ccab00227dc6e3bfe8f487b4e"
+      "sha256": "7812a4085e8ba0ca5d68e31395f6c54084c6e20a46f3296724ade56e86f5a84a"
     },
     {
       "kind": "implementation",
@@ -448,17 +459,17 @@
     {
       "kind": "implementation",
       "path": "scripts/gold_result_index.py",
-      "sha256": "012cde0d3be17216f9cab2d05cd2d21f83c1457a702b91d1155a2fa9337df90f"
+      "sha256": "b1a75ff8d73d866a5056aeb239a8076cf17c9aecd54e1f428b7dbf64d9153529"
     },
     {
       "kind": "implementation",
       "path": "scripts/graphrag_snapshot.py",
-      "sha256": "bc8d4b81915ca055ef6cc72937c76a35a7665f5ba7e876453a941d253c9da117"
+      "sha256": "2fccc8e85a550c58a74148d65840810f9285d600fdc03d41e629c91ba4c7ff38"
     },
     {
       "kind": "implementation",
       "path": "scripts/layered_hybrid_graphrag.py",
-      "sha256": "7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"
+      "sha256": "9e03254d5641f0848109ff35ad6faddd96c2dee4af3a82e4af3434de5809038e"
     },
     {
       "kind": "implementation",
@@ -483,7 +494,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_layered_hybrid_graphrag.py",
-      "sha256": "46432c2e20b1ede8b10ba60a82e92c1bc14d8c783637158d2a85be0329cf81d9"
+      "sha256": "d1884cb2e31d86b5f76dea734d1f69323980d7f6132f22a47c36f2bc4e0385c2"
     },
     {
       "kind": "implementation",
@@ -674,7 +685,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
-      "sha256": "5a9ba665e6e55add97f05c8d73ae1b85ea371bbcf45ca28eedfd8f33431d2f62"
+      "sha256": "e499f67e1a73343c28533f13edee6604acf681dcca371d85621ba00114feeac4"
     },
     {
       "kind": "implementation",
@@ -1157,6 +1168,31 @@
       "path": "research/qualification/release-metadata-readback-2026-12-27/protected-medallion-2026-12-28.json",
       "kind": "execution",
       "sha256": "7d0e142da5aa5872bbdb3576cadbdf20142440668b6dde5f15ab4d3e5082ef4f"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/public-feature-identifiers-2026-12-28/README.md",
+      "sha256": "e4a0bc7ac79b7923736a268bf0bfef4b2459038de8c566fa74669fe18d58bfbd"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/public-feature-identifiers-2026-12-28/index.json",
+      "sha256": "2108a1d5157175b0aff00eba8a7cdf19642e0de7a4ceb53be7ed14ba83fa87c8"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/public-feature-identifiers-2026-12-28/review.json",
+      "sha256": "52529c1a7587d369346d94e52a8b3c131c192950f493804714af10d5e5c89828"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/silver_gene_identifiers.py",
+      "sha256": "102322818c09053d518afef8c30fb19da8894a31e751101ab79bc5e7416168fe"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_silver_gene_identifiers.py",
+      "sha256": "74cc33455e5780c2fdc51fedfdb897be524d787df9977902d94682c335011b69"
     }
   ],
   "exclusions": [
@@ -1275,7 +1311,9 @@
     "T09 receives the spelling and reviewed file records for the PR 525 handoff. Preserve the existing review decisions, the active publisher workflow and all earlier source evidence.",
     "Return the performance plan to T07 after recording both technical rehearsals. Retain the original evaluator and log decisions.",
     "T08 resumes custody of the spelling and publisher inventory files after the T09 repair. Both retain their received contents. T07 takes this package record to receive the performance plan.",
-    "Transfer the spelling configuration to the biomedical panel package for two frozen literals only. Keep the existing entries, file coverage and shared health checks. T08 receives the T09 record for the graph reader."
+    "Transfer the spelling configuration to the biomedical panel package for two frozen literals only. Keep the existing entries, file coverage and shared health checks. T08 receives the T09 record for the graph reader.",
+    "Received PR #533 at 2687a141c0eead1806b767577c95b108ba53b8f0, tree af7f5e086388bbdca44629d4bc616051132419b5. Strict PR 52231079652 and main 52233998664 verified all 44 checks. Run 52233998644 verified 62 of 67 registered releases. Preserve the failure, all five missing groups and the later independent attempts.",
+    "The T08 integrator receives the public identifier paths, the plan and the related package records for this review. The original Silver projections and other mapping holds remain in force. No changes to the trusted writer, discovery, patient processing, cohort linkage, gene–drug pairs or study admission."
   ],
-  "pull_request": 533
+  "pull_request": null
 }

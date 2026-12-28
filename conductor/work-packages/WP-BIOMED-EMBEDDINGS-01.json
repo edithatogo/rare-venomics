@@ -11,7 +11,7 @@
   ],
   "integrator": "root",
   "branch": "feat/qualify-public-retrieval-panel-20261228",
-  "pull_request": null,
+  "pull_request": 541,
   "acceptance": [
     "Record the publisher model identity, terms, access gate, source URLs, supported modality and dimensionality claims separately from observed runtime evidence; resolve exact immutable revisions and SHA-256 asset hashes before any executable lock entry.",
     "Receive WP-DENSE-RETRIEVAL-01 (PR 371) on main before extending its shared encoder and retrieval lock; use the existing advisory reranker and lexical baselines, not a second collector, publisher, scheduler or runtime duplicated without demonstrated need.",
@@ -49,7 +49,6 @@
     {
       "owner": "root",
       "paths": [
-        "conductor/work-packages/WP-BIOMED-EMBEDDINGS-01.json",
         "conductor/tracks/t00-biomed-embeddings/plan.md",
         "research/qualification/biomed-embeddings-2026-12-18/candidate.json",
         "research/qualification/biomed-embeddings-2026-12-18/README.md",
@@ -62,8 +61,6 @@
         "research/qualification/biomed-runtime-2026-12-27/review.json",
         "tools/biomed-litert/requirements-linux-x64-py312.lock",
         "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "scripts/dense_retrieval.py",
         "_typos.toml",
         "research/qualification/biomed-relevance-2026-12-28/README.md",
@@ -78,8 +75,6 @@
         "research/qualification/biomed-relevance-2026-12-28/sources.json",
         "scripts/biomed_relevance.py",
         "scripts/tests/test_biomed_relevance.py",
-        "scripts/advisory_triage.py",
-        "scripts/tests/test_advisory_triage.py",
         "scripts/tests/test_dense_retrieval.py"
       ]
     }
@@ -150,6 +145,10 @@
     "PR #371 was received at d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7. The shared retrieval workflow now also supports the public runtime preflight. Its ordinary triggers keep the two existing public pilots. A separate manual option skips both. The candidate model lock, weights, credential handling, public and scientific admission remain unchanged.",
     "Received PR #510 at 39b6e6d0b03075fee0718fa0e7af5753360889d4, tree e8d4cabb1993aaead72d0a5dafafd7aee60b3f04. Verified nine files, the two successful Strict workflows 52128711446 and 52130571697 and 44 local receiving checks. Its gated model access and reference holds continue.",
     "28 December 2026. The earlier intake download restriction remains in force for the gated candidate. This comparison used only public, ungated MiniLM, BGE-small and MedEmbed INT8 under the existing asset and environment locks. No model redistribution, new workflow, action authority or scientific result.",
-    "Both readers rejected valid package files above 128 KiB. T09 approached that limit. The four new controls reproduced both reader failures and both parsing order failures. The changed module digest then failed two report checks. Replay of the six original vector receipts preserved all 210 rankings and 105 summaries. All twelve development comparisons and all 155 focused tests passed after the report was rebuilt. No ranking rule, measurement, judgment, model or approval changed."
+    "Both readers rejected valid package files above 128 KiB. T09 approached that limit. The four new controls reproduced both reader failures and both parsing order failures. The changed module digest then failed two report checks. Replay of the six original vector receipts preserved all 210 rankings and 105 summaries. All twelve development comparisons and all 155 focused tests passed after the report was rebuilt. No ranking rule, measurement, judgment, model or approval changed.",
+    "Transfer this record, the T08 record and the Assurance record to the T08 integrator. The identifier projection changes no encoder, judgment, label or adoption decision.",
+    "The Assurance owner resumes both advisory reader paths after the package reader replay. The new record and registry bounds remain in force.",
+    "Received PR 541 at 694e63c54fe6dd1752c0db34413a7c6796986ffe, tree 4fb1dac1df2679d2dfc67d99f5fa43e241bb1fc9. Independent R04 and R06 checks covered the public benchmark and package readers. Strict runs 52347665091 and 52352572945 passed 44 checks each. All 22 files matched. Runs 52347665082 and 52352572928 each passed 17 synthetic ownership tests. No protected samples were opened.",
+    "Repository development runs 52347665109 and 52352572957 and advisory runs 52347665031 and 52352573007 reproduced 410 vectors exactly on offline replay within each event. Across events MiniLM and advisory BGE matched exactly. All 1815 repository BGE scores differed slightly. The largest coordinate change was 1.36e-7 and all 15 full rankings agreed. The runtime preflight loaded no gated weights. Keep the separate public panel exploratory, lexical as the control and all automatic writes and model selection on hold."
   ]
 }

@@ -19,6 +19,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import dataset_backup_inventory as dbi  # noqa: E402
 import dense_encoder as dense  # noqa: E402
 import silver_feature_lake as sfl  # noqa: E402
+import silver_gene_identifiers as genes  # noqa: E402
 import study_graph_sources as sgs  # noqa: E402
 from experiment_pipeline import reject_constant, unique  # noqa: E402
 
@@ -249,17 +250,11 @@ def _provenance(root: Path, silver_plan: dict[str, Any]) -> dict[str, Any]:
     return {"nodes": l0_nodes, "edges": l0_edges}
 
 
-def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
-    """Build the immutable 4-layer Hybrid GraphRAG snapshot (Layers 0-2 + Layer 3 schema)."""
-    silver_plan = sfl.plan_silver_layers(root)
+def _anchors(root: Path, silver_plan: dict[str, Any], study: dict[str, Any]) -> dict[str, Any]:
     schemas = sfl.load_silver_schemas(root)
-    study = _study_context(root)
-
-    provenance = _provenance(root, silver_plan)
-
     # Layer 1 — Biological Anchors
     l1_anchors: dict[str, dict[str, Any]] = {}
-    l1_edges: list[dict[str, Any]] = []
+    l1_edges = genes.edges(root, silver_plan)
     ontologies = cast(dict[str, list[str]], schemas["anchor_ontologies"])
     for anchor_type, prefixes in sorted(ontologies.items()):
         aid = f"anchor:{anchor_type}:ontology_root"
@@ -321,17 +316,28 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
     l1_nodes = sorted(l1_anchors.values(), key=lambda n: n["id"])
     l1_edges.sort(key=lambda e: (e["source"], e["relation"], e["target"]))
 
+    return {"nodes": l1_nodes, "edges": l1_edges}
+
+
+def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
+    """Build the immutable 4-layer Hybrid GraphRAG snapshot (Layers 0-2 + Layer 3 schema)."""
+    silver_plan = sfl.plan_silver_layers(root)
+    study = _study_context(root)
+
+    provenance = _provenance(root, silver_plan)
+
+    anchors = _anchors(root, silver_plan, study)
     bm25_index, dense_vectors = _build_indices(
         {
             "layer_0_provenance": provenance["nodes"],
-            "layer_1_biological_anchors": l1_nodes,
+            "layer_1_biological_anchors": anchors["nodes"],
             "layer_2_study_context": study["nodes"],
         }
     )
 
     layers: dict[str, Any] = {
         "layer_0_provenance": provenance,
-        "layer_1_biological_anchors": {"nodes": l1_nodes, "edges": l1_edges},
+        "layer_1_biological_anchors": anchors,
         "layer_2_study_context": {
             **study,
             "bm25_index": bm25_index,
@@ -674,8 +680,15 @@ def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
     ):
         raise ValueError("Silver publication belongs only to Layer 0 provenance")
     provenance = snapshot["layers"]["layer_0_provenance"]
-    if snapshot.get("hub_repository") == HUB_REPOSITORY:
-        expected = _provenance(ROOT, sfl.plan_silver_layers(ROOT))
+    public = snapshot.get("hub_repository") == HUB_REPOSITORY
+    if public:
+        plan = sfl.plan_silver_layers(ROOT)
+        anchors = _anchors(ROOT, plan, _study_context(ROOT))
+        if _canonical_sha256(snapshot["layers"]["layer_1_biological_anchors"]) != _canonical_sha256(
+            anchors
+        ):
+            raise ValueError("Layer 1 anchors differ from the catalogue")
+        expected = _provenance(ROOT, plan)
         if _canonical_sha256(provenance) != _canonical_sha256(expected):
             raise ValueError(
                 "Silver dataset identity or release provenance differs from the catalogue"
@@ -687,6 +700,16 @@ def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
         for n in provenance["nodes"]
     ):
         raise ValueError("Silver provenance uses an unexpected Hub repository")
+    for layer in INPUT_LAYERS:
+        if any("identifier_index" in node for node in snapshot["layers"][layer]["nodes"]):
+            raise ValueError("Silver identifier index belongs only on reviewed edges")
+        if public and layer == "layer_1_biological_anchors":
+            continue
+        if any(
+            edge.get("relation") == genes.RELATION or "identifier_index" in edge
+            for edge in snapshot["layers"][layer]["edges"]
+        ):
+            raise ValueError("Silver identifier index outside the reviewed gene anchor")
     for node in provenance["nodes"]:
         if node.get("kind") == "silver_dataset":
             label = _identifier(node, "label")
@@ -761,12 +784,15 @@ def verify_graph_gate(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
         ids = {_identifier(node, "id") for node in nodes}
         if "" in ids or len(ids) != len(nodes):
             errors.append("invalid or duplicate graph node identity")
-        elif any(
-            _identifier(e, "source") not in ids or _identifier(e, "target") not in ids
+        elif dangling := [
+            edge
             for layer in inputs
-            for e in layer["edges"]
-        ):
+            for edge in layer["edges"]
+            if _identifier(edge, "source") not in ids or _identifier(edge, "target") not in ids
+        ]:
             errors.append("unresolved graph endpoint")
+            if any(_identifier(edge, "relation") == genes.RELATION for edge in dangling):
+                errors.append("Silver dataset identifier evidence has a missing endpoint")
         else:
             gold = layers["layer_3_gold_results"]
             try:
@@ -1038,18 +1064,27 @@ def merge_received_files(snapshot_path: Path, receipt_paths: list[Path], output:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build", "verify-gate", "query", "merge-received"))
+    parser.add_argument(
+        "command", choices=("build", "verify-gate", "query", "merge-received", "verify-genes")
+    )
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--snapshot", type=Path)
     parser.add_argument("--received-result", type=Path, action="append", default=[])
     parser.add_argument("--out", type=Path)
     parser.add_argument("--query", default="Kabuki methylation")
+    identifiers = parser.add_mutually_exclusive_group()
+    identifiers.add_argument("--hgnc", help="Exact HGNC identifier for verify-genes")
+    identifiers.add_argument("--expression-id", help="Exact Entrez or ERCC key for verify-genes")
+    identifiers.add_argument("--cpic-symbol", help="Exact reference symbol for verify-genes")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--mode", choices=QUERY_MODES, default="hybrid")
     parser.add_argument("--with-evidence", action="store_true")
     args = parser.parse_args(argv)
 
     try:
+        requested = (args.hgnc, args.expression_id, args.cpic_symbol)
+        if any(v is not None for v in requested) and args.command != "verify-genes":
+            raise ValueError("Identifier lookup requires verify-genes")
         if args.command == "merge-received":
             if args.snapshot is None or args.out is None:
                 raise ValueError("--snapshot and --out are required for merge-received")
@@ -1059,6 +1094,20 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("--received-result requires merge-received")
         if args.command == "build":
             result: Any = build_layered_graphrag(args.root)
+        elif args.command == "verify-genes":
+            if args.snapshot is None or args.root != ROOT:
+                raise ValueError("verify-genes requires --snapshot and the reviewed checkout")
+            if args.out and _unlinked_path(args.out).exists():
+                raise ValueError("Identifier output must be a new file")
+            snap = _read_bounded_object(args.snapshot, MAX_SNAPSHOT_BYTES)
+            ok, errs = verify_graph_gate(snap)
+            if not ok or snap.get("hub_repository") != HUB_REPOSITORY:
+                raise ValueError("Expected the verified public metadata graph")
+            result = {
+                "snapshot_id": snap["snapshot_id"],
+                "input_graph_rev": input_graph_rev(snap),
+                **genes.verify(*requested),
+            }
         elif args.command == "verify-gate":
             if args.snapshot is None or not args.snapshot.is_file():
                 raise ValueError("--snapshot file is required for verify-gate")
