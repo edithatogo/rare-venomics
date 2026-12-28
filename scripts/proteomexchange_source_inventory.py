@@ -2241,7 +2241,7 @@ def massive_original_main(args: argparse.Namespace) -> int:
         contract = load_massive_original_contract(ROOT)
         metadata = load_massive_contract(ROOT)
         receipt["source_identity"] = massive_original_source_identity(ROOT)
-        receipt["files"] = [
+        files: list[Record] = [
             {
                 "source_id": row["source_id"],
                 "provider_id": row["provider_id"],
@@ -2268,6 +2268,7 @@ def massive_original_main(args: argparse.Namespace) -> int:
             }
             for row in contract["spec"]["selection"]
         ]
+        receipt["files"] = files
         work = new_external(work)
         work.mkdir(mode=0o700)
         created = True
@@ -2277,7 +2278,7 @@ def massive_original_main(args: argparse.Namespace) -> int:
         if receipt["metadata_pages_received"] == 2:
             receive_massive_originals(work, receipt, contract, routes)
         else:
-            for item in receipt["files"]:
+            for item in files:
                 item["failure_type"] = "MetadataNotReceived"
         require_massive_original_source(ROOT, args.source_revision)
         receipt["source_after_validated"] = True

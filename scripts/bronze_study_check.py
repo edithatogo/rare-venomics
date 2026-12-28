@@ -885,6 +885,7 @@ def zip_member_main(args: argparse.Namespace) -> int:
         output = pmc.receipt_path(args.receipt)
     except (OSError, ValueError):
         return 1
+    archive_index = int(args.batch[1])
     report: Record = {
         "schema_version": 1,
         "qualification_id": ZIP_QUALIFICATION_ID,
@@ -893,7 +894,7 @@ def zip_member_main(args: argparse.Namespace) -> int:
         "run_attempt": int(run_attempt) if re.fullmatch(r"[1-9][0-9]*", run_attempt) else None,
         "source_id": "MTBLS9306",
         "batch": args.batch,
-        "archive_index": int(args.batch[1]),
+        "archive_index": archive_index,
         "contract_sha256": ZIP_CONTRACT_SHA256,
         "source_before_validated": False,
         "source_after_validated": False,
@@ -949,8 +950,8 @@ def zip_member_main(args: argparse.Namespace) -> int:
         report["source_tree"] = subprocess.check_output(
             ["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True, timeout=30
         ).strip()
-        pin = contract["archives"][report["archive_index"]]
-        source = sources[report["archive_index"]]
+        pin = contract["archives"][archive_index]
+        source = sources[archive_index]
         report["archive"] = pin
         report["comparison_raw_locators"] = contract["raw_locator_count"]
         report["comparison_distinct_payloads"] = contract["raw_distinct_size_hash_pairs"]
@@ -1631,7 +1632,7 @@ def investigation_contact_contract() -> tuple[Record, dict[str, StudyFile]]:
     slots = {row["slot"]: row for row in receiving["slots"]}
     selected: dict[str, StudyFile] = {}
     for pin in contract["files"]:
-        source = sources[pin["recovery_index"]]
+        source = sources[cast(int, pin["recovery_index"])]
         locator = acq.digest(source.url.encode())
         observation, entry, slot = measured[locator], ledger[locator], slots[pin["slot"]]
         prior_receipt = {

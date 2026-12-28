@@ -1,0 +1,416 @@
+{
+  "schema_version": 1,
+  "scope": "PR 525 and 537 receiving repair",
+  "as_of": "2026-12-28",
+  "source_accounting": {
+    "revision": "a23487a9e4ae0d67fc80153ba33a12e29909eab1",
+    "tree": "8da82889474a31ac36b162b5891bdb7a8e8c7ad8",
+    "parent": "a2088f80d147f077a3b30d32749c1b63dab70eec",
+    "pr525_head": "5d20608adbf81bea20f2753c628f26bf2d0ac857",
+    "pr525_base": "820f2acc370add7ca6848cdbd4a77757f152d496",
+    "paths_verified": 244,
+    "prior_paths_preserved": 28,
+    "prior_paths_sha256": "9562905dbd829854d1f6291fb43d1c803b49ebd95db5a84bbbeb5849b0c01766",
+    "controlled_manifest": {
+      "path": "research/qualification/t09-source-integration-2026-12-27/current-base-integration-v6.json",
+      "entries": 239,
+      "sha256": "f1a6d78facf36576511bd3a60baf944b37d30c304efaccd33536a6e228b3e5c1"
+    },
+    "historical_dispositions": 5,
+    "changed": 14,
+    "added": 230,
+    "prior_mismatches": [
+      {
+        "path": ".github/workflows/reusable-discovery-intake.yml",
+        "prior": "46d8025909978d1b13a9e0e20b06e924b6493dec11a75b3e78467e21a81bd9ad",
+        "merged": "1ea2a587cab2e20606d97a8db955e70254ef431247a6a5be67c247595944eda6",
+        "candidate": "1ea2a587cab2e20606d97a8db955e70254ef431247a6a5be67c247595944eda6"
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
+        "prior": "2f6f491d6b86f9c9d88a33a55386b81859f1e6778161a46cdf3db345a5e2d2b4",
+        "merged": "179ec9eee9d294fb730eab6475b70ccef94a4962df7b7c3f837a33912bd44731",
+        "candidate": "179ec9eee9d294fb730eab6475b70ccef94a4962df7b7c3f837a33912bd44731"
+      },
+      {
+        "path": "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
+        "prior": "e651291c386f8fc75820361c307c0d35a20bfe768b5b7949f0e87ef92cb31870",
+        "merged": "194b90de3b3ba7152ce822b9452cc88d94689b63599acc24793f43ad09d793bd",
+        "candidate": "194b90de3b3ba7152ce822b9452cc88d94689b63599acc24793f43ad09d793bd"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "prior": "49a9cd58aa63f1429171e70a77def053a9e4eed28a053647e5fc92396f53c3da",
+        "merged": "b15ccdee582c3d620a27f656e6a20743daa9a5ee284b159e325a80b3aac9c174",
+        "candidate": "b15ccdee582c3d620a27f656e6a20743daa9a5ee284b159e325a80b3aac9c174"
+      },
+      {
+        "path": "scripts/acquisition_batch.py",
+        "prior": "a9e27fb903140c9a1c9df5b50f7c49630654bffda2d961d9372d0b6792b4bc3e",
+        "merged": "0b823744604fc9e214ea50bdd48c5473da65febab2901284f98c09c7e8c82d06",
+        "candidate": "0b823744604fc9e214ea50bdd48c5473da65febab2901284f98c09c7e8c82d06"
+      },
+      {
+        "path": "scripts/bronze_source_inventory.py",
+        "prior": "b18cd487acd2e15f32fbbc2c749df3cc2fca5a4671f4c97af9450fd920e07610",
+        "merged": "10c595a8296022dd81d9723fd8c96427f62823badf604a6d8fa5d907e0ed2f26",
+        "candidate": "10c595a8296022dd81d9723fd8c96427f62823badf604a6d8fa5d907e0ed2f26"
+      },
+      {
+        "path": "scripts/bronze_study_check.py",
+        "prior": "91a578f35f5e5f184fe393860d36e97d3c757b1797543eb95a1a5eae661986de",
+        "merged": "788534885c37694f47d0f326fac9ce0010430f78aac52860aee17a0ee010318f",
+        "candidate": "2c1a8efd91bd9e81b9a7a5628730906acc84fe6eb2d33f6bcf76993e4db59bb0"
+      },
+      {
+        "path": "scripts/pmc_supplement_members.py",
+        "prior": "fbe87737fe7f86a267cac1a9ba900f3e9e71d48909891449da221b03b3a9f8d8",
+        "merged": "f0b89aecfb51de44f1c0247e2ea0180632de6a450ad7946b956d40c3970f0ea0",
+        "candidate": "f0b89aecfb51de44f1c0247e2ea0180632de6a450ad7946b956d40c3970f0ea0"
+      },
+      {
+        "path": "scripts/proteomexchange_source_inventory.py",
+        "prior": "f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f",
+        "merged": "fc16bb16587509f211c6b2d90c75af715f0d3aa23e737ee9d4f3ab10b65fbfbf",
+        "candidate": "94dc981856e4dd5779908e043d16d2525da484ce87bb6500dcca371c7b8417ce"
+      },
+      {
+        "path": "scripts/tests/test_bronze_source_inventory.py",
+        "prior": "ad03572d3049da65ada3ea9b521f2707908cddcd01b4d5335b7f1220d00ca37f",
+        "merged": "bbf13d76928bb614c96bcde4bb10cd2c29a215aedc4b41566244c46a75f73bf1",
+        "candidate": "bbf13d76928bb614c96bcde4bb10cd2c29a215aedc4b41566244c46a75f73bf1"
+      },
+      {
+        "path": "scripts/tests/test_bronze_study_check.py",
+        "prior": "ca977d8089edc0fa8c78278a491055f3850c071785870d44f2dfaeef73f7d3dc",
+        "merged": "8e96f7185087561c172125157eaefab329491cbe38886163a81d69c4ddc316b3",
+        "candidate": "b8bfb346f428bc39d5a752a1d590365dc4705aae484e12279d8de0ce4e7a1e77"
+      },
+      {
+        "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+        "prior": "a8618e10ef493a23c19c8351292cbf3f6372346733f72f4bada834ae67d52179",
+        "merged": "1a3e6d437559d2e5ff9d9798c952e5f4379d79be3d0f5f50b388c6951a298d96",
+        "candidate": "1a3e6d437559d2e5ff9d9798c952e5f4379d79be3d0f5f50b388c6951a298d96"
+      },
+      {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "prior": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5",
+        "merged": "6a8e538ff6c228d4ac01d8387a4c66a23044e643a20ac1e366adca3042ca7bf5",
+        "candidate": "6a8e538ff6c228d4ac01d8387a4c66a23044e643a20ac1e366adca3042ca7bf5"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "prior": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+        "merged": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181",
+        "candidate": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181"
+      }
+    ],
+    "stale_proposal_hashes": [
+      ".github/opengrep-reviewed-findings.json",
+      ".github/workflows/publish-hf.yml",
+      ".github/workflows/t06-cpic-source.yml",
+      "scripts/bronze_reconcile.py",
+      "scripts/tests/test_bronze_reconcile.py",
+      "tools/hf-release/rare_disease_evidence.py",
+      "tools/hf-release/tests/test_rare_disease_evidence.py"
+    ],
+    "observed_mismatches_sha256": "7b05e958c01314124dce3900c1f209aa9200cc73daab2ce25ff15141ff04e8ad",
+    "actual_main_audit": 52303019948,
+    "failed_pull_request": {
+      "run": 52279808578,
+      "artifact": 18045271687,
+      "artifact_sha256": "b6735c2aedf689f99c138310f3c20aa0b6ca25fae273322f1622d294fcc93bc2",
+      "failed_checks": [
+        "contracts",
+        "python-types",
+        "harness-tests"
+      ],
+      "type_diagnostics": 18,
+      "passed": 41,
+      "total": 44
+    },
+    "merged_with_failed_checks": true,
+    "main_passed": false,
+    "completion": false,
+    "scientific_admission": false
+  },
+  "provider_observations": {
+    "pr_535": {
+      "revision": "820f2acc370add7ca6848cdbd4a77757f152d496",
+      "strict_pr": 52269538064,
+      "strict_main": 52272413628,
+      "paths": 10
+    },
+    "pr_537": {
+      "merged_at": "2026-12-28T13:16:37Z",
+      "revision": "a2088f80d147f077a3b30d32749c1b63dab70eec",
+      "pull_request_qualification": 52299486138,
+      "artifact": 18053241196,
+      "artifact_sha256": "a0c83e7c966fd50b30bbee86eedd56315553170bfb790e824d1bbd198c6bfe78",
+      "protected_checks_passed": 4,
+      "verified_files": 28,
+      "pr_native_checks": 44,
+      "local_main_checks": 44,
+      "first_main_strict": 52302948169,
+      "first_main_outcome": "cancelled",
+      "publisher": {
+        "run": 52302948161,
+        "attempt": 1,
+        "status": "failure",
+        "source": "a2088f80d147f077a3b30d32749c1b63dab70eec",
+        "gate_job": 161754075754,
+        "artifact": 18051898970,
+        "artifact_sha256": "1fd90da5781daf9b6fafbdf251f30b9071f3d0e729ed38ceb7413b83012be9c1",
+        "receipt_sha256": "280fc98b326bbae66fcfead094f6a4a208ebf043a1d9e7dbd7d2be022c5843c6",
+        "reason": "publication source is no longer current main",
+        "skipped_jobs": 15,
+        "all_writer_jobs_skipped": true
+      }
+    },
+    "pr_525": {
+      "merged_at": "2026-12-28T13:17:02Z",
+      "audit_failed": 52303019948,
+      "artifact": 18052623890,
+      "artifact_sha256": "a3c84b398eb25f8835078dedb1883c14601c4e0a2e7bacefc7d99f9f2aa81bd9",
+      "members_sha256": "7b05e958c01314124dce3900c1f209aa9200cc73daab2ce25ff15141ff04e8ad",
+      "strict": {
+        "run": 52303019990,
+        "attempt": 1,
+        "status": "failure",
+        "job": 161754321171,
+        "passed": 41,
+        "failed": [
+          "contracts",
+          "python-types",
+          "harness-tests"
+        ],
+        "artifact": 18055171424,
+        "artifact_sha256": "31e4d87ddf060d2b7a1b7c585c6f5169bd4c5a47dc743905e6ec80a97b85560a",
+        "receipt_sha256": "4e92f680d941a686b0fb3467f1fc6d0959e2e25089f07c2aa0013bc7d4c042f1"
+      },
+      "publisher": {
+        "run": 52303019998,
+        "attempt": 1,
+        "status": "failure",
+        "source": "a23487a9e4ae0d67fc80153ba33a12e29909eab1",
+        "gate_job": 161756200763,
+        "artifact": 18054198179,
+        "artifact_sha256": "2db372c3c58deac85d53261111f9bd8faf49e0ce6cd970f507d5947c2a735bba",
+        "receipt_sha256": "6efd976c6c0345dda039f36d94d1d5ef34ab71d35bb52506f57186e3a2c26c1e",
+        "reason": "Strict CI completed without success: failure",
+        "skipped_jobs": 15,
+        "all_writer_jobs_skipped": true
+      }
+    },
+    "independent_runs": {
+      "nextflow": {
+        "run": 52303020249,
+        "artifact": 18053771140,
+        "artifact_sha256": "2ae0e02a05cb935cbec5cf21008bb1eafe112117a2d332c406151b02ef01d09e",
+        "role": "synthetic",
+        "source": "a23487a9e4ae0d67fc80153ba33a12e29909eab1"
+      },
+      "catalogue": {
+        "run": 52303019931,
+        "attempt": 1,
+        "artifact": 18053817474,
+        "artifact_sha256": "eb407c7e0e9412c4dbb8c1d9a3b74c792feae3e38b2202f66c3ed56eb4a6154a",
+        "requested": 35,
+        "catalogued": 35,
+        "failed": 0,
+        "source": "a23487a9e4ae0d67fc80153ba33a12e29909eab1"
+      }
+    }
+  },
+  "staged_controls": {
+    "files_checked": [
+      "scripts/bronze_study_check.py",
+      "scripts/proteomexchange_source_inventory.py"
+    ],
+    "baseline_errors": {
+      "bronze_study_check.py": 17,
+      "proteomexchange_source_inventory.py": 1
+    },
+    "baseline_warnings": 0,
+    "baseline_diagnostics_sha256": "8ce6c6e65307cf97198c6cab74fbff5db4b568f41f974947bb5956bc94c8b72f",
+    "candidate_errors": 0,
+    "candidate_warnings": 0,
+    "full_type_check_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332",
+    "focused_tests": 88,
+    "focused_before_sha256": "32c98ba6364caf02486e73be65493e33f65a9067d09db87689deaa7854152df1",
+    "focused_after_sha256": "4ce6babd9a0787d40dc84e816383d0958a76d9153b6dbd17c18dd9feddc5fcca",
+    "synthetic_and_metadata_only": true,
+    "raw_transfers": 0
+  },
+  "reviewed_inventory": {
+    "path": ".github/opengrep-reviewed-findings.json",
+    "prior_sha256": "f085f2bacd2a11b052cef6acf8ebb786716f85918bdc81d5eff81adeb514ab85",
+    "current_sha256": "4bb84d8c5524e2f1769427c52f054d59e939f13fec31cea53e81cdc43e426f73",
+    "files": 17,
+    "unchanged": 13,
+    "updated": 2,
+    "added": 2,
+    "reviewed_decisions_unchanged": 3,
+    "updated_identity_bindings": 2,
+    "identity_evidence": {
+      "provider": {
+        "52115171760": {
+          "merge": "00766d610e063f163b3fc20b715cda250ce90146",
+          "tree": "047ec22397b41ea6a3a27737e9ec4ffda735b57e",
+          "job": 161147203243,
+          "attempt": 1,
+          "archive": 17977644703,
+          "archive_sha256": "e9f13d9740225ea1c9c2ffa976cd9cc5e095affe302de0b40643093f571aceef",
+          "receipt_sha256": "cd4bd193b9bb382ebea5f0103c058f5e33eeb068ed39ebd93acadc8a36a73805",
+          "source_sha256": "9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe",
+          "verified_files": 15
+        },
+        "52119813589": {
+          "merge": "3d36823a5bfc96c349da8aa2865364102e62e8f4",
+          "tree": "272aee3ffaa591a8e4f8282dcc7d8c9defa966aa",
+          "job": 161162021822,
+          "attempt": 1,
+          "archive": 17980545841,
+          "archive_sha256": "933d98551e3586356d021b79fa401d70e223a4dabde493b6d04199fe283e0113",
+          "receipt_sha256": "07fb0204da9c1e5c7642ff56baf491d5084ffba97786e485135928046e06a5ca",
+          "source_sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+          "verified_files": 15
+        },
+        "52308878250": {
+          "merge": "7c02d67807f40158abd064744b3d337d2c1247a1",
+          "tree": "b1fdfa10e8a9bf070dcf2e4914cd341d9d38a37e",
+          "job": 161774727409,
+          "attempt": 1,
+          "archive": 18055423430,
+          "archive_sha256": "302d19b01c52ff4612524f92189118a7703957ca2c3abf70bdb9c33f28108b92",
+          "receipt_sha256": "95b001fbad0f92a0cf607b3aafdb6c8174f4ade7e4cf0669be46be49e37cb9da",
+          "source_sha256": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181",
+          "verified_files": 17
+        }
+      },
+      "identical_bodies": [
+        {
+          "name": "verify_file",
+          "initial": "7ec0deab8aa8e37e5e4fdaebe84329787ceef13074720bfa1dd9bebed2080c3d",
+          "function_sha256": "c8ed82addf78cd659e061275e8a45524210e565e7a91af219c045887b8593a48",
+          "previous_lines": [
+            793,
+            793
+          ],
+          "current_lines": [
+            794,
+            794
+          ],
+          "previous": "3e189e168a80b1ab41e94beeb8fa086541e33bc3c7ae04d35e752bb4a1a00768",
+          "current": "9a005ef0d4e0432ea2da8a13f932fff056f353df72f2b25db15576b11831f135"
+        },
+        {
+          "name": "bytes_payload",
+          "initial": "0f5a61d18e96e77c127ebd60705dc964795dbf5454ec914dee92f3e9ae6058ff",
+          "function_sha256": "16e5b5244ca981440bd7d458e4fd0e96c68c136920587a6a0af1c63dfd8557fd",
+          "previous_lines": [
+            879,
+            881
+          ],
+          "current_lines": [
+            885,
+            887
+          ],
+          "previous": "b2ff17d3e9c16b7c6a0a06afd019c54ce38710deca91a69e8263a6779c4ca3a0",
+          "current": "706aa2f7c4c0e87c4b9688aedab24400a809c49a9d141cde257fd5be6ebf5b4a"
+        }
+      ],
+      "retained_third": "297033aab350686e33a9f860d9d4b1beade8166431ba17a250af94f286759420",
+      "controls_unchanged": true,
+      "additional_dispositions": 0
+    },
+    "rejected_draft_head": "dc75bb9add5a87f798165490d26517c96c9ec0e0",
+    "first_assurance": {
+      "workflow_run": 52308878250,
+      "file_check_job": 161774120475,
+      "matched": 1,
+      "expected": 3,
+      "health_job": 161774120230,
+      "installer_http_status": 503,
+      "failed_downloads": 3,
+      "passed": false
+    },
+    "changed_members": [
+      "tools/hf-release/envenomation_archive.py",
+      "tools/hf-release/pride_preservation_receiving.py",
+      "tools/hf-release/publisher.py",
+      "tools/hf-release/pxd016503_recovery_receiving.py"
+    ],
+    "kept_newer_hashes": [
+      "tools/hf-release/pipeline.py",
+      "tools/hf-release/rare_disease_evidence.py"
+    ]
+  },
+  "spelling": {
+    "reported_by_job": 161754332343,
+    "observed": {
+      "research/qualification/pxd016503-recovery-publication-2026-12-27/file-release-review.prepared.json": 1,
+      "research/qualification/t09-publication-integration-2026-12-27/catalogue-refresh-c85e3d2d-attempt-2.json": 1,
+      "research/qualification/t09-publication-integration-2026-12-27/pride-search-b8005e67-attempt-1.log": 8,
+      "research/qualification/t09-publication-integration-2026-12-27/publisher-b8005e67-job-161237103760.log": 4,
+      "research/qualification/t09-publication-integration-2026-12-27/sesame-failure-9cdf840a-attempt-1.log": 1,
+      "research/qualification/t09-publication-integration-2026-12-27/strict-main-independent-receiving-b8005e67.json": 1,
+      "research/qualification/t09-source-integration-2026-12-27/pending-spelling.toml": 22
+    },
+    "total": 38,
+    "reviewed_proposal_sha256": "d9c0a086a49f7136f24028a97a4d6b28007c6f8ef12efdf827e2ca031d1adf7c",
+    "selected_file_types": 7,
+    "extra_literal_file": "research/qualification/t09-source-integration-2026-12-27/pending-spelling.toml",
+    "extra_literal_pattern_sha256": "cbbde74a38973406cdc23cecfc142ef1d3918d4bafb565a3c8b557df084eb029",
+    "negative_controls_detected": [
+      "altered text in proposal",
+      "same text in another file"
+    ],
+    "prior_sha256": "df88ed33c366c9d9c0d0fd2befafd3785fccfe755b2d278d44356f7de025c1c3",
+    "current_sha256": "e28d71b71df1273cbc3937bb39b015c03fad4d7df8fc96e120a0b17f1084c2c7"
+  },
+  "changed_since_merge": [
+    {
+      "path": "scripts/bronze_study_check.py",
+      "merged_sha256": "788534885c37694f47d0f326fac9ce0010430f78aac52860aee17a0ee010318f",
+      "updated_sha256": "2c1a8efd91bd9e81b9a7a5628730906acc84fe6eb2d33f6bcf76993e4db59bb0"
+    },
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "merged_sha256": "fc16bb16587509f211c6b2d90c75af715f0d3aa23e737ee9d4f3ab10b65fbfbf",
+      "updated_sha256": "94dc981856e4dd5779908e043d16d2525da484ce87bb6500dcca371c7b8417ce"
+    },
+    {
+      "path": "scripts/tests/test_bronze_study_check.py",
+      "merged_sha256": "8e96f7185087561c172125157eaefab329491cbe38886163a81d69c4ddc316b3",
+      "updated_sha256": "b8bfb346f428bc39d5a752a1d590365dc4705aae484e12279d8de0ce4e7a1e77"
+    },
+    {
+      "path": "scripts/tests/test_massive_known_originals.py",
+      "merged_sha256": "006254de8e3c4269fdc9989da8d99e5a1167f6353861c4c7a9808a66fb3d56b7",
+      "updated_sha256": "978b6a38256bfb78feb97a83835d52232fe8a56bd90c99fe7d7de4e038df61dc"
+    }
+  ],
+  "dated_receipts_unchanged": true,
+  "path_reservations": {
+    "previously_covered": 128,
+    "newly_covered": 116,
+    "additional_directories": 16,
+    "additional_files": 19,
+    "handoff_from_assurance": [
+      "conductor/work-packages/WP-ASSURANCE-01.json",
+      "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+      "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+    ],
+    "handoff_from_t08": [
+      "_typos.toml",
+      ".github/opengrep-reviewed-findings.json"
+    ],
+    "release_workflow_unchanged": true
+  },
+  "release_register_changed": false,
+  "new_approvals": 0,
+  "publication_authority": false,
+  "human_data_authority": false,
+  "scientific_admission": false
+}

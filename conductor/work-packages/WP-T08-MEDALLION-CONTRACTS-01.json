@@ -239,7 +239,6 @@
         ".github/workflows/merge-conflict-reconcile.yml",
         ".github/workflows/prune-merged-20261124.yml",
         ".github/workflows/repository-assurance.yml",
-        "_typos.toml",
         "conductor/tracks/t06-toxin/dynamics-evaluation.md",
         "conductor/tracks/t06-toxin/index.md",
         "research/qualification/merged-branch-maintenance-2026-11-24.md",
@@ -270,7 +269,6 @@
         "scripts/tests/test_publisher_workdir.py",
         "tools/hf-release/pipeline.py",
         "tools/hf-release/tests/test_pipeline.py",
-        ".github/opengrep-reviewed-findings.json",
         "research/qualification/t02-synthetic-family-receiving-2026-12-27/receiving.json",
         "conductor/work-packages/WP-T02-HOSTED-WORKFLOW-01.json",
         "research/qualification/catalogue-transport-2026-12-27/README.md",
@@ -855,7 +853,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "f085f2bacd2a11b052cef6acf8ebb786716f85918bdc81d5eff81adeb514ab85"
+      "sha256": "4bb84d8c5524e2f1769427c52f054d59e939f13fec31cea53e81cdc43e426f73"
     },
     {
       "kind": "execution",
@@ -1272,7 +1270,8 @@
     "Transfer this T08 record to the RD integrator. Preserve the received synthetic T02 evidence and the private archive boundary.",
     "Transfer this package record and the T08 plan to Assurance for A08 metadata reconciliation. Record the bounded public readback without changing registrations, object rights, study admission or the parent milestones.",
     "Transfer conductor/dependencies.json from T08 to Assurance for this metadata review. T08 retains conductor/tracks.md. Preserve the earlier receipts, all scientific holds and the private data boundaries.",
-    "The registered and archive-only receipts after #536 agree on 255 original paths, 28 supporting entries and 21 generated manifests. The comparison adds no new source decision or scientific eligibility. The two private members remain outside public transfer."
+    "The registered and archive-only receipts after #536 agree on 255 original paths, 28 supporting entries and 21 generated manifests. The comparison adds no new source decision or scientific eligibility. The two private members remain outside public transfer.",
+    "T09 receives the spelling and reviewed file records for the PR 525 handoff. Preserve the existing review decisions, the active publisher workflow and all earlier source evidence."
   ],
   "pull_request": 533
 }

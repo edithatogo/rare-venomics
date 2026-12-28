@@ -14,7 +14,7 @@
   ],
   "integrator": "root",
   "branch": "fix/verify-release-metadata-inventory-20261227",
-  "pull_request": null,
+  "pull_request": 537,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -367,10 +367,7 @@
         "research/qualification/biostudies-producer-receiving-2026-12-27/producer.json",
         "scripts/hooks.py",
         "conductor/tracks/t00-assurance/plan.md",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
         "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/qualification/release-metadata-readback-2026-12-27/README.md",
         "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.json",
         "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.md",
@@ -808,7 +805,7 @@
     {
       "kind": "implementation",
       "path": "_typos.toml",
-      "sha256": "df88ed33c366c9d9c0d0fd2befafd3785fccfe755b2d278d44356f7de025c1c3"
+      "sha256": "e28d71b71df1273cbc3937bb39b015c03fad4d7df8fc96e120a0b17f1084c2c7"
     },
     {
       "kind": "acceptance",
@@ -1058,6 +1055,7 @@
     "Independent R04 and R06 reviews covered the projected 76 milestones. R04 matched the 37 objects and requested clearer attribution. R06 identified that the inventory checks used a different Hub revision from the six-object publication. The integrator checked the dated provider records and separated those revisions and observations.",
     "Transfer conductor/dependencies.json from T08 to Assurance for this metadata review. T08 retains conductor/tracks.md. Preserve the earlier receipts, all scientific holds and the private data boundaries.",
     "The two isolated HTTP tests close their own synthetic 404 responses and check status, body and digest. The 33 focused tests passed without the two earlier cleanup warnings. Eight altered test cases failed. R06 verified the fixture changes and the pinned historical test files of 15,060 and 21,590 bytes. This check covers neither a truncated transfer nor the lifetime of a real network response. Both released manifests and all production fetchers remain unchanged.",
-    "Assurance receives the discovery report from T09 for the inventory check. Keep the report replaceable by the existing scheduled intake PR. Only the dated receipt pins these bytes. There is no change to the release register or any source decision."
+    "Assurance receives the discovery report from T09 for the inventory check. Keep the report replaceable by the existing scheduled intake PR. Only the dated receipt pins these bytes. There is no change to the release register or any source decision.",
+    "PR 537 merged at a2088f80d147f077a3b30d32749c1b63dab70eec. All 28 paths survived PR 525. The PR replay passed 44 checks. The main publisher stopped when the source changed. The receiving record retains the separate main results. Transfer only the Assurance, T08 and T09 package records to T09 for the repair."
   ]
 }

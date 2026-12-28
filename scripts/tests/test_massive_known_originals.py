@@ -481,6 +481,11 @@ class MassiveOriginalMainTests(unittest.TestCase):
         self.assertEqual(result["unattempted_originals"], 7)
         self.assertEqual(result["byte_qualified_count"], 0)
         self.assertEqual([url for url, _, _ in self.requests], list(self.pages))
+        self.assertEqual(
+            [row["opaque_id"] for row in result["files"]],
+            [row["opaque_id"] for row in self.contract["spec"]["selection"]],
+        )
+        self.assertTrue(all(row["transport"] == [] for row in result["files"]))
         self.assertTrue(
             all(row["failure_type"] == "MetadataNotReceived" for row in result["files"])
         )

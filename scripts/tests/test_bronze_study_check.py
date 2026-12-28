@@ -953,7 +953,7 @@ class StudyZipMemberTests(unittest.TestCase):
         self.assertNotIn(self.marker, json.dumps(result))
         return matched, result
 
-    def run_zip(self, *, payload=None, source=None, guard=None):
+    def run_zip(self, *, batch_name="z0", payload=None, source=None, guard=None):
         payload = self.payload if payload is None else payload
         sources = self.sources if source is None else [source, self.sources[1]]
 
@@ -977,7 +977,7 @@ class StudyZipMemberTests(unittest.TestCase):
                     "--source-revision",
                     "a" * 40,
                     "--batch",
-                    "z0",
+                    batch_name,
                     "--receipt",
                     str(self.output),
                 ]
@@ -1061,6 +1061,16 @@ class StudyZipMemberTests(unittest.TestCase):
         self.assertGreater(result["member_comment_bytes"], 0)
         self.assertFalse(result["container_comments_reviewed"])
         self.assertNotIn("synthetic retained container comment", json.dumps(result))
+
+    def test_second_archive_uses_the_same_slot_for_the_pin_and_the_download(self):
+        code, report, _, get = self.run_zip(batch_name="z1")
+        self.assertEqual(code, 0)
+        self.assertEqual(report["archive_index"], 1)
+        self.assertEqual(report["archive"], self.contract["archives"][1])
+        get.assert_called_once()
+        self.assertIs(get.call_args.args[0], self.sources[1])
+        self.assertFalse(report["publication"])
+        self.assertFalse(report["raw_retained"])
 
     def test_successful_mode_records_current_source_and_cleans_the_original(self):
         code, report, checked, get = self.run_zip()
