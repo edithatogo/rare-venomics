@@ -245,12 +245,96 @@
   "reviewed_inventory": {
     "path": ".github/opengrep-reviewed-findings.json",
     "prior_sha256": "f085f2bacd2a11b052cef6acf8ebb786716f85918bdc81d5eff81adeb514ab85",
-    "current_sha256": "e185bbd37bb9d479e9681654d8f29700b65d85ba9a077e04c36af92ec113b915",
+    "current_sha256": "4bb84d8c5524e2f1769427c52f054d59e939f13fec31cea53e81cdc43e426f73",
     "files": 17,
     "unchanged": 13,
     "updated": 2,
     "added": 2,
     "reviewed_decisions_unchanged": 3,
+    "updated_identity_bindings": 2,
+    "identity_evidence": {
+      "provider": {
+        "52115171760": {
+          "merge": "00766d610e063f163b3fc20b715cda250ce90146",
+          "tree": "047ec22397b41ea6a3a27737e9ec4ffda735b57e",
+          "job": 161147203243,
+          "attempt": 1,
+          "archive": 17977644703,
+          "archive_sha256": "e9f13d9740225ea1c9c2ffa976cd9cc5e095affe302de0b40643093f571aceef",
+          "receipt_sha256": "cd4bd193b9bb382ebea5f0103c058f5e33eeb068ed39ebd93acadc8a36a73805",
+          "source_sha256": "9193e1e9ab726990fa8bb0535f3b719d9b3cf5ddecc32f38b88092d93af585fe",
+          "verified_files": 15
+        },
+        "52119813589": {
+          "merge": "3d36823a5bfc96c349da8aa2865364102e62e8f4",
+          "tree": "272aee3ffaa591a8e4f8282dcc7d8c9defa966aa",
+          "job": 161162021822,
+          "attempt": 1,
+          "archive": 17980545841,
+          "archive_sha256": "933d98551e3586356d021b79fa401d70e223a4dabde493b6d04199fe283e0113",
+          "receipt_sha256": "07fb0204da9c1e5c7642ff56baf491d5084ffba97786e485135928046e06a5ca",
+          "source_sha256": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+          "verified_files": 15
+        },
+        "52308878250": {
+          "merge": "7c02d67807f40158abd064744b3d337d2c1247a1",
+          "tree": "b1fdfa10e8a9bf070dcf2e4914cd341d9d38a37e",
+          "job": 161774727409,
+          "attempt": 1,
+          "archive": 18055423430,
+          "archive_sha256": "302d19b01c52ff4612524f92189118a7703957ca2c3abf70bdb9c33f28108b92",
+          "receipt_sha256": "95b001fbad0f92a0cf607b3aafdb6c8174f4ade7e4cf0669be46be49e37cb9da",
+          "source_sha256": "52fa9797282faa4a0980c676e55dbd9787e3a0ff936bdb51e20e51c0adc43181",
+          "verified_files": 17
+        }
+      },
+      "identical_bodies": [
+        {
+          "name": "verify_file",
+          "initial": "7ec0deab8aa8e37e5e4fdaebe84329787ceef13074720bfa1dd9bebed2080c3d",
+          "function_sha256": "c8ed82addf78cd659e061275e8a45524210e565e7a91af219c045887b8593a48",
+          "previous_lines": [
+            793,
+            793
+          ],
+          "current_lines": [
+            794,
+            794
+          ],
+          "previous": "3e189e168a80b1ab41e94beeb8fa086541e33bc3c7ae04d35e752bb4a1a00768",
+          "current": "9a005ef0d4e0432ea2da8a13f932fff056f353df72f2b25db15576b11831f135"
+        },
+        {
+          "name": "bytes_payload",
+          "initial": "0f5a61d18e96e77c127ebd60705dc964795dbf5454ec914dee92f3e9ae6058ff",
+          "function_sha256": "16e5b5244ca981440bd7d458e4fd0e96c68c136920587a6a0af1c63dfd8557fd",
+          "previous_lines": [
+            879,
+            881
+          ],
+          "current_lines": [
+            885,
+            887
+          ],
+          "previous": "b2ff17d3e9c16b7c6a0a06afd019c54ce38710deca91a69e8263a6779c4ca3a0",
+          "current": "706aa2f7c4c0e87c4b9688aedab24400a809c49a9d141cde257fd5be6ebf5b4a"
+        }
+      ],
+      "retained_third": "297033aab350686e33a9f860d9d4b1beade8166431ba17a250af94f286759420",
+      "controls_unchanged": true,
+      "additional_dispositions": 0
+    },
+    "rejected_draft_head": "dc75bb9add5a87f798165490d26517c96c9ec0e0",
+    "first_assurance": {
+      "workflow_run": 52308878250,
+      "file_check_job": 161774120475,
+      "matched": 1,
+      "expected": 3,
+      "health_job": 161774120230,
+      "installer_http_status": 503,
+      "failed_downloads": 3,
+      "passed": false
+    },
     "changed_members": [
       "tools/hf-release/envenomation_archive.py",
       "tools/hf-release/pride_preservation_receiving.py",

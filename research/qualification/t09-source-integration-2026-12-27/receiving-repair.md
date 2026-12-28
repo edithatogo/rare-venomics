@@ -24,6 +24,23 @@ stopped at its Strict gate. Both runs skipped all 15 downstream jobs.
 The [receiving record][repair] separates these runs from the earlier
 successful registered transfers.
 
+## Verification of the first repair
+
+The [first assurance run][assurance-run] checked all 17 publisher files
+and matched one of the three review records. The health installer also
+received three HTTP 503 responses before it could validate the source.
+
+The two older diagnostic archives and the [new receipt][identities]
+cover the same three reviewed expressions. The two functions in the
+publisher are byte-identical to their reviewed versions. One new import
+shifted the first expression by one line. Five further lines for a
+premature end of transfer shifted the second expression by six lines
+in total. Two independent reviewers checked both complete functions.
+The current inventory binds the two observed identities and keeps the
+original reasons and review links. The third record remains unchanged.
+The [receiving record][repair] retains all three sets of fingerprints.
+The exact comparison still has to pass on the revised candidate.
+
 ## What changed
 
 - The ZIP selector uses one integer for the reported index, file record
@@ -69,6 +86,8 @@ is released by this repair.
 [assurance]: https://github.com/edithatogo/rare-venomics/pull/537
 [archive]: https://github.com/edithatogo/rare-venomics/pull/525
 [pr-ci]: https://github.com/edithatogo/rare-venomics/actions/runs/52279808578
+[assurance-run]: https://github.com/edithatogo/rare-venomics/actions/runs/52308878250
+[identities]: https://github.com/edithatogo/rare-venomics/actions/runs/52308878250/artifacts/18055423430
 [strict]: https://github.com/edithatogo/rare-venomics/actions/runs/52303019990
 [audit]: https://github.com/edithatogo/rare-venomics/actions/runs/52303019948
 [displaced]: https://github.com/edithatogo/rare-venomics/actions/runs/52302948161
