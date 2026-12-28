@@ -1,0 +1,443 @@
+{
+  "schema_version": 1,
+  "scope": "Public aggregate evidence of catalogue continuity, first publication and later verification",
+  "catalogue": {
+    "schema_version": 1,
+    "anchor": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+    "scope": "Historical catalogue refresh, receiving and preservation. No assay-level inference.",
+    "providers": [
+      {
+        "id": 47834809743,
+        "sha": "cbd91c64f4ba34f9899e9d1ea2ab54f223998c29",
+        "wf": ".github/workflows/catalogue-source-refresh.yml",
+        "attempt": 1,
+        "status": "success",
+        "event": "pull_request"
+      },
+      {
+        "id": 48476135659,
+        "sha": "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+        "wf": ".github/workflows/publish-hf.yml",
+        "attempt": 1,
+        "status": "success",
+        "event": "push"
+      },
+      {
+        "id": 47836331598,
+        "sha": "a60a41a97a9029dfc19c320356be12370efe87f2",
+        "wf": ".github/workflows/ci.yml",
+        "attempt": 1,
+        "status": "success",
+        "event": "pull_request",
+        "jobs": [
+          {
+            "name": "privacy-and-secrets",
+            "id": 146688129580,
+            "completed_at": "2026-12-07T13:58:35Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "dependency-review",
+            "id": 146688130335,
+            "completed_at": "2026-12-07T13:59:43Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "strict-verification",
+            "id": 146688130398,
+            "completed_at": "2026-12-07T14:03:14Z",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47836331521,
+        "sha": "a60a41a97a9029dfc19c320356be12370efe87f2",
+        "wf": ".github/workflows/catalogue-source-refresh.yml",
+        "attempt": 1,
+        "status": "success",
+        "event": "pull_request",
+        "jobs": [
+          {
+            "name": "catalogue-metadata",
+            "id": 146688128934,
+            "completed_at": "2026-12-07T14:01:17Z",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47843282494,
+        "sha": "cdda3506cc508541ef0104509c66d93e6e745d44",
+        "wf": ".github/workflows/ci.yml",
+        "attempt": 1,
+        "status": "success",
+        "event": "push",
+        "jobs": [
+          {
+            "name": "strict-verification",
+            "id": 146712288106,
+            "completed_at": "2026-12-07T14:37:26Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "privacy-and-secrets",
+            "id": 146712288821,
+            "completed_at": "2026-12-07T14:33:52Z",
+            "conclusion": "success"
+          },
+          {
+            "name": "dependency-review",
+            "id": 146712291208,
+            "completed_at": "2026-12-07T14:33:19Z",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      {
+        "id": 47843282512,
+        "sha": "cdda3506cc508541ef0104509c66d93e6e745d44",
+        "wf": ".github/workflows/catalogue-source-refresh.yml",
+        "attempt": 1,
+        "status": "success",
+        "event": "push",
+        "jobs": [
+          {
+            "name": "catalogue-metadata",
+            "id": 146712288325,
+            "completed_at": "2026-12-07T14:37:38Z",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47859547649,
+        "sha": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+        "wf": ".github/workflows/catalogue-source-refresh.yml",
+        "attempt": 1,
+        "status": "success",
+        "event": "push"
+      },
+      {
+        "id": 48029519191,
+        "sha": "53126566daf1acae66bed59614cf0a21fac804df",
+        "wf": ".github/workflows/catalogue-source-refresh.yml",
+        "attempt": 1,
+        "status": "success",
+        "event": "pull_request"
+      }
+    ],
+    "original_candidate_merge": {
+      "commit": "ff19ed89b07fa700873b9d9b2e66ee89549cc8a1",
+      "tree": "7250bde08b8b5f242a807cbe9d64f4c2161a5378",
+      "parents": [
+        "11ce72351bfba6db344231129c95a7a182cfd4cc",
+        "cbd91c64f4ba34f9899e9d1ea2ab54f223998c29"
+      ]
+    },
+    "final_pr_147": {
+      "head": "a60a41a97a9029dfc19c320356be12370efe87f2",
+      "base": "b666d390ab016c023e1d9fcec8b14d9b07c22c53",
+      "mergedAt": "2026-12-07T14:33:15Z",
+      "revision": "cdda3506cc508541ef0104509c66d93e6e745d44",
+      "merged_tree": "0dd8908c9df711899c396b6d169ddf9134866e1a"
+    },
+    "expanded_candidate_merge": {
+      "commit": "755de5937de762aa70c1000befc4d5f9d268e7ab",
+      "tree": "014628c6c78afea0932a6e842403d16ffee817b9",
+      "parents": [
+        "af26ccdd47088c275aa266cb58b6234bed25281c",
+        "53126566daf1acae66bed59614cf0a21fac804df"
+      ]
+    },
+    "counts": {
+      "requested_accessions": 29,
+      "catalogued_accessions": 29,
+      "failed_accessions": 0,
+      "request_receipts": 114,
+      "series_assay_memberships": 2532,
+      "distinct_assay_accessions": 2465,
+      "file_metadata_rows": 4514,
+      "independent_cohorts": null
+    },
+    "archive": {
+      "artifact_id": 15303996739,
+      "bytes": 39441568,
+      "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+      "members": 88,
+      "crc_passed": true,
+      "expires_at": "2026-12-13T09:08:57Z",
+      "approved_durable_storage_verified": false
+    },
+    "canonical_release": {
+      "source": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+      "provider": 47859547649,
+      "objects": 8,
+      "release_id": "2026-12-08-catalogue-refresh",
+      "hub_revision": "de1497e644b8af5960df3d54073709d7bf1e205b",
+      "table_comparison": [
+        {
+          "table": "datasets.jsonl",
+          "candidate_sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+          "published_sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+          "identical": true
+        },
+        {
+          "table": "assays.jsonl",
+          "candidate_sha256": "6e7680a5a66fd35380b3cf7a976e8aefb365fd69102779fb5ddf07b4289152fb",
+          "published_sha256": "6e7680a5a66fd35380b3cf7a976e8aefb365fd69102779fb5ddf07b4289152fb",
+          "identical": true
+        },
+        {
+          "table": "files.jsonl",
+          "candidate_sha256": "6a16069b68e6759244f0005813e13cd5a5a8e964c45718c509208aa311f1b0bf",
+          "published_sha256": "6a16069b68e6759244f0005813e13cd5a5a8e964c45718c509208aa311f1b0bf",
+          "identical": true
+        },
+        {
+          "table": "requests.jsonl",
+          "candidate_sha256": "85cc6019b24b77cd6252d81e4b2a6f00adff603a2f84e9a5ee6235ab251f04fd",
+          "published_sha256": "b1737d22aa40c62c3e5d55513c30528297701db561148bd8a1bd9b87e52824e7",
+          "identical": false
+        },
+        {
+          "table": "summary.json",
+          "candidate_sha256": "88377a53e226f12cc36d2f3d1f2a69680b2cfa1ef29f8086b6b30035b919a92b",
+          "published_sha256": "bf823b418057f3166b734ff2979d2258f92dd04fcadd99f03f561f62effa9efb",
+          "identical": false
+        }
+      ]
+    },
+    "expanded_release": {
+      "source_revision": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+      "run_id": 52106938730,
+      "artifact_id": 17975479887,
+      "archive_sha256": "a90abc668c3219375aec616b27b6ae7b465944223dfe6e0fc2f2dfb87772641f",
+      "receipt_sha256": "9fdd9f8d0afe075db7d45ce595d0a8d2fa2d4282fdbb8770073bef461466b178",
+      "readback_previous": "8d5d6a7803b3ab9be3a60e0b07c6de3bfacde200",
+      "readback_current": "de1497e644b8af5960df3d54073709d7bf1e205b",
+      "release_id": "2026-12-08-catalogue-35",
+      "objects": 8,
+      "total_bytes": 2889127,
+      "scientific_admission": false
+    },
+    "canonical_and_expanded_counts_additive": false,
+    "scientific_admission": false,
+    "current_private_custody_checked": false,
+    "carrier_substitution": false,
+    "limits": [
+      "The four final PR and receiving run listings retain job results but list no downloadable artifacts.",
+      "The candidate output digests are historical observations. The frozen source files, current eight-object release inventory and separate expansion readback were checked again."
+    ]
+  },
+  "automatic_publication": {
+    "schema_version": 1,
+    "scope": "Observed automatic publication after reviewed merge for two ordinary publish-mode registrations",
+    "examples": [
+      {
+        "pull_request": 476,
+        "publication": {
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "path": ".github/workflows/publish-hf.yml",
+          "id": 51777934994,
+          "at": "2026-12-25T11:28:47Z",
+          "ended": "2026-12-25T12:48:13Z"
+        },
+        "prior_registered": false,
+        "new_registration": {
+          "id": "2026-12-25-pmc-supplements",
+          "manifest": "research/releases/2026-12-25-pmc-supplements/manifest.json",
+          "manifest_sha256": "6aede5a4f954deab384e0559c7031ee10b15769e06ba1ec6c2e89ae62bbcb084",
+          "owner_milestone": "T09.complete_dataset_backup",
+          "consumer_stages": [],
+          "mode": "publish"
+        },
+        "first_outcome": "published_verified",
+        "strict_run": 51777934948,
+        "provider_receipt": {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51777934994,
+          "attempt": 1,
+          "source": "a889d7dd5d04f44f193920204127b0f345ab69ec",
+          "artifact_id": 17848422392,
+          "archive_sha256": "7877a23ddacd880dc65ee6149677297e7d34ad58e90f1a29b60e55434f661341",
+          "expires": "2027-03-25T11:28:47Z",
+          "inventory_sha256": "a609d3b4d4f843bf749cfef3bccd71a5d09caa96c95c0893bf695f8874046b16",
+          "publication_sha256": "5405187d81c290ab33a400babe38d74f552780347c1b9eef93865c8e87b2f7b4",
+          "reconciliation_sha256": "bf2602d41d12905203824f603728343566b630b549306bbb4c001483d60ebfe9"
+        },
+        "initial_hub_revision": "caeb045b86046164aea8dbaea16d6afbc7509180",
+        "initial_files_fetched": 3,
+        "initial_missing_paths": 6,
+        "remote_files_verified": 6,
+        "provenance_bytes": 1744,
+        "provenance_sha256": "bb5eb92927a794516ddc43e21c1d7e8e75e78cb6a07d7ffd926c338ce6a4ff41",
+        "source_bytes": 5576168,
+        "source_cache_retention": 0,
+        "current_inventory_objects_matched": 5,
+        "current_revision": "de1497e644b8af5960df3d54073709d7bf1e205b",
+        "current_outcome": "already_published_verified"
+      },
+      {
+        "pull_request": 477,
+        "publication": {
+          "event": "push",
+          "head_branch": "main",
+          "head_sha": "724309d67c29c946fa95f82836003403cd5ab09e",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "path": ".github/workflows/publish-hf.yml",
+          "id": 51808123291,
+          "at": "2026-12-25T15:36:04Z",
+          "ended": "2026-12-25T16:03:34Z"
+        },
+        "prior_registered": false,
+        "new_registration": {
+          "id": "2026-12-25-cpic-storage",
+          "manifest": "research/releases/2026-12-25-cpic-storage/manifest.json",
+          "manifest_sha256": "f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab",
+          "owner_milestone": "T09.complete_dataset_backup",
+          "consumer_stages": [],
+          "mode": "publish"
+        },
+        "first_outcome": "published_verified",
+        "strict_run": 51808123213,
+        "provider_receipt": {
+          "workflow": ".github/workflows/publish-hf.yml",
+          "run": 51808123291,
+          "attempt": 1,
+          "source": "724309d67c29c946fa95f82836003403cd5ab09e",
+          "artifact_id": 17858646264,
+          "archive_sha256": "86456716684545e9823298d166ca95caca9a02910a383eed0185b120aff3abf5",
+          "expires": "2027-03-25T15:36:04Z",
+          "inventory_sha256": "47ea0ed2c1ef7c4a6af0ded01b033868089bca6d41f3a4ca3a43b5dbc37aed9f",
+          "publication_sha256": "75498954e4c11ed01b4a5717dc03958d36bd603c57ca223dedcf3695fb0749e4",
+          "reconciliation_sha256": "fe668c1cd4aa09585848d9c612a7959e464355481a2ee6ac28bd6c12368177b7"
+        },
+        "initial_hub_revision": "61a4959110edae93f7a4a7ed8d7df2645934a2db",
+        "initial_files_fetched": 2,
+        "initial_missing_paths": 5,
+        "remote_files_verified": 5,
+        "provenance_bytes": 1556,
+        "provenance_sha256": "3706afd3f3f0071559c4a1a12ecb584dfe5e2973b5c15dba34525ce570e03646",
+        "source_bytes": 10873,
+        "source_cache_retention": 0,
+        "current_inventory_objects_matched": 4,
+        "current_revision": "de1497e644b8af5960df3d54073709d7bf1e205b",
+        "current_outcome": "already_published_verified"
+      }
+    ],
+    "later_read": {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52106938730,
+      "attempt": 1,
+      "source": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+      "artifact_id": 17976905389,
+      "archive_sha256": "56fcb7e9ba1753eead8fb2731b79c07f83a21619e73d88b6e7cb422119c49e9d",
+      "expires": "2027-03-27T12:14:45Z",
+      "inventory_sha256": "88c996c68211d6db1c3700401989f59c8f7d1d6c9d6b5c547acdf7683216544e",
+      "publication_sha256": "f7cff5803dcf1ed0e0d4b7333894d78dd56d7198c3c58032ea3f0c3dc3797ee4",
+      "reconciliation_sha256": "df3265dcb709332645fbd72c2ec71af14eea87a74371fbee5f3ad4862fe89603"
+    },
+    "later_counts": {
+      "all_inputs": {
+        "registered": 51,
+        "verified_entries": 839,
+        "distinct_paths": 824,
+        "distinct_objects": 837,
+        "repeated_entries": 2,
+        "verified_distinct_bytes": 51272825215
+      },
+      "bronze/": {
+        "registered": 38,
+        "verified_entries": 356,
+        "distinct_paths": 351,
+        "distinct_objects": 354,
+        "repeated_entries": 2,
+        "verified_distinct_bytes": 51253069712
+      }
+    },
+    "guarantee": false,
+    "whole_archive_complete": false
+  },
+  "inventory_projection": {
+    "provider": {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52106938730,
+      "attempt": 1,
+      "source": "243ac853d95a192a2886f4a7a5893b78688b47c4",
+      "artifact_id": 17976905389,
+      "archive_sha256": "56fcb7e9ba1753eead8fb2731b79c07f83a21619e73d88b6e7cb422119c49e9d",
+      "expires": "2027-03-27T12:14:45Z",
+      "inventory_sha256": "88c996c68211d6db1c3700401989f59c8f7d1d6c9d6b5c547acdf7683216544e",
+      "publication_sha256": "f7cff5803dcf1ed0e0d4b7333894d78dd56d7198c3c58032ea3f0c3dc3797ee4",
+      "reconciliation_sha256": "df3265dcb709332645fbd72c2ec71af14eea87a74371fbee5f3ad4862fe89603"
+    },
+    "plan_sha256": "7727af6c9ba1da1a046bae74a53dcadd81ef5d14a03f289971451c118c9dba28",
+    "source_manifest_files_compared": 51,
+    "hub_revision": "de1497e644b8af5960df3d54073709d7bf1e205b",
+    "registered": {
+      "declared_entries": 839,
+      "distinct_objects": 837,
+      "distinct_paths": 824,
+      "verified_distinct_bytes": 51272825215,
+      "verified_releases": 51
+    },
+    "readback": {
+      "observations": 889,
+      "by_method": {
+        "download_sha256": 711,
+        "lfs_sha256": 178
+      },
+      "generated_manifests": 50,
+      "legacy_releases": 1,
+      "modes": {
+        "publish": 44,
+        "reuse": 7
+      }
+    },
+    "projected": {
+      "inventory_sha256": "237e6e728b2b2e779f6db66c4043079f6d1b567613566d652136b9a08c9a5bae",
+      "croissant_sha256": "81ae414f2043bb04b70f0cad64f84ba33256aaf41c3159a67e879a6d405effae",
+      "core_valid": true,
+      "rows": 51,
+      "fields": 8,
+      "strict_valid": false,
+      "unmet": [
+        "missing_required_key",
+        "missing_biocroissant_organism",
+        "missing_biocroissant_assay_type",
+        "missing_biocroissant_protocol_reference",
+        "missing_rights_boundary",
+        "missing_boundary_flag",
+        "missing_boundary_flag"
+      ],
+      "croissant_annotation_and_order_invariant": true,
+      "changed_receipt_digest": true
+    },
+    "rejections": {
+      "missing_payload": 839,
+      "changed_payload_digest": 839,
+      "missing_generated_manifest": 50,
+      "changed_generated_manifest_digest": 50,
+      "boolean_release_schema": 51,
+      "conflicting_status": 51
+    },
+    "rejected": 1880
+  },
+  "tested_implementation": {
+    "scripts/assurance_metadata.py": "691b7eee1575c8479fc78d3014fc4649403344452cc3891cd493bad56465f8ab",
+    "scripts/bronze_reconcile.py": "9f6c4dee3da494eec8b026b7973abd4f0fd611237f020e527fe11d5239e244ec",
+    "scripts/a08_biocroissant_validator.py": "a4cba7d92cf03cb16c3608e6eea506f23a9efb572c9638a692cb251e72fa2ff4",
+    "research/experiments/pipeline.json": "7727af6c9ba1da1a046bae74a53dcadd81ef5d14a03f289971451c118c9dba28"
+  },
+  "scientific_admission": false,
+  "participant_values": false,
+  "release_permission": false,
+  "source_coverage_complete": false,
+  "updates_historical_artifacts": false
+}

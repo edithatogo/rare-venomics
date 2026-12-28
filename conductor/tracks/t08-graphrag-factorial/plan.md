@@ -123,17 +123,26 @@ scientific and external certification acceptance remain distinct.
   The [public catalogue evaluation](../../../research/qualification/public-graphrag-relevance-2026-12-23/README.md)
   covers metadata and file links. It leaves biological relevance, numerical
   validation and clinical use open.
-- [~] Publish and independently receive immutable HF Parquet and index
-  snapshots. Verify actual DuckDB Silver queries and bounded remote reads
-  in hosted execution. The [five publication records][silver-reads] cover
-  16 tables. Compare the exact graph, signatures, counts and logged GET
-  ranges before historical results enter Layer 3. A pass covers metadata
-  only. Keep the mapping, method and sample holds above.
+- [x] Publish and independently receive immutable HF Parquet and index
+  snapshots. The [28 December checks][protected-snapshots] matched the
+  [five Silver releases][silver-reads] to 16 tables in four protected runs.
+  Each used its own plan and graph. Hosted DuckDB counted rows with bounded
+  reads. Independent readback of all 37 objects matched 171,529,719 bytes.
+  A separate Arrow check confirmed 18,964,286 keys within the five releases.
+  The graph retained
+  the same input layers after receiving two historical references and
+  41 metadata decisions.
+  The [earlier learned index][historical-index] and its successor supplied
+  707 and 710 node and vector pairs. Independent readback verified the nine
+  objects in each release. These checks cover metadata. The mapping, method
+  and sample holds above remain.
 - [x] Check within-publication key coverage on generated fixtures for all
   five table contracts. The [structural checks][silver-keys] compare
   complete objects separately from the bounded count queries. Only
   protected main can supply the actual readback receipt.
 
+[protected-snapshots]: ../../../research/qualification/release-metadata-readback-2026-12-27/protected-medallion-2026-12-28.json
+[historical-index]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/manual-publication-receiving-2026-12-20.json
 [silver-keys]: ../../../research/qualification/silver-object-keys-2026-12-27/README.md
 [silver-reads]: ../../../research/qualification/silver-multimodality-2026-12-26/README.md#how-to-verify-a-run
 
@@ -304,3 +313,46 @@ Before claiming reuse, verify the exact main run, the published immutable
 catalogue and a second run with the same key. Count a zero-shard run only
 when it reconstructs all 41 eligible metadata receipts. The 450 scientific
 holds and the source inventory requirements remain in force.
+
+## 28 December — Protected Gold metadata
+
+After PR 533 merged at `2687a141`, [run 52236121295][gold-main-build]
+executed all eight metadata shards. The [publisher][gold-main-publication]
+wrote eight objects to the Hub at revision
+`c3a920bcf5f1fcb1955232fd335eb10212d63291`.
+Independent readback matched all 98,100 bytes. The [next run][gold-main-reuse]
+verified the Silver inputs again and recovered all 41 eligible metadata
+decisions without scheduling another shard. The [receipts][protected-snapshots]
+also retain the 302 held and 107 inapplicable metadata decisions. Both
+historical families remain references. All 450 scientific cells remain held.
+
+[gold-main-build]: https://github.com/edithatogo/rare-venomics/actions/runs/52236121295
+[gold-main-publication]: https://github.com/edithatogo/rare-venomics/actions/runs/52266218956
+[gold-main-reuse]: https://github.com/edithatogo/rare-venomics/actions/runs/52267181739
+
+### Counting tables and source links
+
+Run this DuckDB query in the verified Gold directory. Each of the three
+pharmacogenomics tables has three source releases. A direct join returns
+22 source links across 16 tables. Group the sources first to count each
+table once and keep every release with its manifest hash.
+
+```sql
+WITH sources AS (
+  SELECT dataset_id, normalization_id,
+         list(struct_pack(release_id := release_id,
+                          manifest_sha256 := manifest_sha256)
+              ORDER BY release_id) AS bronze_releases
+  FROM read_parquet('bronze_sources.parquet')
+  GROUP BY dataset_id, normalization_id
+)
+SELECT t.*, s.bronze_releases
+FROM read_parquet('silver_tables.parquet') AS t
+LEFT JOIN sources AS s USING (dataset_id, normalization_id)
+ORDER BY t.dataset_id, t.normalization_id, t.table_name;
+```
+
+Expect 16 unique table addresses, five publications and no missing source
+lists. The table files total 171,416,865 bytes. The 37-object readback also
+includes manifests and other metadata. A missing source list needs review.
+Keep table rows, observation keys and people separate.

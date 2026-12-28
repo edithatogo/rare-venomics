@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "governance-catalogue-continuity-2026-12-27",
+  "candidate_revision": "3f6f3969225747deb3ba81fef562ecd658c87c3b",
+  "base_revision": "b5461ef30edd363b81bfe0011619a24f24917c0e",
+  "candidate_kind": "Local review trees for the three evidence paths only. The implementation review and protected branch receipts have separate identities.",
+  "reviewed_sources": {
+    "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.json": "c6b4ee42bcdd4a911bef3ccdfe99bb3a3df1b1b59537a5761d06b8984aff4407",
+    "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.md": "4f5b38383ee9633d4cf0eb0d1d2cc86403a9ce4349340bcb5916ae0e53acd387",
+    "conductor/tracks/t00-governance/plan.md": "7fd7bd5116f5ae7525e47ab6c5b6a501db4565236ca9c1cb283cc3ccc70a1067"
+  },
+  "tracked_diff_sha256": "4cdbeed4831160cf30e644fd424c6337208807306472e74d5dcb094191963c62",
+  "first_candidate": "265755b0b44239268587e500f648332c681ebf47",
+  "first_patch_sha256": "d1dff8a20a2c09c71039334b7d4d943d37897cbe8598f3f91eef73a4070de3dc",
+  "repair_sha256": "4b2e346bd31a727a7338ab4f5572f4a6f8a4c83df694737d83775fb020d3f784",
+  "execution_mode": "Two independently scoped read-only agents plus integrator verification. R04 rechecked the documentation correction. R06 reviewed the unchanged publication evidence on the initial candidate.",
+  "scope": "Historical catalogue, automatic publication and metadata evidence. No participant or scientific content.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Compared both catalogue scopes, original and replacement archives, source trees and retained records. Revisited the corrected links."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Compared the two parent plans, first publication receipts and later inventories, observed paths and exported digests."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Recomputed readback and projection checks, bound the observed provider runs, repaired the two archive references and verified the precise delta."
+    }
+  ],
+  "evidence": [
+    "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.json",
+    "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.md",
+    "conductor/tracks/t00-governance/plan.md",
+    "../bronze-backup-reconciliation-2026-12-19/reference-member-retention-review.json",
+    "../bronze-backup-reconciliation-2026-12-19/reference-members-README.md",
+    "../../acquisition-orchestration-2026-12-07.md"
+  ],
+  "findings": [
+    {
+      "id": "R04-01",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Does the procedure identify the requested historical archive?",
+      "evidence": "Reference retention review and original acquisition plan",
+      "observation": "The initial note linked the original 88-member custody check to a procedure for two members of a 102-entry replacement.",
+      "interpretation": "Matching members cannot establish full archive identity or present custody.",
+      "recommended_action": "Use the original acquisition and retention records for 15303996739. Identify the replacement procedure for 16289190101 separately. R04 verified the corrected links and plan.",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-02",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Which historical catalogue outputs match the later readback?",
+      "evidence": "PR 147 and both eight-object readbacks",
+      "observation": "The receiving tree matched the final candidate. Three initial table hashes match production. The request and summary hashes differ. The expanded catalogue has its own eight objects.",
+      "interpretation": "Initial observation, final refresh, frozen publication and expansion support different claims.",
+      "recommended_action": "Keep all four records distinct and preserve the initial pending observation.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Could the apparent publication be a reuse or a partial readback?",
+      "evidence": "Runs 51777934994, 51808123291 and 52106938730",
+      "observation": "The prior plans lacked both IDs. Both first attempts verified all six and five paths respectively at new Hub commits. The later inventory matches nine objects. The other two provenance records belong to the initial publisher receipts.",
+      "interpretation": "The two cases support automatic first publication. The later inventory alone cannot attest all eleven paths.",
+      "recommended_action": "Distinguish the two initial readbacks from the later inventory and keep release review explicit.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Does the later projection cover all registered releases?",
+      "evidence": "Run 52106938730 and projection checks",
+      "observation": "The nine receipt hashes and two output hashes matched. The inventory covers 51 releases, 839 entries and 50 generated manifests. Seven strict findings remain.",
+      "interpretation": "Passing core checks leaves strict biomedical metadata acceptance open.",
+      "recommended_action": "Keep the strict extension and release authority separate.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    "The replacement could preserve selected member hashes while omitting other original records.",
+    "A later inventory can omit original publication records."
+  ],
+  "strongest_alternative_explanation": "The apparent first uploads could have reused existing registrations or been initiated manually.",
+  "attempted_falsification": [
+    "Compared each registration with its parent and the recorded push event, first attempt, missing remote paths, created commit and readback.",
+    "Checked the later object list against both first receipts and reconciled the two provenance exceptions.",
+    "Compared archive IDs, member counts and linked procedures. Corrected the misdirected link and repeated R04 review."
+  ],
+  "decision_impact": "Close the bounded refresh and orchestration decision only. Leave original private custody, resource terms and strict extension findings open.",
+  "decision": "Accept the corrected scope. No outstanding reviewer disagreement about this boundary.",
+  "limitations": [
+    "Reviewers examined retained records without new live provider access. Expired artifacts cannot be downloaded from the listed historical runs.",
+    "No private readback, source permission, future delivery guarantee or scientific acceptance."
+  ]
+}

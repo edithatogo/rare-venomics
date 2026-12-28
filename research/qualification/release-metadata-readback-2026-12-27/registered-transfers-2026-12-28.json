@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "repo": "edithatogo/rare-venomics",
+  "workflow": ".github/workflows/publish-hf.yml",
+  "target": "hosted-pipeline",
+  "scope": "registered_input_transfers",
+  "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+  "registered_releases": 67,
+  "bronze_releases": 54,
+  "declared_entries": 1079,
+  "distinct_objects": 1077,
+  "distinct_bytes": 108352017819,
+  "selected_releases": 21,
+  "original_paths": 255,
+  "support_entries": 28,
+  "generated_manifests": 21,
+  "original_path_bytes": 57089703743,
+  "events": [
+    {
+      "run_id": 52233998644,
+      "attempt": 1,
+      "event": "push",
+      "conclusion": "failure",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "strict_run_id": 52233998664,
+      "job_id": 161533826275,
+      "archives": [
+        {
+          "id": 18029364852,
+          "sha256": "7e94d0c88473aa87293adf819c852e520062fff72cfcdb23471ab491b6d1eab8",
+          "artifact": "bronze-reconciliation"
+        },
+        {
+          "id": 18031026895,
+          "sha256": "0d1aa8f44aab4024a08c509646825c3ae71bd35f9186adb7dc06bc8fc2bf35d4",
+          "artifact": "hf-experiment-pipeline"
+        }
+      ],
+      "reconciliation_sha256": "797fbac1f2f31d7fab941498ddd6171d85bd09b429c26c7ca37a4328f8e98337",
+      "publication_sha256": "620a3fbd92abe49341d72421bbabacc660dee3b323d42e51d764aaac1f127a13",
+      "inventory_sha256": "a3f9dce422d297be0cc3508011e845884c412aba492816e03506fabd616ba2f5",
+      "inventory_revision": "45aef81f89b6227cc1fb883f79c5583328afebb9",
+      "verified_releases": 62,
+      "verified_bronze_releases": 49,
+      "registered_entries": 1011,
+      "distinct_objects": 1009,
+      "distinct_bytes": 90913192183,
+      "published": 3,
+      "reused": 7,
+      "already_present": 52,
+      "additions": {
+        "2026-12-27-mtbls5430-raw-batch-13": {
+          "revision": "a7789ebabb0fb1ccc1271fd9a03f37b207eba56a",
+          "original_paths": 10,
+          "verified_original_bytes": 3831809284
+        },
+        "2026-12-27-mtbls5430-raw-batch-14": {
+          "revision": "f7084edb4f1413f0957dae6cdee121cedac1052e",
+          "original_paths": 10,
+          "verified_original_bytes": 3879179946
+        },
+        "2026-12-27-mtbls5430-raw-batch-15": {
+          "revision": "45aef81f89b6227cc1fb883f79c5583328afebb9",
+          "original_paths": 10,
+          "verified_original_bytes": 3906429814
+        }
+      },
+      "held": [
+        {
+          "release": "2026-12-27-mtbls5430-raw-batch-03",
+          "reason": "missing_publication_row"
+        },
+        {
+          "release": "2026-12-27-mtbls5430-raw-batch-10",
+          "reason": "missing_publication_row"
+        },
+        {
+          "release": "2026-12-27-mtbls5430-raw-batch-11",
+          "reason": "missing_publication_row"
+        },
+        {
+          "release": "2026-12-27-mtbls5430-raw-batch-12",
+          "reason": "missing_publication_row"
+        },
+        {
+          "release": "2026-12-27-mtbls5430-raw-batch-16",
+          "reason": "missing_publication_row"
+        }
+      ],
+      "selected_releases": 16,
+      "selected_originals": 192,
+      "selected_support": 23,
+      "selected_with_manifests": 231,
+      "selected_readback": {
+        "lfs_sha256": 169,
+        "download_sha256": 62
+      },
+      "rejected_controls": 2111
+    },
+    {
+      "run_id": 52242115726,
+      "attempt": 1,
+      "event": "schedule",
+      "conclusion": "failure",
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "strict_run_id": 52233998664,
+      "job_id": 161577935390,
+      "archives": [
+        {
+          "id": 18036762912,
+          "sha256": "be5a053583f915c36c123895431f7a36a009d7e06a377f4526f2dd87e1490077",
+          "artifact": "bronze-reconciliation"
+        },
+        {
+          "id": 18037476400,
+          "sha256": "2b0e94477b7b5efa053a036faf053db4bb701bbc75b4562ba34b2b5ff7ace176",
+          "artifact": "hf-experiment-pipeline"
+        }
+      ],
+      "reconciliation_sha256": "bff4128442ee4ff6971d9599a17dd75252f7c6318b17388cc425686d45984828",
+      "publication_sha256": "b0cc1f6bd6c5a450319c9efe3d16d6cc6ad746b8a31b530be278989de424f01d",
+      "inventory_sha256": "fec9e6271080dd990e8d585e4dd2ad4c5c74a568041997943f859b619dd63c6e",
+      "inventory_revision": "4da0208296ba35b41e51e59347ad9e77f2ae488e",
+      "verified_releases": 65,
+      "verified_bronze_releases": 52,
+      "registered_entries": 1056,
+      "distinct_objects": 1054,
+      "distinct_bytes": 100776361972,
+      "published": 3,
+      "reused": 7,
+      "already_present": 55,
+      "additions": {
+        "2026-12-27-mtbls5430-raw-batch-10": {
+          "revision": "1e523a24dd4d768eed28b14bd207f58e55270cd6",
+          "original_paths": 19,
+          "verified_original_bytes": 3928180241
+        },
+        "2026-12-27-mtbls5430-raw-batch-11": {
+          "revision": "e676e1469931be87a8e2d77d1ed2b8b24ffd2002",
+          "original_paths": 18,
+          "verified_original_bytes": 3974342600
+        },
+        "2026-12-27-mtbls5430-raw-batch-16": {
+          "revision": "4da0208296ba35b41e51e59347ad9e77f2ae488e",
+          "original_paths": 5,
+          "verified_original_bytes": 1960641438
+        }
+      },
+      "held": [
+        {
+          "release": "2026-12-27-mtbls5430-raw-batch-03",
+          "reason": "missing_publication_row"
+        },
+        {
+          "release": "2026-12-27-mtbls5430-raw-batch-12",
+          "reason": "ReleaseError",
+          "verified_temporary": 10,
+          "failed_files": [
+            {
+              "ordinal": 9,
+              "stage": "verification",
+              "attempts": 13,
+              "failure": "ReleaseError",
+              "attempt_bytes": 302172728
+            }
+          ]
+        }
+      ],
+      "selected_releases": 19,
+      "selected_originals": 234,
+      "selected_support": 26,
+      "selected_with_manifests": 279,
+      "selected_readback": {
+        "lfs_sha256": 211,
+        "download_sha256": 68
+      },
+      "rejected_controls": 2549
+    },
+    {
+      "run_id": 52272413813,
+      "attempt": 1,
+      "event": "push",
+      "conclusion": "failure",
+      "source_revision": "820f2acc370add7ca6848cdbd4a77757f152d496",
+      "strict_run_id": 52272413628,
+      "job_id": 161660418710,
+      "archives": [
+        {
+          "id": 18043313516,
+          "sha256": "bbb9ce0f7c6335d46dab711f1cdc2d271eff50c7489903d1e5122a683ef314a8",
+          "artifact": "bronze-reconciliation"
+        },
+        {
+          "id": 18044566853,
+          "sha256": "f612d95c74ee62064e4a9df1874f20b44c5faf0c311ae89589abed92b54063bc",
+          "artifact": "hf-experiment-pipeline"
+        }
+      ],
+      "reconciliation_sha256": "f2dbce8ca12274d32a433e4887ad6cc0e4fa45f5a70d200417a18ea55c7136c9",
+      "publication_sha256": "832a5898d9cea387327fd2f71716b212ff03e985d2364e6ac9364ee8d59ac996",
+      "inventory_sha256": "cd294aa7cec24bc1c78b5bb36f3d9cad3d9abf9b375f3a71e8822eae92848185",
+      "inventory_revision": "be79c85ff37a3b9f49510fff0ff4cdee547ba327",
+      "verified_releases": 66,
+      "verified_bronze_releases": 53,
+      "registered_entries": 1066,
+      "distinct_objects": 1064,
+      "distinct_bytes": 104554190106,
+      "published": 1,
+      "reused": 7,
+      "already_present": 58,
+      "additions": {
+        "2026-12-27-mtbls5430-raw-batch-03": {
+          "revision": "be79c85ff37a3b9f49510fff0ff4cdee547ba327",
+          "original_paths": 9,
+          "verified_original_bytes": 3777826299
+        }
+      },
+      "held": [
+        {
+          "release": "2026-12-27-mtbls5430-raw-batch-12",
+          "reason": "RemoteDisconnected",
+          "verified_temporary": 11,
+          "failed_files": [
+            {
+              "ordinal": 12,
+              "stage": "transfer",
+              "attempts": 13,
+              "failure": "RemoteDisconnected",
+              "attempt_bytes": 122812727
+            }
+          ]
+        }
+      ],
+      "selected_releases": 20,
+      "selected_originals": 243,
+      "selected_support": 27,
+      "selected_with_manifests": 290,
+      "selected_readback": {
+        "lfs_sha256": 220,
+        "download_sha256": 70
+      },
+      "rejected_controls": 2650
+    }
+  ],
+  "entire_inventory_of_18_sources": false,
+  "private_reference_custody_verified": false,
+  "participant_values": false,
+  "scientific_admission": false
+}

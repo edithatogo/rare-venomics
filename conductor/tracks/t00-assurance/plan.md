@@ -129,6 +129,19 @@ is claimed.
 
 ## A03 — universal health
 
+The [PR 520 and main reports][health-520] cover the same received tree.
+Runs 52135979110 and 52141101142 passed the shared health check. Each
+job checked 3,018 links and excluded 3,242. RepoHealth reported 83/100
+in advisory mode. ALint retained 11 notes and 11 warnings. The two
+versions of each tool matched by installed binary digest.
+
+The independent static review matched all four tool reports and the
+workflow digest. The integrator checked the job outcomes and log counts
+separately. This observation retains the 35 historical format findings
+and changes no required checks.
+
+[health-520]: ../../../research/qualification/universal-health-2026-12-27/hosted-520.json
+
 The [27 December local qualification][current-health] adopts the shared
 multi-gitlink check and retires the completed one-time cleanup. The six
 central tools passed on a combined local tree. Preserve the 35 remaining
@@ -263,19 +276,36 @@ publisher and independently verifies six objects at Hub revision
 2d950e9df47000e35efdaa61681150156bc25805, including actual attestation
 verification. The 34 offline records and exact PR209 V01/V02/T06/LOINC notices
 remain preserved, as does the guarded 9,428-byte README preimage and prior
-immutable notice. Dated native provider observations of 245 safe, seven
-unscanned, 19 queued and two unknown paths are preserved. The [follow-up
-at the same revision][scan] matched all 28 outstanding object identities.
-Both unknowns now report safe; 26 remain queued. Antivirus sub-results
-cannot substitute for the aggregate disposition. The other 245 were not
-rechecked.
+immutable notice.
+
+The provider checks used a separate inventory at Hub revision
+872983372a3a7d3f3d63df5f6c97c3832623ecc5. On 10 December 2026 UTC the
+provider reported 245 paths as safe, seven unscanned, 19 queued and two
+unknown. The [follow-up][scan] completed on 13 December at 21:28 UTC.
+It matched all 28 outstanding identities. The two formerly unknown paths
+were then marked safe and the other 26 were queued. Antivirus results
+alone cannot establish the aggregate disposition.
 
 [scan]:
   ../../../research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json
 
-BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer
-activation, new source rights and new scientific admission are not claimed.
-Unobserved provider coverage and the current continuation remain open.
+The [15 December qualification][bio-audit] implemented offline Croissant
+and BioCroissant checks. The [27 December replay][metadata-readback]
+verified the supplied input observations for both 51-release inventories
+and reproduced the historical 34-release documents exactly. Both
+51-release inventories pass the core checks. The 34-release document
+retains seven strict BioCroissant gaps. The fixture projection cannot
+supply biological context for the registered releases.
+
+On 27 December the new lookups at the same inventory revision matched
+all 28 identities. The provider supplied no aggregate scan disposition
+for any of them. All 28 results were unknown on that date. Neither
+follow-up revisited the other 245 paths. F-UJI, new model loading,
+Viewer activation, source rights and scientific admission remain separate.
+Unobserved provider coverage and the wider continuation remain open.
+
+[bio-audit]: ../../../research/qualification/a08-biocroissant-2026-12-15/README.md
+[metadata-readback]: ../../../research/qualification/release-metadata-readback-2026-12-27/README.md
 
 ## Continuation acceptance
 
@@ -312,11 +342,10 @@ candidate. Predecessor checks do not satisfy that fresh boundary.
 The 11 December snapshot lacked collaborator evidence and recorded disabled
 thread resolution. The A01 readback above supersedes those observations.
 Account MFA, recovery readiness and applicable external release controls
-remain unverified. The dated
-Hub observations are preserved; 26 follow-up paths remain queued.
-Optional alint, BioCroissant and external certification limits
-are preserved. No new publisher, scheduler, allocator, token, paid service,
-required check or human approval count is introduced.
+remain unverified. The dated Hub observations and later unknown scan
+dispositions are preserved. Optional alint, strict BioCroissant and
+external certification limits remain. The work adds no publisher, schedule,
+allocator, token, paid service, required check or human approval count.
 
 ## Historical qualification record
 

@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Receive the shared public catalogue provenance review for full-history verification before the registered Bronze publisher resumes. Keep the active advisory and provider evidence intact.",
+  "objective": "Check the complete release inventory against its registered manifests and verified remote observations before projecting FAIR metadata. Keep provider, core, biomedical extension and publication decisions separate.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "fix/receive-catalogue-privacy-20261227",
-  "pull_request": 527,
+  "branch": "fix/verify-release-metadata-inventory-20261227",
+  "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -67,7 +67,14 @@
     "Preserve the completed Markdown pass and subsequent spelling findings from run 52101328550. Receive only finite file-scoped literal identifier/expression classifications in the existing spelling configuration, under the root T07 reservation. Preserve historical evidence and functional source bytes, all global dictionaries and scan scope. Require actual hosted validation, and retain the separate upstream HTTP 503 installation failure without weakening verification.",
     "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving.",
     "Adopt only the protected central PR 709 receiving revision 8008037eb6c2d96091d7aa3c693f09c28ca1b516 after matching all five producer paths and the tested tree. Pin the hook and both CI references together. Preserve the original hook and workflow bytes for the earlier PR 449 record.",
-    "Keep the two exact source reviews distinct from later merges, staged files and changed metadata. Require full current, staged, history and range checks, native hook replay on the exact merge tree, full Strict, all protected checks and matching receiving-main blobs. Keep both previous PR 526 failures and the separate publisher repair."
+    "Keep the two exact source reviews distinct from later merges, staged files and changed metadata. Require full current, staged, history and range checks, native hook replay on the exact merge tree, full Strict, all protected checks and matching receiving-main blobs. Keep both previous PR 526 failures and the separate publisher repair.",
+    "Reproduce the two historical projections at source, require a matching typed observation for each registered object and generated manifest, and exclude extraneous annotations. Demonstrate rejection of omitted and changed evidence on two receiving runs. Keep unresolved external observations, strict extension failures and prior advisory holds.",
+    "Verify the separate GSE299394 inventory against the original Bronze pins, three public Silver tables, two metadata files and the series catalogue. Keep the mixed inventory separate. No external certification, publication, user-level data or scientific admission.",
+    "Reconcile the historical catalogue with later registrations and the two main pushes that first published new objects. Preserve separate counts, readbacks, archive identities and outstanding holds.",
+    "Verify the five public Silver records in the producer's own plan and graph. Check the bounded DuckDB counts, complete reads and stable graph layers separately from the two earlier published search indexes. Preserve the technical and participant disclosure limits.",
+    "Reconcile dated acquisition, Silver, Gold and offline BioCroissant evidence with the milestone scopes. Preserve every milestone status and dependency and verify the generated track list stays identical.",
+    "Reproduce the checked-in discovery report from the registered plan. Verify the earlier scheduled PR against its originating artifact. Account separately for all 67 selections, any transfer receipts and the 18 unresolved source decisions.",
+    "Verify both GitHub artifacts for the two pushes and one scheduled publisher run through PR #535. Reproduce each Bronze reconciliation, preserve every failed outcome and reject incomplete inventories without exporting metadata."
   ],
   "context": [
     "AGENTS.md",
@@ -97,7 +104,9 @@
     "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-13a0363f.json",
     "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
     "research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json",
-    "research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json"
+    "research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json",
+    "research/qualification/release-metadata-readback-2026-12-27/catalogue-receiving.json",
+    "research/registries/discovery-intake-latest.json"
   ],
   "writers": [
     {
@@ -113,8 +122,6 @@
     {
       "owner": "fair_hub",
       "paths": [
-        "scripts/assurance_metadata.py",
-        "scripts/tests/test_assurance_metadata.py",
         "research/qualification/assurance-2026-12-11/fair-hub.json",
         "research/qualification/assurance-2026-12-11/fair-hub-croissant-validation.json",
         "research/qualification/assurance-2026-12-11/fair-hub-howfairis-environment.json",
@@ -357,7 +364,32 @@
         "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/ci.yml.txt",
         "research/qualification/biostudies-producer-receiving-2026-12-27/prior-source/hooks.py.txt",
         "research/qualification/biostudies-producer-receiving-2026-12-27/producer.json",
-        "scripts/hooks.py"
+        "scripts/hooks.py",
+        "conductor/tracks/t00-assurance/plan.md",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/qualification/release-metadata-readback-2026-12-27/README.md",
+        "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.json",
+        "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.md",
+        "research/qualification/release-metadata-readback-2026-12-27/catalogue-review.json",
+        "research/qualification/release-metadata-readback-2026-12-27/cell-line-metadata.json",
+        "research/qualification/release-metadata-readback-2026-12-27/cell-line-metadata.md",
+        "research/qualification/release-metadata-readback-2026-12-27/cell-line-review.json",
+        "research/qualification/release-metadata-readback-2026-12-27/qualification.json",
+        "research/qualification/release-metadata-readback-2026-12-27/review.json",
+        "scripts/assurance_metadata.py",
+        "scripts/tests/test_assurance_metadata.py",
+        "scripts/tests/test_methylation_release_metadata.py",
+        "research/qualification/universal-health-2026-12-27/hosted-520.json",
+        "research/qualification/release-metadata-readback-2026-12-27/catalogue-receiving.json",
+        "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "research/qualification/release-metadata-readback-2026-12-27/protected-medallion-2026-12-28.json",
+        "conductor/dependencies.json",
+        "research/registries/discovery-intake-latest.json",
+        "research/qualification/release-metadata-readback-2026-12-27/discovery-intake-2026-12-28.json",
+        "research/qualification/release-metadata-readback-2026-12-27/registered-transfers-2026-12-28.json"
       ]
     },
     {
@@ -836,6 +868,99 @@
       "kind": "execution",
       "path": "research/qualification/biostudies-producer-receiving-2026-12-27/producer.json",
       "sha256": "08457b2ebd01de30f6c987e90d58c1d9d6b6bd512eedd759c1c9084390252057"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/README.md",
+      "sha256": "50d244ee13281785c252ce4a5df8e4e8f01c8f8bc5f5320c0bb41bec18585840"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/review.json",
+      "sha256": "fdd85af0a8e3fc67d3c810e1cbba7c807e64ec96440df7221c332fd7119fdf2b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/qualification.json",
+      "sha256": "bf2885b0eba5831d1df286bcf3f6d73fcdefd06876bd9d8953b86a18efca18cd"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.md",
+      "sha256": "4f5b38383ee9633d4cf0eb0d1d2cc86403a9ce4349340bcb5916ae0e53acd387"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.json",
+      "sha256": "c6b4ee42bcdd4a911bef3ccdfe99bb3a3df1b1b59537a5761d06b8984aff4407"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/catalogue-review.json",
+      "sha256": "3f866390d2cdb22b543b50cd7745fc8373c74895b97f0f4aee0f17de78f61391"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/cell-line-metadata.md",
+      "sha256": "39cc66ccca5c514ba5fe66655d0fac14a77843592b9148c440eebe959c39d484"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/cell-line-metadata.json",
+      "sha256": "f141374b3d7c7718215d736a7174dd924f467f0b6e28d386d91b9056cfc68efe"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/cell-line-review.json",
+      "sha256": "d766c552b8fcee892019316892cb7d5f1bbb6339a267eae60794b6485ce35c3f"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_methylation_release_metadata.py",
+      "sha256": "f01527a7459f9916c41af0461ce516de7faacb8239879074ae98661e9dbb74a7"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/universal-health-2026-12-27/hosted-520.json",
+      "sha256": "cd70cdd4ff2efd8a1d3b002fb567782d8333a4044a62a99ded5f21a04001919e",
+      "source_sha": "c85e3d2d337543d185b64f671b4f845700f11937"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/universal-health-2026-12-27/hosted-520.json",
+      "sha256": "cd70cdd4ff2efd8a1d3b002fb567782d8333a4044a62a99ded5f21a04001919e",
+      "source_sha": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/catalogue-receiving.json",
+      "sha256": "5690fd92d65daa93b2ee3428afebc25f0d2b4a0329b2ba79237ee4397755cce3"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/catalogue-receiving.json",
+      "sha256": "5690fd92d65daa93b2ee3428afebc25f0d2b4a0329b2ba79237ee4397755cce3",
+      "source_sha": "a1a0c9ccb8b212b0749b152469af5f7362abd408"
+    },
+    {
+      "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
+      "kind": "implementation",
+      "sha256": "42d99e41cf666e778e8854b3e05133f942a66809abad73fbdd6ce4670d7aed7b"
+    },
+    {
+      "path": "research/qualification/release-metadata-readback-2026-12-27/protected-medallion-2026-12-28.json",
+      "kind": "execution",
+      "sha256": "7d0e142da5aa5872bbdb3576cadbdf20142440668b6dde5f15ab4d3e5082ef4f"
+    },
+    {
+      "path": "research/qualification/release-metadata-readback-2026-12-27/discovery-intake-2026-12-28.json",
+      "kind": "execution",
+      "sha256": "26384aeb6a1c827c6c5085331185392f04cdf28e0992e8e50f0fcb0df7e24f50"
+    },
+    {
+      "path": "research/qualification/release-metadata-readback-2026-12-27/registered-transfers-2026-12-28.json",
+      "kind": "execution",
+      "sha256": "abf368125f76d5effd2921124c82f6d547dd3414fb7fb2d47a9dc435275e41eb"
     }
   ],
   "exclusions": [
@@ -925,6 +1050,13 @@
     "T08 receives the pipeline transport module for the bounded recovery of approved study originals. Assurance retains its metadata, policy and independent inventory gates.",
     "PR 527 received at 621ffdcd80c463ba699364dd240fad8809282955, tree 1204673aa58c7d5b633afa9fc6ca39bd0ded0c92. Strict PR 52161847881 and main 52164473961 verified all 44 checks. All ten received blobs match. Assurance keeps the CI plan and prior privacy package. T08 receives the shared package records for PR 526.",
     "Transfer the T06 plan to T09 for the archive check. Retain independent scientific and live provider gates.",
-    "Transfer the native method qualification workflow to the RD integrator. Keep the assurance checks and existing method holds."
+    "Transfer the native method qualification workflow to the RD integrator. Keep the assurance checks and existing method holds.",
+    "The two repository health reports from PR 520 and main verify a bounded A03 run on one tree. Independent agent R06 checked the four tool records and their arithmetic. The integrator verified the provider outcomes and link logs. No score threshold, policy exception or parent closure follows.",
+    "T00 receives only the metadata refresh, consumer, synthetic selection and orchestration evidence. Keep the full mixed archive, current private retention, registration, rights and scientific approvals separate.",
+    "R04 identified the need for a same-run plan and graph. Both ZIPs were checked for each run. R04 independently confirmed the correction for run 52210452243. R06 reviewed its eight reconstructed metadata objects locally. The integrator checked the provider records and Hub bytes. No new learned index, biological mapping, diagnostic or numerical qualification.",
+    "Independent R04 and R06 reviews covered the projected 76 milestones. R04 matched the 37 objects and requested clearer attribution. R06 identified that the inventory checks used a different Hub revision from the six-object publication. The integrator checked the dated provider records and separated those revisions and observations.",
+    "Transfer conductor/dependencies.json from T08 to Assurance for this metadata review. T08 retains conductor/tracks.md. Preserve the earlier receipts, all scientific holds and the private data boundaries.",
+    "The two isolated HTTP tests close their own synthetic 404 responses and check status, body and digest. The 33 focused tests passed without the two earlier cleanup warnings. Eight altered test cases failed. R06 verified the fixture changes and the pinned historical test files of 15,060 and 21,590 bytes. This check covers neither a truncated transfer nor the lifetime of a real network response. Both released manifests and all production fetchers remain unchanged.",
+    "Assurance receives the discovery report from T09 for the inventory check. Keep the report replaceable by the existing scheduled intake PR. Only the dated receipt pins these bytes. There is no change to the release register or any source decision."
   ]
 }

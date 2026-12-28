@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-28",
+  "scope": "discovery_inventory_only",
+  "scheduled_intake": {
+    "repository": "edithatogo/rare-venomics",
+    "workflow": ".github/workflows/medallion-graphrag-orchestrator.yml",
+    "event": "schedule",
+    "run_id": 51063605079,
+    "attempt": 1,
+    "source_revision": "cdaf11e56e707c8328cebd96e78301bf55e42802",
+    "producer_job": 157665974963,
+    "consumer_job": 157666178928,
+    "artifact_id": 17548978122,
+    "artifact_sha256": "73146c08675f99bcc9f9e1fce4f1f1df2e7cf93d6717118176f240106e1fe514",
+    "files": {
+      "discovery-intake-report.json": "af24c48206cdad98de3dce0fa5c4560e66753b70b4ad1f2b58ed181965ef5361",
+      "backup-plan.json": "90a94aa14647c131766cddfcf6a76a9a6be89e57ab9a9470e73743d5813ea4f4",
+      "discovery-audit.json": "393a574e88def9ecbdee465082ee738b79bf9971a2dedfd23f5c66945a9e4023"
+    },
+    "report_sha256": "af24c48206cdad98de3dce0fa5c4560e66753b70b4ad1f2b58ed181965ef5361",
+    "pull_request": 459,
+    "pr_head": "86f55b6f31ff870c9decbca455103f42c06b8f58",
+    "pr_opened": "2026-12-22T12:59:59Z",
+    "pr_step_started": "2026-12-22T12:59:53Z",
+    "pr_step_completed": "2026-12-22T13:00:00Z",
+    "merged_revision": "052ce446c0d07c45549a8b1f6213e207909a643c",
+    "tree": "2f699248df7bd7605e30439a3fad2b2a813782a6",
+    "changed_paths": [
+      "research/registries/discovery-intake-latest.json"
+    ],
+    "registration_changed": false
+  },
+  "projection": {
+    "source_revision": "820f2acc370add7ca6848cdbd4a77757f152d496",
+    "dependencies_sha256": {
+      "research/experiments/pipeline.json": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      ".github/workflows/medallion-graphrag-orchestrator.yml": "d02160366cbe6e8a1da753f97297338ef6328d7f506e3f8f5bba76565e1326a5",
+      ".github/workflows/publish-hf.yml": "a0ee9871c6b312a8182cbd59e842163d55cbbfa42b88fa8fc90389b2387b7b4d",
+      "scripts/medallion_live_checks.py": "69da23ab73fbd7578591609e6c6ca0794ceeb631059095f7fb09f1871a44e236",
+      "scripts/dataset_backup_inventory.py": "556345a6278203dc516bafa1cce0132943dedc586a42ac00556c16dee1cf2463",
+      "tools/hf-release/pipeline.py": "ed1aa9cab537dd3b6308ef3a196f839362d1d89aec696569023cbb691b864e39",
+      "tools/hf-release/envenomation_archive.py": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"
+    },
+    "path": "research/registries/discovery-intake-latest.json",
+    "previous_sha256": "a1727805557d165c39fe2d33912a56aaf3cc3ff6d0ed21990dca814baf3d5e90",
+    "updated_sha256": "7d3d4bebe13a667ad314c990403c81abc75924f37f389ad18ae1fc8c3ee25f11",
+    "changes": {
+      "envenomation_coverage_path": {
+        "before": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-26.json",
+        "after": "research/qualification/envenomation-archive-2026-12-18/coverage-metabolights-raw-2026-12-27.json"
+      },
+      "envenomation_coverage_sha256": {
+        "before": "2f81424c8b9012c2cda63d603b1b0e279280989e81e30a3f3c267f6f93371dad",
+        "after": "b59901df268c8260da94a7843a6e580cbbdbddfc1ba1a906d63d435d9d556b87"
+      },
+      "publish_release_count": {
+        "before": 44,
+        "after": 60
+      },
+      "unpiped_release_count": {
+        "before": 48,
+        "after": 64
+      }
+    },
+    "registered": 67,
+    "publish": 60,
+    "reuse": 7,
+    "without_consumers": 64,
+    "unresolved_sources": 18,
+    "prior_discovery_artifacts": [
+      {
+        "source_revision": "427d172ef75290aa8eb09c66776ab763fc49048e",
+        "run_id": 52210452243,
+        "job_id": 161452901604,
+        "artifact_id": 18014823931,
+        "artifact_sha256": "88243d2621fdc61a2ef341cd39625cab90ce0c7ed2132863ef247ac8498ce4ed",
+        "report_sha256": "7d3d4bebe13a667ad314c990403c81abc75924f37f389ad18ae1fc8c3ee25f11",
+        "backup_plan_sha256": "fb3ac8b1ebde0c45ffbfecfecd7fac3077781791a56d7a93977a6ae507a94079"
+      },
+      {
+        "source_revision": "427d172ef75290aa8eb09c66776ab763fc49048e",
+        "run_id": 52211631873,
+        "job_id": 161456690932,
+        "artifact_id": 18015684425,
+        "artifact_sha256": "e21658db89168497da0ec32bbd4581f7536e43b93ecd39b1b6f6e3cb7b118abd",
+        "report_sha256": "7d3d4bebe13a667ad314c990403c81abc75924f37f389ad18ae1fc8c3ee25f11",
+        "backup_plan_sha256": "fb3ac8b1ebde0c45ffbfecfecd7fac3077781791a56d7a93977a6ae507a94079"
+      },
+      {
+        "source_revision": "a7c71869cbaa29b802bf8ed28707279f958c28c1",
+        "run_id": 52222099622,
+        "job_id": 161490209717,
+        "artifact_id": 18021460103,
+        "artifact_sha256": "11f988a85c8500cc0f58c4dd733f976117031f4cb0197924fc3b2513fc8f8eb1",
+        "report_sha256": "7d3d4bebe13a667ad314c990403c81abc75924f37f389ad18ae1fc8c3ee25f11",
+        "backup_plan_sha256": "fb3ac8b1ebde0c45ffbfecfecd7fac3077781791a56d7a93977a6ae507a94079"
+      },
+      {
+        "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "run_id": 52236121295,
+        "job_id": 161534697313,
+        "artifact_id": 18024889074,
+        "artifact_sha256": "53625a00c05babe6c8cc430f56e0cd845e7588bfc023dbd34d8e36887141598a",
+        "report_sha256": "7d3d4bebe13a667ad314c990403c81abc75924f37f389ad18ae1fc8c3ee25f11",
+        "backup_plan_sha256": "fb3ac8b1ebde0c45ffbfecfecd7fac3077781791a56d7a93977a6ae507a94079"
+      },
+      {
+        "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "run_id": 52267181739,
+        "job_id": 161634969611,
+        "artifact_id": 18038596644,
+        "artifact_sha256": "c5d8b6f15222534261150fa41ed80b1615321b03ab4a310c5b4c5b4b288cbabd",
+        "report_sha256": "7d3d4bebe13a667ad314c990403c81abc75924f37f389ad18ae1fc8c3ee25f11",
+        "backup_plan_sha256": "fb3ac8b1ebde0c45ffbfecfecd7fac3077781791a56d7a93977a6ae507a94079"
+      }
+    ]
+  },
+  "transfer_credit": 0,
+  "release_approval": false,
+  "scientific_admission": false,
+  "participant_values": false
+}

@@ -293,11 +293,17 @@ scientific acceptance are not closed by these local software results.
 
 ### 7 December — acquisition, evidence retention and orchestration
 
-- [ ] T00/T08 bounded catalogue refresh, evidence preservation and native
-  orchestration decision: [observed friction, options and execution
-  plan](../../../research/acquisition-orchestration-2026-12-07.md). No new
-  scientific dependency or completion; receive actual workload and exact
-  current-base/main receipts.
+- [x] Receive the bounded T00/T08 catalogue refresh and retain the native
+  orchestration decision. [Receiving evidence][catalogue-continuity] covers
+  the final candidate and main, the 29-accession release, the separate
+  35-accession preservation step and two first-time archive publications.
+- [ ] Verify fresh private custody of the original 88-member archive in
+  the [evidence plan][acquisition-plan]. Separately, resolve the outstanding
+  terms for the two reference members in the replacement carrier. These
+  tasks grant no source or scientific admission.
+
+[catalogue-continuity]: ../../../research/qualification/release-metadata-readback-2026-12-27/catalogue-continuity.md
+[acquisition-plan]: ../../../research/acquisition-orchestration-2026-12-07.md
 
 ## 9 December — bounded repository/Hub maturity programme
 

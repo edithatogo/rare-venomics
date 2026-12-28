@@ -1,0 +1,127 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "arrayShape": "cr:arrayShape",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "containedIn": "cr:containedIn",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "description": {
+      "@container": "@language"
+    },
+    "equivalentProperty": "cr:equivalentProperty",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isArray": "cr:isArray",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "name": {
+      "@container": "@language"
+    },
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "samplingRate": "cr:samplingRate",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "name": "GSE299394 engineered cell line methylation table inventory",
+  "description": "Three public Silver tables for the engineered cell line series GSE299394 on GPL21145. Each row identifies a file by name, SHA-256 and size in bytes. The broader source index is outside this inventory. The 17 technical keys do not establish donor counts, independent replicates or clinical eligibility.",
+  "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/e1ed5656abb5892102b2dc56f1bd9d7a497017cb/silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/NOTICE.md",
+  "identifier": "GSE299394-silver-tables-e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+  "version": "1.0.0",
+  "citeAs": "Cite the original investigators, NCBI GEO GSE299394, PMID 41456056, DOI 10.1186/s13072-025-00650-1 and the original file named in the release notice.",
+  "license": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/e1ed5656abb5892102b2dc56f1bd9d7a497017cb/silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/NOTICE.md",
+  "conformsTo": "http://mlcommons.org/croissant/1.1",
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "tables",
+      "name": "tables",
+      "description": "File identities from the reviewed cell-line projection.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "tables/name",
+          "name": "name",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tables/sha256",
+          "name": "sha256",
+          "dataType": "sc:Text"
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "tables/size_bytes",
+          "name": "size_bytes",
+          "dataType": "sc:Integer"
+        }
+      ],
+      "data": [
+        {
+          "tables/name": "features.parquet",
+          "tables/sha256": "dbc832ba88b8fc97c30d94e2ef65e934702877ad73203707cf431112cfe9679b",
+          "tables/size_bytes": 152473644
+        },
+        {
+          "tables/name": "sample_metadata.parquet",
+          "tables/sha256": "5a0da681c0908127934822971c8736c30be3ed4c38a29ec56c5acc14c101dfd2",
+          "tables/size_bytes": 3190
+        },
+        {
+          "tables/name": "feature_entity_map.parquet",
+          "tables/sha256": "91814a06002babc70b219e1c58baa9a5cc33feb7854369592fb88d1079b4228d",
+          "tables/size_bytes": 3687744
+        }
+      ]
+    }
+  ],
+  "bioCroissant": {
+    "organism": {
+      "scientificName": "Homo sapiens",
+      "ncbiTaxonId": "NCBITaxon:9606"
+    },
+    "assayType": "Methylation profiling by genome tiling array",
+    "protocolReference": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/e1ed5656abb5892102b2dc56f1bd9d7a497017cb/silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/normalization.json",
+    "rightsBoundary": {
+      "codeLicense": "Apache-2.0",
+      "datasetRedistributionRights": "The original provider terms and the immutable release notice govern these specific tables. The code license grants no dataset rights. No public participant derivatives are authorized by this record.",
+      "codeAndDataRightsSeparated": true
+    },
+    "admits_real_cohorts": false,
+    "promotes_a08": false
+  }
+}

@@ -97,10 +97,6 @@
         ".github/workflows/model-reference-replay.yml",
         ".github/workflows/native-method-qualification.yml",
         ".github/workflows/native-qc-export-replay.yml",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/qualification/native-carrier-replay-2026-12-27/README.md",
         "research/qualification/native-carrier-replay-2026-12-27/qualification.json",
         "research/qualification/native-carrier-replay-2026-12-27/review.json",
@@ -464,7 +460,11 @@
     "This metadata-file edit reservation transfers serially to WP-T07-PERFORMANCE-RUST-01/root only for the stated bounded handoff. Other reservations and unresolved parent acceptance remain unchanged.",
     "PR425 serial handoff follows independently verified PR423 engineering receiving at 8afba14f424db6e68ce7c4f6d8e23a5205a5c437. Only research/study-evidence/studies.json, .github/workflows/rare-disease-orchestration.yml, research/experiments/rare-disease-orchestration.md, scripts/tests/test_rare_disease_graph.py and conductor/work-packages/WP-RD-ORCHESTRATION-01.json transfer from their existing RD writers to WP-T09-ENVENOMATION-INTAKE-01/root. The two unreserved batch/integration tests and the new research/qualification/bronze-backup-reconciliation-2026-12-19/ directory are reserved explicitly by that same T09 writer. The RD package keeps its active status, PR423 binding, branch, milestones, all other writers and its entire existing study-pipeline qualification directory. No dual reservation or second PR425 package is introduced. The exact receipt is research/qualification/bronze-backup-reconciliation-2026-12-19/serial-rd-handoff.json. Release the temporary RD package-record reservation at T09 receiving before a later RD continuation reclaims it. Historical evidence, scientific CPIC selection, rights, N1 and scientific holds remain unchanged.",
     "The model-reference replay workflow transfers serially from discovery_repair to WP-T09-ENVENOMATION-INTAKE-01/root solely to add change triggers for its existing source, tests and three exact reference contracts. The original carrier/member identities, aggregate-only result, authorization guard, numerical assertions and scientific holds remain unchanged.",
-    "PR #423 received at 8afba14f424db6e68ce7c4f6d8e23a5205a5c437. Transfer the RD and T02 regional records to the T02 hosted integrator for the same synthetic contract. Preserve prior reference linkage evidence and all holds."
+    "PR #423 received at 8afba14f424db6e68ce7c4f6d8e23a5205a5c437. Transfer the RD and T02 regional records to the T02 hosted integrator for the same synthetic contract. Preserve prior reference linkage evidence and all holds.",
+    "Received PR #536 at 4a1e87d8bd6e6b68d7d1714ed17f603f511aea0d, tree ba3299137d66e70e8037af120af4311825fd409c. Strict PR 52278381409 and main 52283698242 passed 44 checks each. Verified all 14 changed files. Transfer the RD, Assurance, T08 and T09 package records to Assurance for metadata reconciliation. Technical replay grants no public release of participant values.",
+    "Independent R04 and R06 reviewers identified the earlier pipeline pin on 53d010c646dc5fc9069a6791dadd6175164b36af and cleared the two-file correction on bc14765deb718ae1e415eb54dc155c42b0337ef2. The repair keeps the intermediate comparison and updates both sets of 13 input pins. The seven definition files and original patch digest agree.",
+    "Keep the first cancelled main attempts distinct from their successful reruns. Strict run 52283698242 passed on attempt 2. QC replay 52283698176 passed on attempt 2 and model reference coverage 52283698474 passed on attempt 1. The ten non-publisher push workflows completed successfully. The six unrelated issue and dynamic jobs earn no credit.",
+    "The protected main workflow dispatch 52288578134 reproduced the matched comparison. Six PR receipts and three main receipts agree by scope. All 408,966 positions agreed on detection and validity after matching the mask. Serialized values still differ. The valid fraction was 89.59% and the 95% QC gate remains closed. The reference overlap was 43,663 of 49,156. The original provider archive remains unverified. No method, release or scientific approval follows."
   ],
-  "pull_request": null
+  "pull_request": 536
 }

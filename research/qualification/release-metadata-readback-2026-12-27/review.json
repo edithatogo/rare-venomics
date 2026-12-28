@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "release-metadata-readback-2026-12-27",
+  "candidate_revision": "6619a0de612c83aa9af86a3485f652f15f65d7a5",
+  "base_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    "scripts/assurance_metadata.py": "691b7eee1575c8479fc78d3014fc4649403344452cc3891cd493bad56465f8ab",
+    "scripts/tests/test_assurance_metadata.py": "0bf605ce9a58aaf5d0c9abc9daa8a5528a41526691dcd9ef11536247fc94534f"
+  },
+  "tracked_diff_sha256": "6f087cb6e2ae12b37dfa3a7557765f0e58c9e7f73b7e3743e4e53c4f2bb54888",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Read-only inspection of both candidates, input validation, formatter and controls. Rechecked legacy support and the allowlist."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Independent static review of both candidates, historical inventory compatibility, failure states, receipt types and immutable pins."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Reproduced the earlier failure, ran unit and full supplied-inventory checks and examined separate provider metadata."
+    }
+  ],
+  "findings": [
+    {
+      "id": "MR1",
+      "role_id": "integrator",
+      "severity": "major",
+      "claim_or_check": "Can a complete-looking input lose its readback?",
+      "evidence": "scripts/assurance_metadata.py",
+      "observation": "Eight of nine altered copies passed the previous exporter. An empty family failed.",
+      "interpretation": "Self-declared status and matching manifest entries do not prove observation consistency.",
+      "recommended_action": "Use the existing Bronze readback validator for all releases. Reject mismatched typed fields, identities, commands, versions and failure markers.",
+      "status": "resolved"
+    },
+    {
+      "id": "MR2",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can the formatter include arbitrary annotations?",
+      "evidence": "scripts/assurance_metadata.py",
+      "observation": "The original CLI excluded them. The formatter alone copied every supplied row key.",
+      "interpretation": "A direct consumer could emit unreviewed keys.",
+      "recommended_action": "Select exactly the eight declared fields and add a direct regression test.",
+      "status": "resolved"
+    },
+    {
+      "id": "MR3",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Does the synthetic coverage include legacy reuse?",
+      "evidence": "scripts/tests/test_assurance_metadata.py",
+      "observation": "The original tests covered only current-mode releases.",
+      "interpretation": "The legacy registration has a distinct observation contract.",
+      "recommended_action": "Test legacy payload readback without requiring an invented generated manifest.",
+      "status": "resolved"
+    },
+    {
+      "id": "MR4",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Are the dated observations still distinguishable?",
+      "evidence": "scripts/assurance_metadata.py",
+      "observation": "Operator notes are excluded from public rows and affect only the receipt identity. The structural contract remains compatible.",
+      "interpretation": "A stable public representation does not imply identical receipts.",
+      "recommended_action": "Keep the full receipt digest. Report the historical boundaries separately.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Verify supplied pipeline inputs and restrict offline Croissant release rows to declared metadata.",
+  "evidence": [
+    "README.md",
+    "qualification.json",
+    "scripts/tests/test_assurance_metadata.py"
+  ],
+  "reviewed_patch_sha256": "b9bb4ae45e5af3803dab5cae50f7066311d6cdd6ffbcc9b2a8848a69e8cbadca",
+  "decision": "Clear the supplied-input verifier for offline metadata checks. The current public release is unchanged.",
+  "adversarial_findings": [
+    "A forged but self-consistent complete receipt can pass an offline consistency check. Verify provider provenance separately.",
+    "Absence of aggregate provider scan evidence cannot confirm a safe status."
+  ],
+  "strongest_alternative_explanation": "Correct manifest metadata alone could explain the old exporter passing despite missing or changed object observations.",
+  "attempted_falsification": [
+    "Drop each remote observation in turn and alter its digest. Substitute a boolean schema and conflicting status evidence on every release.",
+    "Use legacy and standard reuse, zero revision pins, an empty inventory, duplicate identities, non-finite sizes and annotations in both projection paths."
+  ],
+  "decision_impact": "The result governs only the two offline metadata documents and their evidence. No release, cohort admission, readiness, source rights or model authority changes.",
+  "limitations": [
+    "Static agent review covered code and tests. Integrator verification covers dated observations and original artifact identities.",
+    "Output verification, provenance authentication and strict BioCroissant qualification remain separate."
+  ]
+}

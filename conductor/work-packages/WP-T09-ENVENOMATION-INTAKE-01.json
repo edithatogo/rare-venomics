@@ -207,7 +207,6 @@
         "research/releases/2026-12-25-cpic-storage/",
         "scripts/pgx_cpic_export.py",
         "scripts/tests/test_pgx_cpic_export.py",
-        "research/registries/discovery-intake-latest.json",
         "scripts/bronze_study_check.py",
         "scripts/tests/test_bronze_study_check.py",
         ".github/workflows/rare-disease-foundations.yml",
@@ -641,7 +640,9 @@
     "Root transfers only scripts/bronze_reconcile.py from T09 to T08 for the transfer summary. T08 already owns its test. Refresh both current evidence records and retain all historical receipts, selections, publisher controls and admission decisions.",
     "PR #508 received the separate QISU check. The dated CPIC workflow moves from c10ccfc4b5a1be545a340f3aeb3e80d8267a2d2d2108a689b09553bc32eff792 to 090412cf662262f4906bbed0034494f0b8da7ff277318c181f913b8fc9559c7d. The earlier checks and source approvals retain their original scope. No changed source, permission, upload, participant processing, new clinical mapping or factorial execution. The optional export remains off by default.",
     "Received PR #535 at 820f2acc370add7ca6848cdbd4a77757f152d496, tree 54bc62dc90e4e732ca5c4ff4cf8922de2a898aa5. Strict PR 52269538064 and main 52272413628 passed 44 checks each. Verified all 10 changed files. Transfer the T09, T08 and Assurance records and the model reference replay workflow to RD for the technical carrier comparison. Keep the live CPIC queries separate from the two dated snapshots.",
-    "R05 and R06 independently checked #535. Runs 52269538008 and 52274927052 reproduced all three tables and 214,764 joined rows from 32 public files. The live comparison matched 51908945939 on the selected counts and identities. Four December files missed the October pins. Keep those holds and all 16 mapping holds. No clinical use."
+    "R05 and R06 independently checked #535. Runs 52269538008 and 52274927052 reproduced all three tables and 214,764 joined rows from 32 public files. The live comparison matched 51908945939 on the selected counts and identities. Four December files missed the October pins. Keep those holds and all 16 mapping holds. No clinical use.",
+    "Transfer the T09 package record to Assurance for A08 metadata reconciliation only. No source grant or payload change.",
+    "Assurance receives the discovery report from T09 for the inventory check. Keep the report replaceable by the existing scheduled intake PR. Only the dated receipt pins these bytes. There is no change to the release register or any source decision."
   ],
   "pull_request": 535
 }
