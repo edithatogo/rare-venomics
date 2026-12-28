@@ -497,7 +497,7 @@ def download(
                     )
                 if isinstance(exc, urllib.error.HTTPError):
                     observation["response_status"] = exc.code
-            if (study or exact_size_restart) and isinstance(exc, urllib.error.HTTPError):
+            if isinstance(exc, urllib.error.HTTPError):
                 exc.close()
             if (
                 attempt == batch.limits["retries"]

@@ -262,21 +262,28 @@ class PublisherSupplementTests(unittest.TestCase):
         self.assertEqual(report["files"][1]["status"], "verified")
 
     def test_redirect_is_a_numeric_hold_without_a_destination_request(self):
+        redirects = []
+
         def original(index, url):
             if index == 0:
-                raise urllib.error.HTTPError(
+                error = urllib.error.HTTPError(
                     url,
                     302,
                     "not emitted",
                     {"Location": "https://example.invalid/unfollowed"},
                     None,
                 )
+                self.addCleanup(error.close)
+                redirects.append(error)
+                raise error
             return Response(self.payloads[index], url)
 
         self.original_effect = original
         result, report, _ = self.run_mode()
         self.assertEqual(result, 1)
         first, second = report["files"]
+        self.assertEqual(len(redirects), study.ACS_LIMITS["original_retries"] + 1)
+        self.assertTrue(all(error.closed for error in redirects))
         self.assertEqual(first["http_status"], 302)
         self.assertTrue(first["redirect_held"])
         self.assertEqual(first["transferred_bytes"], 0)
