@@ -1129,6 +1129,10 @@ from a general runtime change or a completed observation period.
 - [x] Predeclare time, RAM, disk, stored artifact limits, retention and
   stopping rules for future diagnostics on those nine job definitions.
   Use free standard public hosted execution only.
+- [x] Receive [the PR 545 observations][usage-receipts] for all nine
+  hosted definitions. Keep the failed download and its retry separate.
+  The observer starts after checkout. Report every gap and preserve the
+  original budgets.
 - [ ] Measure the missing whole-job resources before accepting a workload
   increase. Review changed definitions, other lanes and external producer
   budgets separately.
@@ -1216,9 +1220,10 @@ No automatic producer/default-method switch follows.
   profiles. Keep all 180 numeric summaries and 36 table identities. Match
   all 80 invented outputs after avoiding redundant arithmetic on equal
   values. All four blocks were unstable. Keep performance unqualified.
-- [ ] Receive both new hosted technical comparisons against the full
-  original stage family with all failures retained. Distinguish the
-  instrumented stage comparison from uninstrumented whole-job timing.
+- [x] Receive [both PR 540 comparisons][epic-receipts] against every
+  original stage. Each run matched all 36 file identities and 180 field
+  summaries. Retain earlier failures and unstable timing blocks. The
+  instrumented comparison cannot establish whole-job performance.
 - [ ] Rank whole-workload costs and compare avoided copies/work, bounded
   cache/layout/batching changes and thread budgets before new dependencies.
 - [ ] At the limma owner, examine factorisation reuse for identical effective
@@ -2260,3 +2265,15 @@ Both earlier EN07 receiving ZIPs exceeded 12 MiB. Check the three
 lossless table copies before upload. Retain originals on failure and
 require all 48 identities. Both local replays fit. Receiving still
 needs the protected clocks, counter records and provider byte counts.
+
+## 28 December — separate HM450 technical replay
+
+The [paired comparison](../../../research/qualification/t07-hm450-stages-2026-12-28/README.md)
+keeps the two EPIC fixtures in their original invocation. A second invocation
+checks the unrelated HM450 pair against independent mask hashes and earlier
+missing-value counts. Confirm the complete six stages on the proposed and
+receiving trees before deciding SR-07 or SR-08. All sample and rollout
+decisions remain separate.
+
+[usage-receipts]: ../../../research/qualification/t07-hm450-stages-2026-12-28/README.md#hosted-baseline-before-the-hm450-check
+[epic-receipts]: ../../../research/qualification/t07-hm450-stages-2026-12-28/README.md#epic-baseline-from-pr-540

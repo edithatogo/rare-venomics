@@ -1,6 +1,6 @@
 //! Diagnostic stage exports through the existing IDAT and preprocessing APIs.
 //! Usage: qualify_technical_array PLATFORM ORDERING Q BACKGROUND GREEN RED BARCODE NEW_DIR
-//! PLATFORM is EPIC or EPICv2. IDATs and ordering may be plain or gzip encoded.
+//! PLATFORM is EPIC, EPICv2 or HM450. IDATs and ordering may be plain or gzip encoded.
 //! Q is a complete ordered TSV with header `Probe_ID\tQ` and literal 0/1 bits.
 //! Outputs contain technical-array observations and must remain private.
 //!
@@ -220,9 +220,10 @@ fn main() -> io::Result<()> {
         .to_str()
         .ok_or_else(|| invalid("invalid platform"))?;
     let expected_rows = match platform {
+        "HM450" => 486_427,
         "EPIC" => 866_553,
         "EPICv2" => 937_690,
-        _ => return Err(invalid("supported platforms are EPIC and EPICv2")),
+        _ => return Err(invalid("supported platforms are HM450, EPIC and EPICv2")),
     };
     let barcode = args[6].to_str().ok_or_else(|| invalid("invalid barcode"))?;
     let limits = Limits {

@@ -26,6 +26,236 @@ PAYLOAD = b"abc"
 PIN: replay.Record = {"bytes": 3, "sha256": hashlib.sha256(PAYLOAD).hexdigest()}
 
 
+class HM450ContractTests(unittest.TestCase):
+    def test_separate_family_preserves_both_epic_contracts(self):
+        contract = replay.receiver.load_contract()
+        original = json.dumps(contract, sort_keys=True)
+        specs, annotation, audit = replay.technical_family(contract, hm450=True)
+        self.assertEqual(list(specs), ["HM450"])
+        self.assertEqual(list(annotation), ["HM450"])
+        self.assertEqual(json.dumps(contract, sort_keys=True), original)
+        self.assertEqual(list(contract["platforms"]), ["EPIC", "EPICv2"])
+        source = replay.read_object(replay.HM450_RAW)
+        self.assertEqual(specs["HM450"]["rows"], 486427)
+        self.assertEqual(specs["HM450"]["barcode"], "3999492009")
+        self.assertEqual(
+            set(specs["HM450"]["raw_objects"]), {item["name"] for item in audit["selection"]}
+        )
+        self.assertEqual({item["channel"] for item in audit["selection"]}, {"Grn", "Red"})
+        for item in audit["selection"]:
+            pin = source["inputs"]["idats/HM450/" + item["name"]]
+            self.assertEqual(item["url"], pin["url"])
+            self.assertEqual(item["source_listed_bytes"], pin["bytes"])
+            self.assertEqual(specs["HM450"]["raw_objects"][item["name"]], pin)
+        self.assertEqual(set(annotation["HM450"]), set(replay.epic.ASSETS))
+        for pin in annotation["HM450"].values():
+            public = source["inputs"]["assets/" + pin["path"]]
+            self.assertEqual(replay.epic.BASE_URL + pin["path"], public["url"])
+            self.assertEqual((pin["bytes"], pin["sha256"]), (public["bytes"], public["sha256"]))
+            self.assertRegex(pin["git_blob"], "^[a-f0-9]{40}$")
+        (mask,) = audit["stage_mask_track_inputs"]
+        self.assertEqual(mask["native_Q_union_set_rows"], 29504)
+        self.assertEqual(mask["ordered_full_ids_sha256"], source["ordered_probe_ids_sha256"])
+        self.assertEqual(len(mask["header"]), 25)
+        self.assertEqual(len(set(mask["header"])), 25)
+        self.assertEqual(
+            mask["decoded_sha256"],
+            "b03a73625997b1469075143afa7a3630a4822b4763073db42049a28dabe50b7e",
+        )
+        self.assertEqual(
+            specs["HM450"]["assets"]["quality"]["sha256"],
+            "f5da9a3d5bdcffa10f71402664659bec96174c4e04cd9622cc8dc9f89479e02e",
+        )
+        self.assertIs(audit["raw_rehosting_authorised"], False)
+        old, pins, prior = replay.technical_family(contract, hm450=False)
+        self.assertEqual(old, contract["platforms"])
+        self.assertEqual(pins, replay.epic.load_contract(replay.epic.CONTRACT)["platforms"])
+        self.assertEqual(
+            prior,
+            replay.read_object(replay.receiver.EVIDENCE / "platform-fixture-source-audit.json"),
+        )
+
+    def test_source_or_reference_drift_rejected_before_acquisition(self):
+        contract = replay.receiver.load_contract()
+        for key in ("source_revision", "r_source_revision", "yame_revision"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                replay.technical_family(dict(contract, **{key: "0" * 40}), hm450=True)
+        for attr in ("HM450_RAW", "HM450_STAGES", "HM450_REFERENCE"):
+            with self.subTest(attr=attr), tempfile.TemporaryDirectory() as directory:
+                changed = Path(directory) / "drift.json"
+                changed.write_bytes(getattr(replay, attr).read_bytes() + b" ")
+                with patch.object(replay, attr, changed), self.assertRaises(ValueError):
+                    replay.technical_family(contract, hm450=True)
+
+    def test_supplement_has_its_own_pair_and_acquisition_record(self):
+        contract = replay.receiver.load_contract()
+        for hm450 in (True, False):
+            specs, annotation, audit = replay.technical_family(contract, hm450=hm450)
+            name = next(iter(specs))
+            rows = []
+
+            def receive(source, target, batch, pin, evidence, deadline, rows=rows):
+                rows.append((source.name, batch))
+                target.touch()
+
+            def fetch(pin, target):
+                target.touch()
+
+            with (
+                tempfile.TemporaryDirectory() as directory,
+                patch.object(replay, "download_with_receipt", receive),
+                patch.object(replay.epic, "fetch_asset", fetch),
+                patch.object(replay, "record_downloaded_identity"),
+            ):
+                paths, pins = replay.download_inputs(
+                    name,
+                    specs[name],
+                    audit,
+                    annotation[name],
+                    Path(directory),
+                    [],
+                    time.monotonic() + 10,
+                )
+            self.assertEqual(set(paths), {"Grn", "Red", *replay.epic.ASSETS})
+            self.assertEqual(set(paths), set(pins))
+            self.assertEqual(len(rows), 2)
+            self.assertEqual({n for n, _ in rows}, set(specs[name]["raw_objects"]))
+            for _, batch in rows:
+                self.assertEqual(
+                    batch.batch_id,
+                    "frozen-hm450-technical-replay" if hm450 else "frozen-gm12878-technical-replay",
+                )
+                self.assertEqual(
+                    batch.ledger_sha256,
+                    replay.digest(replay.HM450_RAW) if hm450 else contract["source_audit_sha256"],
+                )
+                self.assertEqual(
+                    batch.batch_sha256,
+                    replay.digest(replay.HM450_STAGES)
+                    if hm450
+                    else replay.receiver.CONTRACT_SHA256,
+                )
+
+    @unittest.skipUnless(sys.platform == "linux", "Linux technical qualification")
+    def test_whole_family_recheck_and_isolated_held_receipt(self):
+        for hm450, stage, drift in [
+            (False, "passed", False),
+            (True, "passed", False),
+            (True, "held", False),
+            (True, "passed", True),
+            (True, "mismatch", False),
+            (True, "failed", False),
+        ]:
+            with (
+                self.subTest(hm450=hm450, stage=stage, drift=drift),
+                tempfile.TemporaryDirectory() as directory,
+            ):
+                root = Path(directory).resolve()
+                output = root / "artifacts" / "run"
+                scratch = root / "temporary"
+                scratch.mkdir()
+                argv = ["--output", str(output)]
+                for key in ("rscript", "r-source", "native-source", "c-adapter", "rust-adapter"):
+                    argv.extend(["--" + key, sys.executable])
+                if hm450:
+                    argv.append("--hm450")
+                supplement = root / "supplement.json"
+                supplement.write_bytes(replay.HM450_STAGES.read_bytes())
+                seen = []
+
+                def produce(
+                    name,
+                    spec,
+                    args,
+                    contract,
+                    annotation,
+                    audit,
+                    work,
+                    result,
+                    deadline,
+                    seen=seen,
+                    stage=stage,
+                    drift=drift,
+                    supplement=supplement,
+                ):
+                    self.assertTrue(work.is_dir())
+                    self.assertEqual(len(spec["raw_objects"]), 2)
+                    self.assertTrue(all(spec["barcode"] in n for n in spec["raw_objects"]))
+                    self.assertEqual(
+                        set(annotation),
+                        set(replay.epic.ASSETS)
+                        | (set() if name == "HM450" else {"rows", "manifest"}),
+                    )
+                    seen.append(name)
+                    (work / "only-in-temporary").touch()
+                    if stage == "failed":
+                        raise OSError("native reader stopped")
+                    if drift:
+                        supplement.write_bytes(b"changed")
+                    summary = [{"stage": v, "probes": "486427"} for v in replay.STAGES]
+                    summary[0].update(methylated_na="2", unmethylated_na="2", beta_na="2")
+                    summary[1].update(masked="29504", beta_na="29506")
+                    summary[-1].update(beta_na="79946" if stage == "mismatch" else "79947")
+                    result.update(
+                        status="passed" if stage == "mismatch" else stage,
+                        full_families_validated=True,
+                        r_stage_summary=summary,
+                    )
+
+                with (
+                    patch.dict(
+                        os.environ,
+                        {
+                            "GITHUB_ACTIONS": "true",
+                            "R_LIBS_USER": "fixture",
+                            "RUNNER_TEMP": str(scratch),
+                        },
+                    ),
+                    patch.object(replay, "ROOT", root),
+                    patch.object(replay, "HM450_STAGES", supplement),
+                    patch.object(replay.signal, "signal"),
+                    patch.object(replay.signal, "setitimer"),
+                    patch.object(replay.os, "sched_setaffinity"),
+                    patch.object(replay.resource, "setrlimit"),
+                    patch.object(
+                        replay, "source_bindings", return_value={"implementation": "test"}
+                    ),
+                    patch.object(replay, "replay_platform", produce),
+                    patch("sys.stdout", io.StringIO()),
+                ):
+                    self.assertEqual(replay.main(argv), int(drift or stage != "passed"))
+                record = json.loads((output / "receipt.json").read_bytes())
+                self.assertEqual(seen, ["HM450"] if hm450 else ["EPIC", "EPICv2"])
+                self.assertEqual(list(record["platforms"]), seen)
+                self.assertEqual(list(scratch.iterdir()), [])
+                self.assertEqual([p.name for p in output.iterdir()], ["receipt.json"])
+                expected = "held" if stage == "mismatch" else stage
+                self.assertEqual(record["status"], "failed" if drift else expected)
+                if drift:
+                    self.assertIn("stage contract drift", record["error"])
+                else:
+                    self.assertIs(record["numerical_comparison_passed"], stage == "passed")
+                self.assertEqual("hm450_stage_contract_sha256" in record, hm450)
+                if hm450:
+                    self.assertEqual(record["hm450_stage_contract_sha256"], replay.HM450_SHA256)
+                    self.assertEqual(record["hm450_raw_q_sha256"], replay.digest(replay.HM450_RAW))
+                    self.assertNotIn("GM12878", record["scope"])
+                    hm = record["platforms"]["HM450"]
+                    if stage == "failed":
+                        self.assertNotIn("historical_counts_matched", hm)
+                        self.assertEqual(hm["error_type"], "OSError")
+                    else:
+                        self.assertIs(hm["historical_counts_matched"], stage != "mismatch")
+                for k in (
+                    "scientific_admission",
+                    "production_admission",
+                    "raw_rehosting",
+                    "per_probe_values_retained",
+                    "parity_accepted",
+                ):
+                    self.assertIs(record[k], False)
+
+
 @unittest.skipUnless(sys.platform == "linux", "Linux resource accounting")
 class TechnicalCommandAccountingTests(unittest.TestCase):
     def test_direct_child_and_serial_wait_counters_remain_separate(self):
@@ -401,6 +631,196 @@ class TechnicalReplayTransportTests(unittest.TestCase):
         self.assertGreaterEqual(batch.limits["timeout_seconds"], 1)
         self.assertLessEqual(batch.limits["timeout_seconds"], 120)
         target.write_bytes(PAYLOAD)
+
+    def test_reference_retry_keeps_every_failed_attempt_and_original_deadline(self):
+        batch = replay.replace(self.batch, adapter="pinned-original-source")
+        bodies = [io.BytesIO(b"private server response") for _ in range(2)]
+        denied = [urllib.error.HTTPError(self.source.url, 503, "busy", {}, body) for body in bodies]
+        good = io.BytesIO(PAYLOAD)
+        good.geturl = lambda: self.source.url
+        good.getcode = lambda: 200
+        with patch.object(replay.acquisition.urllib.request, "build_opener") as opener:
+            requests = opener.return_value.open
+            requests.side_effect = [*denied, good]
+            replay.download_with_receipt(
+                self.source,
+                self.target,
+                batch,
+                PIN | {"url": self.source.url},
+                self.evidence,
+                120.0,
+            )
+        self.assertEqual(self.target.read_bytes(), PAYLOAD)
+        self.assertEqual(
+            requests.call_args_list, [call(self.source.url, timeout=n) for n in (120, 119, 117)]
+        )
+        self.assertEqual(self.sleep.call_args_list, [call(1), call(2)])
+        self.assertTrue(good.closed and all(body.closed for body in bodies))
+        (row,) = self.evidence
+        self.assertEqual(row["kind"], "reference")
+        self.assertIs(row["mirror_used"], False)
+        self.assertEqual([a["status"] for a in row["attempts"]], ["failed", "failed", "passed"])
+        self.assertEqual([a.get("http_status") for a in row["attempts"]], [503, 503, None])
+        self.assertNotIn("private server response", json.dumps(row))
+        self.assertEqual(row["attempts"][-1]["observed_sha256"], PIN["sha256"])
+
+    def test_pinned_reference_does_not_retry_a_provider_hold_or_identity_change(self):
+        batch = replay.replace(self.batch, adapter="pinned-original-source")
+        pin = PIN | {"url": "https://example.invalid/original"}
+        held = urllib.error.HTTPError(
+            self.source.url, 503, "busy", {"Retry-After": "600"}, io.BytesIO(b"held")
+        )
+        wrong = io.BytesIO(b"bad")
+        wrong.geturl = lambda: self.source.url
+        wrong.getcode = lambda: 200
+        for response, expected in [(held, urllib.error.HTTPError), (wrong, ValueError)]:
+            self.evidence.clear()
+            with (
+                self.subTest(error=expected),
+                patch.object(replay.acquisition.urllib.request, "build_opener") as opener,
+            ):
+                requests = opener.return_value.open
+                requests.side_effect = [response]
+                with self.assertRaises(expected):
+                    replay.download_with_receipt(
+                        self.source, self.target, batch, pin, self.evidence, 120.0
+                    )
+                requests.assert_called_once_with(self.source.url, timeout=120)
+                self.assertTrue(response.closed)
+                (row,) = self.evidence
+                self.assertEqual(row["kind"], "reference")
+                self.assertIs(row["mirror_used"], True)
+                (attempt,) = row["attempts"]
+                self.assertFalse(attempt["retryable"])
+                self.assertEqual(attempt["status"], "failed")
+                self.assertFalse(self.target.exists())
+        self.sleep.assert_not_called()
+
+    def test_unexpected_opener_failure_propagates_without_retry(self):
+        with patch.object(replay.acquisition.urllib.request, "build_opener") as create:
+            opened = create.return_value.open
+            opened.side_effect = RuntimeError("unexpected failure")
+            with self.assertRaisesRegex(RuntimeError, "unexpected failure"):
+                self.receive()
+            opened.assert_called_once()
+        self.sleep.assert_not_called()
+        (row,) = self.evidence
+        (attempt,) = row["attempts"]
+        self.assertEqual(attempt["status"], "failed")
+        self.assertEqual(attempt["cleanup_status"], "absent")
+
+    def test_reference_cleanup_failure_preserves_the_original_http_status(self):
+        class BrokenClose(io.BytesIO):
+            def close(self):
+                if not self.closed:
+                    super().close()
+                    raise ConnectionResetError("interrupted close")
+
+        batch = replay.replace(self.batch, adapter="pinned-original-source")
+        pin = PIN | {"url": self.source.url}
+        for code, headers in ((404, {}), (503, {"Retry-After": "120"}), (503, {})):
+            self.evidence.clear()
+            body = BrokenClose(b"ignored")
+            failure = urllib.error.HTTPError(self.source.url, code, "busy", headers, body)
+            with (
+                self.subTest(code=code, headers=headers),
+                patch.object(replay.acquisition.urllib.request, "build_opener") as create,
+            ):
+                opened = create.return_value.open
+                opened.side_effect = [failure, ValueError("unexpected retry")]
+                with self.assertRaises(urllib.error.HTTPError) as error:
+                    replay.download_with_receipt(
+                        self.source, self.target, batch, pin, self.evidence, 120.0
+                    )
+                self.assertIs(error.exception, failure)
+                self.assertTrue(body.closed)
+                body.close()
+                opened.assert_called_once()
+                (row,) = self.evidence
+                (attempt,) = row["attempts"]
+                self.assertEqual((row["status"], attempt["status"]), ("failed", "failed"))
+                self.assertEqual(attempt["http_status"], code)
+                self.assertIs(attempt["retryable"], code == 503 and not headers)
+                self.assertEqual(attempt["response_close_error_type"], "ConnectionResetError")
+                self.assertEqual(attempt["retry_stopped"], "response_close_failed")
+                self.assertFalse(self.target.exists())
+        self.sleep.assert_not_called()
+
+    def test_setup_requires_the_pinned_inventory_with_every_entry(self):
+        files = replay.pinned_r_sources()
+        self.assertEqual((len(files), sum(v["bytes"] for v in files)), (11, 234599))
+        self.assertEqual(files[-1]["name"], "preprocessCore_1.72.0.tar.gz")
+        with (
+            patch.object(replay, "R_INTAKE_SHA256", "0" * 64),
+            self.assertRaisesRegex(ValueError, "inventory differs"),
+        ):
+            replay.pinned_r_sources()
+        data = {x["name"]: x["sha256"] for x in files}
+        for changed in (
+            {},
+            dict(list(data.items())[:-1]),
+            data | {"extra": "0" * 64},
+            data | {files[0]["name"]: "0" * 64},
+        ):
+            self.target.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "incomplete R source receipt"):
+                replay.check_r_sources(self.target.parent, self.target)
+        self.target.write_text('{"same":"0","same":"0"}')
+        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+            replay.check_r_sources(self.target.parent, self.target)
+
+    def test_source_setup_verifies_all_bytes_and_rechecks_after_use(self):
+        base = self.target.parent
+        root = base / "sources"
+        root.mkdir()
+        files = [x | PIN for x in replay.pinned_r_sources()]
+
+        def open_source(url, timeout):
+            response = io.BytesIO(PAYLOAD)
+            response.getcode = lambda: 200
+            response.geturl = lambda: url
+            return response
+
+        with (
+            patch.object(replay.acquisition.urllib.request, "build_opener") as create,
+            patch.object(replay, "pinned_r_sources", return_value=files),
+            patch.object(replay.signal, "alarm") as alarm,
+        ):
+            create.return_value.open.side_effect = open_source
+            before = replay.signal.getsignal(replay.signal.SIGALRM)
+            replay.receive_r_sources(root, base)
+            self.assertEqual(alarm.call_args_list, [call(120), call(0)] * 11)
+            self.assertEqual(replay.signal.getsignal(replay.signal.SIGALRM), before)
+            self.assertEqual(create.return_value.open.call_count, 11)
+            entries = json.loads((base / "source-transfers.json").read_bytes())
+            self.assertEqual([v["mirror_used"] for v in entries], [False] * 10 + [True])
+            self.assertTrue(entries[-1]["source_url"].startswith("https://ftp.gwdg.de/"))
+            receipt = base / "source-hashes.json"
+            replay.check_r_sources(root, receipt)
+            with self.assertRaisesRegex(ValueError, "occupied"):
+                replay.receive_r_sources(root, base)
+            (root / files[0]["name"]).write_bytes(b"bad")
+            with self.assertRaisesRegex(ValueError, "input hash differs"):
+                replay.check_r_sources(root, receipt)
+
+    def test_source_setup_retains_attempt_and_cancels_timer_after_failure(self):
+        base = self.target.parent
+        root = base / "sources"
+        root.mkdir()
+        with (
+            patch.object(replay.acquisition.urllib.request, "build_opener") as create,
+            patch.object(replay.signal, "alarm") as alarm,
+        ):
+            create.return_value.open.side_effect = ValueError("fixed fault")
+            before = replay.signal.getsignal(replay.signal.SIGALRM)
+            with self.assertRaisesRegex(ValueError, "fixed fault"):
+                replay.receive_r_sources(root, base)
+            self.assertEqual(replay.signal.getsignal(replay.signal.SIGALRM), before)
+            self.assertEqual(alarm.call_args_list, [call(120), call(0)])
+            self.assertFalse((base / "source-hashes.json").exists())
+            (row,) = json.loads((base / "source-transfers.json").read_bytes())
+            self.assertEqual(row["status"], "failed")
+            create.return_value.open.assert_called_once()
 
     def test_first_attempt_keeps_exact_source_and_identity(self) -> None:
         with patch.object(replay.acquisition, "download", side_effect=self.succeed) as download:

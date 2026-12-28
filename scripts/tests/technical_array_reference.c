@@ -49,7 +49,8 @@ int main(int argc, char **argv) {
         return 2;
     }
     int32_t expected = !strcmp(argv[1], "EPIC") ? 866553 :
-                       !strcmp(argv[1], "EPICv2") ? 937690 : 0;
+                       !strcmp(argv[1], "EPICv2") ? 937690 :
+                       !strcmp(argv[1], "HM450") ? 486427 : 0;
     if (!expected) return 2;
     sesame_err_t err = {0};
     sesame_idat_t *green = NULL, *red = NULL;

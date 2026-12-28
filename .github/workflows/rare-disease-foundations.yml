@@ -32,6 +32,11 @@ on:
       - scripts/t02_dmr_pathway_harness.py
       - scripts/t03_cross_disease_meta_harness.py
       - research/contracts/epic-platform-reference-v1.json
+      - research/contracts/sesame-hm450-raw-q-v1.json
+      - research/contracts/sesame-hm450-stages-v1.json
+      - research/qualification/t07-reference-2026-11-23/reference-evidence.json
+      - research/qualification/t07-reference-2026-11-23/reference-sources.json
+      - scripts/tests/test_qualify_technical_arrays.py
       - research/contracts/limma-named-v1.json
       - research/qualification/rare-disease-foundations-2026-12-14/**
       - research/qualification/t07-synthetic-native-acceptance-2026-12-07/**
@@ -68,6 +73,11 @@ on:
       - scripts/t02_dmr_pathway_harness.py
       - scripts/t03_cross_disease_meta_harness.py
       - research/contracts/epic-platform-reference-v1.json
+      - research/contracts/sesame-hm450-raw-q-v1.json
+      - research/contracts/sesame-hm450-stages-v1.json
+      - research/qualification/t07-reference-2026-11-23/reference-evidence.json
+      - research/qualification/t07-reference-2026-11-23/reference-sources.json
+      - scripts/tests/test_qualify_technical_arrays.py
       - research/contracts/limma-named-v1.json
       - research/qualification/rare-disease-foundations-2026-12-14/**
       - research/qualification/t07-synthetic-native-acceptance-2026-12-07/**
@@ -472,44 +482,24 @@ jobs:
           printf '%s  %s\n' e7a333fe5a52893c035c79101fe63ba12dc649ed41fa32f0682cb57fd8af8917 "$lock" | sha256sum --check -
           "$runtime/bin/micromamba" create --no-rc --root-prefix "$runtime/cache" \
             --prefix "$runtime/environment" --file "$lock" --yes > "$evidence/runtime-install.log" 2>&1
-      - name: Receive exact unchanged R sources and build serial preprocessCore
+      - name: Receive the eleven pinned R sources with bounded retries
+        id: receive_sources
         shell: bash
         run: |
           set -euo pipefail
-          python3 - <<'PY'
-          import hashlib
-          import json
+          uv run --no-project --python 3.15.2 python - <<'PY'
           import os
+          import sys
           from pathlib import Path
-          from acquisition_batch import Batch, Source, download
-          base = Path("research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison")
-          manifest_path = Path("research/qualification/t07-reference-2026-11-23/reference-sources.json")
-          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
-          assert digest(manifest_path) == "e32fd18e262f821380a681b0a078dce1d0ac3394555e937706b9178b27cb903b"
-          original = json.loads(manifest_path.read_bytes())
-          intake_path = base / "r-source-intake.json"
-          assert digest(intake_path) == "f6cf231bd3ed7ab0e4195c6bbdb2889e8f733ce8a792991f7aafdb1ad00ca8b1"
-          intake = json.loads(intake_path.read_bytes())
-          assert intake["source_revision"] == original["source_revision"] == "8b1fcfaed89b28e0def8b031a81611a0a770053c"
-          assert intake["files"][:10] == original["sources"] and len(intake["files"]) == 11
+          sys.path.insert(0, "scripts/tests")
+          from replay_technical_array_repair import receive_r_sources
           root = Path(os.environ["RUNNER_TEMP"]) / "sesame-repair-runtime/source"
-          received = {}
-          for pin in intake["files"]:
-              assert Path(pin["name"]).name == pin["name"]
-              url = pin["url"]
-              if pin["name"] == "preprocessCore_1.72.0.tar.gz":
-                  # Posit now redirects. Fetch the same pinned bytes directly from the GWDG mirror.
-                  url = "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.22/bioc/src/contrib/preprocessCore_1.72.0.tar.gz"
-              source = Source("sesame-reference", pin["name"], url, pin["bytes"], pin["sha256"])
-              batch = Batch("sesame-repair", "pinned-original-source", str(intake_path),
-                            digest(manifest_path), digest(intake_path), (source,),
-                            {"max_object_bytes": 150000, "timeout_seconds": 120, "retries": 0})
-              target = root / pin["name"]
-              download(source, target, batch)
-              assert target.stat().st_size == pin["bytes"] and digest(target) == pin["sha256"]
-              received[pin["name"]] = digest(target)
-          Path("artifacts/verification/sesame-repair/source-hashes.json").write_text(json.dumps(received, indent=2) + "\n")
+          receive_r_sources(root, Path("artifacts/verification/sesame-repair"))
           PY
+      - name: Build serial preprocessCore from verified sources
+        shell: bash
+        run: |
+          set -euo pipefail
           runtime="$RUNNER_TEMP/sesame-repair-runtime"
           export PATH="$runtime/environment/bin:$PATH"
           "$runtime/environment/bin/R" CMD INSTALL --no-multiarch \
@@ -552,6 +542,17 @@ jobs:
             --c-adapter "$RUNNER_TEMP/sesame-repair-native-adapter" \
             --rust-adapter "$GITHUB_WORKSPACE/tools/sesame-rs/target/release/examples/qualify_technical_array" \
             --output artifacts/verification/sesame-repair/technical-arrays --profiles
+      - name: Compare the independent HM450 technical pair on all six stages
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-project --python 3.15.2 python scripts/tests/replay_technical_array_repair.py \
+            --rscript "$RUNNER_TEMP/sesame-repair-runtime/environment/bin/Rscript" \
+            --r-source "$RUNNER_TEMP/sesame-repair-runtime/source" \
+            --native-source "$RUNNER_TEMP/sesame-repair-native" \
+            --c-adapter "$RUNNER_TEMP/sesame-repair-native-adapter" \
+            --rust-adapter "$GITHUB_WORKSPACE/tools/sesame-rs/target/release/examples/qualify_technical_array" \
+            --output artifacts/verification/sesame-repair/hm450 --hm450
       - name: Report aggregate technical comparison
         if: success() || failure()
         shell: bash
@@ -559,23 +560,25 @@ jobs:
           python3 - <<'PY'
           import json
           from pathlib import Path
-          path = Path("artifacts/verification/sesame-repair/technical-arrays/receipt.json")
-          if path.is_file():
-              receipt = json.loads(path.read_bytes())
-              print("repair_receipt=" + json.dumps(receipt, separators=(",", ":")))
+          for directory, label in (("technical-arrays", "repair_receipt"), ("hm450", "hm450_receipt")):
+              path = Path("artifacts/verification/sesame-repair") / directory / "receipt.json"
+              if path.is_file():
+                  receipt = json.loads(path.read_bytes())
+                  print(label + "=" + json.dumps(receipt, separators=(",", ":")))
           PY
       - name: Confirm source identity after execution
-        if: success() || failure()
+        if: (success() || failure()) && steps.receive_sources.outcome == 'success'
         shell: bash
         run: |
-          python3 - <<'PY'
-          import hashlib
-          import json
+          set -euo pipefail
+          uv run --no-project --python 3.15.2 python - <<'PY'
           import os
+          import sys
           from pathlib import Path
+          sys.path.insert(0, "scripts/tests")
+          from replay_technical_array_repair import check_r_sources
           root = Path(os.environ["RUNNER_TEMP"]) / "sesame-repair-runtime/source"
-          expected = json.loads(Path("artifacts/verification/sesame-repair/source-hashes.json").read_bytes())
-          assert all(hashlib.sha256((root / name).read_bytes()).hexdigest() == digest for name, digest in expected.items())
+          check_r_sources(root, Path("artifacts/verification/sesame-repair/source-hashes.json"))
           PY
       - name: Retain aggregate repair evidence
         if: always()
