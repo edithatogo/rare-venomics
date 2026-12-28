@@ -74,8 +74,8 @@ def check_keys(db, run, sizes):
             # The mapping ID must be unique on its own. The producer join also
             # requires the family label to agree on both sides of every row.
             mapping += ", toxin_family"
-        # One bit for each technical column in a feature row. This avoids
-        # constructing a hash set of all 13.9 million cell-line key pairs.
+        # Keep one bitmap per technical column. The largest rectangle uses
+        # 17 bitmaps of 818,992 bits instead of 818,992 separate groups.
         joined = db.execute(
             f"""
             WITH s AS (SELECT {samples}, row_number() OVER () AS sample_number
@@ -83,17 +83,17 @@ def check_keys(db, run, sizes):
                  m AS (SELECT {mapping}, row_number() OVER () AS feature_number
                        FROM feature_entity_map),
                  coverage AS (
-                   SELECT feature_number, count(*) AS observed,
-                          bit_count(bitstring_agg(sample_number, 1, ?)) AS covered
+                   SELECT sample_number, count(*) AS observed,
+                          bit_count(bitstring_agg(feature_number, 1, ?)) AS covered
                    FROM features
                    JOIN s USING ({samples})
                    JOIN m USING ({mapping})
-                   GROUP BY feature_number
+                   GROUP BY sample_number
                  )
-            SELECT sum(observed), min(covered), count(*), sum(covered)
+            SELECT sum(observed), count(*), min(covered), sum(covered)
             FROM coverage
             """,
-            [n_samples],
+            [n_mappings],
         ).fetchone()
     require(joined[:4] == (facts, n_samples, n_mappings, facts), "Key coverage or duplicate")
     return {
@@ -133,6 +133,9 @@ def receive_group(folder, run, group, versions):
     config = {
         "threads": 2,
         "memory_limit": "1GB",
+        # Stream facts through the two dimension lookups in SQL order.
+        # Joining the axes first can materialize a second full rectangle.
+        "disabled_optimizers": "join_order,build_side_probe_side",
         "temp_directory": str(folder / "spill"),
         "max_temp_directory_size": "2GB",
         "autoload_known_extensions": False,

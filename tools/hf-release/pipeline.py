@@ -15,7 +15,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from http.client import IncompleteRead
 from pathlib import Path
@@ -498,10 +498,18 @@ def fetch_study_files(
             pub.verify_file(path, obj)
     if not requested:
         return
+    active: dict[Future[CacheIdentity], Record] = {}
+    pending = iter(requested)
+    failure = None
     with ThreadPoolExecutor(max_workers=2) as workers:
-        for start in range(0, len(requested), 2):
-            active: list[tuple[Record, Future[CacheIdentity]]] = []
-            for obj, source in requested[start : start + 2]:
+        while True:
+            # Submit only when a reader is free. Keep the receipt in manifest
+            # order even when the transfer that finishes first is a later row.
+            while failure is None and len(active) < 2:
+                item = next(pending, None)
+                if item is None:
+                    break
+                obj, source = item
                 log: Record = {
                     "cache_path": obj["cache_path"],
                     "attempts": [],
@@ -509,11 +517,19 @@ def fetch_study_files(
                     "status": "failed",
                 }
                 result.setdefault("source_fetches", []).append(log)
-                active.append(
-                    (log, workers.submit(recover_study_file, data_root, obj, source, log))
-                )
-            failure = None
-            for entry, future in active:
+                future = workers.submit(recover_study_file, data_root, obj, source, log)
+                active[future] = log
+            if not active:
+                if failure is not None:
+                    raise failure
+                return
+            wait(active, return_when=FIRST_COMPLETED)
+            # Drain every observed completion before refilling. On failure,
+            # finish the other reader so its cache identity is accounted for.
+            for future in tuple(active):
+                if not future.done():
+                    continue
+                entry = active.pop(future)
                 try:
                     created[entry["cache_path"]] = future.result()
                     entry["status"] = "verified"
@@ -521,8 +537,6 @@ def fetch_study_files(
                     entry["failure_type"] = type(exc).__name__
                     record_http_status(entry, exc)
                     failure = failure or exc
-            if failure is not None:
-                raise failure
 
 
 def discard_source_cache(

@@ -123,12 +123,22 @@ be continued. A response must supply the exact requested remainder at the
 same address or restart the entire file. Check the final size and SHA-256
 before promoting the file into the cache. A wrong hash ends the attempt.
 
-A failed pair prevents its release from being published. The other file
-can finish verification. It stays in that job's cache if the release fails.
-Each saved release records transfer attempts and byte counts. A forced stop
-during a pair can lose that release's in-memory counts.
+Each free reader takes the next file in manifest order. After the first
+observed failure, assign no more files for that release. Finish the other
+active read and account for its cache entry. A failure prevents the release
+from being published, even if other files passed verification. The verified
+files stay in that job's cache. A forced stop can still lose the current
+release's in-memory counts. Each saved release records transfer attempts
+and byte counts in manifest order.
 The next hosted job starts with an empty cache. Already verified Hub objects
 remain subject to the usual immutable checks. All release commits are serial.
+
+A [scheduling comparison][source-reader-check] replays the 105 measured
+single-file recovery steps in their original groups. The remaining 59 files
+shared jobs and have no individual duration. The model excludes contention,
+upload and recovery from new failures. It grants no transfer credit.
+
+[source-reader-check]: ../qualification/silver-object-keys-2026-12-27/bounded-readers.json
 
 The hosted pipeline allows up to 90 minutes for input publication and 15
 minutes for inventory within its 120-minute job. Setup, reconciliation and

@@ -138,7 +138,7 @@ class TestRealRepositoryAudit(unittest.TestCase):
             "renovate/backoff-2.x": ("major_python_dep", "held_pinned_contract"),
             "renovate/click-8.x": ("major_python_dep", "held_pinned_contract"),
             "renovate/diff-cover-12.x": ("major_python_dep", "staged_major_test_required"),
-            "renovate/major-github-actions": ("major_os_runner", "staged_major_test_required"),
+            "renovate/major-github-actions": ("major_os_runner", "held_pinned_contract"),
             "renovate/major-reviewed-molecular-source-workflow": (
                 "major_os_runner",
                 "held_pinned_contract",
@@ -158,6 +158,14 @@ class TestRealRepositoryAudit(unittest.TestCase):
             self.assertEqual(by_branch[branch]["category"], exp_cat, msg=branch)
             self.assertEqual(by_branch[branch]["disposition"], exp_disp, msg=branch)
 
+        self.assertIn(
+            "renovate_approval_gate:frozen work-package bound workflows",
+            by_branch["renovate/major-github-actions"]["policy_triggers"],
+        )
+        self.assertIn(
+            "renovate_approval_gate:pinned rust toolchain",
+            by_branch["renovate/rust-1.x"]["policy_triggers"],
+        )
         self.assertEqual(
             by_branch["renovate/diff-cover-12.x"]["python_floor_status"],
             "verify_py311_vs_py313_floor_required",
@@ -448,6 +456,86 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
             with self.assertRaises(ValueError):
                 cii._validate_observed_date("2026/12/15")
 
+    def test_working_tree_approval_rules_cover_files_and_named_setup_actions(self) -> None:
+        # The hook replays the proposed tree while HEAD still names the parent.
+        dashboard = """## Pending Approval
+
+ - [ ] <!-- approve-branch=renovate/uv -->chore(deps): update astral-sh/setup-uv action to v10.5.0
+ - [ ] <!-- approve-branch=renovate/python -->chore(deps): update actions/setup-python action to v7
+ - [ ] <!-- approve-branch=renovate/minor -->chore(deps): update actions/checkout action to v4.2.0
+
+## Detected Dependencies
+
+<details><summary>.github/workflows/ci.yml (2)</summary>
+
+ - `actions/checkout v4.1.0@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`
+ - `astral-sh/setup-uv v10.4.2@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`
+
+</details>
+"""
+        triage = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=dashboard)
+        updates = {row["package"]: row for row in triage["updates"]}
+        workflow = "renovate_approval_gate:frozen work-package bound workflows"
+        setup = "renovate_approval_gate:pinned CI runtime setup actions"
+        expected = {
+            "actions/checkout": [workflow],
+            "actions/setup-python": [setup],
+            "astral-sh/setup-uv": [workflow, setup],
+        }
+        self.assertEqual(updates.keys(), expected.keys())
+        for name, triggers in expected.items():
+            with self.subTest(package=name):
+                self.assertEqual(updates[name]["disposition"], "held_pinned_contract")
+                self.assertEqual(updates[name]["policy_triggers"], triggers)
+
+    def test_runtime_update_respects_the_publisher_file_gate(self) -> None:
+        for name, expected in (
+            ("publish-hf.yml", "held_pinned_contract"),
+            ("ungated-fixture.yml", "safe_minor_candidate"),
+        ):
+            with self.subTest(workflow=name):
+                path = f".github/workflows/{name}"
+                dashboard = f"""## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/runtime -->chore(deps): update dependency python to v3.12.17
+
+## Detected Dependencies
+
+<details><summary>{path} (1)</summary>
+
+ - `python 3.12.16`
+
+</details>
+"""
+                audit = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=dashboard)
+                (row,) = audit["updates"]
+                self.assertEqual(row["source_files"], [path])
+                self.assertEqual(row["current_version"], "3.12.16")
+                self.assertEqual(row["disposition"], expected)
+                self.assertEqual(
+                    "renovate_approval_gate:frozen work-package bound workflows"
+                    in row["policy_triggers"],
+                    name == "publish-hf.yml",
+                )
+
+    def test_aligned_rust_without_an_approval_rule_remains_a_minor_candidate(self) -> None:
+        candidate = cii.RenovateCandidate(
+            "awaiting_schedule",
+            "renovate/rust",
+            "update rust",
+            "rust",
+            "1.95.0",
+            "1.94.0",
+            ("rust-toolchain.toml",),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            reader = cii._TreeReader.open(Path(tmp), None)
+            policy = cii._load_repo_dependency_policy(reader)
+        policy["verifier_rust_version"] = candidate.target_version
+        result = cii._evaluate_candidate(candidate, policy)
+        self.assertEqual(result["disposition"], "safe_minor_candidate")
+        self.assertEqual(result["policy_triggers"], ["rust_minor_update"])
+
     def test_renovate_parser_and_evaluator_all_branches(self) -> None:
         head_sha = _git_head_sha(REPO_ROOT)
         custom_dashboard = """## Ignored Section
@@ -460,6 +548,7 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
  - [ ] <!-- approve-all-pending-prs -->Create all pending PRs
  - [ ] <!-- approve-branch=renovate/reviewed-molecular-source-workflow -->chore(deps): update dependency ubuntu to v26
  - [ ] <!-- approve-branch=renovate/reviewed-v01-publication-workflow -->chore(deps): update dependency ubuntu to v26
+ - [ ] <!-- approve-branch=renovate/runner-major -->chore(deps): update dependency ubuntu to v26
  - [ ] <!-- approve-branch=renovate/checkout-major -->chore(deps): update actions/checkout action to v5
  - [ ] <!-- approve-branch=renovate/checkout-minor -->chore(deps): update actions/checkout action to v4.2.0
  - [ ] <!-- approve-branch=renovate/httpx2-major -->chore(deps): update dependency httpx2 to v3.0.0
@@ -476,7 +565,7 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
 
 <details><summary>github-actions (1)</summary>
 
-<details><summary>.github/workflows/ci.yml (2)</summary>
+<details><summary>.github/workflows/ungated-fixture.yml (2)</summary>
 
  - `actions/checkout v4.1.0@aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` → [Updates: `v5.0.0`]
  - `ubuntu 24.04`
@@ -509,6 +598,10 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
             "held_pinned_contract",
         )
         self.assertEqual(
+            by_branch["renovate/runner-major"]["disposition"],
+            "staged_major_test_required",
+        )
+        self.assertEqual(
             by_branch["renovate/checkout-major"]["disposition"],
             "staged_major_test_required",
         )
@@ -534,7 +627,7 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
         )
         self.assertEqual(
             by_branch["renovate/rust-aligned"]["disposition"],
-            "safe_minor_candidate",
+            "held_pinned_contract",
         )
         self.assertEqual(
             by_branch["renovate/fair-fallback"]["source_files"],

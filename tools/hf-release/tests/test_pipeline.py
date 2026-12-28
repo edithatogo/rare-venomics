@@ -1650,12 +1650,99 @@ class TransportTests(unittest.TestCase):
                 self.publish(fetch=True)
         self.assertEqual(existing.read_bytes(), b"first")
 
+    def test_study_readers_refill_a_free_slot_and_keep_manifest_order(self):
+        import threading
+
+        rows = self.study_inputs(5)
+        urls = [r["source_url"] for r in rows]
+        first_pair = threading.Barrier(2, timeout=5)
+        third = threading.Event()
+        lock = threading.Lock()
+        active = peak = 0
+
+        def simulate(source, target, batch, **kwargs):
+            nonlocal active, peak
+            with lock:
+                active += 1
+                peak = max(active, peak)
+            try:
+                index = urls.index(source.url)
+                if index < 2:
+                    first_pair.wait()
+                if index == 0:
+                    self.assertTrue(third.wait(5), "reader waited for the whole pair")
+                if index == 2:
+                    third.set()
+                target.write_bytes(self.data)
+                return source.url
+            finally:
+                with lock:
+                    active -= 1
+
+        with patch.object(transport.acq, "download", side_effect=simulate) as fetch:
+            result = self.publish(fetch=True, discard=True)
+            self.assertEqual(fetch.call_count, len(rows))
+        self.assertEqual((peak, active), (2, 0))
+        self.assertEqual(result["status"], "published_verified")
+        self.assertEqual(
+            [(r["cache_path"], r["status"]) for r in result["source_fetches"]],
+            [(r["cache_path"], "verified") for r in rows],
+        )
+        self.assertEqual(result["source_cache_cleanup"]["removed_files"], len(rows))
+
+    def test_study_later_failure_drains_busy_reader_without_refilling(self):
+        import threading
+
+        rows = self.study_inputs(5)
+        urls = [r["source_url"] for r in rows]
+        observed = threading.Event()
+        start = self.hub.head
+        original = transport.record_http_status
+
+        def record(entry, exc):
+            original(entry, exc)
+            if isinstance(exc, TimeoutError):
+                observed.set()
+
+        def simulate(source, target, batch, **kwargs):
+            index = urls.index(source.url)
+            if index == 0:
+                self.assertTrue(observed.wait(5), "failure went unobserved")
+            if index == 2:
+                raise TimeoutError("provider detail")
+            target.write_bytes(self.data)
+            return source.url
+
+        receipt = {}
+        with (
+            patch.object(transport, "record_http_status", side_effect=record),
+            patch.object(transport.acq, "download", side_effect=simulate) as fetch,
+            self.assertRaises(TimeoutError),
+        ):
+            self.publish(fetch=True, receipt=receipt, discard=True)
+        self.assertEqual(fetch.call_count, 3)
+        self.assertEqual(self.hub.head, start)
+        self.assertEqual(
+            [r["status"] for r in receipt["source_fetches"]], ["verified", "verified", "failed"]
+        )
+        self.assertEqual(receipt["source_cache_cleanup"]["newly_fetched_files"], 2)
+        self.assertEqual(receipt["source_cache_cleanup"]["removed_files"], 0)
+        self.assertNotIn("provider detail", json.dumps(receipt))
+        for i, row in enumerate(rows):
+            self.assertEqual((self.cache / row["cache_path"]).exists(), i < 2)
+
     def test_study_failure_stops_after_one_pair_without_publishing(self):
         import threading
 
         rows = self.study_inputs(3)
         start = self.hub.head
         barrier = threading.Barrier(2, timeout=5)
+        observed = threading.Event()
+        original = transport.record_http_status
+
+        def record(entry, exc):
+            original(entry, exc)
+            observed.set()
 
         def simulate(source, target, batch, **kwargs):
             self.assertEqual(batch.limits, {"retries": 12, "timeout_seconds": 1200})
@@ -1663,11 +1750,15 @@ class TransportTests(unittest.TestCase):
             barrier.wait()
             if source.url == rows[0]["source_url"]:
                 raise TimeoutError("provider detail")
+            self.assertTrue(observed.wait(5))
             target.write_bytes(self.data)
             return source.url
 
         receipt = {}
-        with patch.object(transport.acq, "download", side_effect=simulate) as fetch:
+        with (
+            patch.object(transport, "record_http_status", side_effect=record),
+            patch.object(transport.acq, "download", side_effect=simulate) as fetch,
+        ):
             with self.assertRaises(TimeoutError):
                 self.publish(fetch=True, receipt=receipt, discard=True)
             self.assertEqual(fetch.call_count, 2)

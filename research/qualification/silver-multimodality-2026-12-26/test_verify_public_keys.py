@@ -82,6 +82,29 @@ class JoinTests(unittest.TestCase):
                 self.assertEqual(result["sample_metadata_keys"], 2)
                 self.assertEqual(result["feature_map_keys"], sizes(run)[2])
 
+    def test_complete_multiword_coverage_survives_row_permutation(self):
+        run = keys.METHYLATION
+        tables = small_tables(run)
+        samples = tables["sample_metadata"]
+        base = tables["feature_entity_map"][0]
+        mappings = [{**base, "probe_id": str(i)} for i in range(129)]
+        facts = [{**s, **m} for m in reversed(mappings) for s in reversed(samples)]
+        with duckdb.connect() as db:
+            db.register("sample_metadata", pa.Table.from_pylist(samples))
+            db.register("feature_entity_map", pa.Table.from_pylist(mappings))
+            db.register("features", pa.Table.from_pylist(facts))
+            result = keys.check_keys(db, run, (258, 2, 129))
+            self.assertEqual(result["distinct_observation_keys"], 258)
+            self.assertEqual(db.fetchall(), [])
+            # Exchange two sample labels. Both marginal counts still agree.
+            facts[0]["sample_id"], facts[-1]["sample_id"] = (
+                facts[-1]["sample_id"],
+                facts[0]["sample_id"],
+            )
+            db.register("features", pa.Table.from_pylist(facts))
+            with self.assertRaisesRegex(ValueError, "Key coverage"):
+                keys.check_keys(db, run, (258, 2, 129))
+
     def test_proteomics_qualifier_and_identifier_are_separately_required(self):
         for table in ("features", "feature_entity_map"):
             for label in (None, "unmatched"):
@@ -256,8 +279,16 @@ class PublicReadbackTests(unittest.TestCase):
                 path.write_bytes(paths[path.stem].read_bytes())
                 return 1
 
+            original = keys.check_keys
+
+            def check_plan(db, *args):
+                disabled = db.execute("SELECT current_setting('disabled_optimizers')").fetchone()[0]
+                self.assertEqual(set(disabled.split(",")), {"join_order", "build_side_probe_side"})
+                return original(db, *args)
+
             with (
                 patch.dict(counts.TABLES, {run: tuple((n, 1) for n in (*sizes(run), 50))}),
+                patch.object(keys, "check_keys", check_plan),
                 patch.object(keys, "fetch", fetch),
             ):
                 with tempfile.TemporaryDirectory() as dst:
