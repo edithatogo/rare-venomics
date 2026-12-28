@@ -778,6 +778,51 @@ class BatchTests(unittest.TestCase):
                 self.assertEqual(request.call_count, 1)
                 self.assertEqual(target.read_bytes(), data[:5])
 
+    def test_fixed_download_closes_http_errors_before_retry_and_on_exhaustion(self):
+        from urllib.error import HTTPError
+
+        data = b"replacement"
+        source = batcher.Source("example", "test", "https://example.invalid/test", len(data))
+        batch = replace(
+            self.series,
+            batch_id="fixed-test",
+            adapter="fixed-version",
+            sources=(source,),
+            limits={"timeout_seconds": 60, "retries": 1},
+        )
+        target = self.work / "temporary"
+
+        def check(recover):
+            with patch.object(batcher.urllib.request, "build_opener") as build:
+                failures = []
+
+                def respond(url, *, timeout):
+                    self.assertEqual(url, source.url)
+                    self.assertTrue(all(error.closed for error in failures))
+                    if recover and failures:
+                        return self.response(source, data)
+                    error = HTTPError(url, 503, "busy", {}, io.BytesIO(b"unread"))
+                    self.addCleanup(error.close)
+                    failures.append(error)
+                    raise error
+
+                build.return_value.open.side_effect = respond
+                if recover:
+                    self.assertEqual(batcher.download(source, target, batch), source.url)
+                    self.assertEqual(target.read_bytes(), data)
+                else:
+                    with self.assertRaises(HTTPError) as raised:
+                        batcher.download(source, target, batch)
+                    self.assertIs(raised.exception, failures[-1])
+                    self.assertFalse(target.exists())
+                self.assertEqual(build.return_value.open.call_count, 2)
+                self.assertEqual(len(failures), 1 if recover else 2)
+                self.assertTrue(all(error.closed for error in failures))
+
+        for recover in (True, False):
+            with self.subTest(recover=recover):
+                check(recover)
+
     def test_study_recovery_honors_service_errors_and_rejects_wrong_ranges(self):
         from urllib.error import HTTPError
 
