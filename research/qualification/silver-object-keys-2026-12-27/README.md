@@ -18,8 +18,8 @@ before Gold can use cached results, import history or export metadata.
 
 All 16 public tables must match the reviewed sizes and digests. In each
 grid the two axes have unique keys. Each observation must join to both
-axes. Counting distinct metadata keys for every feature and checking the
-total prevents a duplicated pair from replacing a missing pair. Ordinals
+axes. Each technical column must cover every distinct feature. This
+condition and the exact row total rule out duplicated pairs. Ordinals
 exist only inside the local query. In the fifth group a label must agree
 with its identifier, and the identifier must also be unique on its own.
 All 93 biological mappings remain on hold.
@@ -41,6 +41,26 @@ completed on its first attempt. Both matched the 16 address and count
 records, including 18,964,286 feature rows in total. Each query used the
 expected prefix, trailer and footer ranges. All 450 scientific cells
 remained on hold. Neither run included the new full-object step.
+
+## Protected failure and offline repair
+
+On 28 December the [first full read](https://github.com/edithatogo/rare-venomics/actions/runs/52196498024/job/161408386809)
+passed the address checks and the 18 offline tests. DuckDB then reported
+`OutOfMemoryException`. The workflow skipped historical import and Gold
+reconciliation. No table or memory peak was identified in the hosted log.
+
+Both row orders of a synthetic 17 by 818,992 grid exhausted the spill budget
+with the old reader. DuckDB's plan joined the two dimensions before reading
+the observations. The revised connection keeps the declared join order and
+build sides. It streams observations through each dimension and counts the
+features reached in each column with a bitmap. A repeated pair cannot stand
+in for a missing pair, even when the two marginal counts agree.
+
+The [offline results](bounded-readers.json) cover both row orders at the
+methylation and expression dimensions. All four final queries completed
+without spill. The highest DuckDB buffer reading was 201,026,786 bytes.
+The generated keys contain no measurements. The existing factual file
+index was checked separately. Hosted verification remains required.
 
 ## What to verify on protected main
 

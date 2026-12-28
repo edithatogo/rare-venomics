@@ -1138,6 +1138,7 @@ def _load_repo_dependency_policy(reader: _TreeReader) -> dict[str, Any]:
     )
 
     approval_workflows: dict[str, str] = {}
+    approval_packages: dict[str, str] = {}
     if renovate_obj is not None:
         rules = cast(list[dict[str, Any]], renovate_obj.get("packageRules", []))
         for rule in rules:
@@ -1145,6 +1146,8 @@ def _load_repo_dependency_policy(reader: _TreeReader) -> dict[str, Any]:
                 group_name = str(rule.get("groupName", "approval-gated-workflow"))
                 for file_name in cast(list[str], rule.get("matchFileNames", [])):
                     approval_workflows[file_name] = group_name
+                for package in cast(list[str], rule.get("matchPackageNames", [])):
+                    approval_packages[package.lower()] = group_name
 
     verifier_uv: str | None = None
     if verify_text is not None:
@@ -1168,6 +1171,7 @@ def _load_repo_dependency_policy(reader: _TreeReader) -> dict[str, Any]:
 
     return {
         "approval_workflows": dict(sorted(approval_workflows.items())),
+        "approval_packages": dict(sorted(approval_packages.items())),
         "codeql_bundle_pinned": workflows["codeql_bundle_pinned"],
         "codeql_workflows": workflows["codeql_workflows"],
         "fair_hash_count": fair_hash_count,
@@ -1215,6 +1219,12 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
         ):
             gated_matches.append(".github/workflows/publish-v01-public-metadata.yml")
 
+    gates = {approval_workflows[path] for path in gated_matches}
+    approval_packages = cast(dict[str, str], policy["approval_packages"])
+    if package_lower in approval_packages:
+        gates.add(approval_packages[package_lower])
+    approval_triggers = [f"renovate_approval_gate:{group}" for group in sorted(gates)]
+
     current_tuple = _parse_version_tuple(current_version)
     target_tuple = _parse_version_tuple(candidate.target_version)
     is_major_bump = (
@@ -1237,9 +1247,8 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
     if package_lower in OS_RUNNER_PACKAGES:
         category = "major_os_runner"
         triggers.append(f"runner_major_upgrade:{candidate.package}->{candidate.target_version}")
-        if gated_matches:
-            for workflow_file in gated_matches:
-                triggers.append(f"renovate_approval_gate:{approval_workflows[workflow_file]}")
+        if gates:
+            triggers.extend(approval_triggers)
             disposition = "held_pinned_contract"
             rationale = (
                 "Major OS runner bump targets workflow(s) gated by renovate.json "
@@ -1254,16 +1263,12 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
     # 2. Pinned CI action / workflow tool classification
     elif package_lower.startswith(CI_ACTION_PREFIXES) or " action " in candidate.title.lower():
         category = "pinned_ci_action"
-        if gated_matches:
-            for workflow_file in gated_matches:
-                triggers.append(f"renovate_approval_gate:{approval_workflows[workflow_file]}")
+        if gates:
+            triggers.extend(approval_triggers)
             if package_lower == "astral-sh/uv" and policy["verifier_uv_version"] is not None:
                 triggers.append(f"verifier_uv_pin:{policy['verifier_uv_version']}")
             disposition = "held_pinned_contract"
-            rationale = (
-                "CI action/tool update targets an approval-gated workflow in renovate.json; "
-                "hold under reviewed workflow contract until explicit owner approval."
-            )
+            rationale = "The action or its workflow requires owner approval in renovate.json."
         elif package_lower == "github/codeql-action" and (
             bool(policy["codeql_bundle_pinned"]) or bool(codeql_workflows)
         ):
@@ -1291,6 +1296,7 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
     elif package_lower == "rust":
         category = "minor_patch_tool"
         verifier_rust = policy["verifier_rust_version"]
+        triggers.extend(approval_triggers)
         if verifier_rust is not None and verifier_rust != candidate.target_version:
             triggers.append(f"verifier_rust_pin:{verifier_rust}")
             disposition = "held_pinned_contract"
@@ -1298,6 +1304,9 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
                 f"scripts/bootstrap.py and scripts/verify.py enforce exact Rust {verifier_rust}; "
                 "hold until coordinated toolchain, lockfile, and workflow contract update."
             )
+        elif gates:
+            disposition = "held_pinned_contract"
+            rationale = "The pinned Rust toolchain requires owner approval in renovate.json."
         else:
             triggers.append("rust_minor_update")
             disposition = "safe_minor_candidate"
@@ -1372,6 +1381,11 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
                 triggers.append("minor_patch_python_dep")
                 disposition = "safe_minor_candidate"
                 rationale = "Minor/patch Python update eligible for standard CI verification."
+
+        if gates:
+            triggers.extend(approval_triggers)
+            disposition = "held_pinned_contract"
+            rationale = "This dependency update requires owner approval in renovate.json."
 
     return {
         "branch": candidate.branch,

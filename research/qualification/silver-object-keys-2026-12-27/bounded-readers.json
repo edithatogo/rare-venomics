@@ -1,0 +1,345 @@
+{
+  "qualification_date": "2026-12-28",
+  "source_before_repair": "6da23fcca82c5c42d0ed66c2ff25a3a3f06a85a3",
+  "prior_receiving_tree": "9e361e4fb52360a723d057f779dc68baa9aa9139",
+  "scope": "Offline reader checks and a scheduling comparison. Actual hosted receipt and transfer remain separate.",
+  "hosted_failure": {
+    "run": 52196498024,
+    "attempt": 1,
+    "job": 161408386809,
+    "step": "Verify the complete public Silver objects and their keys",
+    "finished": "2026-12-28T00:41:03Z",
+    "conclusion": "failure",
+    "addresses": "success",
+    "offline_controls": 18,
+    "verified": false,
+    "failure_type": "OutOfMemoryException",
+    "historical_read": "skipped"
+  },
+  "synthetic_reproduction": {
+    "prior_reader_sha256": "c62cfc208f62af3d1d12c89b2c58f18462de0a8d642741c116e58884c9ba2de2",
+    "group_shape": [
+      13922864,
+      17,
+      818992
+    ],
+    "orders": [
+      "row_major",
+      "column_major"
+    ],
+    "duckdb": "2.0.1",
+    "threads": 2,
+    "memory_limit": "1GB",
+    "spill_limit": "2GB",
+    "original_result": "OutOfMemoryException at the spill limit in both row orders. The hosted log exposes the exception type only.",
+    "fixture": "Cartesian keys in generated Parquet. Column keys use synthetic_column_ plus an integer. Probe keys use invented_probe_ plus nine digits. The two constant fields are invented_dataset_id and 64 repeated sevens. Use Zstandard and 65536-row groups.",
+    "order": "The mapping changes fastest in column_major. The technical column changes fastest in row_major.",
+    "measurement": "Peak DuckDB system buffer bytes and temporary directory bytes from the final coverage query profile. The figures exclude Python and other process allocations."
+  },
+  "synthetic_readback": {
+    "technical_synthetic_facts": true,
+    "numeric_measurements": false,
+    "performance_acceptance": false,
+    "production_acceptance": false,
+    "scientific_admission": false,
+    "arrow": "26.0.1",
+    "engine": "2.0.1",
+    "reader_sha256": "b99d203345a8d8f596d75cb35554f37839c1c74dcab29a2c49f590473388f5da",
+    "runs": [
+      {
+        "run": 51935104915,
+        "row_order": "row_major",
+        "configuration": [
+          "join_order,build_side_probe_side",
+          2,
+          "953.6 MiB",
+          "1.8 GiB"
+        ],
+        "shapes": [
+          13922864,
+          17,
+          818992
+        ],
+        "joined": 13922864,
+        "distinct": 13922864,
+        "peak_bytes": 186887970,
+        "spill_bytes": 0,
+        "outcome": "passed"
+      },
+      {
+        "run": 51935104915,
+        "row_order": "column_major",
+        "configuration": [
+          "join_order,build_side_probe_side",
+          2,
+          "953.6 MiB",
+          "1.8 GiB"
+        ],
+        "shapes": [
+          13922864,
+          17,
+          818992
+        ],
+        "joined": 13922864,
+        "distinct": 13922864,
+        "peak_bytes": 201026786,
+        "spill_bytes": 0,
+        "outcome": "passed"
+      },
+      {
+        "run": 51975054632,
+        "row_order": "row_major",
+        "configuration": [
+          "join_order,build_side_probe_side",
+          2,
+          "953.6 MiB",
+          "1.8 GiB"
+        ],
+        "shapes": [
+          4825344,
+          192,
+          25132
+        ],
+        "joined": 4825344,
+        "distinct": 4825344,
+        "peak_bytes": 27785730,
+        "spill_bytes": 0,
+        "outcome": "passed"
+      },
+      {
+        "run": 51975054632,
+        "row_order": "column_major",
+        "configuration": [
+          "join_order,build_side_probe_side",
+          2,
+          "953.6 MiB",
+          "1.8 GiB"
+        ],
+        "shapes": [
+          4825344,
+          192,
+          25132
+        ],
+        "joined": 4825344,
+        "distinct": 4825344,
+        "peak_bytes": 32717874,
+        "spill_bytes": 0,
+        "outcome": "passed"
+      }
+    ]
+  },
+  "bronze": {
+    "reader_sha256": "1fff03c18db4e414b247d742f372785b7e0f649c088efe3692c462e27846e6ae",
+    "index": "research/qualification/mtbls5430-raw-preservation-2026-12-27/file-release-review.json",
+    "index_sha256": "b9785ea9eae89e9355e6f0ca29d2649a1a33c5f029829471b979dec57b02de51",
+    "step": "Check one pinned batch on the current main checkout",
+    "order": "Within each original_inventory_batch, use files in index order. Exclude the 59 objects in multi-file jobs from run 51887104092. Join the remaining actual_receipt records to each successful recovery job and attempt. Durations include all work in that step.",
+    "single_file_steps": 105,
+    "excluded_multi_file_members": 59,
+    "observed_seconds": 20962,
+    "paired_seconds": 13681,
+    "refill_seconds": 11739,
+    "groups": {
+      "3": {
+        "paired_seconds": 1200,
+        "refill_seconds": 990,
+        "observed_step_seconds": [
+          364,
+          180,
+          290,
+          316,
+          520
+        ]
+      },
+      "4": {
+        "paired_seconds": 707,
+        "refill_seconds": 589,
+        "observed_step_seconds": [
+          407,
+          289,
+          300,
+          63
+        ]
+      },
+      "5": {
+        "paired_seconds": 660,
+        "refill_seconds": 619,
+        "observed_step_seconds": [
+          75,
+          196,
+          310,
+          423,
+          41
+        ]
+      },
+      "6": {
+        "paired_seconds": 852,
+        "refill_seconds": 766,
+        "observed_step_seconds": [
+          64,
+          170,
+          168,
+          189,
+          53,
+          194,
+          299,
+          287
+        ]
+      },
+      "7": {
+        "paired_seconds": 1012,
+        "refill_seconds": 817,
+        "observed_step_seconds": [
+          180,
+          8,
+          182,
+          94,
+          126,
+          253,
+          202,
+          171,
+          195,
+          128
+        ]
+      },
+      "8": {
+        "paired_seconds": 961,
+        "refill_seconds": 729,
+        "observed_step_seconds": [
+          67,
+          205,
+          128,
+          15,
+          104,
+          227,
+          142,
+          36,
+          19,
+          259
+        ]
+      },
+      "9": {
+        "paired_seconds": 1086,
+        "refill_seconds": 881,
+        "observed_step_seconds": [
+          113,
+          190,
+          280,
+          175,
+          241,
+          94,
+          86,
+          100,
+          275,
+          22
+        ]
+      },
+      "10": {
+        "paired_seconds": 1275,
+        "refill_seconds": 992,
+        "observed_step_seconds": [
+          156,
+          190,
+          119,
+          8,
+          246,
+          81,
+          178,
+          165,
+          20,
+          219,
+          142,
+          102,
+          181,
+          139
+        ]
+      },
+      "11": {
+        "paired_seconds": 582,
+        "refill_seconds": 470,
+        "observed_step_seconds": [
+          206,
+          10,
+          96,
+          221,
+          109,
+          155
+        ]
+      },
+      "12": {
+        "paired_seconds": 1314,
+        "refill_seconds": 1214,
+        "observed_step_seconds": [
+          184,
+          193,
+          224,
+          275,
+          237,
+          375,
+          240,
+          201,
+          231,
+          170
+        ]
+      },
+      "13": {
+        "paired_seconds": 538,
+        "refill_seconds": 524,
+        "observed_step_seconds": [
+          137,
+          327,
+          211,
+          197
+        ]
+      },
+      "14": {
+        "paired_seconds": 922,
+        "refill_seconds": 809,
+        "observed_step_seconds": [
+          168,
+          55,
+          245,
+          178,
+          509,
+          141
+        ]
+      },
+      "15": {
+        "paired_seconds": 2011,
+        "refill_seconds": 1778,
+        "observed_step_seconds": [
+          384,
+          273,
+          524,
+          422,
+          162,
+          255,
+          311,
+          340,
+          508
+        ]
+      },
+      "16": {
+        "paired_seconds": 561,
+        "refill_seconds": 561,
+        "observed_step_seconds": [
+          417,
+          413,
+          53,
+          144
+        ]
+      }
+    },
+    "model": "Reset two readers per group. Sum the maximum duration of each consecutive pair. Compare with assigning the next observed step to the earliest available reader.",
+    "production_elapsed_seconds": null,
+    "transfer_credit": false
+  },
+  "controls": {
+    "silver_tests": 19,
+    "study_tests": 13,
+    "concurrency_cases": 3,
+    "repetitions_each": 100
+  },
+  "production_acceptance": false,
+  "scientific_admission": false
+}
