@@ -219,7 +219,6 @@
         "scripts/qisu_public_source.py",
         "scripts/tests/test_qisu_public_source.py",
         "research/qualification/pxd016503-byte-qualification-2026-12-27/",
-        "scripts/bronze_reconcile.py",
         "research/qualification/bronze-backup-reconciliation-2026-12-19/",
         "research/releases/2026-12-27-pxd016503-originals/",
         "research/qualification/pxd016503-publication-2026-12-27/",
@@ -389,9 +388,9 @@
     {"kind":"implementation","path":"research/releases/2026-12-26-bronze-inventory/reference-status.json","sha256":"29ecea46018f712d3add2d0a9221d099764548c9704846ed3180cc7f76d37d18"},
     {"kind":"implementation","path":"research/releases/2026-12-26-bronze-inventory/source-status.json","sha256":"303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d"},
     {"kind":"implementation","path":"research/releases/2026-12-26-bronze-inventory/study-files.json","sha256":"2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"},
-    {"kind":"implementation","path":"scripts/bronze_reconcile.py","sha256":"3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0"},
+    {"kind":"implementation","path":"scripts/bronze_reconcile.py","sha256":"82c7f48dc6560c858b8fb3b8f68380e7a1e31c879ba86bd38ee5b551bc7c76d4"},
     {"kind":"implementation","path":"scripts/layered_hybrid_graphrag.py","sha256":"7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"},
-    {"kind":"implementation","path":"scripts/tests/test_bronze_reconcile.py","sha256":"24201018e959dcfed3d928db645582be6473cb33cc013ced7c97a8679dc71e8a"},
+    {"kind":"implementation","path":"scripts/tests/test_bronze_reconcile.py","sha256":"15948f5575af1479907acd438c8504d61db2979a90b4f544aa528ff74b207baa"},
     {"kind":"implementation","path":"tools/hf-release/envenomation_archive.py","sha256":"c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"},
     {"kind":"implementation","path":"tools/hf-release/tests/test_envenomation_archive.py","sha256":"5f471002ce7b6ebc94708c20a5a61945fa4a8263a12e9368bd31338057b45e79"},
     {"kind":"implementation","path":"scripts/tests/test_dataset_backup_inventory.py","sha256":"94fd8389d8453294cb2faa93aa4a777b573aaaf5d4e82ec2b46b6f1811ccea1d"},
@@ -629,7 +628,8 @@
     "Received the failed PR 520 publisher outcome at b8005e67. T08 owns the shared workflow and reconciliation test update. All 16 preservation releases, 224 whole-file identities and prior holds remain fixed.",
     "Retain the exact pipeline.py inventory update when reconciling new T09 contributions. Preserve all three reviewed findings and require the full checks on each receiving tree.",
     "T08 receives rare_disease_evidence.py and its tests for the Hub lookup receipt. Retain the prior hashes in hub-lookup.json.",
-    "Retain the acquisition timeout amendment with T08. Refresh the shared publisher digest only. No T09 selection, permission or scientific decision changed."
+    "Retain the acquisition timeout amendment with T08. Refresh the shared publisher digest only. No T09 selection, permission or scientific decision changed.",
+    "Root transfers only scripts/bronze_reconcile.py from T09 to T08 for the transfer summary. T08 already owns its test. Refresh both current evidence records and retain all historical receipts, selections, publisher controls and admission decisions."
   ],
   "pull_request": 520
 }

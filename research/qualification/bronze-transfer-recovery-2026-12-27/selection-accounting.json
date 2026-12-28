@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "scope": "Administrative display checks on earlier reports and the first recovery run at the reviewed baseline. Later attempts require separate receiving.",
+  "reviewed_base": "ed76a2ce8d48ab40eb02d20b98e887f3a88356a1",
+  "reviewed_files_sha256": {
+    "scripts/bronze_reconcile.py": "82c7f48dc6560c858b8fb3b8f68380e7a1e31c879ba86bd38ee5b551bc7c76d4",
+    "scripts/tests/test_bronze_reconcile.py": "2558bb04ce6fe6523565332603aefdee438badf6a04cb38951c4bf94a13bf40a"
+  },
+  "reviewed_patch_sha256": "0db8973bb2ebfddc2d2a0b1f6aca724114c1a77127e146a4369e95bf40d82142",
+  "initial_plan_sha256": "0278808f93c875a4a4d5eb96f2c5dd86da3017f386c338a610e9147a953ac233",
+  "review_mode": "Separate read-only agent contexts for the proposal. No external peer review.",
+  "agents": {
+    "R04": "preservation_accounting",
+    "R06": "scope_receiving_review"
+  },
+  "model_version": null,
+  "run_evidence": [
+    {
+      "run": 52141100796,
+      "attempt": 1,
+      "source": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "conclusion": "failure",
+      "artifact": 17991945341,
+      "artifact_sha256": "437dec43603c32b952454de0262453fa3cfe2735cf2fc9e8c72ec2c7ace8d79d",
+      "reconciliation_sha256": "c17185ba59a6e4bec8b8a8b86412ecc577ebfc3c71e6b46ed4855103e63744af",
+      "byte_identical_replay": true,
+      "registered": 67,
+      "verified": 51
+    },
+    {
+      "run": 52150970534,
+      "attempt": 1,
+      "source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+      "conclusion": "failure",
+      "artifact": 17995471269,
+      "artifact_sha256": "421e40543575e5c32fbc7280b876728701eb60963d80f40cc03a32b82bc12ab7",
+      "reconciliation_sha256": "c0ac86fe3d0f776f945ccf4698a04d302a587f22e5cf9539d738e9cecc511c8c",
+      "byte_identical_replay": true,
+      "registered": 67,
+      "verified": 51
+    },
+    {
+      "run": 52164473928,
+      "attempt": 1,
+      "source": "621ffdcd80c463ba699364dd240fad8809282955",
+      "conclusion": "cancelled",
+      "artifact": 18002428950,
+      "artifact_sha256": "673bbd36d561d7824540c40da57a6683b38aeb25b870a53bbab539ffc634f639",
+      "reconciliation_sha256": "408b841e0e8fac5c8eff7e51e28e1f292dfccf81c7dd37734f6e6b2d655a9559",
+      "byte_identical_replay": true,
+      "registered": null,
+      "verified": null
+    }
+  ],
+  "source_counts_on_both_failures": {
+    "current_deposit": {
+      "locations": 248,
+      "selected": 244,
+      "verified": 20,
+      "unverified": 224,
+      "linked": 4
+    },
+    "article": {
+      "locations": 4,
+      "selected": 3,
+      "verified": 3,
+      "unverified": 0,
+      "linked": 1
+    },
+    "census": {
+      "locations": 252,
+      "selected": 247,
+      "verified": 23,
+      "unverified": 224,
+      "linked": 5
+    }
+  },
+  "tests": {
+    "command": "python -B -m coverage run --branch -m unittest scripts/tests/test_bronze_reconcile.py",
+    "passed": 44,
+    "changed_executable_lines_covered": 22,
+    "changed_branch_outcomes_covered": 14,
+    "limitations": "Two collection options failed on the first proposal. These figures use the corrected command on the revised implementation only.",
+    "replay_cases": {
+      "before census": 4,
+      "missing evidence": 4,
+      "dated selection": 21,
+      "expanded selection": 2
+    },
+    "replay_scopes": {
+      "registered_input_transfers": 29,
+      "reviewed_archive_batch": 2
+    },
+    "attempts": [
+      [
+        51924200565,
+        1
+      ],
+      [
+        51930184276,
+        1
+      ],
+      [
+        51932342341,
+        1
+      ],
+      [
+        51944514732,
+        2
+      ],
+      [
+        51956372408,
+        2
+      ],
+      [
+        51956372408,
+        1
+      ],
+      [
+        51965545538,
+        1
+      ],
+      [
+        51970944855,
+        1
+      ],
+      [
+        51973030885,
+        1
+      ],
+      [
+        51981760383,
+        1
+      ],
+      [
+        51990429992,
+        1
+      ],
+      [
+        52006309006,
+        1
+      ],
+      [
+        52016937870,
+        1
+      ],
+      [
+        52021105201,
+        1
+      ],
+      [
+        52059250943,
+        1
+      ],
+      [
+        52066603905,
+        1
+      ],
+      [
+        52070999114,
+        1
+      ],
+      [
+        52075173379,
+        1
+      ],
+      [
+        52080559402,
+        1
+      ],
+      [
+        52084743539,
+        1
+      ],
+      [
+        52086380650,
+        1
+      ],
+      [
+        52096984923,
+        2
+      ],
+      [
+        52102618706,
+        1
+      ],
+      [
+        52106938730,
+        1
+      ],
+      [
+        52110272737,
+        1
+      ],
+      [
+        52113552999,
+        1
+      ],
+      [
+        52118629408,
+        1
+      ],
+      [
+        52121175189,
+        1
+      ],
+      [
+        52141100796,
+        1
+      ],
+      [
+        52150970534,
+        1
+      ],
+      [
+        52164473928,
+        1
+      ]
+    ],
+    "earlier_case": {
+      "run": 51924200565,
+      "attempt": 1,
+      "sha": "626303cb1085811d42dd88779771602447f9468d",
+      "artifact_id": 17903828305,
+      "artifact_sha256": "9e362ec82270bd932754ea4768b014cd4d927db558a1eeadb9d9a4911828b164",
+      "receipt_sha256": "b91a4eaeee69a065f17ab2c2501a9f6a3cc4b3c96680cc881310272e153fce9c"
+    },
+    "followup": "The 44 tests include simulated inventory gaps of nine, 37 and 164 original paths in each scope. The real registered run was checked separately with a shortened publication report and full inventory."
+  },
+  "findings": [
+    {
+      "id": "R04-01",
+      "severity": "high",
+      "observation": "The plan applied the 26 December count of five releases to the later selection.",
+      "action": "Date the earlier selection and show the 16 additional releases separately.",
+      "recheck": "Both failed receipts contain the same 21 fixed releases. The earlier five account for all 31 verified originals.",
+      "status": "resolved_in_proposal"
+    },
+    {
+      "id": "R04-02",
+      "severity": "medium",
+      "observation": "The summary did not report the verification gap for article attachments and study files separately.",
+      "action": "Use the current deposit selection and report both groups by path.",
+      "recheck": "The first repair passed 43 tests. The revision covering earlier formats passed 44.",
+      "status": "resolved_in_proposal"
+    },
+    {
+      "id": "R04-03",
+      "severity": "high",
+      "observation": "The two failed runs and one cancellation cannot prove a subsequent transfer.",
+      "action": "Preserve both failures and the missing evidence. Require a new matching receipt for any later credit.",
+      "status": "no_transfer_credit"
+    },
+    {
+      "id": "R06-01",
+      "severity": "high",
+      "observation": "The old plan left 229 locations outside the current selection.",
+      "action": "Retain the eight earlier originals and compare the 247 selected locations with all 252 census rows.",
+      "recheck": "Five locations remain at source. The cancellation displayed no quantities.",
+      "status": "resolved_in_proposal"
+    },
+    {
+      "id": "R06-02",
+      "severity": "high",
+      "observation": "A complete inventory can include unavailable releases.",
+      "action": "Count verification separately from the 67 inventory rows and keep a filtered calculation distinct from an archive run.",
+      "recheck": "Each failed run included 16 unavailable releases.",
+      "status": "scope_retained"
+    },
+    {
+      "id": "R06-03",
+      "severity": "medium",
+      "observation": "Counting content digests would omit six locations.",
+      "action": "Reconcile each source, location, size and digest before counting paths.",
+      "recheck": "The 247 selected locations have 241 distinct contents.",
+      "status": "scope_retained"
+    },
+    {
+      "id": "R06-04",
+      "severity": "high",
+      "observation": "All 18 whole-source totals were unknown and neither reference member had fresh private evidence.",
+      "action": "Keep coverage, custody and redistribution decisions open.",
+      "status": "held"
+    },
+    {
+      "id": "R06-05",
+      "severity": "medium",
+      "observation": "A reporting change could inadvertently change the receipt or exit decision.",
+      "action": "Compare the code outside the summary and check the receipt hashes before and after display.",
+      "recheck": "The syntax trees outside the summary matched. The three receipt hashes remained unchanged.",
+      "status": "passed"
+    },
+    {
+      "id": "R06-06",
+      "severity": "medium",
+      "observation": "Adding the current deposit and dated counts would count earlier selections twice.",
+      "action": "Replace the dated deposit count while retaining the separate article group.",
+      "recheck": "The two failed receipts showed 20 verified study paths and three verified article paths.",
+      "status": "passed"
+    },
+    {
+      "id": "R06-07",
+      "severity": "high",
+      "observation": "The implementation and its tests were reserved by different work packages.",
+      "action": "Transfer the implementation reservation before integration and update both sets of current evidence digests. Retain the phase 2 plan.",
+      "status": "requires_integrated_check"
+    },
+    {
+      "id": "R04-04",
+      "severity": "high",
+      "observation": "Sixteen historical reports lacked the later selection review. The original summary raised a missing-field error.",
+      "action": "Render only the recorded checks. Omit statements about a review or comparison absent from a receipt.",
+      "recheck": "Reproduced the error with run 51924200565 and a new regression test. The two independent reviews verified all 31 archived attempts across 30 runs.",
+      "status": "resolved_in_proposal"
+    },
+    {
+      "id": "R06-08",
+      "severity": "medium",
+      "observation": "The same run can have more than one distinct receipt.",
+      "action": "Bind every artifact to the run, attempt, commit, job window and report digest.",
+      "recheck": "Both attempts of 51956372408 are retained. Four reports supplied no verifiable counts.",
+      "status": "passed"
+    },
+    {
+      "id": "R06-09",
+      "severity": "high",
+      "observation": "The reference comparison and the selection review were introduced at different times.",
+      "action": "Test and display each check independently.",
+      "recheck": "Of 25 reports with reference evidence, 21 included a comparison. All 25 held both members and lacked private readback. The two scoped attempts each covered the earlier five releases.",
+      "status": "passed"
+    },
+    {
+      "id": "R06-10",
+      "severity": "medium",
+      "observation": "A verified transfer does not imply a successful workflow.",
+      "action": "Preserve the distinct statuses of runs 51930184276 and 52016937870.",
+      "recheck": "Both jobs failed despite verified transfer reports. The other 23 verified reports have successful jobs. The code outside the summary retained the same syntax tree.",
+      "status": "passed"
+    },
+    {
+      "id": "R06-11",
+      "severity": "high",
+      "observation": "The candidate was checked on an isolated source revision.",
+      "action": "Recheck ownership, current file digests and the combined tree on the receiving base.",
+      "status": "requires_integrated_check"
+    },
+    {
+      "id": "INT-02",
+      "severity": "high",
+      "observation": "Only one release had an explicit publication failure. Thirteen others had no publication entry.",
+      "action": "Compare the complete inventory and the shorter publication report by release identity. Preserve all 14 holds and the two newly verified releases.",
+      "recheck": "The report reproduced byte for byte at the exact main revision. All 899 verified path and revision pairs matched the published metadata. Only the hosted job supplies byte checks for 128 of them.",
+      "status": "observed_partial_recovery"
+    },
+    {
+      "id": "R04-05",
+      "severity": "high",
+      "observation": "The inventory covered 67 releases even though the publisher reported only 54.",
+      "action": "Compare all 67 manifest digests, declared entries and publication identities across the two runs.",
+      "recheck": "The failed release accounts for nine unverified originals and one supporting entry. The missing rows account for 155 originals and 13 supporting entries. All 18 whole-source totals remain unknown.",
+      "status": "passed"
+    },
+    {
+      "id": "R06-12",
+      "severity": "high",
+      "observation": "Two new releases appear in the first partial recovery.",
+      "action": "Bind the official archive and its three members to the run, job, attempt and revision.",
+      "recheck": "All digests and 67 manifest identities matched. The difference comprises 60 originals and two supporting entries.",
+      "status": "passed"
+    },
+    {
+      "id": "R06-13",
+      "severity": "high",
+      "observation": "Independent metadata does not supply every byte digest.",
+      "action": "Recount each verified path at its own revision and retain the verification method.",
+      "recheck": "Of 899 pairs, 533 matched Git blobs and 238 matched large-file pointers. The remaining 128 rely on hosted digests.",
+      "status": "passed"
+    },
+    {
+      "id": "R06-14",
+      "severity": "low",
+      "observation": "The earlier description left the denominator for old reports and the simulated failure mode implicit.",
+      "action": "Distinguish 27 reports with source counts from four without evidence. Distinguish missing inventory rows in tests from a short publication report in the hosted case.",
+      "recheck": "The examples and test description identify both distinctions. The observed report was replayed separately.",
+      "status": "clarified"
+    }
+  ],
+  "adversarial_findings": [
+    "R04-01",
+    "R04-02",
+    "R06-02",
+    "R06-03",
+    "R06-05",
+    "R06-06",
+    "R04-04",
+    "R06-09",
+    "R06-10",
+    "INT-02",
+    "R04-05",
+    "R06-12",
+    "R06-13"
+  ],
+  "strongest_alternative_explanation": "The earlier and current decisions could describe disjoint batches. Adding them would then give 264 selections for only 248 study locations.",
+  "attempted_falsification": "Matched both decisions by location, compared repeated contents, reversed the catalogue order and replayed a cancellation alongside the two failed runs.",
+  "decision_impact": "Count each path once. The summary adds no transfer credit beyond the exact hosted receipts. Earlier successful subsets remain separate from the full selection.",
+  "scope_exclusions": "No acquisition, approval, publication, scientific analysis or device qualification. Scientific and novelty assessments do not apply to this display change.",
+  "transfer_credit": false,
+  "scientific_admission": false,
+  "whole_archive_complete": false,
+  "first_proposal_sha256": "110fb35a338fed76f56265004934f58a8f1c15397d0a87bfbc22e688e0917157",
+  "subsequent_case": {
+    "run": 52177450338,
+    "attempt": 1,
+    "source": "ed76a2ce8d48ab40eb02d20b98e887f3a88356a1",
+    "main_tree": "7b125f29d426cc4feedef53901b45bc562bb6741",
+    "strict_run": 52177450351,
+    "conclusion": "failure",
+    "job_id": 161355049910,
+    "artifact": 18008522004,
+    "artifact_sha256": "44fd6c5543d1c378beb0229784f1024ef5b47e56365045e4fb4be456e02a777a",
+    "report_hashes": {
+      "bronze-reconciliation.json": "14989cf1fc75db68032c63a06200f98422d1af1d0fb7d952470a15c270258670",
+      "input-publication.json": "bb4d2884894c38b7a8f66e974b7382de873eb058812cf37d48f40f884fc91a1b",
+      "inventory.json": "c592a6d65990302d9fa2b5afc6edce2bfaa4d25f421e9c2fc4bfb1465a04fa36"
+    },
+    "byte_identical_replay": true,
+    "registered": 67,
+    "verified": 53,
+    "inventory_revision": "b8ef5d77997c11b94a8e3e7ce05a95bf07312bb2",
+    "inventory_rows": 67,
+    "inventory_unavailable": 14,
+    "publication_rows": 54,
+    "publication_failures": 1,
+    "publication_missing": 13,
+    "fixed_releases_verified": 7,
+    "original_paths_verified": 91,
+    "supporting_entries_verified": 14,
+    "independent_metadata_checks": {
+      "blob_matches": 533,
+      "pointer_matches": 238,
+      "path_and_size_match_hosted_hash_only": 128
+    },
+    "archive_only_run": false,
+    "source_counts": {
+      "current_deposit": {
+        "locations": 248,
+        "selected": 244,
+        "verified": 80,
+        "unverified": 164,
+        "linked": 4
+      },
+      "article": {
+        "locations": 4,
+        "selected": 3,
+        "verified": 3,
+        "unverified": 0,
+        "linked": 1
+      },
+      "census": {
+        "locations": 252,
+        "selected": 247,
+        "verified": 83,
+        "unverified": 164,
+        "linked": 5
+      }
+    },
+    "unverified_breakdown": {
+      "publication_failed": {
+        "originals": 9,
+        "support": 1
+      },
+      "publication_missing": {
+        "originals": 155,
+        "support": 13
+      }
+    }
+  },
+  "reporting_patch_sha256": "19a7bede19f54cbcbd5e322c45ddb8c910e719134687cf2bc26c4002048a10e1"
+}

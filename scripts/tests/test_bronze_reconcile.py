@@ -846,6 +846,13 @@ class ArchiveTests(unittest.TestCase):
                     )
                     self.assertEqual(row["qualified_files"], 178)
                     self.assertEqual(row["verified_files"], 178 - missing_files)
+                    with contextlib.redirect_stdout(io.StringIO()) as output:
+                        archive.summary(result)
+                    self.assertIn(
+                        f"Selected 244, with {244 - missing_files} verified on the Hub. "
+                        f"Unverified selections {missing_files}. Source-linked only 4.",
+                        output.getvalue(),
+                    )
                     self.assertEqual(row["status"], "transfer_failed")
                     self.assertEqual(row["deposit_preservation"]["selected"], 164)
                     self.assertEqual(
@@ -1015,6 +1022,9 @@ class ArchiveTests(unittest.TestCase):
             archive.summary(report)
         self.assertIn("Visible file links in directory indexes", text.getvalue())
         self.assertIn("MTBLS11304 unknown", text.getvalue())
+        with contextlib.redirect_stdout(io.StringIO()) as replay:
+            archive.summary(json.loads(json.dumps(report, sort_keys=True)))
+        self.assertEqual(replay.getvalue(), text.getvalue())
 
     def test_public_catalogue_receipt_requires_matching_identity_and_separate_scope(self):
         self.check_crosswalk_failure(
@@ -1088,6 +1098,35 @@ class ArchiveTests(unittest.TestCase):
                 change,
             )
 
+    def test_earlier_summaries_use_only_the_review_fields_recorded_at_the_time(self):
+        result = self.check(self.receipts)
+        coverage = result["coverage"]
+        fixed = coverage["fixed_sources"]
+        for row in fixed["sources"]:
+            row.pop("current_deposit_selection", None)
+            row.pop("deposit_preservation", None)
+        with contextlib.redirect_stdout(io.StringIO()) as dated:
+            archive.summary(result)
+        self.assertIn(
+            "Selected 20, with 20 verified on the Hub. Unverified selections 0. Source-linked only 228.",
+            dated.getvalue(),
+        )
+
+        del fixed["register_sources_checked"]
+        del coverage["reference_members"]["matched_in_distinct_carrier"]
+        for row in fixed["sources"]:
+            del row["unverified_selections"]
+            row.pop("study_inventory", None)
+        with contextlib.redirect_stdout(io.StringIO()) as earlier:
+            archive.summary(result)
+        text = earlier.getvalue()
+        self.assertIn("Source–file references verified", text)
+        self.assertIn("Private retention was not checked.", text)
+        self.assertNotIn("Selections checked against", text)
+        self.assertNotIn("Unverified selections", text)
+        self.assertNotIn("matched to provider checksums", text)
+        self.assertNotIn("different public archive", text)
+
     def test_current_checksums_are_distinct_from_transfers_and_article_counts(self):
         fixed = self.check(self.receipts)["coverage"]["fixed_sources"]
         by_id = archive.index(fixed["sources"], "source_id")
@@ -1109,8 +1148,16 @@ class ArchiveTests(unittest.TestCase):
         result = self.check(self.receipts)
         with contextlib.redirect_stdout(io.StringIO()) as output:
             archive.summary(result)
-        self.assertIn("matched to provider checksums 248", output.getvalue())
-        self.assertIn("Article attachments are separate.", output.getvalue())
+        self.assertIn(
+            "Current public study files matched to provider checksums 248. "
+            "Selected 244, with 244 verified on the Hub. Unverified selections 0. Source-linked only 4.",
+            output.getvalue(),
+        )
+        self.assertIn(
+            "Article attachments matched to provider checksums 4. "
+            "Selected 3, with 3 verified on the Hub. Unverified selections 0. Source-linked only 1.",
+            output.getvalue(),
+        )
         for row in result["coverage"]["fixed_sources"]["sources"]:
             row.pop("study_inventory", None)
         with contextlib.redirect_stdout(io.StringIO()) as output:
@@ -1126,6 +1173,16 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(fixed["register_sources_checked"], 18)
         self.assertEqual(sum(r["unverified_selections"] for r in fixed["sources"]), 23)
         self.assertEqual(sum(r["verified_files"] for r in fixed["sources"]), 232)
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            archive.summary(short)
+        self.assertIn(
+            "Selected 244, with 224 verified on the Hub. Unverified selections 20. Source-linked only 4.",
+            output.getvalue(),
+        )
+        self.assertIn(
+            "Selected 3, with 0 verified on the Hub. Unverified selections 3. Source-linked only 1.",
+            output.getvalue(),
+        )
         for row in fixed["sources"]:
             for group in row.get("study_inventory", {}).values():
                 self.assertEqual(group["hub_verified"], 0)
@@ -1730,6 +1787,8 @@ class ArchiveTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as stream:
             archive.summary(result)
         self.assertIn("Scope limited", stream.getvalue())
+        self.assertIn("Article attachments matched to provider checksums 4.", stream.getvalue())
+        self.assertIn("Selected 244, with 244 verified on the Hub.", stream.getvalue())
         self.assertNotIn("Core selections", stream.getvalue())
         for side in [0, 1]:
             for failure in ("missing", "duplicate", "unavailable", "failed", "wrong"):

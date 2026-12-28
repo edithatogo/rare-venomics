@@ -76,17 +76,25 @@ scientific and external certification acceptance remain distinct.
   reports counts only. An empty field cannot establish disclosure approval.
 - [ ] Resolve the remaining inventory and rights checks for the 18 fixed
   sources in [issue 398](https://github.com/edithatogo/rare-venomics/issues/398).
-  Track missing and failed transfers independently of whole-source coverage.
-  Reconcile the eight earlier selections and 23 additions against the dated
-  register in both scopes. The 229 study and article locations that remain
-  linked to their sources are outside that transfer count.
+  Track failed transfers and missing receipts separately. On 26 December
+  the [first five releases][bronze-selection] covered eight earlier originals
+  and 23 of 252 study and article locations. The
+  [27 December selection][current-selection] adds 224 paths in 16 releases.
+  Keep all 224 paths even though they represent 218 distinct contents.
+  The selection now covers 244 of 248 study files and three of four article
+  attachments. Two archives, two text files with contact fields and one
+  document remain linked at source.
   For PXD021561 the [publisher collection][component-review] accounts for
   two supplements under CC BY-NC 4.0. Their relationship to the 32 project
   declarations and their disclosure status remain open. Preserve the dated
   PMC census and the existing selection.
-  Use [the five-release selection][bronze-selection] for the scoped
-  `hosted-archive` and full `hosted-pipeline` checks. The
+  Compare all 21 releases in both scopes. Count 255 original paths and
+  28 supporting entries separately. A full `hosted-pipeline` receipt can
+  verify these releases within the registered plan. A separate
+  `hosted-archive` run needs its own receipt. The
   [25 December guide][bronze-receiving] explains the earlier report fields.
+  The [worked examples][selection-accounting] compare two failures,
+  a cancellation and a partial recovery.
 - [ ] Reconcile the complete file inventory and the two private reference
   members before completing this milestone. A verified registered batch
   provides evidence only for its selected objects.
@@ -244,6 +252,8 @@ continuation. Continue measuring the immutable Parquet baseline before
 proposing Iceberg, DuckLake, array storage or distributed execution.
 
 [component-review]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-components-2026-12-27.json
+[selection-accounting]: ../../../research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.md
+[current-selection]: ../../../research/qualification/metabolights-raw-publication-2026-12-27/README.md#fixed-selection
 [bronze-selection]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/study-decisions-2026-12-26.md#receiving-the-selection
 [bronze-receiving]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-2026-12-25.md
 [bronze-verified]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/registered-transfer-2026-12-25.md
