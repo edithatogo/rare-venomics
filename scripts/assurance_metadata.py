@@ -8,6 +8,9 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import bronze_reconcile as bronze
+from cohort_input_inventory import same
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools/hf-release"))
 import pipeline
 import publisher as pub
@@ -67,31 +70,46 @@ def inventory(root: Path, receipt: Record) -> Record:
     original objects. The existing pipeline is responsible for actual read-back.
     """
     plan = pipeline.read_plan(root, "research/experiments/pipeline.json")
+    failures = {"failure_type", "failure_message", "http_status"}
     if (
-        receipt.get("record_type") != "pipeline_inventory"
+        type(receipt.get("schema_version")) is not int
+        or receipt["schema_version"] != 1
+        or receipt.get("command") != "inventory-inputs"
+        or failures & receipt.keys()
+        or receipt.get("record_type") != "pipeline_inventory"
         or receipt.get("status") != "complete"
         or receipt.get("plan_sha256") != plan.sha256
     ):
         raise pub.ReleaseError("complete matching pipeline inventory required")
-    source = pipeline.hex_value(receipt.get("source_revision"), 40)
-    revision = pipeline.hex_value(receipt.get("hub_revision"), 40)
-    received = pipeline.records(receipt.get("releases"))
-    by_id = {row.get("release_id"): row for row in received}
-    if len(by_id) != len(received) or set(by_id) != {item.id for item in plan.releases}:
+    try:
+        source = bronze.revision(receipt.get("source_revision"))
+        revision = bronze.revision(receipt.get("hub_revision"))
+        by_id = bronze.index(receipt.get("releases"), "release_id")
+    except (KeyError, ValueError) as exc:
+        raise pub.ReleaseError("invalid inventory identity") from exc
+    if not by_id or set(by_id) != {item.id for item in plan.releases}:
         raise pub.ReleaseError("release evidence is duplicated, missing or extra")
     rows: list[Record] = []
     for item in sorted(plan.releases, key=lambda release: release.id):
         observed = by_id[item.id]
         selected = item.manifest["objects"]
-        expected = pipeline.input_receipt(plan, item, item.revision or revision, source)
-        if any(observed.get(key) != value for key, value in expected.items()):
-            raise pub.ReleaseError("release evidence differs from the exact source contract")
+        # Keep operator annotations out of the public rows. Bind every typed input
+        # field and the complete remote payload set, including generated manifests.
+        try:
+            pin = bronze.revision(item.revision or revision)
+            expected = pipeline.input_receipt(plan, item, pin, source)
+            received = {key: observed.get(key) for key in expected}
+            if failures & observed.keys() or not same(received, expected):
+                raise ValueError("release evidence differs from the exact source contract")
+            bronze.check_readback(item, observed, None)
+        except (KeyError, ValueError) as exc:
+            raise pub.ReleaseError("invalid release evidence or readback") from exc
         rows.append(
             {
                 "release_id": item.id,
                 "manifest_sha256": pipeline.digest(item.content),
                 "manifest_url": f"{pub.REPOSITORY}/blob/{source}/{item.path}",
-                "hub_revision": item.revision or revision,
+                "hub_revision": pin,
                 "object_count": len(selected),
                 "declared_bytes": sum(obj["size_bytes"] for obj in selected),
                 "rights": "source-specific; consult the manifest and retained notices",
@@ -157,8 +175,7 @@ def croissant(value: Record) -> Record:
                     for name, kind in fields
                 ],
                 "data": [
-                    {"releases/" + key: item for key, item in row.items()}
-                    for row in value["releases"]
+                    {"releases/" + key: row[key] for key, _ in fields} for row in value["releases"]
                 ],
             }
         ],

@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-ASSURANCE-01",
+  "source_revision": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+  "scope": "T00 catalogue refresh, retention and execution route",
+  "original_increment": {
+    "sha": "a60a41a97a9029dfc19c320356be12370efe87f2",
+    "base": "b666d390ab016c023e1d9fcec8b14d9b07c22c53",
+    "merged": "2026-12-07T14:33:15Z",
+    "revision": "cdda3506cc508541ef0104509c66d93e6e745d44",
+    "files": 6,
+    "pull_request": 147,
+    "tree": "0dd8908c9df711899c396b6d169ddf9134866e1a"
+  },
+  "original_run_checkout": {
+    "id": "ff19ed89b07fa700873b9d9b2e66ee89549cc8a1",
+    "tree": "7250bde08b8b5f242a807cbe9d64f4c2161a5378",
+    "parents": [
+      "11ce72351bfba6db344231129c95a7a182cfd4cc",
+      "cbd91c64f4ba34f9899e9d1ea2ab54f223998c29"
+    ]
+  },
+  "receiving_increment": {
+    "sha": "210fd6c610afdc78bfd1cee7aa875fde177aa074",
+    "base": "741b773b6de7b0410789f598b6a31629e555406c",
+    "merged": "2026-12-07T21:40:18Z",
+    "revision": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+    "files": 27,
+    "pull_request": 152,
+    "tree": "95c1f9aac491559de2971329fdf88b94b5aee39f"
+  },
+  "actions_metadata": [
+    {
+      "run": 47834809743,
+      "source": "cbd91c64f4ba34f9899e9d1ea2ab54f223998c29",
+      "event": "pull_request",
+      "workflow": ".github/workflows/catalogue-source-refresh.yml",
+      "attempt": 1,
+      "status": "success",
+      "jobs": {
+        "catalogue-metadata": "success"
+      },
+      "available_artifacts": 0
+    },
+    {
+      "run": 47836331598,
+      "source": "a60a41a97a9029dfc19c320356be12370efe87f2",
+      "event": "pull_request",
+      "workflow": ".github/workflows/ci.yml",
+      "attempt": 1,
+      "status": "success",
+      "jobs": {
+        "privacy-and-secrets": "success",
+        "dependency-review": "success",
+        "strict-verification": "success"
+      },
+      "available_artifacts": 0
+    },
+    {
+      "run": 47836331521,
+      "source": "a60a41a97a9029dfc19c320356be12370efe87f2",
+      "event": "pull_request",
+      "workflow": ".github/workflows/catalogue-source-refresh.yml",
+      "attempt": 1,
+      "status": "success",
+      "jobs": {
+        "catalogue-metadata": "success"
+      },
+      "available_artifacts": 0
+    },
+    {
+      "run": 47843282494,
+      "source": "cdda3506cc508541ef0104509c66d93e6e745d44",
+      "event": "push",
+      "workflow": ".github/workflows/ci.yml",
+      "attempt": 1,
+      "status": "success",
+      "jobs": {
+        "strict-verification": "success",
+        "privacy-and-secrets": "success",
+        "dependency-review": "skipped"
+      },
+      "available_artifacts": 0
+    },
+    {
+      "run": 47843282512,
+      "source": "cdda3506cc508541ef0104509c66d93e6e745d44",
+      "event": "push",
+      "workflow": ".github/workflows/catalogue-source-refresh.yml",
+      "attempt": 1,
+      "status": "success",
+      "jobs": {
+        "catalogue-metadata": "success"
+      },
+      "available_artifacts": 0
+    },
+    {
+      "run": 47859547649,
+      "source": "652f78bdec2781545a9acdba6526ce3ab169d34e",
+      "event": "push",
+      "workflow": ".github/workflows/catalogue-source-refresh.yml",
+      "attempt": 1,
+      "status": "success",
+      "jobs": {
+        "catalogue-metadata": "success"
+      },
+      "available_artifacts": 0
+    },
+    {
+      "run": 47926345010,
+      "source": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+      "event": "workflow_run",
+      "workflow": ".github/workflows/publish-hf.yml",
+      "attempt": 1,
+      "status": "success",
+      "jobs": {
+        "hosted-v01": "success",
+        "hosted-pipeline": "success",
+        "publish": "skipped"
+      },
+      "available_artifacts": 0
+    },
+    {
+      "run": 47924369849,
+      "source": "210fd6c610afdc78bfd1cee7aa875fde177aa074",
+      "event": "pull_request",
+      "workflow": ".github/workflows/ci.yml",
+      "attempt": 1,
+      "status": "success",
+      "jobs": {
+        "privacy-and-secrets": "success",
+        "strict-verification": "success",
+        "dependency-review": "success"
+      },
+      "available_artifacts": 0
+    },
+    {
+      "run": 47925521343,
+      "source": "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+      "event": "push",
+      "workflow": ".github/workflows/ci.yml",
+      "attempt": 1,
+      "status": "success",
+      "jobs": {
+        "strict-verification": "success",
+        "privacy-and-secrets": "success",
+        "dependency-review": "skipped"
+      },
+      "available_artifacts": 0
+    }
+  ],
+  "retained_sources": {
+    "research/qualification/catalogue-refresh-2026-12-07.json": "3d5ba61c61105e4729bc543c0869fc62cceed4627ea68ba99b36c4e2ecf2dd1c",
+    "research/qualification/acquisition-admission-2026-12-08/catalogue-refresh-preparation.json": "67c5f26225d398191bea8cf25030c3843c656e76020776f888f1d27c907cc39c",
+    "research/qualification/acquisition-admission-2026-12-08/pr152-integration.json": "0d2384cfadf7617194214dd9ffc8f0eee7061d2510f16352d3e127fe5d2a6732",
+    "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json": "af49d5a7f31b8843613b50a8c513491012eecb81eb2e61c6a1a1c78ace952b56",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/reference-member-retention-review.json": "e342af27b08ccb98a04a93b5b092c84b10b5bb5a4cb46afc0e5fb975bb32f8fd",
+    "research/qualification/t07-synthetic-native-acceptance-2026-12-07/retained-inputs.json": "f3d2a84b88448e3fef2a70ef1759e953791ccc5ca5d5fec2d14e1871b8ad428d",
+    "research/releases/2026-12-08-catalogue-refresh/source-receipt.json": "eb590770c9573af38c053422b9bc58fd24a2f31cf732ced2e3e0b6107f45f839",
+    "research/releases/2026-12-08-catalogue-refresh/manifest.json": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+    "research/releases/2026-12-08-t07-synthetic/manifest.json": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+    "research/acquisition-orchestration-2026-12-07.md": "c0a45031f181787cc5101a84c13e8210210569fd0771bfe07d9ac4e0218e430c",
+    "research/qualification/t09-estate-schedule-2026-12-08.json": "8e3b9b9a8e9f42ea5a988e75fc4fea5edf1c2a5bc83634cb1b64a3d13f25e13a"
+  },
+  "catalogue": {
+    "route": "catalogue-source-refresh.yml",
+    "source_run": 47859547649,
+    "source_artifact": 16077767183,
+    "artifact_sha256": "18e3964365240439b6a6508f73190bedc6e63e778e36a4144bb4b410e7303d03",
+    "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+    "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+    "datasets": 29,
+    "request_receipts": 114,
+    "assay_memberships": 2532,
+    "distinct_assay_accessions": 2465,
+    "file_metadata_rows": 4514,
+    "independent_cohorts": null,
+    "table_bytes": 2191208,
+    "table_count": 5,
+    "publisher_run": 47926345010,
+    "strict_pr": 47924369849,
+    "strict_main": 47925521343,
+    "checks_each": 34,
+    "consumed_tables": 4,
+    "raw_cache_retained": false
+  },
+  "fixed_followup": {
+    "pull_request": 520,
+    "source": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+    "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+    "strict_pr": 52135978646,
+    "strict_main": 52141100749,
+    "checks_each": 44,
+    "changed_blobs": 150,
+    "registry_sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+    "cargo_lock_sha256": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+    "attempts": [
+      {
+        "run": 52135978522,
+        "event": "pull_request",
+        "attempt": 1,
+        "result": "failure",
+        "requested": 35,
+        "catalogued": 22,
+        "failed": 13,
+        "files_verified": 5,
+        "archive_sha256": "1ed11bbe4df2e28f0f4018e6c2cbf030b8681bf2121152456b6ae175413cbbcd",
+        "artifact": 17987421966
+      },
+      {
+        "run": 52135978522,
+        "event": "pull_request",
+        "attempt": 2,
+        "result": "failure",
+        "requested": 35,
+        "catalogued": 33,
+        "failed": 2,
+        "files_verified": 5,
+        "archive_sha256": "450f35bf87056bc91fcc1d30e38fde039cec80ef0bde1562de96e49b184da15c",
+        "artifact": 17987682437
+      },
+      {
+        "run": 52135978522,
+        "event": "pull_request",
+        "attempt": 3,
+        "result": "success",
+        "requested": 35,
+        "catalogued": 35,
+        "failed": 0,
+        "files_verified": 5,
+        "archive_sha256": "4b0d0deb3b0ceb9c93d406601759b20a67cd9411492536e25247011b2c3bbc6c",
+        "artifact": 17988538121
+      },
+      {
+        "run": 52141100709,
+        "event": "push",
+        "attempt": 1,
+        "result": "success",
+        "requested": 35,
+        "catalogued": 35,
+        "failed": 0,
+        "files_verified": 5,
+        "archive_sha256": "195592749744f3d73f197abc0f9c16422e81d464eeb17f3ab7c4206f8f4baf74",
+        "artifact": 17989245552
+      }
+    ],
+    "pr520_refreshes_published_by_catalogue_jobs": false,
+    "earlier_separate_release": {
+      "source_revision": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+      "run_id": 52134675348,
+      "artifact_id": 17986593473,
+      "archive_sha256": "9dc46a937c7b763226951ddab69c8e9018214b18e76443d9d02d337879ad1fd5",
+      "receipt_sha256": "5a6e4d6f83fbee268b2b91c4ae6e9874a7b1b546b6d6a9597adcfbb892dbe200",
+      "readback_previous": "8d5d6a7803b3ab9be3a60e0b07c6de3bfacde200",
+      "readback_current": "24122d5521aef8817c9dadf22fc81b0b9143970d",
+      "release_id": "2026-12-08-catalogue-35",
+      "objects": 8,
+      "total_bytes": 2889127,
+      "scientific_admission": false
+    },
+    "distinct_registered_transfer": {
+      "run": 52141100796,
+      "status": "failure",
+      "verified": 51,
+      "registered": 67
+    }
+  },
+  "retained_synthetic": {
+    "archive_id": 15303996739,
+    "archive_bytes": 39441568,
+    "archive_sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+    "original_members": 88,
+    "selected_synthetic_files": 28,
+    "selected_bytes": 30833,
+    "original_zip_readback": false,
+    "replacement_is_same_archive": false
+  },
+  "repository_inventory": {
+    "release_ids": [
+      "2026-12-08-catalogue-refresh",
+      "2026-12-08-t07-synthetic"
+    ],
+    "matching_unique_paths": 39,
+    "observations": [
+      {
+        "revision": "0eaf8414cd5a21ae54c6e8a647c97a68b9867195",
+        "git_blobs_checked": 39,
+        "total_bytes": 2256741,
+        "matching_source_commits": [
+          "431a10a62c9ccaf34fa268907efa54284218daff",
+          "6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d"
+        ]
+      },
+      {
+        "revision": "24122d5521aef8817c9dadf22fc81b0b9143970d",
+        "git_blobs_checked": 39,
+        "total_bytes": 2256741,
+        "matching_source_commits": [
+          "431a10a62c9ccaf34fa268907efa54284218daff",
+          "6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d"
+        ]
+      },
+      {
+        "revision": "8385b2fcf88485cd3aea781f2ff53b08ac6686d1",
+        "git_blobs_checked": 39,
+        "total_bytes": 2256741,
+        "matching_source_commits": [
+          "431a10a62c9ccaf34fa268907efa54284218daff",
+          "6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d"
+        ]
+      }
+    ],
+    "independent_observation": "Compared Git blob IDs and byte counts at each immutable Hub revision to all 39 tracked payloads, notices and manifests. The 117 checks cover the same 39 paths.",
+    "inventory_run": 52134675348,
+    "inventory_artifact_sha256": "81bb8d97f79333168d6000da01106947c894ae7829b071c7a778f294e6b6e115",
+    "inventory_revision": "24122d5521aef8817c9dadf22fc81b0b9143970d",
+    "immutable_download_hashes_verified": 39,
+    "independent_payload_download": false
+  },
+  "limits": [
+    "GitHub reported no downloadable workflow artifacts on the nine historical runs. Original attempt data comes from the retained records. Current checks verify provider status and repository identities.",
+    "The original mixed archive still requires its own private readback. Selected synthetic files and later carrier checks cannot establish it.",
+    "The 29-accession metadata, 35-accession follow-up and separate registered inputs have different scopes."
+  ],
+  "new_scheduler": false,
+  "original_archive_confirmed": false,
+  "all_datasets_backed_up": false,
+  "scientific_admission": false,
+  "new_publication": false
+}

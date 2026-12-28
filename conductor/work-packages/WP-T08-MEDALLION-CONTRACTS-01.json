@@ -211,9 +211,7 @@
         ".github/actionlint.yaml",
         "research/qualification/modular-workflows-2026-12-26/",
         "research/qualification/wp-reconciliation-2026-12-26/",
-        "conductor/dependencies.json",
         "conductor/tracks.md",
-        "conductor/tracks/t08-graphrag-factorial/plan.md",
         "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
         "conductor/work-packages/WP-DOCUMENT-INTAKE-QUAL-01.json",
         "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
@@ -242,7 +240,6 @@
         ".github/workflows/prune-merged-20261124.yml",
         ".github/workflows/repository-assurance.yml",
         "_typos.toml",
-        "conductor/tracks/t00-assurance/plan.md",
         "conductor/tracks/t06-toxin/dynamics-evaluation.md",
         "conductor/tracks/t06-toxin/index.md",
         "research/qualification/merged-branch-maintenance-2026-11-24.md",
@@ -678,7 +675,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
-      "sha256": "859c0e502463dbddeb94199866e66f6f59c10b99f68ace984ce50073ebe7c31b"
+      "sha256": "5a9ba665e6e55add97f05c8d73ae1b85ea371bbcf45ca28eedfd8f33431d2f62"
     },
     {
       "kind": "implementation",
@@ -1156,6 +1153,11 @@
       "kind": "acceptance",
       "path": "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.md",
       "sha256": "4e5a08ae8ae23b8a56ec5cf8ea271aeb5162caca195fb225d169ea0f075249cc"
+    },
+    {
+      "path": "research/qualification/release-metadata-readback-2026-12-27/protected-medallion-2026-12-28.json",
+      "kind": "execution",
+      "sha256": "7d0e142da5aa5872bbdb3576cadbdf20142440668b6dde5f15ab4d3e5082ef4f"
     }
   ],
   "exclusions": [
@@ -1267,7 +1269,10 @@
     "After PR #531, protected runs 52210452243 and 52211631873 verified the same 16 public Silver tables and 18,964,286 distinct observation keys. The latter reproduced 72 temporary outputs for 24 methylation matrices. Only GSE299394 cell lines supplied public methylation measurements.",
     "Run 52222099622 after PR #532 checked the same public Silver releases. Its results belong to that software revision. The later publication used a different producer.",
     "After PR #533 merged at 2687a141c0eead1806b767577c95b108ba53b8f0, protected run 52236121295 checked the approved Silver inputs. Publisher run 52266218956 verified eight Gold metadata files at c3a920bcf5f1fcb1955232fd335eb10212d63291. Independent readback matched all eight. Run 52267181739 reused the 41 eligible metadata decisions with zero new shards. All 450 scientific decisions remain held.",
-    "Transfer this T08 record to the RD integrator. Preserve the received synthetic T02 evidence and the private archive boundary."
+    "Transfer this T08 record to the RD integrator. Preserve the received synthetic T02 evidence and the private archive boundary.",
+    "Transfer this package record and the T08 plan to Assurance for A08 metadata reconciliation. Record the bounded public readback without changing registrations, object rights, study admission or the parent milestones.",
+    "Transfer conductor/dependencies.json from T08 to Assurance for this metadata review. T08 retains conductor/tracks.md. Preserve the earlier receipts, all scientific holds and the private data boundaries.",
+    "The registered and archive-only receipts after #536 agree on 255 original paths, 28 supporting entries and 21 generated manifests. The comparison adds no new source decision or scientific eligibility. The two private members remain outside public transfer."
   ],
   "pull_request": 533
 }

@@ -1,0 +1,687 @@
+{
+  "schema_version": 1,
+  "scope": "Offline comparison against registered input transfers. Run identity and historical provider metadata were checked separately.",
+  "reviewed_tree": "6619a0de612c83aa9af86a3485f652f15f65d7a5",
+  "baseline_git": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+  "unchanged_dependencies": {
+    "scripts/bronze_reconcile.py": "9f6c4dee3da494eec8b026b7973abd4f0fd611237f020e527fe11d5239e244ec",
+    "scripts/cohort_input_inventory.py": "bbe98d4259f34be542810b5fec4881c06f139b678cbff5ccd76644f25b4c23ca",
+    "scripts/a08_biocroissant_validator.py": "a4cba7d92cf03cb16c3608e6eea506f23a9efb572c9638a692cb251e72fa2ff4",
+    "tools/hf-release/pipeline.py": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+    "tools/hf-release/publisher.py": "20d0966ce5102532aa9d4e800f0d5678b9a12084805ccc9a26d9a32618b6677e",
+    "tools/hf-release/envenomation_archive.py": "aeb41fa5344f0b0e60d4641679d5721ddbcbc7862fd1cc064b7554ea5d17d80b"
+  },
+  "test_suites": [
+    "assurance_metadata",
+    "a08_biocroissant_validator",
+    "bronze_reconcile",
+    "cohort_input_inventory",
+    "assurance_receipts",
+    "assurance_fair"
+  ],
+  "passed": 108,
+  "changed_executable_lines": 19,
+  "uncovered_changed_lines": 0,
+  "old_exporter": {
+    "inventory_run": 52075173379,
+    "accepted_alterations": [
+      "remove readback",
+      "change observed hash",
+      "remove one object",
+      "boolean release schema",
+      "top-level failure type",
+      "change command",
+      "boolean receipt schema",
+      "release failure message"
+    ],
+    "rejected": [
+      "empty releases"
+    ]
+  },
+  "current_inputs": [
+    {
+      "provider": {
+        "workflow": ".github/workflows/publish-hf.yml",
+        "run": 52075173379,
+        "attempt": 1,
+        "source": "d1a2567c76c75ee3967d7cb779664d8c2cc59668",
+        "artifact_id": 17962508855,
+        "archive_sha256": "b157a699646496da227af8fc700298748bd05f2f9d4d997f35299e018ebb3a4f",
+        "expires": "2027-03-27T07:28:38Z",
+        "inventory_sha256": "aa9c9443fc164b6d8b12e5bce572a672149b9f1025db51344187e5b76235ce43",
+        "publication_sha256": "b2307ee873f60beac27a1a8f1b6acfd2734e08cdba7dd68535707e16f03602b2",
+        "reconciliation_sha256": "42ee81fafc1e774511b5e52d5286a0afe285e953ee0af31806965427aacc97de"
+      },
+      "plan_sha256": "7727af6c9ba1da1a046bae74a53dcadd81ef5d14a03f289971451c118c9dba28",
+      "source_manifest_files_compared": 51,
+      "hub_revision": "016f43badc7e098be96efb32a35ab4dc42f15506",
+      "registered": {
+        "declared_entries": 839,
+        "distinct_objects": 837,
+        "distinct_paths": 824,
+        "verified_distinct_bytes": 51272825215,
+        "verified_releases": 51
+      },
+      "readback": {
+        "observations": 889,
+        "by_method": {
+          "download_sha256": 711,
+          "lfs_sha256": 178
+        },
+        "generated_manifests": 50,
+        "legacy_releases": 1,
+        "modes": {
+          "publish": 44,
+          "reuse": 7
+        }
+      },
+      "projected": {
+        "inventory_sha256": "e45ed4173b45089a2ab68e7d7b6d126e3ea67b8abbfb8b19b50c4957e33e3cf1",
+        "croissant_sha256": "d4b55256558c3b38b08d87a535c5f6a0088b08e1f9f9530a388567330ec57ca5",
+        "core_valid": true,
+        "rows": 51,
+        "fields": 8,
+        "strict_valid": false,
+        "unmet": [
+          "missing_required_key",
+          "missing_biocroissant_organism",
+          "missing_biocroissant_assay_type",
+          "missing_biocroissant_protocol_reference",
+          "missing_rights_boundary",
+          "missing_boundary_flag",
+          "missing_boundary_flag"
+        ],
+        "croissant_annotation_and_order_invariant": true,
+        "changed_receipt_digest": true
+      },
+      "rejections": {
+        "missing_payload": 839,
+        "changed_payload_digest": 839,
+        "missing_generated_manifest": 50,
+        "changed_generated_manifest_digest": 50,
+        "boolean_release_schema": 51,
+        "conflicting_status": 51
+      },
+      "rejected": 1880
+    },
+    {
+      "provider": {
+        "workflow": ".github/workflows/publish-hf.yml",
+        "run": 52080559402,
+        "attempt": 1,
+        "source": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+        "artifact_id": 17966165700,
+        "archive_sha256": "4da28d60836856422509db056c657dfbc51904d4686d3c295ffea48f2d4895ff",
+        "expires": "2027-03-27T08:19:58Z",
+        "inventory_sha256": "44a374143e1d290e48cc66026fb25a311282d7918cbbce3e42a813d80925c6e0",
+        "publication_sha256": "f0c132b3526e5b7199c51062e508e7cec6fc4c95b99a7ee00cf4806d1d0f94d1",
+        "reconciliation_sha256": "0b56f9e38ab4924ed251a67d0fbd56fd790673a9d3d334c1b2b2bf1da09436b8"
+      },
+      "plan_sha256": "7727af6c9ba1da1a046bae74a53dcadd81ef5d14a03f289971451c118c9dba28",
+      "source_manifest_files_compared": 51,
+      "hub_revision": "e43e8b234a6779e43144d4bfd5f489069fc3eb9c",
+      "registered": {
+        "declared_entries": 839,
+        "distinct_objects": 837,
+        "distinct_paths": 824,
+        "verified_distinct_bytes": 51272825215,
+        "verified_releases": 51
+      },
+      "readback": {
+        "observations": 889,
+        "by_method": {
+          "download_sha256": 711,
+          "lfs_sha256": 178
+        },
+        "generated_manifests": 50,
+        "legacy_releases": 1,
+        "modes": {
+          "publish": 44,
+          "reuse": 7
+        }
+      },
+      "projected": {
+        "inventory_sha256": "83b4fb1689e9f4272e67522082dabce24ed266ea094908786df3e07c1908eaf0",
+        "croissant_sha256": "f171a9ae4737f84e6d13998cf4e7d177e27093e270ee766e1b06695efd57f1e9",
+        "core_valid": true,
+        "rows": 51,
+        "fields": 8,
+        "strict_valid": false,
+        "unmet": [
+          "missing_required_key",
+          "missing_biocroissant_organism",
+          "missing_biocroissant_assay_type",
+          "missing_biocroissant_protocol_reference",
+          "missing_rights_boundary",
+          "missing_boundary_flag",
+          "missing_boundary_flag"
+        ],
+        "croissant_annotation_and_order_invariant": true,
+        "changed_receipt_digest": true
+      },
+      "rejections": {
+        "missing_payload": 839,
+        "changed_payload_digest": 839,
+        "missing_generated_manifest": 50,
+        "changed_generated_manifest_digest": 50,
+        "boolean_release_schema": 51,
+        "conflicting_status": 51
+      },
+      "rejected": 1880
+    }
+  ],
+  "historical_inputs": [
+    {
+      "receipt": "research/qualification/assurance-2026-12-11/fair-hub-input-readback.json",
+      "receipt_sha256": "1c7ccb96bb23591a86df62d4960e8d49f748493adc598f18d7f447cdc73a2cac",
+      "source_revision": "97cdfe1d05c004f2b516219c934961b84e823315",
+      "plan_sha256": "ef3042efc373e24b31de5d1cd2f415148bfdae3da3957176146468b7f003fb26",
+      "releases": 30,
+      "entries": 220,
+      "croissant_sha256": "6b9ffcc0f18513c988880c0002e29a3c74e205b64212052ea69c2065623680d0",
+      "projection_sha256": "b788073278113803d1a78619c73ee6731d75ddc60f26b4238b4796e4a924384d",
+      "core_valid": true,
+      "compared_to_release": {}
+    },
+    {
+      "receipt": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-input-readback.json",
+      "receipt_sha256": "56cd5f5d1be19a8e78012f14270ea8ee049a96bee8a2b1c1b3f8ea972f52c0c3",
+      "source_revision": "fe6f237465c66da48860420be4fb95d8df7671f4",
+      "plan_sha256": "259dc28f0439aedd411cd06225e2a7855abaabfc0816f671ff3a087a17851d24",
+      "releases": 34,
+      "entries": 286,
+      "croissant_sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b",
+      "projection_sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e",
+      "core_valid": true,
+      "compared_to_release": {
+        "release-inventory.json": true,
+        "croissant.json": true
+      }
+    }
+  ],
+  "historical_provider_recheck": {
+    "schema_version": 1,
+    "source": "edithatogo/rare-omics-atlas",
+    "revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+    "predecessor": "research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json",
+    "predecessor_sha256": "f9f35d08bedf1707889b6df06c6ac007359edeec53bf0e38e642af5b392d30de",
+    "start_utc": "2026-12-27T08:35:02.228024+00:00",
+    "finished_utc": "2026-12-27T08:35:35.790329+00:00",
+    "endpoint": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/paths-info/872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+    "connector_utc": "2026-12-27T08:33:46Z",
+    "connector_matched": 28,
+    "status_counts": {
+      "unknown": 28
+    },
+    "transitions": {
+      "queued -> unknown": 26,
+      "safe -> unknown": 2
+    },
+    "object_downloads": 0,
+    "scientific_admission": false,
+    "promotes_a08": false,
+    "queries": [
+      {
+        "predecessor_rows": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "paths": 10,
+        "request_sha256": "90b4595d8fe2099fdba6da13399706f829aecebf8b72bc710249b1eede007588",
+        "response_sha256": "235d481d819f378ea4a6ce5d3ae42938ac04380ed947df32e948435b889ce38c",
+        "response_bytes": 5129,
+        "finished_utc": "2026-12-27T08:35:04.181297+00:00"
+      },
+      {
+        "predecessor_rows": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "paths": 10,
+        "request_sha256": "f0ec3ebb7f1967b330c4c8e9bfc8c7d6c3df72d934c29b5296f5d13d90e4a38c",
+        "response_sha256": "daaee8f3a51dd454585d9554a90637df590ab42daf17fd4acc6f2e7fd814a2ef",
+        "response_bytes": 4788,
+        "finished_utc": "2026-12-27T08:35:06.128412+00:00"
+      },
+      {
+        "predecessor_rows": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28
+        ],
+        "paths": 8,
+        "request_sha256": "7ddbded5890ddce53c376d0d7e3b1a6aa2c219e006710cbe7037bb8c8de80fad",
+        "response_sha256": "27e9d3b974dfe62d6abe05b63eb2f5b3beb2d9fd10338f7117afa9277fdf5a8d",
+        "response_bytes": 4099,
+        "finished_utc": "2026-12-27T08:35:07.223056+00:00"
+      },
+      {
+        "predecessor_rows": [
+          1
+        ],
+        "paths": 1,
+        "request_sha256": "2d772f0bc72ac76682a7f660732f9ce9c4cc8b0c7c3f6e6266fcc5a16b461075",
+        "response_sha256": "01ca9f6d5ed2a6d88ad89fb53577e64ce734e36609c3e7df3576fda3d25f6f6d",
+        "response_bytes": 516,
+        "finished_utc": "2026-12-27T08:35:08.892841+00:00"
+      },
+      {
+        "predecessor_rows": [
+          2
+        ],
+        "paths": 1,
+        "request_sha256": "e59cccdf56d58b89f514fd6d76b6c4e799d088cfd4265199448332b4c10fc178",
+        "response_sha256": "12f91e63b9ce3aa506036d3e6474127084a585f74e55a4acc747043b32684774",
+        "response_bytes": 516,
+        "finished_utc": "2026-12-27T08:35:09.915103+00:00"
+      },
+      {
+        "predecessor_rows": [
+          3
+        ],
+        "paths": 1,
+        "request_sha256": "e12993fbb4545d8f8db79003f2f0d978b6a649582934d5ce40f475cecdd723be",
+        "response_sha256": "ac803794d886187549848153971b77e4d9ed8c99128bec64ed6317ab2d27989c",
+        "response_bytes": 507,
+        "finished_utc": "2026-12-27T08:35:10.862964+00:00"
+      },
+      {
+        "predecessor_rows": [
+          4
+        ],
+        "paths": 1,
+        "request_sha256": "3847196f4c40e2ffcccad8e463e43760ae4e3e42a296922dc6970480494b6c4d",
+        "response_sha256": "e06d558acd223b6b223235d262b99d45d92dd19065981c87d2977d82c2ce7649",
+        "response_bytes": 507,
+        "finished_utc": "2026-12-27T08:35:11.832633+00:00"
+      },
+      {
+        "predecessor_rows": [
+          5
+        ],
+        "paths": 1,
+        "request_sha256": "a6676a32b2347e453a2d90dfdc30680bb9859c19f6c62b02d2e41dc461df4169",
+        "response_sha256": "49de3fa29d0fa493c8a72d021f07a1618e09a4f644153f9b1d79b838742da65e",
+        "response_bytes": 507,
+        "finished_utc": "2026-12-27T08:35:12.835080+00:00"
+      },
+      {
+        "predecessor_rows": [
+          6
+        ],
+        "paths": 1,
+        "request_sha256": "9c2e1ae26487eaddb177ac4c5836780bf02792c1395cb8f9fd1a38e71c10e082",
+        "response_sha256": "824e753069a5c9840c8568be76b0f7b1653036c768a0eae11b469846ee335583",
+        "response_bytes": 502,
+        "finished_utc": "2026-12-27T08:35:13.890756+00:00"
+      },
+      {
+        "predecessor_rows": [
+          7
+        ],
+        "paths": 1,
+        "request_sha256": "50db625bef9aa288615dfd96e1002ac84711895f04fcda2f80403f01a112d99f",
+        "response_sha256": "d1f4f51b436cec53dcb345ee00059c511af54345ecbbeafcb656783a5c47c5c6",
+        "response_bytes": 549,
+        "finished_utc": "2026-12-27T08:35:14.852678+00:00"
+      },
+      {
+        "predecessor_rows": [
+          8
+        ],
+        "paths": 1,
+        "request_sha256": "d23640437f0ef46d0a601eff47470dd936be79715cfe7609431b3802f3fd1942",
+        "response_sha256": "f790cb6f8190be1c4e4d9ff2c3259b17c235daaef404da3e1949e21796f1cc58",
+        "response_bytes": 507,
+        "finished_utc": "2026-12-27T08:35:15.824975+00:00"
+      },
+      {
+        "predecessor_rows": [
+          9
+        ],
+        "paths": 1,
+        "request_sha256": "39319a98bd54aefba9f1d3a523190b483a153233e9bab8a6d0683bf71361e4fb",
+        "response_sha256": "5b5122bf2ae91de57b45670808e9f255758668c985004ed4701615ddc5a4ab25",
+        "response_bytes": 518,
+        "finished_utc": "2026-12-27T08:35:16.849319+00:00"
+      },
+      {
+        "predecessor_rows": [
+          10
+        ],
+        "paths": 1,
+        "request_sha256": "7c87667dbc3930a81b87d44d27bf2c4a4749592dbce62204cd6c3f7b28744335",
+        "response_sha256": "0f38b4694a399f79f403079bda4f30ff7a6b0b9134f0f3570410fbed670d7d1f",
+        "response_bytes": 509,
+        "finished_utc": "2026-12-27T08:35:17.798431+00:00"
+      },
+      {
+        "predecessor_rows": [
+          11
+        ],
+        "paths": 1,
+        "request_sha256": "f4822296722bd4a7f1b9b88c9d2b3c3aa0aeae125363094ff4c1ade7e9c37f5e",
+        "response_sha256": "fa895329097bb07186b5b1649b3025e92974012e8d408022e118d28f008a9944",
+        "response_bytes": 505,
+        "finished_utc": "2026-12-27T08:35:18.770023+00:00"
+      },
+      {
+        "predecessor_rows": [
+          12
+        ],
+        "paths": 1,
+        "request_sha256": "41415646748ceee303956b4dec53a5e6be7764f0c79055becc98ce87c1be8038",
+        "response_sha256": "a1bdfd2b311cc338c311568a538d681665ddcb4d781a196968bd0442219c4bc6",
+        "response_bytes": 504,
+        "finished_utc": "2026-12-27T08:35:19.834136+00:00"
+      },
+      {
+        "predecessor_rows": [
+          13
+        ],
+        "paths": 1,
+        "request_sha256": "39cf2ae75b0ae473107dac4d1a32cbf8083e7128715b9171bd0faf5b7cc15931",
+        "response_sha256": "16d2a770e8f2c01182efb49eb14407bf24d33bd78dbea879ff7f91f5ff7b72ec",
+        "response_bytes": 507,
+        "finished_utc": "2026-12-27T08:35:20.893652+00:00"
+      },
+      {
+        "predecessor_rows": [
+          14
+        ],
+        "paths": 1,
+        "request_sha256": "7723fab419d9e924967e053a5ef827817397f3bd153f9da50c798ae29160fc59",
+        "response_sha256": "00b7fab624dfb8fe1163bd7fb94ddc511dae11dba4b75fa80db9c83858fd6bc9",
+        "response_bytes": 491,
+        "finished_utc": "2026-12-27T08:35:21.845461+00:00"
+      },
+      {
+        "predecessor_rows": [
+          15
+        ],
+        "paths": 1,
+        "request_sha256": "f346018fa2bce556ccce71afdf1bea581fedaded8a02c6909e2a80ad927b25a9",
+        "response_sha256": "9fd43bc84032a70a674aa82f2369ce990ff8d6f5f445bdb61c9a7e2c5888fd6a",
+        "response_bytes": 337,
+        "finished_utc": "2026-12-27T08:35:22.877370+00:00"
+      },
+      {
+        "predecessor_rows": [
+          16
+        ],
+        "paths": 1,
+        "request_sha256": "1567789b93da47f65821081ed9da51b2a948347ebef8547da67d0b33382d0c13",
+        "response_sha256": "67b5b705eb14491d0ea1f5e95c1d30789248c98ab48188b33f1168dd56eea1d4",
+        "response_bytes": 337,
+        "finished_utc": "2026-12-27T08:35:23.927994+00:00"
+      },
+      {
+        "predecessor_rows": [
+          17
+        ],
+        "paths": 1,
+        "request_sha256": "97dc980d2a9cdeae2e473bd86c9896d6776aa9fa816838a71ceca3264c147a62",
+        "response_sha256": "a64908c98a315c1a35b92c0ddb68b81b96e1c700abd67fb0f585dc2d7d97927d",
+        "response_bytes": 521,
+        "finished_utc": "2026-12-27T08:35:24.882098+00:00"
+      },
+      {
+        "predecessor_rows": [
+          18
+        ],
+        "paths": 1,
+        "request_sha256": "f40e5ae530f6f7485686860d70802f8331bae2149dbd9bfb0a9d603c64036e06",
+        "response_sha256": "00d7a477ec2593087bf83594f1567914ec95d873b58570401b106b6cc1aff18d",
+        "response_bytes": 538,
+        "finished_utc": "2026-12-27T08:35:25.873674+00:00"
+      },
+      {
+        "predecessor_rows": [
+          19
+        ],
+        "paths": 1,
+        "request_sha256": "a82d62cd8edd9421d7b21fc7fe8d7192ce53084e9404f6d15468d62af955d739",
+        "response_sha256": "1484ac502c78e9394d4cef0177265ea053a5c5de3a8328e7952690dc7001f488",
+        "response_bytes": 533,
+        "finished_utc": "2026-12-27T08:35:26.929746+00:00"
+      },
+      {
+        "predecessor_rows": [
+          20
+        ],
+        "paths": 1,
+        "request_sha256": "ec5ff972774bfae0fd0f3254119cb197973157e7f06d05e0681c90c135a90bae",
+        "response_sha256": "7b035aac1b78b0d89cf97f3bacfb9d01dbc2ea23ead5cda6fe49ada760408cb9",
+        "response_bytes": 524,
+        "finished_utc": "2026-12-27T08:35:27.981024+00:00"
+      },
+      {
+        "predecessor_rows": [
+          21
+        ],
+        "paths": 1,
+        "request_sha256": "7cd520700d897c44664c3607f05629279b0bbab6d0c448e858b6f583b4eac5df",
+        "response_sha256": "0e18f2027314b2606be1f68226052aefc2d992a2a4a658122e604a786a818ec5",
+        "response_bytes": 522,
+        "finished_utc": "2026-12-27T08:35:28.916729+00:00"
+      },
+      {
+        "predecessor_rows": [
+          22
+        ],
+        "paths": 1,
+        "request_sha256": "532987b52d111e56c8889aa926b83c744e3715823c75e255deaefabbaf8d63d0",
+        "response_sha256": "300cce3d7a8fab1ca80790604bdc24d6f79f3cc609d4a3e6d8673015660cc1e1",
+        "response_bytes": 514,
+        "finished_utc": "2026-12-27T08:35:29.908828+00:00"
+      },
+      {
+        "predecessor_rows": [
+          23
+        ],
+        "paths": 1,
+        "request_sha256": "2f96405ef62e788d9060e3cb10f56f99056e9a25162b98afd31cb4d90798e52a",
+        "response_sha256": "1a6fe4ffd8a0feb3e47e4d858950594233a09c4b3d55661b976bda7cc0e7408b",
+        "response_bytes": 509,
+        "finished_utc": "2026-12-27T08:35:30.908364+00:00"
+      },
+      {
+        "predecessor_rows": [
+          24
+        ],
+        "paths": 1,
+        "request_sha256": "728ccfb5c3dbe103ae9531f64c78a19cf1c43f13889c96f9d472e5ce95700f68",
+        "response_sha256": "2f6d5583966690335c992923645d19fdb291d0135c3ec20851307b44bf7ef031",
+        "response_bytes": 509,
+        "finished_utc": "2026-12-27T08:35:31.861565+00:00"
+      },
+      {
+        "predecessor_rows": [
+          25
+        ],
+        "paths": 1,
+        "request_sha256": "5e26583a7b54ea293defb88283dd56eafec891595869a3b5be98c88a1490d976",
+        "response_sha256": "67ea2ed955c39494816cbe42c7c13fc9c3bb517661683fea59a719e9a6be3b67",
+        "response_bytes": 510,
+        "finished_utc": "2026-12-27T08:35:32.848142+00:00"
+      },
+      {
+        "predecessor_rows": [
+          26
+        ],
+        "paths": 1,
+        "request_sha256": "4c01639bd502c0f44f61ff0d17c9905ea012943adbc257617f64db20151cebca",
+        "response_sha256": "5e274cd70a2179e5dddce8c99f51bfe33067d13700f0f38bba7031e8bde5d6d0",
+        "response_bytes": 510,
+        "finished_utc": "2026-12-27T08:35:33.796561+00:00"
+      },
+      {
+        "predecessor_rows": [
+          27
+        ],
+        "paths": 1,
+        "request_sha256": "0bc9a4ff2a283890da09f8f8de260bde825a6b3cdfde33070f71f1f0f9497c71",
+        "response_sha256": "919c603e4fe44205e8fd51ffd38c17e71499dcabe2274b2b85728199ecf93a95",
+        "response_bytes": 511,
+        "finished_utc": "2026-12-27T08:35:34.746270+00:00"
+      },
+      {
+        "predecessor_rows": [
+          28
+        ],
+        "paths": 1,
+        "request_sha256": "a9a93dec75b4be9d6e304f2e5891f5e21a265fec97643a27888804c37568eb26",
+        "response_sha256": "feb2720e17d0865dce67430799d4406b0c3079fb2b382a1fea30ac3c53277a13",
+        "response_bytes": 521,
+        "finished_utc": "2026-12-27T08:35:35.790032+00:00"
+      }
+    ],
+    "scope": "One-based indexes into the 28 predecessor rows. Each path, byte count, object ID and LFS pin matched in the batch and single lookups. No aggregate disposition was returned. The other 245 paths were not observed again.",
+    "observation_sha256": "c8de356b76033dbd98df328772fa606c2ad9287648ef8cb1c34d19c86c8b3f10"
+  },
+  "new_hub_release": false,
+  "promotes_a08": false,
+  "scientific_admission": false,
+  "receiving_dependencies": {
+    "scope": "Keep the original verification inputs and check the complete current set separately. Source matching alone cannot qualify an execution.",
+    "original_snapshot": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+    "changes": [
+      {
+        "path": "scripts/bronze_reconcile.py",
+        "previous": "9f6c4dee3da494eec8b026b7973abd4f0fd611237f020e527fe11d5239e244ec",
+        "updated": "82c7f48dc6560c858b8fb3b8f68380e7a1e31c879ba86bd38ee5b551bc7c76d4",
+        "changed_definitions": [
+          "article_listings",
+          "check_source_register",
+          "reconcile",
+          "source_coverage",
+          "summary"
+        ],
+        "added_definitions": [
+          "source_preservation_deposits"
+        ],
+        "unchanged_definitions": 26,
+        "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+        "scope": "The summary separates selected paths from verified paths. Release-plan reconciliation and remote evidence remain independent checks.",
+        "previous_check": {
+          "source_revision": "c85e3d2d337543d185b64f671b4f845700f11937",
+          "sha256": "3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0",
+          "changes_since": {
+            "changed_definitions": [
+              "summary"
+            ],
+            "added_definitions": [],
+            "unchanged_definitions": 31
+          }
+        }
+      },
+      {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "previous": "aeb41fa5344f0b0e60d4641679d5721ddbcbc7862fd1cc064b7554ea5d17d80b",
+        "updated": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5",
+        "changed_definitions": [
+          "read_coverage"
+        ],
+        "added_definitions": [
+          "_measured_raw_originals",
+          "_mtbls5430_transition",
+          "_mtbls9306_raw_transition",
+          "mtbls5430_raw_only_transition",
+          "mtbls5430_transition",
+          "mtbls9306_raw_only_transition",
+          "mtbls9306_remaining_raw_only_transition",
+          "mtbls9306_remaining_transition",
+          "mtbls9306_transition",
+          "pxd016503_transition"
+        ],
+        "unchanged_definitions": 7,
+        "source_revision": "c85e3d2d337543d185b64f671b4f845700f11937",
+        "scope": "Deposit catalogue and coverage changes. Review the current release plan and hosted readback independently."
+      },
+      {
+        "path": "tools/hf-release/pipeline.py",
+        "previous": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+        "updated": "ed1aa9cab537dd3b6308ef3a196f839362d1d89aec696569023cbb691b864e39",
+        "changed_definitions": [
+          "assert_checkout",
+          "cache_identity",
+          "discard_source_cache",
+          "main",
+          "publish_input"
+        ],
+        "added_definitions": [
+          "batch_revision",
+          "fetch_study_files",
+          "publication_order",
+          "recover_study_file",
+          "reviewed_study_file",
+          "write_input_receipt"
+        ],
+        "unchanged_definitions": 25,
+        "source_revision": "a7c71869cbaa29b802bf8ed28707279f958c28c1",
+        "scope": "The receiving source includes bounded study downloads, input receipts and rotation of pending Bronze groups. The JSON reader is unchanged. The earlier comparison predates the rotation. Check each hosted transfer separately.",
+        "previous_check": {
+          "source_revision": "5cdecb31a26a17b4eb80c5a35a006d2c53bd6919",
+          "sha256": "f1143400d030390df5a3253c0bf3476370242d7876ce584c9d7f77e96ce6992d",
+          "changes_since": {
+            "changed_definitions": [
+              "assert_checkout",
+              "fetch_study_files",
+              "main"
+            ],
+            "added_definitions": [
+              "batch_revision",
+              "publication_order"
+            ],
+            "unchanged_definitions": 31
+          }
+        }
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "previous": "20d0966ce5102532aa9d4e800f0d5678b9a12084805ccc9a26d9a32618b6677e",
+        "updated": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+        "changed_definitions": [],
+        "added_definitions": [],
+        "unchanged_definitions": 30,
+        "source_revision": "c85e3d2d337543d185b64f671b4f845700f11937",
+        "scope": "Deposit catalogue and coverage changes. Review the current release plan and hosted readback independently."
+      }
+    ],
+    "current_sha256": {
+      "scripts/bronze_reconcile.py": "82c7f48dc6560c858b8fb3b8f68380e7a1e31c879ba86bd38ee5b551bc7c76d4",
+      "scripts/cohort_input_inventory.py": "bbe98d4259f34be542810b5fec4881c06f139b678cbff5ccd76644f25b4c23ca",
+      "scripts/a08_biocroissant_validator.py": "a4cba7d92cf03cb16c3608e6eea506f23a9efb572c9638a692cb251e72fa2ff4",
+      "tools/hf-release/pipeline.py": "ed1aa9cab537dd3b6308ef3a196f839362d1d89aec696569023cbb691b864e39",
+      "tools/hf-release/publisher.py": "370e35c64a34b908a5772e85aa5ac3e53f6030d9d420cb33745325cb9a8c92ab",
+      "tools/hf-release/envenomation_archive.py": "c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"
+    },
+    "scientific_admission": false,
+    "checked_at_revision": "4a1e87d8bd6e6b68d7d1714ed17f603f511aea0d",
+    "review_correction": {
+      "prior_qualification_sha256": "93f065e7ce187c356965573588c0a1daa15d2ffc54093c68263e4d2bf10e6fe9",
+      "finding": "The integrator extended the pipeline correction from PR #536 to this record and also found the earlier Bronze summary digest. Keep the historical observations at their original revisions."
+    }
+  }
+}

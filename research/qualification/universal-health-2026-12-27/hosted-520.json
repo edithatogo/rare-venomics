@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "scope": "Hosted repository health on the integrated tree of PR 520. Scores and native warnings are advisory. This observation neither changes branch protection nor dismisses any historical finding.",
+  "pull_request": 520,
+  "base": "2e1d287149bfb5cf06594dbd46c69d8ccf146ffc",
+  "tree": "c6fc03c836c8bb7dc8235c3a60caa1c80723d61a",
+  "workflow_sha256": "7dc4a5873e27bb77a4b21668054c348588ebaa13ea051cb1d77cf678f6b0ab20",
+  "observations": [
+    {
+      "revision": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+      "head": "c85e3d2d337543d185b64f671b4f845700f11937",
+      "event": "pull_request",
+      "run_id": 52135979110,
+      "run_attempt": 1,
+      "workflow": ".github/workflows/repository-assurance.yml",
+      "universal_health": {
+        "job_id": 161213565263,
+        "outcome": "success",
+        "markdownlint_cli2": "0.23.2",
+        "markdown_issues": 0,
+        "links": {
+          "total": 6260,
+          "ok": 3018,
+          "errors": 0,
+          "excluded": 3242
+        }
+      },
+      "alint": {
+        "source": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+        "provider_head": "c85e3d2d337543d185b64f671b4f845700f11937",
+        "run_id": 52135979110,
+        "attempt": 1,
+        "event": "pull_request",
+        "job_id": 161213565277,
+        "artifact_id": 17985863463,
+        "artifact_sha256": "77687fd426fd3ec0e105fc7ca4981ff91fdf2c553ce9d6008a95f28d724b2241",
+        "binary_sha256": "a63801774d0fc1de4c1aec5c4b8ba0decbab3719295c11a5934f66b610886bc2",
+        "context": {
+          "source_revision": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+          "observed_at": "2026-12-27T16:16:08Z",
+          "action_revision": "1fad28781688a54ab2c158e8fe31577298437383",
+          "version": "0.24.0",
+          "severity": "upstream_native",
+          "untrusted": true,
+          "automatic_fixes": false,
+          "baseline_or_suppression": false
+        },
+        "checks": {
+          "native_positive_control": true,
+          "advisory_warning_preserved": true,
+          "error_finding_fails": true,
+          "analysis_failure_fails": true,
+          "invalid_configuration_fails": true,
+          "installed_binary_matches_pinned_archive": true
+        },
+        "observed": {
+          "levels": {
+            "note": 11,
+            "warning": 11
+          }
+        }
+      },
+      "repohealth": {
+        "source": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+        "provider_head": "c85e3d2d337543d185b64f671b4f845700f11937",
+        "run_id": 52135979110,
+        "attempt": 1,
+        "event": "pull_request",
+        "job_id": 161213565233,
+        "artifact_id": 17986711409,
+        "artifact_sha256": "c884a6630d9d44a9ea686211d8cc613fc20a421db9cbaccd71008c73f1c4e3e3",
+        "binary_sha256": "906a3a7350950368c5118252d74e0c368b59d66166b3fc8a92c12f66c36704ff",
+        "context": {
+          "source_revision": "f3c198aeb0597a113f2a7e0a73bcc16b114afcad",
+          "observed_at": "2026-12-27T16:15:31Z",
+          "version": "0.5.3",
+          "full_history": true,
+          "mode": "advisory",
+          "score_threshold": null,
+          "custom_scoring_or_exclusions": false
+        },
+        "checks": {
+          "readme_present_detected": true,
+          "readme_absent_detected": true,
+          "nonexistent_path_fails": true,
+          "archive_checksum_verified": true
+        },
+        "observed": {
+          "score": 83,
+          "maximum": 100,
+          "advisory": true
+        }
+      }
+    },
+    {
+      "revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "head": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+      "event": "push",
+      "run_id": 52141101142,
+      "run_attempt": 1,
+      "workflow": ".github/workflows/repository-assurance.yml",
+      "universal_health": {
+        "job_id": 161230028984,
+        "outcome": "success",
+        "markdownlint_cli2": "0.23.2",
+        "markdown_issues": 0,
+        "links": {
+          "total": 6260,
+          "ok": 3018,
+          "errors": 0,
+          "excluded": 3242
+        }
+      },
+      "alint": {
+        "source": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+        "provider_head": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+        "run_id": 52141101142,
+        "attempt": 1,
+        "event": "push",
+        "job_id": 161230029153,
+        "artifact_id": 17988334487,
+        "artifact_sha256": "56518b799f1bb3363d78169436ac5cd82108a9de0455c55b5b57e20ac750b94f",
+        "binary_sha256": "a63801774d0fc1de4c1aec5c4b8ba0decbab3719295c11a5934f66b610886bc2",
+        "context": {
+          "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+          "observed_at": "2026-12-27T16:56:46Z",
+          "action_revision": "1fad28781688a54ab2c158e8fe31577298437383",
+          "version": "0.24.0",
+          "severity": "upstream_native",
+          "untrusted": true,
+          "automatic_fixes": false,
+          "baseline_or_suppression": false
+        },
+        "checks": {
+          "native_positive_control": true,
+          "advisory_warning_preserved": true,
+          "error_finding_fails": true,
+          "analysis_failure_fails": true,
+          "invalid_configuration_fails": true,
+          "installed_binary_matches_pinned_archive": true
+        },
+        "observed": {
+          "levels": {
+            "note": 11,
+            "warning": 11
+          }
+        }
+      },
+      "repohealth": {
+        "source": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+        "provider_head": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+        "run_id": 52141101142,
+        "attempt": 1,
+        "event": "push",
+        "job_id": 161230028696,
+        "artifact_id": 17987454757,
+        "artifact_sha256": "a42bcc63d9b5c71c397e8fc9aa2051e6a131f96d36507651d5e6ec14fdb56d50",
+        "binary_sha256": "906a3a7350950368c5118252d74e0c368b59d66166b3fc8a92c12f66c36704ff",
+        "context": {
+          "source_revision": "b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4",
+          "observed_at": "2026-12-27T16:56:11Z",
+          "version": "0.5.3",
+          "full_history": true,
+          "mode": "advisory",
+          "score_threshold": null,
+          "custom_scoring_or_exclusions": false
+        },
+        "checks": {
+          "readme_present_detected": true,
+          "readme_absent_detected": true,
+          "nonexistent_path_fails": true,
+          "archive_checksum_verified": true
+        },
+        "observed": {
+          "score": 83,
+          "maximum": 100,
+          "advisory": true
+        }
+      }
+    }
+  ],
+  "new_required_checks": false,
+  "closes_a03": false
+}

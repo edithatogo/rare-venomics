@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "scope": "Static metadata for the three reviewed GSE299394 technical tables. The mixed inventory remains separate.",
+  "base_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+  "reviewed_inputs": {
+    "research/qualification/methylation-silver-2026-12-26/normalization.json": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+    "research/qualification/methylation-silver-2026-12-26/publication-receiving.json": "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d",
+    "research/qualification/methylation-silver-2026-12-26/NOTICE.md": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+    "research/releases/2026-12-08-catalogue-refresh/tables/datasets.jsonl": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+    "scripts/a08_biocroissant_validator.py": "a4cba7d92cf03cb16c3608e6eea506f23a9efb572c9638a692cb251e72fa2ff4",
+    "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+    "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md": "488436687e72e9fc8a73e2f65783dcde06ad9bf691de4dbfcd8c7e894a6e63e8"
+  },
+  "reviewed_sources": {
+    "research/qualification/release-metadata-readback-2026-12-27/cell-line-metadata.json": "f141374b3d7c7718215d736a7174dd924f467f0b6e28d386d91b9056cfc68efe",
+    "scripts/tests/test_methylation_release_metadata.py": "f01527a7459f9916c41af0461ce516de7faacb8239879074ae98661e9dbb74a7"
+  },
+  "documentation_sha256": "39cc66ccca5c514ba5fe66655d0fac14a77843592b9148c440eebe959c39d484",
+  "patches": [
+    {
+      "tree": "56a3bde523c7514e9ef1f1316be391f95b71ba87",
+      "full_index_sha256": "f5e25a1e1051def160ca253263c382d3951e514a042c8f75f317f8ceb1b3c8c7"
+    },
+    {
+      "tree": "130027cc2edf899a636741b0ac0c7752a6f3798d",
+      "full_index_sha256": "5df9d112cf0ac2c362fa76354df51ad641efa94ed49f70053dc6a9905bfca3ff"
+    },
+    {
+      "tree": "4bbb978b6b8706f36b4687739e156174fdd58402",
+      "full_index_sha256": "2cc52ae2aff3e0991a70449902471790ccbdf6e0ccb6b2dd9f964bf5b25c23d3"
+    }
+  ],
+  "release": {
+    "revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+    "release_id": "silver-methylation-e3dc8fe686638211a99181445e784689",
+    "bronze_manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+    "normalization_sha256": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+    "reviewed_notice_sha256": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+    "technical_keys": 17,
+    "table_count": 3,
+    "table_bytes": 156164578,
+    "wider_source_index_included": false
+  },
+  "verification": {
+    "local_strict_metadata": "passed",
+    "tests": 23,
+    "profile_controls": {
+      "artifact_sha256": "f141374b3d7c7718215d736a7174dd924f467f0b6e28d386d91b9056cfc68efe",
+      "leaf_count": 87,
+      "sha256_and_canonical": {
+        "remove": 87,
+        "alter": 87
+      },
+      "strict_schema": {
+        "remove_schema_valid": 40,
+        "alter_schema_valid": 63,
+        "remove_rejected": 47,
+        "alter_rejected": 24
+      },
+      "duplicate_version_rejected": true
+    },
+    "source_controls": {
+      "all_cases": 88,
+      "initial_rejected": 77,
+      "initial_escapes": [
+        "hub_repository/change",
+        "source_release_id/change",
+        "source_manifest_sha256/change",
+        "scientific_admission/change",
+        "scope/change",
+        "publication/release_id/change",
+        "publication/remote_objects/0/verification_method/change",
+        "publication/remote_objects/1/verification_method/change",
+        "publication/remote_objects/2/verification_method/change",
+        "publication/remote_objects/4/verification_method/change",
+        "publication/remote_objects/5/verification_method/change"
+      ],
+      "final_rejected": 88
+    },
+    "cross_changes": {
+      "initial": {
+        "coordinated_source_and_receipt": "escaped",
+        "bronze_notice_changed": "escaped",
+        "coordinated_source_receipt_and_notice": "escaped"
+      },
+      "final": {
+        "coordinated_source_and_receipt": "rejected",
+        "bronze_notice_changed": "rejected",
+        "coordinated_source_receipt_and_notice": "rejected"
+      }
+    }
+  },
+  "independent_agent_reviews": [
+    {
+      "id": "R04",
+      "scope": "Static review of the initial profile and metadata tests. The profile did not change.",
+      "finding": "One series, assay and platform. All three file identities matched the Silver records. The 17 technical keys do not establish donor count or independence. The code licence does not grant dataset rights.",
+      "decision": "clear_metadata_only"
+    },
+    {
+      "id": "R06",
+      "scope": "Static provenance review of the first pair of files and both subsequent test-only revisions. Compared supplied fault logs.",
+      "finding": "Hub repository, release ID and source manifest drift were initially undetected. The integrator found eight additional missed single-field cases and later reproduced all three coordinated or notice changes. Cross-check the notice and manifest against the original normalization, preserve identity and the distinct verification methods.",
+      "decision": "cleared_after_both_repairs"
+    }
+  ],
+  "limits": "The reviewers did not run the tests or query the Hub. The original publisher verified eight objects. The separate historical independent check downloaded metadata only. No new readback, inference or external certification follows from this projection.",
+  "participant_measurements": false,
+  "scientific_admission": false,
+  "hub_upload": false,
+  "promotes_a08": false
+}

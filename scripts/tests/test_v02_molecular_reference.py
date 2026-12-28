@@ -532,8 +532,12 @@ class V02MolecularReferenceTests(unittest.TestCase):
         http_err = urllib.error.HTTPError(
             "https://example.invalid/err", 404, "Not Found", {}, io.BytesIO(b"nope")
         )
-        with patch.object(v02.urllib.request, "urlopen", side_effect=http_err):
-            self.assertEqual(v02.default_fetcher("https://example.invalid/err").status, 404)
+        with http_err, patch.object(v02.urllib.request, "urlopen", side_effect=http_err):
+            err_res = v02.default_fetcher("https://example.invalid/err")
+            self.assertEqual(err_res.status, 404)
+            self.assertEqual(err_res.body, b"nope")
+            self.assertEqual(err_res.sha256, hashlib.sha256(b"nope").hexdigest())
+        self.assertTrue(http_err.closed)
 
 
 if __name__ == "__main__":

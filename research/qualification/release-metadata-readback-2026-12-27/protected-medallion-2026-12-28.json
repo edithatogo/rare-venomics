@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "scope": "Bounded metadata receiving for T08 and A08",
+  "repository": "edithatogo/rare-venomics",
+  "repository_id": 1467227964,
+  "dataset": "edithatogo/rare-omics-atlas",
+  "source_revision": "427d172ef75290aa8eb09c66776ab763fc49048e",
+  "source_tree": "61bfb71a96edfb0bd1d4135967ab7e1abd2bffde",
+  "strict_main": {
+    "id": 52208436728,
+    "source_revision": "427d172ef75290aa8eb09c66776ab763fc49048e",
+    "checks": 44,
+    "artifact_id": 18016560675,
+    "artifact_sha256": "ffb4693133260370b3c64bf1f688e75261f85c7fea03844f1b23093487c80253",
+    "receipt_sha256": "cf9085a5b94a5cc547785947fe1893e031d98a9081099a236676bcb873f32ae3",
+    "source_tree_sha256": "8ae3059ddc456d38f4ce4eee3d43f4fa06bf9defd692ece891633157293eaeab",
+    "status": "passed"
+  },
+  "runs": [
+    {
+      "run_id": 52210452243,
+      "attempt": 1,
+      "methylation_conversion": false,
+      "silver_plan": {
+        "job_id": 161452988098,
+        "artifact_id": 18016585768,
+        "zip_sha256": "2d63267337745672636f2763d80cb4ce0c27776c56ded72ca2f33f0a1e94afc4",
+        "zip_bytes": 41248
+      },
+      "graph": {
+        "job_id": 161453135888,
+        "artifact_id": 18016780264,
+        "zip_sha256": "6180910d23a7d890e2e064d7602365a5d3bd7085818ad03f9930423f0c4f245b",
+        "zip_bytes": 184517
+      },
+      "silver_identifier_audit_sha256": "090984a7d20c34a82e7c22a01c7068c3f7a5ac32ceff5841ab98fe92b6e5559d",
+      "fetch_attempts": 16,
+      "shards": 8,
+      "reused": 0,
+      "content_id": "6bf130d6a0f493bc83d4e81de6060c09a9b3731dc4f4899fb2b6aa122d442bb9",
+      "reconstruction": {
+        "archives": {
+          "metadata": {
+            "job_id": 161455671635,
+            "artifact_id": 18016636172,
+            "zip_sha256": "7591c24916b397bbeb98edcbac5ae20303ac2de7939d36e82e419af27357129a",
+            "zip_bytes": 120691
+          },
+          "scientific": {
+            "job_id": 161455333362,
+            "artifact_id": 18017005321,
+            "zip_sha256": "9c9e83cafaf362d870377441135f40aadec62eb1f6af4579c10b1b2c6fc20dd8",
+            "zip_bytes": 35728
+          },
+          "public": {
+            "job_id": 161455771212,
+            "artifact_id": 18015938790,
+            "zip_sha256": "5805d76e1ef405ae57745f94da2052d1690b986c471e9d72587263ff3fc3b2f7",
+            "zip_bytes": 47448
+          }
+        },
+        "verified_objects": 8,
+        "verified_bytes": 98099,
+        "held_replays": 2,
+        "altered_rejected": 8,
+        "missing_rejected": 8,
+        "extra_rejected": 1,
+        "manifest_sha256": "1a001dcb1601c479f13165e2b337294e41bc35405f3188b6b9db77a74ebfc8be"
+      }
+    },
+    {
+      "run_id": 52211631873,
+      "attempt": 1,
+      "methylation_conversion": true,
+      "silver_plan": {
+        "job_id": 161456777648,
+        "artifact_id": 18015669687,
+        "zip_sha256": "46973651ab61c359dafbe1bfd68754c98c41f2d4d1980eae319a7c345cf2a92c",
+        "zip_bytes": 43595
+      },
+      "graph": {
+        "job_id": 161461873654,
+        "artifact_id": 18017156573,
+        "zip_sha256": "dc76af0e3053bc4da6ef236b425a3766a77db343839a5e293852fac746d15f6f",
+        "zip_bytes": 184517
+      },
+      "silver_identifier_audit_sha256": "0cedd37383d5d7b860da6b1f8b7e35baba74a7d0c0ad0c805bd3ff145757173e",
+      "fetch_attempts": 16,
+      "shards": 8,
+      "reused": 0,
+      "content_id": "1d0598795e756aaee9f28d87fdb83aeb78096ab2e684bbe5174536c502ea0221",
+      "reconstruction": {
+        "archives": {
+          "metadata": {
+            "job_id": 161464490944,
+            "artifact_id": 18017516601,
+            "zip_sha256": "fb1c42eca1b00d8a4a56169a645a7f71e9087b2d1506d9f76359892996baf61d",
+            "zip_bytes": 120677
+          },
+          "scientific": {
+            "job_id": 161464081282,
+            "artifact_id": 18016439978,
+            "zip_sha256": "3e0dfe33877517da807c497050ecb7b8d8192c16779e7f6f9818df0646ec5291",
+            "zip_bytes": 35731
+          },
+          "public": {
+            "job_id": 161464617798,
+            "artifact_id": 18018085986,
+            "zip_sha256": "dddc0cec417124178dd9beda341ce7acc072bcfc758df3e7faa3636846aedee9",
+            "zip_bytes": 47447
+          }
+        },
+        "verified_objects": 8,
+        "verified_bytes": 98099,
+        "held_replays": 2,
+        "altered_rejected": 8,
+        "missing_rejected": 8,
+        "extra_rejected": 1,
+        "manifest_sha256": "44a2a15f94e700adb06b68d1212fe4befdb5a1acad3a90b0336de734ca40e268"
+      }
+    }
+  ],
+  "silver": [
+    {
+      "modality": "clinical_aggregate",
+      "publication_run_id": 50564610729,
+      "hub_revision": "ad10e775599ae7c85226275ada3f26692ff28bec",
+      "receipt_sha256": "f5c193ef6fa293ea98976c0bf36bdb65be17a195676ba38d6664ec023061bb9b",
+      "public_parquet": 3,
+      "bytes": 7241,
+      "distinct_keys": 12,
+      "technical_keys": 1,
+      "map_rows": 12
+    },
+    {
+      "modality": "methylation",
+      "publication_run_id": 51935104915,
+      "hub_revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+      "receipt_sha256": "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d",
+      "public_parquet": 4,
+      "bytes": 156180115,
+      "distinct_keys": 13922864,
+      "technical_keys": 17,
+      "map_rows": 818992
+    },
+    {
+      "modality": "expression",
+      "publication_run_id": 51975054632,
+      "hub_revision": "d9069bf460964d9ad3d0d7d033c1ca76a92f0559",
+      "receipt_sha256": "2b5b774308853c67d0404dfa9c262124b8a18f4b41ad46c870a313356254f332",
+      "public_parquet": 3,
+      "bytes": 14266021,
+      "distinct_keys": 4825344,
+      "technical_keys": 192,
+      "map_rows": 25132
+    },
+    {
+      "modality": "pgx_reference",
+      "publication_run_id": 51977204997,
+      "hub_revision": "fa9721b8cb360c5cad1e82a61c16524d35e70768",
+      "receipt_sha256": "2b5b774308853c67d0404dfa9c262124b8a18f4b41ad46c870a313356254f332",
+      "public_parquet": 3,
+      "bytes": 944767,
+      "distinct_keys": 214764,
+      "technical_keys": 32,
+      "map_rows": 16
+    },
+    {
+      "modality": "proteomics",
+      "publication_run_id": 52084566052,
+      "hub_revision": "b7f2229cf78d78644087c0ac40074fa8e7da0734",
+      "receipt_sha256": "deefeed8b0c94c6eb3761e1988917c234be85074b7c677886bf9fcf0e197d330",
+      "public_parquet": 3,
+      "bytes": 18721,
+      "distinct_keys": 1302,
+      "technical_keys": 14,
+      "map_rows": 93
+    }
+  ],
+  "common": {
+    "plan_sha256": "3457993c393860af486cd7aa21ebcb5325803fdb42a0acae019170d05848d618",
+    "layer_zero_records_sha256": "ba70ae77b7fe67221ab2838118ba0fff3e3de7cca9786b28c84dcb807332b79a",
+    "snapshot_before_history": "4d700c517c30127665e7a9c1f58e5f4c2e2e5e2cd6ba00739067cc08d048d308",
+    "snapshot_after_history": "84ffd1787bb1a20a940009bd3532a8d35570148ee6a21bddd23e63cdfc8cc74c",
+    "snapshot_with_metadata_decisions": "606a0c70066d3c77fb2ca6de33e7a3c1131d7ab6d90827db9e20b0cc1b9a2e05",
+    "input_layers_sha256": "961b1c70c4fedb27e259a719dc1703a55449606da99301b614ac61e4c832e8f1",
+    "stable_input_layers": 3,
+    "historical_references": 2,
+    "selection_sha256": "29637364b9e407d5cfead875fd20963a95d85c266f6c34209dc448d13b1c1454",
+    "range_json_sha256": "423400ae8ea7e34ae8dbc21e8c6aaf19b7080c9abbd70ae5b3c30d530c77eb3e",
+    "range_canonical_sha256": "bdea96323637f03882a3c973d1791a473c32d4f62c7959d4ecc2cedfff876422",
+    "gold_cold_plan_sha256": "e50ea3ebccec503795f009083a6ac2519180c05a793fd535babe2da232437ea5",
+    "typed_tables": {
+      "bronze_sources.parquet": {
+        "logical_rows_sha256": "5e3b6b063c264faabaa3dffefe11cbd1315a7553906bf0a104c381d4f64cbb3d",
+        "rows": 7
+      },
+      "frozen_families.parquet": {
+        "logical_rows_sha256": "bb79468668ce733888f4f760aec20c219e3511cd9e6db9f45f24d0b03eebe9e3",
+        "rows": 2
+      },
+      "results_index.parquet": {
+        "logical_rows_sha256": "41f681aa7fbc8c1854561d228af9b2c88af5234114cf38aee0b89156bafadf87",
+        "rows": 450,
+        "status_counts": {
+          "held": 302,
+          "metadata_completed": 41,
+          "not_applicable": 107
+        }
+      },
+      "silver_tables.parquet": {
+        "logical_rows_sha256": "13e17c772b13dd8219bd57118ac4cbab4fc14331dd1bfaf5e17ff4f01e8e04d1",
+        "rows": 16
+      },
+      "study_evidence.parquet": {
+        "logical_rows_sha256": "0b4f1106bbd08fdfc8c8f3d73a1a49a7094cac47a214745780832c886483ad31",
+        "rows": 15
+      }
+    }
+  },
+  "methylation": {
+    "run_id": 52211631873,
+    "attempt": 1,
+    "technical_summary": {
+      "job_id": 161461768267,
+      "artifact_id": 18016743471,
+      "zip_sha256": "f104e5b9e3d409298733d666d53057d054540df59d41bcc1c035e0b5029e3e87",
+      "zip_bytes": 1332
+    },
+    "technical_summary_sha256": "44bf02add0608313158e753b6f5dad2439c75dc07c1d9a63d1e2819a40f828e1",
+    "historical_run_id": 51924830776,
+    "temporary_output_identities": 72,
+    "matched_observations_sha256": "480ae6f5611f72895c73dbc5335325160b5772565588db02198f906e882313fb",
+    "technical_totals": {
+      "source_bytes": 9939356280,
+      "measurement_cells": 2619328282,
+      "features": 1657965144,
+      "join_batches": 9139,
+      "missing_cells": 59606
+    },
+    "matrices": 24,
+    "series": 16,
+    "release": "GSE299394",
+    "cell_line_observations": 13922864,
+    "source_index_rows": 50,
+    "participant_values_published": false
+  },
+  "historical_search_indices": [
+    {
+      "run_id": 50564947793,
+      "attempt": 1,
+      "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+      "strict_run": 50522831169,
+      "publisher": {
+        "job_id": 156023809511,
+        "artifact_id": 17341295586,
+        "zip_sha256": "4f79f284827f0053313323dbe8a7b9f8f1fade3571f3f01b421601923cfc50eb",
+        "zip_bytes": 2633841
+      },
+      "manifest_sha256": "e770ce39a1e39687dbbb56d0313960484b3e6baa485046e94d5aaf2b6c0cb03a",
+      "publication_receipt_sha256": "81482f2283b391ad81d21014f258446501a95605b64740365b3e9481b090db1e",
+      "snapshot_id": "75698e66f5fff6191d8cb3222c5ae96bb36974ac06a29b1665a23c3bb51e6fc8",
+      "hub_revision": "6e95481050dbf7e88dbe535d02ec7ed688b11dcd",
+      "ordered_payload_sha256": "6533558fa5e8dd6b4e5cc6ef16faacd7d03349aa5ffeb0c3333c85601a1bbcca",
+      "objects": 9,
+      "independently_received_bytes": 8281274,
+      "typed_rows": {
+        "nodes.parquet": 707,
+        "edges.parquet": 683,
+        "lexical-index.parquet": 7220,
+        "dense-index.parquet": 707
+      },
+      "joined_rows": 707,
+      "dimensions": 384,
+      "row_limit": 2049
+    },
+    {
+      "run_id": 52010293710,
+      "attempt": 1,
+      "source_revision": "0ac670bfe6428c835e607bea0228f6930a729487",
+      "strict_run": 52006308942,
+      "publisher": {
+        "job_id": 160810919593,
+        "artifact_id": 17936134030,
+        "zip_sha256": "4b6388afd38213a1e5aeeb3321953aa60ffa28bc61701f59e5d47ab443d11a6f",
+        "zip_bytes": 2633714
+      },
+      "manifest_sha256": "84611c4af5457f4e32baacc0664a6ee1d57978944e6531c4a8fd32ba9a0a4bb3",
+      "publication_receipt_sha256": "bf120ea673b4b6b16b2475226af0a8a169d5193af511676e8a8c98d06421c91b",
+      "snapshot_id": "0bafb099d93786d65e08b8810d97ba71beb79c324db9a243e3b3eaa6119b9d61",
+      "hub_revision": "882d65c399444fcde3c2aa14c344cd9aefd9e0b4",
+      "ordered_payload_sha256": "7e8cf6bf509fb541863e83d9d6cb7ada214ee763f543d3718f4850f5860a178f",
+      "objects": 9,
+      "independently_received_bytes": 8335057,
+      "typed_rows": {
+        "nodes.parquet": 710,
+        "edges.parquet": 683,
+        "lexical-index.parquet": 7290,
+        "dense-index.parquet": 710
+      },
+      "joined_rows": 710,
+      "dimensions": 384,
+      "row_limit": 2049
+    }
+  ],
+  "method": [
+    "For each run, match the provider jobs, checkout, upload digest and archive bytes at attempt one. Compare the same run's Silver plan with all five complete Layer 0 publication records. Rebuild the graph before and after historical metadata and check its three input layers again after 41 metadata decisions.",
+    "Compare all 16 immutable table addresses with the reviewed selection. Hosted DuckDB 2.0.1 counted rows using 64 signature bytes and 115,168 logged GET bytes for trailers and footers. This excludes unlogged retries and transport overhead. A separate full read verified 171,416,865 bytes and 18,964,286 distinct observation keys. The 50-row factual index is separate.",
+    "Rebuild the two cold catalogues from the four archives of each producer. All eight objects per run matched. Reject eight single-file changes, eight omissions and an extra file per run. Each run has its own content identity. The five typed projections match.",
+    "Receive each historical learned index from its own Hub commit. Check all nine objects by size and digest, compare four Parquet schemas and their full rows, then repeat the bounded node and vector join locally with DuckDB on the downloaded files. The original hosted jobs ran remote joins. The current deterministic graph does not refresh these learned indexes.",
+    "The publisher retains the legacy rare-omics-atlas GitHub URL in both index manifests. The original December 20 ZIP digest matches its recorded identity. The selected JSON projection stores zero replay difference as integer zero. The original stores floating-point zero.",
+    "At each immutable Silver revision, download every reviewed object and compare its byte count, SHA-256 and Git identity. Match manifest, provenance, source and publisher. Independently map the keys with Arrow 26.0.1. Mark every rectangular position once or check unique source rows and declared counts per workbook. Keep the five releases separate. Sixteen invented changes to keys or coverage were rejected. Retain only counts and file identities."
+  ],
+  "limits": {
+    "scientific_cells_held": 450,
+    "scientific_admission": false,
+    "clinical_admission": false,
+    "cross_publication_linkage": false,
+    "independent_retrieval_qualified": false,
+    "numerical_reference_qualified": false,
+    "participant_values": false,
+    "complete_source_backup": false
+  },
+  "independent_silver": {
+    "plan_run": 52210452243,
+    "objects": 37,
+    "bytes": 171529719,
+    "publications": [
+      {
+        "run_id": 50564610729,
+        "source_revision": "d4fe6e4128a62ed17a81fdd157de09fc3ddd1c4a",
+        "objects": 8,
+        "bytes": 66793,
+        "fetch_attempts": 8,
+        "manifest_sha256": "30aa36d986d7333c251b15e9c2ecd70614daec29fc76841d9681825430c1df6c",
+        "provenance_sha256": "6ff03dae16d76dd9c1cb1f64fd5a7369e4b4782760e2d3dd9e1da6029ab039cc"
+      },
+      {
+        "run_id": 51935104915,
+        "source_revision": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+        "objects": 8,
+        "bytes": 156194237,
+        "fetch_attempts": 8,
+        "manifest_sha256": "79bf1ab28262245b8a3904dad80a1687bf8a050b34f43156f48c699576f47e97",
+        "provenance_sha256": "ff45f8323f88ca932792240ba7a9265cf11f6db38c49cf5981de24c641cf957a"
+      },
+      {
+        "run_id": 51975054632,
+        "source_revision": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+        "objects": 7,
+        "bytes": 14278153,
+        "fetch_attempts": 7,
+        "manifest_sha256": "642dbd415dc1673662e0b9ace2c174db592a5f4f731fbabf28e86504bb899816",
+        "provenance_sha256": "074cc2d1b0c26eb932313c81b05646ffcc9c38d757b7a88200ca0868c0759874"
+      },
+      {
+        "run_id": 51977204997,
+        "source_revision": "a97322e77e5b295cda967bfcc4a57fa911ea9ef4",
+        "objects": 7,
+        "bytes": 957872,
+        "fetch_attempts": 7,
+        "manifest_sha256": "8d495cda24791f9a99882db1e6df3bd7dc6c2649d129ae0c5302b90f30ee8d8e",
+        "provenance_sha256": "7c46a5a9cb138da2da621a8519840fd01075148246bb6a405f51cf7ad25ca202"
+      },
+      {
+        "run_id": 52084566052,
+        "source_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+        "objects": 7,
+        "bytes": 32664,
+        "fetch_attempts": 7,
+        "manifest_sha256": "0418e5b3678e10b0d3c139b1ff9b67c15828a28385f5860f66a3d8e5e7786ccc",
+        "provenance_sha256": "8c1236b551496c20de445fc1874390404bc8252afd157113340d2b863c1a4977"
+      }
+    ],
+    "observations": 18964286,
+    "synthetic_rejections": 16,
+    "scientific_admission": false
+  },
+  "current_main": {
+    "pr": 533,
+    "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+    "source_tree": "af7f5e086388bbdca44629d4bc616051132419b5",
+    "strict_main": {
+      "id": 52233998664,
+      "source_revision": "2687a141c0eead1806b767577c95b108ba53b8f0",
+      "checks": 44,
+      "artifact_id": 18024698925,
+      "artifact_sha256": "21951d5c6bd5272bf2ccecf325d1cc219ecf7901b640d7b51fe48ad29845c8f1",
+      "receipt_sha256": "a62fa59baf980c69b02d18ee91c813a1667baa0c050c743e13818caf90bd4a4b",
+      "source_tree_sha256": "58c4316ef39608bf7f976c5c39176cc89fa59ca5397cbd5bd5ad6cf5cd38cc8c",
+      "status": "passed"
+    },
+    "runs": [
+      {
+        "run_id": 52236121295,
+        "attempt": 1,
+        "methylation_conversion": false,
+        "silver_plan": {
+          "job_id": 161534786828,
+          "artifact_id": 18026196590,
+          "zip_sha256": "1c5a95610c6971fe629bbbbe01d6b2f27d271469903155bb6fc43aa22ac2ecfe",
+          "zip_bytes": 41249
+        },
+        "graph": {
+          "job_id": 161534942474,
+          "artifact_id": 18026840280,
+          "zip_sha256": "afeed4238777e059b6a703d5c3977980f82e0bc86048178a380ce164d62495a0",
+          "zip_bytes": 184519
+        },
+        "silver_identifier_audit_sha256": "bf1bcb271ab6ead923d684c7315842a5ac4729e47659054d96e5390f37dd94b2",
+        "fetch_attempts": 16,
+        "shards": 8,
+        "reused": 0,
+        "content_id": "c793bb5458e84f1ad7427b92cef740b9d1fd7d1a4751b7a7315b3e527fd591b0",
+        "reconstruction": {
+          "archives": {
+            "metadata": {
+              "job_id": 161537695505,
+              "artifact_id": 18025674622,
+              "zip_sha256": "5848d37cb6423a139bd0d49c19fe33e953313c69a59a0f48ed9addf12a83fb93",
+              "zip_bytes": 120688
+            },
+            "scientific": {
+              "job_id": 161537260330,
+              "artifact_id": 18027095348,
+              "zip_sha256": "b4e140c524ca0a6ac3363c0f1521092efbfd964a30297c69c934fc8bfd41a641",
+              "zip_bytes": 35730
+            },
+            "public": {
+              "job_id": 161537801102,
+              "artifact_id": 18025998774,
+              "zip_sha256": "89ed7100c99afb6dc9cbe7de0cd286eaaa50cd0876fb5940f7db84d0cc55bf29",
+              "zip_bytes": 47435
+            }
+          },
+          "verified_objects": 8,
+          "verified_bytes": 98100,
+          "held_replays": 2,
+          "altered_rejected": 8,
+          "missing_rejected": 8,
+          "extra_rejected": 1,
+          "manifest_sha256": "aedc1f2bc5cb8cf2b19b7332bcb919caec56b60b83f585b9a35829453a35d960"
+        }
+      },
+      {
+        "run_id": 52267181739,
+        "attempt": 1,
+        "methylation_conversion": false,
+        "silver_plan": {
+          "job_id": 161635097728,
+          "artifact_id": 18036084939,
+          "zip_sha256": "55e833bfe8ed9038c1dde37ae3f95ba84dfe2963e9425d0cfd28c1922df6cc75",
+          "zip_bytes": 41249
+        },
+        "graph": {
+          "job_id": 161635291181,
+          "artifact_id": 18038841514,
+          "zip_sha256": "1cb61f92dfaa9359f69c6888489a2dd510db3d74cd456df8d92c8a96eaff4f1b",
+          "zip_bytes": 176929
+        },
+        "silver_identifier_audit_sha256": "968727ab327f953aa9d2e85c55d31f08fbc0997f633a13fc55010a838a32e011",
+        "fetch_attempts": 16,
+        "shards": 0,
+        "reused": 41,
+        "content_id": "b953a6955bea18bad365c76f729de4e5d4c8ddd6b5dd315ed597443456dafbeb"
+      }
+    ],
+    "common": {
+      "plan_sha256": "3457993c393860af486cd7aa21ebcb5325803fdb42a0acae019170d05848d618",
+      "layer_zero_records_sha256": "ba70ae77b7fe67221ab2838118ba0fff3e3de7cca9786b28c84dcb807332b79a",
+      "snapshot_before_history": "4d700c517c30127665e7a9c1f58e5f4c2e2e5e2cd6ba00739067cc08d048d308",
+      "snapshot_after_history": "84ffd1787bb1a20a940009bd3532a8d35570148ee6a21bddd23e63cdfc8cc74c",
+      "snapshot_with_metadata_decisions": "606a0c70066d3c77fb2ca6de33e7a3c1131d7ab6d90827db9e20b0cc1b9a2e05",
+      "input_layers_sha256": "961b1c70c4fedb27e259a719dc1703a55449606da99301b614ac61e4c832e8f1",
+      "stable_input_layers": 3,
+      "historical_references": 2,
+      "selection_sha256": "29637364b9e407d5cfead875fd20963a95d85c266f6c34209dc448d13b1c1454",
+      "range_json_sha256": "897d0571559dfda6a1944ff25f3bbc4e90c449e81ef35b2eadb95d7ad8b47c76",
+      "range_canonical_sha256": "1d768791a909bdbf9d51c7815e61217e19a15164a26530d7bb3d99c8fa40782b",
+      "gold_cold_plan_sha256": "e50ea3ebccec503795f009083a6ac2519180c05a793fd535babe2da232437ea5",
+      "typed_tables": {
+        "bronze_sources.parquet": {
+          "logical_rows_sha256": "5e3b6b063c264faabaa3dffefe11cbd1315a7553906bf0a104c381d4f64cbb3d",
+          "rows": 7
+        },
+        "frozen_families.parquet": {
+          "logical_rows_sha256": "31928710b7e022fd1d946f743ce4694ca6567c1c92ae25ef6a086b144f35a209",
+          "rows": 2
+        },
+        "results_index.parquet": {
+          "logical_rows_sha256": "41f681aa7fbc8c1854561d228af9b2c88af5234114cf38aee0b89156bafadf87",
+          "rows": 450,
+          "status_counts": {
+            "held": 302,
+            "metadata_completed": 41,
+            "not_applicable": 107
+          }
+        },
+        "silver_tables.parquet": {
+          "logical_rows_sha256": "13e17c772b13dd8219bd57118ac4cbab4fc14331dd1bfaf5e17ff4f01e8e04d1",
+          "rows": 16
+        },
+        "study_evidence.parquet": {
+          "logical_rows_sha256": "0b4f1106bbd08fdfc8c8f3d73a1a49a7094cac47a214745780832c886483ad31",
+          "rows": 15
+        }
+      }
+    },
+    "unchanged_from_prior": [
+      "plan_sha256",
+      "layer_zero_records_sha256",
+      "input_layers_sha256",
+      "selection_sha256",
+      "stable_input_layers",
+      "historical_references"
+    ],
+    "method": [
+      "Verify the new producer and graph at the receiving revision. Compare the Silver plan from the same attempt with the earlier complete release check and recreate the catalogue from all four archives. This run does not repeat the separate methylation conversion.",
+      "Check the strict and publisher jobs against the same protected main as the producer. Compare the dry run and immutable revision against all eight reconstructed files. Download and hash each file independently and read the five typed tables. The next protected run repeated the Silver checks and reused the 41 eligible metadata decisions without launching a shard. No new scientific results were released."
+    ],
+    "scientific_admission": false,
+    "participant_measurements": false,
+    "publication": {
+      "run_id": 52266218956,
+      "attempt": 1,
+      "producer": 52236121295,
+      "producer_attempt": 1,
+      "strict_job": 161631806290,
+      "publisher_job": 161632492008,
+      "strict_artifact": 18038726550,
+      "strict_archive_sha256": "2b0fda100cfa537d67ea1e0c0f2220f827eaf5d91b01dc048d2cb26694d39840",
+      "artifact": 18038856029,
+      "archive_sha256": "7987cbf31a13a3a126361696b8d08fbd8ff326e052a2af3281b24bb2514278f7",
+      "dry_receipt_sha256": "02d673aa33eb246447afeb00d5585b17d805840e6eb7db166e90d41699f50fae",
+      "publication_receipt_sha256": "c488455c1ec1e9c4c3b923936813995e1f0ac810113166acb9b66360099e55d9",
+      "content_id": "c793bb5458e84f1ad7427b92cef740b9d1fd7d1a4751b7a7315b3e527fd591b0",
+      "hub_revision": "c3a920bcf5f1fcb1955232fd335eb10212d63291",
+      "parent": "3898f459b90287f89a437896591e37104c9c28fb",
+      "independent_downloads": 8,
+      "bytes_verified": 98100,
+      "manifest_sha256": "aedc1f2bc5cb8cf2b19b7332bcb919caec56b60b83f585b9a35829453a35d960",
+      "subsequent_run": 52267181739,
+      "reused_metadata_decisions": 41,
+      "new_shards": 0,
+      "scientific_replays": 0
+    }
+  }
+}
