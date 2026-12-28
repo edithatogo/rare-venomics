@@ -36,8 +36,9 @@ recalculation or new subset is substituted.
 
 ## Configure the existing private execution route
 
-An authorized operator must establish the following settings before dispatch.
-The source implementation does not assert that any setting or runner exists.
+On 28 December 2026, the repository's live GitHub settings showed no
+self-hosted runners and no environments. An authorized operator must establish
+the following settings before dispatch. Source review does not approve a host.
 
 | Setting | Required value or property |
 | --- | --- |
@@ -96,10 +97,18 @@ this implementation does not create a public raw-data handoff.
 
 ## Qualification and remaining scope
 
-The ordinary repository Strict workflow discovers the new synthetic receiver
-tests. They use invented small ZIP and TSV fixtures and mocked transport.
-Private data is never used by PR qualification. The source requires independent
-review, full existing CI and actual receiving-main verification.
+The ordinary repository Strict workflow discovers the synthetic receiver tests.
+A separate public qualification workflow executes those same invented-input
+controls and the actual Conductor package and changed-path ownership checks.
+Private data is never used by PR qualification. Full existing CI, native-hook
+replay and receiving-main verification remain required.
+
+Two independent read-only agent contexts reviewed the contract, original native
+exporter, receiver, tests and workflow. The [source review][review] records the
+bounded-read and cleanup-budget repairs and the subsequent fixture improvements
+for held audit rows, inclusive selection and foreground order. These are actual
+separate contexts using the same exposed model, not human peer review or model
+diversity. Their acceptance covers the inspected engineering source only.
 
 The preceding [EN07 receiving record][en07] preserves the completed numerical
 attribution and its inconclusive scientific endpoint. The [consumer
@@ -116,3 +125,4 @@ that the private archive was downloaded.
 [contract]: ../../contracts/kabuki-enrichment-inputs-v1.json
 [en07]: ../t07-supported-domain-2026-12-28/receiving.json
 [consumer]: ../t07-supported-domain-2026-12-28/consumer-decision.md
+[review]: review.json

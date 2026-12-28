@@ -33,24 +33,45 @@ def invented_fixture(
 ):
     ids = ["cg00000002", "cg00000001", "cg00000003"]
     members = {
-        "discovery/audit.tsv": tsv(receiving.AUDIT_COLUMNS, [
-            [identifier, "TRUE", "6", "6", "2", "10",
-             "TRUE" if index < 2 else "FALSE", "TRUE"]
-            for index, identifier in enumerate(ids)
-        ]),
+        "discovery/audit.tsv": tsv(
+            receiving.AUDIT_COLUMNS,
+            [
+                [
+                    identifier,
+                    "TRUE",
+                    "6" if index < 2 else "5",
+                    "6",
+                    "2",
+                    "10" if index < 2 else "9",
+                    "TRUE" if index < 2 else "FALSE",
+                    "TRUE",
+                ]
+                for index, identifier in enumerate(ids)
+            ],
+        ),
         **{
-            f"discovery/{family}.tsv": tsv(receiving.inference.FIT_COLUMNS, [
-                [identifier, "1", "0.2", "0.3", "10", "12",
-                 "0.01" if index == 0 else "0.1",
-                 "0.02" if index == 0 else "0.2", "0", "2"]
-                for index, identifier in enumerate(ids[:count])
-            ])
+            f"discovery/{family}.tsv": tsv(
+                receiving.inference.FIT_COLUMNS,
+                [
+                    [
+                        identifier,
+                        "1",
+                        "0.2",
+                        "0.3",
+                        "10" if index < 2 else "9",
+                        "12",
+                        "0.01" if index == 0 else "0.1",
+                        ("0.02" if family == "primary" else "0.03") if index == 0 else "0.1",
+                        "0",
+                        "2",
+                    ]
+                    for index, identifier in enumerate(ids[:count])
+                ],
+            )
             for family, count in (("primary", 2), ("sensitivity", 3))
         },
         **{
-            f"discovery-{family}-selected.tsv": tsv(
-                ["probe", "selected"], [[ids[0], "TRUE"]]
-            )
+            f"discovery-{family}-selected.tsv": tsv(["probe", "selected"], [[ids[0], "TRUE"]])
             for family in receiving.FAMILIES
         },
     }
@@ -68,8 +89,10 @@ def invented_fixture(
         "disease_effects_fitted": "true",
         "primary_features": "2",
         "sensitivity_features": "3",
-        **{f"{name}_sha256": sha(members[f"discovery/{name}"])
-           for name in ("primary.tsv", "sensitivity.tsv", "audit.tsv")},
+        **{
+            f"{name}_sha256": sha(members[f"discovery/{name}"])
+            for name in ("primary.tsv", "sensitivity.tsv", "audit.tsv")
+        },
         "session-info.txt_sha256": "e" * 64,
         "resources.tsv_sha256": "f" * 64,
     }
@@ -79,12 +102,14 @@ def invented_fixture(
         "contract_id": receiving.inference.CONTRACT,
         "n1_sha256": "c" * 64,
         "discovery_receipt_sha256": sha(members["discovery/receipt.tsv"]),
-        **{f"{family}_{field}": value
-           for family in receiving.FAMILIES
-           for field, value in (
-               ("path", f"/never-follow/invented-{family}.tsv"),
-               ("sha256", sha(members[f"discovery-{family}-selected.tsv"])),
-           )},
+        **{
+            f"{family}_{field}": value
+            for family in receiving.FAMILIES
+            for field, value in (
+                ("path", f"/never-follow/invented-{family}.tsv"),
+                ("sha256", sha(members[f"discovery-{family}-selected.tsv"])),
+            )
+        },
     }
     frozen.update(freeze_changes or {})
     members["discovery-selection.tsv"] = tsv(["key", "value"], frozen.items())
@@ -110,8 +135,7 @@ def invented_fixture(
             "uncompressed_bytes": sum(len(value) for _, value in entries),
         },
         "members": {
-            suffix: {"bytes": len(value), "sha256": sha(value)}
-            for suffix, value in members.items()
+            suffix: {"bytes": len(value), "sha256": sha(value)} for suffix, value in members.items()
         },
         "families": {
             "primary": {"tested": 2, "selected": 1},
@@ -234,9 +258,97 @@ class PrivateInputReceiving(unittest.TestCase):
         self.assertEqual(private["member_pins"], self.contract["members"])
         for name, expected in receipt["outputs"].items():
             self.assertEqual(receiving.file_pin(self.out / name), expected)
-        self.assertTrue(all(receipt[key] is False for key in (
-            "scientific_admission", "replacement", "publication",
-        )))
+        self.assertTrue(
+            all(
+                receipt[key] is False
+                for key in (
+                    "scientific_admission",
+                    "replacement",
+                    "publication",
+                )
+            )
+        )
+
+    def test_complete_audit_and_frozen_selection_boundary_and_order(self):
+        audit = (
+            self.members["discovery/audit.tsv"]
+            + b"cg00000004\tTRUE\t0\t0\t0\t0\tFALSE\tFALSE\n"
+        )
+        tables = {"discovery/audit.tsv": audit}
+        selected = [["cg00000002", "TRUE"], ["cg00000001", "TRUE"]]
+        for family in receiving.FAMILIES:
+            rows = [
+                line.split("\t")
+                for line in self.members[f"discovery/{family}.tsv"].decode().splitlines()[1:]
+            ]
+            rows[1][6] = "0.05" if family == "primary" else "0.0333333333333333"
+            rows[1][7] = "0.05"
+            tables[f"discovery/{family}.tsv"] = tsv(receiving.inference.FIT_COLUMNS, rows)
+            tables[f"discovery-{family}-selected.tsv"] = tsv(["probe", "selected"], selected)
+        for reordered in (False, True):
+            with self.subTest(reordered=reordered):
+                if reordered:
+                    tables["discovery-primary-selected.tsv"] = tsv(
+                        ["probe", "selected"], reversed(selected)
+                    )
+                self.install(table_changes=tables)
+                self.contract["audit_rows"] = 4
+                for counts in self.contract["families"].values():
+                    counts["selected"] = 2
+                self.save_contract()
+                name = "reordered" if reordered else "held-zero-valid"
+                receipt = self.run_attempt(name)
+                if reordered:
+                    self.assert_failure(receipt, "projection")
+                    continue
+                receiving.validate_public_receipt(receipt)
+                self.assertEqual(receipt["status"], "received")
+                output = self.root / "data/silver" / name
+                self.assertEqual((output / "eligibility.tsv").read_bytes(), audit)
+                for family in receiving.FAMILIES:
+                    self.assertEqual(
+                        (output / f"{family}-foreground.tsv").read_bytes(),
+                        tsv(["probe", "selected"], selected),
+                    )
+                    self.assertEqual(
+                        receipt["families"][family], self.contract["families"][family]
+                    )
+                    self.assertNotIn(
+                        "cg00000004", (output / f"{family}-universe.tsv").read_text()
+                    )
+
+    def test_source_identity_success_binds_every_file(self):
+        for name in receiving.SOURCE_FILES:
+            path = self.root / name
+            if not path.exists():
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"invented source; never executed\n")
+        responses = ["a" * 40, "b" * 40, "", "data/silver/kabuki-input-projection"]
+        with patch.object(receiving, "git_value", side_effect=responses) as git:
+            identity = REAL_SOURCE_IDENTITY(self.root)
+        self.assertEqual(identity["source_revision"], "a" * 40)
+        self.assertEqual(identity["source_tree"], "b" * 40)
+        self.assertEqual(
+            identity["files"],
+            {name: receiving.qc.digest(self.root / name) for name in receiving.SOURCE_FILES},
+        )
+        self.assertEqual(git.call_count, 4)
+        self.assertEqual(
+            git.call_args_list[2].args[1:],
+            (
+                "status",
+                "--porcelain",
+                "--untracked-files=all",
+                "--",
+                "scripts",
+                receiving.CONTRACT_FILE,
+                receiving.PROTOCOL_FILE,
+            ),
+        )
+        self.assertEqual(
+            git.call_args_list[3].args[1:],
+            ("check-ignore", "--", "data/silver/kabuki-input-projection"),
+        )
 
     def test_wrong_route_is_rejected_before_secret_or_network(self):
         cases = {
@@ -280,11 +392,16 @@ class PrivateInputReceiving(unittest.TestCase):
         self.assertFalse((self.out / "receipt.json").exists())
 
     def test_exact_outer_member_and_inventory_pins(self):
-        for index, (field, stage) in enumerate((
-            ("outer_hash", "download"), ("outer_size", "download"),
-            ("member_hash", "archive"), ("member_size", "archive"),
-            ("member_count", "archive"), ("uncompressed_size", "archive"),
-        )):
+        for index, (field, stage) in enumerate(
+            (
+                ("outer_hash", "download"),
+                ("outer_size", "download"),
+                ("member_hash", "archive"),
+                ("member_size", "archive"),
+                ("member_count", "archive"),
+                ("uncompressed_size", "archive"),
+            )
+        ):
             with self.subTest(field=field):
                 self.install()
                 if field == "outer_hash":
@@ -301,7 +418,8 @@ class PrivateInputReceiving(unittest.TestCase):
                     self.contract["archive"]["uncompressed_bytes"] += 1
                 self.save_contract()
                 with patch.object(
-                    receiving.acquisition, "download",
+                    receiving.acquisition,
+                    "download",
                     side_effect=lambda source, target, batch: target.write_bytes(self.payload),
                 ):
                     self.assert_failure(self.run_attempt(f"pins-{index}"), stage)
@@ -310,10 +428,12 @@ class PrivateInputReceiving(unittest.TestCase):
         link = zipfile.ZipInfo("invented/link")
         link.create_system = 3
         link.external_attr = (stat.S_IFLNK | 0o600) << 16
-        for index, extras in enumerate((
-            [("second/discovery/primary.tsv", self.members["discovery/primary.tsv"])],
-            [(link, b"private-path")],
-        )):
+        for index, extras in enumerate(
+            (
+                [("second/discovery/primary.tsv", self.members["discovery/primary.tsv"])],
+                [(link, b"private-path")],
+            )
+        ):
             with self.subTest(index=index):
                 self.install(extras=extras)
                 self.assert_failure(self.run_attempt(f"members-{index}"), "archive")
@@ -333,12 +453,16 @@ class PrivateInputReceiving(unittest.TestCase):
             {"discovery/primary.tsv": primary.replace(b"\t0.02\t", b"\tnan\t", 1)},
             {"discovery-primary-selected.tsv": b"probe\tselected\ncg00000002\tFALSE\n"},
             {"discovery-primary-selected.tsv": b"probe\tselected\ncg00000001\tTRUE\n"},
-            {"discovery/audit.tsv": self.members["discovery/audit.tsv"].replace(
-                b"cg00000001", b"cg00000002"
-            )},
-            {"discovery/audit.tsv": self.members["discovery/audit.tsv"].replace(
-                b"\tFALSE\tTRUE\n", b"\tTRUE\tTRUE\n"
-            )},
+            {
+                "discovery/audit.tsv": self.members["discovery/audit.tsv"].replace(
+                    b"cg00000001", b"cg00000002"
+                )
+            },
+            {
+                "discovery/audit.tsv": self.members["discovery/audit.tsv"].replace(
+                    b"\tFALSE\tTRUE\n", b"\tTRUE\tTRUE\n"
+                )
+            },
         ]
         for index, table_changes in enumerate(changes):
             with self.subTest(index=index):
@@ -382,16 +506,18 @@ class PrivateInputReceiving(unittest.TestCase):
         self.assertFalse((self.out / "receipt.json").exists())
 
     def test_https_authority_validation_precedes_network(self):
-        for index, url in enumerate((
-            "", "http://private.example.invalid/archive",
-            "https:///archive", "https://user:secret@private.example.invalid/archive",
-            "https://private.example.invalid:bad/archive",
-            "https://private.example.invalid/archive#fragment",
-            "https://private.example.invalid/\nsecret",
-        )):
-            with self.subTest(index=index), patch.dict(
-                os.environ, {"KABUKI_CPG_ARCHIVE_URL": url}
-            ):
+        for index, url in enumerate(
+            (
+                "",
+                "http://private.example.invalid/archive",
+                "https:///archive",
+                "https://user:secret@private.example.invalid/archive",
+                "https://private.example.invalid:bad/archive",
+                "https://private.example.invalid/archive#fragment",
+                "https://private.example.invalid/\nsecret",
+            )
+        ):
+            with self.subTest(index=index), patch.dict(os.environ, {"KABUKI_CPG_ARCHIVE_URL": url}):
                 self.assert_failure(self.run_attempt(f"url-{index}"), "download")
         self.download.assert_not_called()
 

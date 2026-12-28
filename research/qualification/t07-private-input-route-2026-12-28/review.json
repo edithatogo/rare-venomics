@@ -1,0 +1,183 @@
+{
+  "schema_version": 2,
+  "review_id": "t07-private-input-route-source-review-2026-12-28",
+  "candidate_revision": "b94c510826b93c6bae0da449d683c348919c8b7f",
+  "candidate_tree": "4585b02b49200a4a3491b8e2b3c6164f4dec9e19",
+  "repair_tree": "73fdc88d667adfe4c0460a29a3c9703038230d58",
+  "scope": "Engineering source, recorded input identities and lossless projection of the accepted primary-model discovery exports; private execution and scientific replacement are separate.",
+  "execution_mode": "Two actual separate read-only agent contexts; source inspection without project execution or private archive access.",
+  "reviewers": [
+    {
+      "agent": "/root/private_route_inventory",
+      "model": "GPT-6 Astra Pro",
+      "roles": [
+        "R04",
+        "R05"
+      ],
+      "independent_of_author": true,
+      "provider_build": "not exposed"
+    },
+    {
+      "agent": "/root/private_route_review",
+      "model": "GPT-6 Astra Pro",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "independent_of_author": true,
+      "provider_build": "not exposed"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PIR-01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Bound public receipt allocation before parsing.",
+      "evidence": [
+        "workflow53b47919d1d41231aff5d21d0afa69c756f3a3ce",
+        "workflowfb8f3b27f09a4c198ca8a12622810f941ce8321c"
+      ],
+      "observation": "Initial source read all captured stdout before its length check. Repaired source reads at most16385 bytes and rejects more than16384.",
+      "interpretation": "The intended allocation bound is enforced before parsing.",
+      "recommended_action": "Retain the bounded read.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Reserve time for cleanup after ordinary step timeouts.",
+      "evidence": [
+        "workflowfb8f3b27f09a4c198ca8a12622810f941ce8321c"
+      ],
+      "observation": "The initial15-minute job lacked individual setup and cleanup deadlines. The repaired20-minute job has explicit1,2,2,10,2,2-minute step budgets.",
+      "interpretation": "Ordinary timeout handling leaves explicit cleanup and retention headroom. Runner loss remains a distinct limitation.",
+      "recommended_action": "Retain failure receipts and never interpret pending cleanup as removed.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Workflow and public receipt success interface match.",
+      "evidence": [
+        "receiver2e2d43a831fc2554ebe8c59abe166a3384691055",
+        "workflowfb8f3b27f09a4c198ca8a12622810f941ce8321c"
+      ],
+      "observation": "An initial concern from ambiguous shorthand was withdrawn after actual source inspection. Status is received or failed; input_projection_validated is a separate boolean.",
+      "interpretation": "Both workflow success comparisons are correct.",
+      "recommended_action": "No functional repair required.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-04",
+      "role_id": "R04",
+      "severity": "minor",
+      "claim_or_check": "Fixtures demonstrate complete held denominators, inclusive threshold and ordered foreground.",
+      "evidence": [
+        "tests5afba6f45e97f03e0251f413852f00cf3830ade5",
+        "testsaf8b673e04501c44f66c62f81f52d24120213e03"
+      ],
+      "observation": "Initial fixtures lacked a row held from both families and multiple selected rows; one sensitivity-only row had complete counts. The repair adds a zero-valid held row, exact full-audit preservation, two selected rows including recorded BH0.05, reordered-list rejection and plausible incomplete counts.",
+      "interpretation": "The repaired invented cases exercise the missing functional boundaries without real data or statistical recomputation.",
+      "recommended_action": "Require actual hosted execution of the repaired17-test suite.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-05",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Record exact archive and historical-source bindings.",
+      "evidence": [
+        "contract4295e109d9ada358fe5f6aa39a4d1d84d250a588",
+        "accepted sourcefc490de0f6a4613c6054d0c229c7210fb85914f9",
+        "native_named_consumer.R85f3a82813a9ddd9ccb85f74486fa2916cfcb2f2",
+        "native_cohort_inference.R6bd212c084e767391d41f962f82863446c5101c9",
+        "cohort_inference.pye3f142cdd16930d317294eb8451bbb2222002a2f"
+      ],
+      "observation": "All7 contract member sizes/hashes, archive metadata, governing pins and family counts match the retained delivery metadata. Original exporters confirm audit numeric fields, family inclusion and recorded BH selection order.",
+      "interpretation": "Metadata and source compatibility are established; actual private archive bytes were not received by these reviewers.",
+      "recommended_action": "Keep fresh archive-byte verification distinct from this metadata comparison.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-06",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Actual private execution and source delivery are accepted.",
+      "evidence": [
+        "https://github.com/edithatogo/rare-venomics/pull/534"
+      ],
+      "observation": "Source review and initial invented-input tests do not establish approved runner configuration, archive access or receiving-main acceptance. These remain separate observed gates.",
+      "interpretation": "Static engineering review supports integration, with actual execution and delivery evidence retained in the PR.",
+      "recommended_action": "Receive current CI/native-hook/privacy/provider/main evidence. Keep private execution unobserved until a real approved attempt succeeds.",
+      "status": "held"
+    },
+    {
+      "id": "PIR-07",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Transport grants new enrichment or replacement admission.",
+      "evidence": [
+        "receivera864df5b3b892d59773cd3965a89fea9f7dd18b8",
+        "research/qualification/t07-supported-domain-2026-12-28/consumer-decision.md"
+      ],
+      "observation": "The fixed scope is primary_model_discovery. No refit, BH recomputation or enrichment is called; scientific_admission, replacement and publication remain false.",
+      "interpretation": "Other models, replication and scientific replacement are outside this engineering increment.",
+      "recommended_action": "Preserve the separate empirical protocol and method requirements.",
+      "status": "not_applicable"
+    }
+  ],
+  "attempted_falsification": [
+    "Compared each recorded input pin against delivery metadata and the frozen public protocol.",
+    "Compared the audit and selection parser to the original accepted exporter and wrapper, including held rank/df representation.",
+    "Traced source URL, captured logs, public validator and exact artifact paths without executing a private request.",
+    "Identified and rechecked bounded-read and timeout-reserve repairs.",
+    "Identified and reinspected the corrected held-row, threshold and foreground-order fixtures.",
+    "Distinguished ephemeral projection from a durable dataset and from actual private execution."
+  ],
+  "adversarial_findings": {
+    "method": "Ordinary defensive source and scientific-claim review only; no exploit or reproduction campaign.",
+    "resolved_source_findings": [
+      "PIR-01",
+      "PIR-02",
+      "PIR-03",
+      "PIR-04",
+      "PIR-05"
+    ],
+    "retained_external_hold": "PIR-06"
+  },
+  "strongest_alternative_explanation": "Hosted synthetic success can coexist with an absent runner or unavailable archive. Even later successful private projection establishes retained input identity, not new biological replication or scientific replacement.",
+  "decision": "No remaining scientific projection or provenance defect identified in the inspected source. The integrated engineering design is acceptable subject to current hosted qualification, protected receiving and the separately held actual private execution.",
+  "decision_impact": "Continue the existing candidate; do not widen the primary-model scope, private release, scientific or production claims.",
+  "limitations": [
+    "Separate agent contexts use the same exposed model; no independent model diversity or human peer review is claimed.",
+    "Reviewers did not execute code, download private archive bytes, change repository source or dispatch workflows.",
+    "R01/R02 clinical and epidemiological admission and new assay judgments are not applicable to immutable output transport.",
+    "Private configuration was absent in the subsequently observed live repository settings; no runner or environment was created by this source increment.",
+    "Initial Actions52223630297 passed15 invented tests and actual Conductor checks but failed formatting; repaired17-test execution and full/current receiving outcomes belong in the PR evidence record."
+  ],
+  "evidence": [
+    {
+      "path": ".github/workflows/kabuki-private-inputs.yml",
+      "blob": "fb8f3b27f09a4c198ca8a12622810f941ce8321c"
+    },
+    {
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "blob": "f04345443f8bff39b748b97a79393f14ad50e1d5"
+    },
+    {
+      "path": "scripts/kabuki_enrichment_inputs.py",
+      "blob": "a864df5b3b892d59773cd3965a89fea9f7dd18b8"
+    },
+    {
+      "path": "scripts/tests/test_kabuki_enrichment_inputs.py",
+      "blob": "af8b673e04501c44f66c62f81f52d24120213e03"
+    },
+    {
+      "path": "research/contracts/kabuki-enrichment-inputs-v1.json",
+      "blob": "4295e109d9ada358fe5f6aa39a4d1d84d250a588"
+    }
+  ]
+}

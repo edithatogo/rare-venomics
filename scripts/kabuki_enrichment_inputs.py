@@ -16,7 +16,7 @@ import subprocess
 import time
 import zipfile
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, NoReturn, cast
 from urllib.parse import urlsplit
 
 import acquisition_batch as acquisition
@@ -56,18 +56,46 @@ OUTPUT_NAMES = frozenset(
     | {f"{family}-{kind}.tsv" for family in FAMILIES for kind in ("universe", "foreground")}
 )
 AUDIT_COLUMNS = [
-    "probe", "eligible", "control_valid", "case_valid", "rank", "residual_df",
-    "primary", "sensitivity",
+    "probe",
+    "eligible",
+    "control_valid",
+    "case_valid",
+    "rank",
+    "residual_df",
+    "primary",
+    "sensitivity",
 ]
 PUBLIC_KEYS = {
-    "schema", "scope", "status", "failure_stage", "source_revision", "source_tree", "run_id",
-    "run_attempt", "contract_sha256", "archive_sha256", "archive_verified",
-    "members_verified", "families", "outputs", "input_projection_validated",
-    "inputs_reverified", "scientific_admission", "replacement", "publication",
+    "schema",
+    "scope",
+    "status",
+    "failure_stage",
+    "source_revision",
+    "source_tree",
+    "run_id",
+    "run_attempt",
+    "contract_sha256",
+    "archive_sha256",
+    "archive_verified",
+    "members_verified",
+    "families",
+    "outputs",
+    "input_projection_validated",
+    "inputs_reverified",
+    "scientific_admission",
+    "replacement",
+    "publication",
 }
 FAILURE_STAGES = {
-    "guard", "source", "contract", "output", "download", "archive",
-    "projection", "recheck", "receipt",
+    "guard",
+    "source",
+    "contract",
+    "output",
+    "download",
+    "archive",
+    "projection",
+    "recheck",
+    "receipt",
 }
 TRANSFER_SECONDS = 180
 VALIDATION_SECONDS = 300
@@ -120,8 +148,12 @@ def failure_receipt(stage: str = "guard", identity: Record | None = None) -> Rec
     }
     if identity is not None:
         for key in (
-            "source_revision", "source_tree", "run_id", "run_attempt",
-            "contract_sha256", "archive_sha256",
+            "source_revision",
+            "source_tree",
+            "run_id",
+            "run_attempt",
+            "contract_sha256",
+            "archive_sha256",
         ):
             if key in identity:
                 result[key] = identity[key]
@@ -149,22 +181,46 @@ def validate_public_receipt(value: object) -> None:
     check(type(receipt["members_verified"]) is int)
     check(isinstance(receipt["families"], dict) and isinstance(receipt["outputs"], dict))
     if receipt["status"] == "failed":
-        check(isinstance(receipt["failure_stage"], str)
-              and receipt["failure_stage"] in FAILURE_STAGES)
+        check(
+            isinstance(receipt["failure_stage"], str) and receipt["failure_stage"] in FAILURE_STAGES
+        )
         check(receipt["families"] == {} and receipt["outputs"] == {})
         check(receipt["members_verified"] == 0)
-        check(not any(receipt[key] for key in (
-            "archive_verified", "input_projection_validated", "inputs_reverified",
-        )))
+        check(
+            not any(
+                receipt[key]
+                for key in (
+                    "archive_verified",
+                    "input_projection_validated",
+                    "inputs_reverified",
+                )
+            )
+        )
         return
     check(receipt["failure_stage"] is None)
-    check(all(receipt[key] is not None for key in (
-        "source_revision", "source_tree", "run_id", "run_attempt",
-        "contract_sha256", "archive_sha256",
-    )))
-    check(all(receipt[key] is True for key in (
-        "archive_verified", "input_projection_validated", "inputs_reverified",
-    )))
+    check(
+        all(
+            receipt[key] is not None
+            for key in (
+                "source_revision",
+                "source_tree",
+                "run_id",
+                "run_attempt",
+                "contract_sha256",
+                "archive_sha256",
+            )
+        )
+    )
+    check(
+        all(
+            receipt[key] is True
+            for key in (
+                "archive_verified",
+                "input_projection_validated",
+                "inputs_reverified",
+            )
+        )
+    )
     check(receipt["members_verified"] == len(MEMBERS))
     check(receipt["families"].keys() == set(FAMILIES))
     for family in FAMILIES:
@@ -213,12 +269,22 @@ def source_identity(root: Path) -> Record:
     tree = git_value(root, "rev-parse", "HEAD^{tree}")
     check(revision == os.environ.get("GITHUB_SHA"))
     check(matches(revision, r"[0-9a-f]{40}") and matches(tree, r"[0-9a-f]{40}"))
-    check(not git_value(
-        root, "status", "--porcelain", "--untracked-files=all", "--",
-        "scripts", CONTRACT_FILE, PROTOCOL_FILE,
-    ))
-    check(git_value(root, "check-ignore", "--", "data/silver/kabuki-input-projection")
-          == "data/silver/kabuki-input-projection")
+    check(
+        not git_value(
+            root,
+            "status",
+            "--porcelain",
+            "--untracked-files=all",
+            "--",
+            "scripts",
+            CONTRACT_FILE,
+            PROTOCOL_FILE,
+        )
+    )
+    check(
+        git_value(root, "check-ignore", "--", "data/silver/kabuki-input-projection")
+        == "data/silver/kabuki-input-projection"
+    )
     return {
         "source_revision": revision,
         "source_tree": tree,
@@ -228,19 +294,36 @@ def source_identity(root: Path) -> Record:
 
 def load_contract(root: Path) -> Record:
     value = acquisition.record(root / CONTRACT_FILE)
-    check(value.keys() == {
-        "schema", "accepted_source_revision", "protocol_sha256", "n1_sha256",
-        "admission_sha256", "archive", "members", "families", "audit_rows",
-    })
+    check(
+        value.keys()
+        == {
+            "schema",
+            "accepted_source_revision",
+            "protocol_sha256",
+            "n1_sha256",
+            "admission_sha256",
+            "archive",
+            "members",
+            "families",
+            "audit_rows",
+        }
+    )
     check(value["schema"] == "kabuki-enrichment-inputs-v1")
     check(matches(value["accepted_source_revision"], r"[0-9a-f]{40}"))
     for key in ("protocol_sha256", "n1_sha256", "admission_sha256"):
         check(matches(value[key], r"[0-9a-f]{64}"))
     check(qc.digest(root / PROTOCOL_FILE) == value["protocol_sha256"])
     archive = value["archive"]
-    check(isinstance(archive, dict) and archive.keys() == {
-        "bytes", "sha256", "members", "uncompressed_bytes",
-    })
+    check(
+        isinstance(archive, dict)
+        and archive.keys()
+        == {
+            "bytes",
+            "sha256",
+            "members",
+            "uncompressed_bytes",
+        }
+    )
     pin({key: archive[key] for key in ("bytes", "sha256")})
     check(positive(archive["members"]) and positive(archive["uncompressed_bytes"]))
     check(isinstance(value["members"], dict) and value["members"].keys() == MEMBERS.keys())
@@ -275,8 +358,12 @@ def download_archive(out: Path, contract: Record, contract_pin: str) -> Path:
         "kabuki-frozen-cpg", "accepted.zip", archive_url(), archive["bytes"], archive["sha256"]
     )
     batch = acquisition.Batch(
-        "kabuki-enrichment-inputs-v1", "private-kabuki", CONTRACT_FILE,
-        contract_pin, contract_pin, (source,),
+        "kabuki-enrichment-inputs-v1",
+        "private-kabuki",
+        CONTRACT_FILE,
+        contract_pin,
+        contract_pin,
+        (source,),
         {
             "max_object_bytes": archive["bytes"],
             "min_free_bytes": archive["bytes"] + archive["uncompressed_bytes"],
@@ -306,8 +393,9 @@ def receive_members(archive: Path, out: Path, contract: Record, deadline: float)
     with zipfile.ZipFile(archive) as zipped:
         inventory = zipped.infolist()
         check(len(inventory) == contract["archive"]["members"])
-        check(sum(info.file_size for info in inventory)
-              == contract["archive"]["uncompressed_bytes"])
+        check(
+            sum(info.file_size for info in inventory) == contract["archive"]["uncompressed_bytes"]
+        )
         seen: set[str] = set()
         selected: dict[str, str] = {}
         for info in inventory:
@@ -338,9 +426,9 @@ def receive_members(archive: Path, out: Path, contract: Record, deadline: float)
             digest = hashlib.sha256()
             try:
                 if suffix is not None:
-                    target = os.fdopen(os.open(
-                        paths[suffix], os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600
-                    ), "wb")
+                    target = os.fdopen(
+                        os.open(paths[suffix], os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "wb"
+                    )
                 with zipped.open(info) as stream:
                     while block := stream.read(acquisition.CHUNK):
                         deadline_check(deadline)
@@ -369,28 +457,45 @@ def verify_receipts(paths: dict[str, Path], contract: Record) -> None:
         "R_version": "4.5.2",
         "limma_version": "3.66.0",
         "disease_effects_fitted": "true",
-        **{f"{family}_features": str(contract["families"][family]["tested"])
-           for family in FAMILIES},
-        **{f"{name}_sha256": contract["members"][f"discovery/{name}"]["sha256"]
-           for name in ("primary.tsv", "sensitivity.tsv", "audit.tsv")},
+        **{
+            f"{family}_features": str(contract["families"][family]["tested"]) for family in FAMILIES
+        },
+        **{
+            f"{name}_sha256": contract["members"][f"discovery/{name}"]["sha256"]
+            for name in ("primary.tsv", "sensitivity.tsv", "audit.tsv")
+        },
     }
     other_pins = {
-        "manifest_sha256", "candidate_sha256", "session-info.txt_sha256", "resources.tsv_sha256",
+        "manifest_sha256",
+        "candidate_sha256",
+        "session-info.txt_sha256",
+        "resources.tsv_sha256",
     }
     check(receipt.keys() == expected.keys() | other_pins)
     check(all(receipt[key] == value for key, value in expected.items()))
     check(all(matches(receipt[key], r"[0-9a-f]{64}") for key in other_pins))
-    frozen = inference.read_kv(paths["discovery-selection.tsv"], {
-        "contract_id", "n1_sha256", "discovery_receipt_sha256",
-        "primary_path", "primary_sha256", "sensitivity_path", "sensitivity_sha256",
-    })
+    frozen = inference.read_kv(
+        paths["discovery-selection.tsv"],
+        {
+            "contract_id",
+            "n1_sha256",
+            "discovery_receipt_sha256",
+            "primary_path",
+            "primary_sha256",
+            "sensitivity_path",
+            "sensitivity_sha256",
+        },
+    )
     check(frozen["contract_id"] == inference.CONTRACT)
     check(frozen["n1_sha256"] == contract["n1_sha256"])
-    check(frozen["discovery_receipt_sha256"]
-          == contract["members"]["discovery/receipt.tsv"]["sha256"])
+    check(
+        frozen["discovery_receipt_sha256"] == contract["members"]["discovery/receipt.tsv"]["sha256"]
+    )
     for family in FAMILIES:
-        check(frozen[f"{family}_sha256"]
-              == contract["members"][f"discovery-{family}-selected.tsv"]["sha256"])
+        check(
+            frozen[f"{family}_sha256"]
+            == contract["members"][f"discovery-{family}-selected.tsv"]["sha256"]
+        )
     # Historical *_path values are locators only. Never open or recreate them.
 
 
@@ -399,9 +504,10 @@ def audit_families(
 ) -> dict[str, list[str]]:
     families: dict[str, list[str]] = {family: [] for family in FAMILIES}
     seen: set[str] = set()
-    with path.open(encoding="utf-8", newline="") as stream, exchange.private_stream(
-        out / "eligibility.tsv"
-    ) as projected:
+    with (
+        path.open(encoding="utf-8", newline="") as stream,
+        exchange.private_stream(out / "eligibility.tsv") as projected,
+    ):
         writer = csv.writer(projected, delimiter="\t", lineterminator="\n")
         writer.writerow(AUDIT_COLUMNS)
         for row in qc.tsv_rows(stream, AUDIT_COLUMNS):
@@ -424,8 +530,12 @@ def audit_families(
 
 
 def project_family(
-    family: str, paths: dict[str, Path], ids: list[str],
-    out: Path, contract: Record, deadline: float,
+    family: str,
+    paths: dict[str, Path],
+    ids: list[str],
+    out: Path,
+    contract: Record,
+    deadline: float,
 ) -> None:
     selected: list[str] = []
     with paths[f"discovery-{family}-selected.tsv"].open(encoding="utf-8", newline="") as stream:
@@ -438,9 +548,10 @@ def project_family(
     check(len(set(selected)) == len(selected))
     observed: list[str] = []
     count = 0
-    with paths[f"discovery/{family}.tsv"].open(
-        encoding="utf-8", newline=""
-    ) as stream, exchange.private_stream(out / f"{family}-universe.tsv") as projected:
+    with (
+        paths[f"discovery/{family}.tsv"].open(encoding="utf-8", newline="") as stream,
+        exchange.private_stream(out / f"{family}-universe.tsv") as projected,
+    ):
         writer = csv.writer(projected, delimiter="\t", lineterminator="\n")
         writer.writerow(["probe"])
         for row in qc.tsv_rows(stream, inference.FIT_COLUMNS):
@@ -458,7 +569,8 @@ def project_family(
             count += 1
     check(count == len(ids) and observed == selected)
     exchange.write_table(
-        out / f"{family}-foreground.tsv", ["probe", "selected"],
+        out / f"{family}-foreground.tsv",
+        ["probe", "selected"],
         ([identifier, "TRUE"] for identifier in selected),
     )
 
@@ -468,8 +580,14 @@ def file_pin(path: Path) -> Record:
 
 
 def recheck(
-    root: Path, source: Record, archive: Path, contract: Record, paths: dict[str, Path],
-    out: Path, outputs: Record, deadline: float,
+    root: Path,
+    source: Record,
+    archive: Path,
+    contract: Record,
+    paths: dict[str, Path],
+    out: Path,
+    outputs: Record,
+    deadline: float,
 ) -> None:
     checked_file(archive, contract["archive"])
     for suffix, path in paths.items():
@@ -497,10 +615,12 @@ def run(root: Path, requested_out: Path) -> Record:
         identity.update({key: source[key] for key in ("source_revision", "source_tree")})
         stage = "contract"
         contract = load_contract(root)
-        identity.update({
-            "contract_sha256": source["files"][CONTRACT_FILE],
-            "archive_sha256": contract["archive"]["sha256"],
-        })
+        identity.update(
+            {
+                "contract_sha256": source["files"][CONTRACT_FILE],
+                "archive_sha256": contract["archive"]["sha256"],
+            }
+        )
         check(qc.digest(root / CONTRACT_FILE) == identity["contract_sha256"])
         stage = "output"
         out = private_path(
@@ -524,26 +644,37 @@ def run(root: Path, requested_out: Path) -> Record:
         stage = "recheck"
         recheck(root, source, archive, contract, paths, out, outputs, deadline)
         receipt = failure_receipt(identity=identity)
-        receipt.update({
-            "status": "received",
-            "failure_stage": None,
-            "archive_verified": True,
-            "members_verified": len(MEMBERS),
-            "families": contract["families"],
-            "outputs": outputs,
-            "input_projection_validated": True,
-            "inputs_reverified": True,
-        })
+        receipt.update(
+            {
+                "status": "received",
+                "failure_stage": None,
+                "archive_verified": True,
+                "members_verified": len(MEMBERS),
+                "families": contract["families"],
+                "outputs": outputs,
+                "input_projection_validated": True,
+                "inputs_reverified": True,
+            }
+        )
         stage = "receipt"
         validate_public_receipt(receipt)
-        qc.private_json(out / "receipt.json", {
-            "public": receipt,
-            "source_sha256": source["files"],
-            "member_pins": contract["members"],
-            **{key: contract[key] for key in (
-                "accepted_source_revision", "protocol_sha256", "n1_sha256", "admission_sha256",
-            )},
-        })
+        qc.private_json(
+            out / "receipt.json",
+            {
+                "public": receipt,
+                "source_sha256": source["files"],
+                "member_pins": contract["members"],
+                **{
+                    key: contract[key]
+                    for key in (
+                        "accepted_source_revision",
+                        "protocol_sha256",
+                        "n1_sha256",
+                        "admission_sha256",
+                    )
+                },
+            },
+        )
         return receipt
     except Exception:
         # Provider exceptions can embed the signed URL, identifiers or private paths.
@@ -560,7 +691,7 @@ def run(root: Path, requested_out: Path) -> Record:
 
 
 class PrivateParser(argparse.ArgumentParser):
-    def error(self, message: str) -> None:
+    def error(self, message: str) -> NoReturn:
         raise ValueError("invalid private input arguments")
 
 
