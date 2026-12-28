@@ -68,6 +68,32 @@ fn lines_write(path: &Path, values: &[Value]) -> Result<(), std::io::Error> {
     Ok(())
 }
 
+#[derive(Clone, Copy)]
+enum Endpoint {
+    Api,
+    ConfirmedGeoSoft,
+}
+
+impl Endpoint {
+    fn should_retry(
+        self,
+        url: &str,
+        final_url: &str,
+        status: u16,
+        read_failed: bool,
+        size: u64,
+    ) -> bool {
+        // Only geo() reaches SOFT after an exact accession match in ESummary.
+        // Neither a redirect nor an oversize response gets this exception.
+        status == 429
+            || status >= 500
+            || (matches!(self, Self::ConfirmedGeoSoft)
+                && url == final_url
+                && size <= MAX_RESPONSE
+                && (status == 404 || (status == 200 && read_failed)))
+    }
+}
+
 struct Intake {
     client: Client,
     cache: PathBuf,
@@ -77,7 +103,7 @@ struct Intake {
     receipts: Vec<Value>,
 }
 impl Intake {
-    fn get(&mut self, url: &str) -> Result<Vec<u8>, String> {
+    fn get(&mut self, url: &str, endpoint: Endpoint) -> Result<Vec<u8>, String> {
         let key = hash(url.as_bytes());
         let body_path = self.cache.join(format!("{key}.body"));
         let receipt_path = self.cache.join(format!("{key}.json"));
@@ -134,6 +160,9 @@ impl Intake {
                     let final_url = response.url().to_string();
                     let mut bytes = Vec::new();
                     let read = response.take(MAX_RESPONSE + 1).read_to_end(&mut bytes);
+                    let retry = endpoint.should_retry(
+                        url, &final_url, status, read.is_err(), bytes.len() as u64,
+                    );
                     let failure = read.err().map(|e|e.to_string()).or_else(||(bytes.len() as u64>MAX_RESPONSE).then(||"metadata response exceeds 32 MiB limit".into()));
                     let mut receipt = json!({"request_id":key,"url":url,"final_url":final_url,"retrieved_at_unix_ms":retrieved,
                         "http_status":status,"attempt":attempt,"bytes":bytes.len(),"sha256":hash(&bytes),"cache_reused":false,
@@ -146,7 +175,7 @@ impl Intake {
                     }
                     receipt["error"] = json!(format!("HTTP {status}; {}", failure.unwrap_or_default()));
                     self.receipts.push(receipt);
-                    if status!=429 && status<500 { return Err(format!("HTTP {status} or invalid metadata body from {url}")); }
+                    if !retry { return Err(format!("HTTP {status} or invalid metadata body from {url}")); }
                 },
                 Err(e) => self.receipts.push(json!({"request_id":key,"url":url,"retrieved_at_unix_ms":retrieved,"http_status":Value::Null,
                     "attempt":attempt,"error":e.to_string(),"cache_reused":false})),
@@ -158,10 +187,11 @@ impl Intake {
         Err(format!("metadata request failed after 3 attempts: {url}"))
     }
     fn json(&mut self, url: &str) -> Result<Value, String> {
-        serde_json::from_slice(&self.get(url)?).map_err(|e| format!("invalid API JSON: {e}"))
+        serde_json::from_slice(&self.get(url, Endpoint::Api)?)
+            .map_err(|e| format!("invalid API JSON: {e}"))
     }
-    fn text(&mut self, url: &str) -> Result<String, String> {
-        String::from_utf8(self.get(url)?).map_err(|e| e.to_string())
+    fn confirmed_soft(&mut self, url: &str) -> Result<String, String> {
+        String::from_utf8(self.get(url, Endpoint::ConfirmedGeoSoft)?).map_err(|e| e.to_string())
     }
     fn geo(&mut self, accession: &str) -> Result<CatalogueRows, String> {
         let mut search =
@@ -179,8 +209,8 @@ impl Intake {
             ids.join(",")
         );
         let summary = select_summary(&self.json(&summary_url)?, accession)?;
-        let series = parse_soft(&self.text(&format!("https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={accession}&targ=self&form=text&view=quick"))?,"SERIES")?;
-        let samples = parse_soft(&self.text(&format!("https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={accession}&targ=gsm&form=text&view=brief"))?,"SAMPLE")?;
+        let series = parse_soft(&self.confirmed_soft(&format!("https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={accession}&targ=self&form=text&view=quick"))?,"SERIES")?;
+        let samples = parse_soft(&self.confirmed_soft(&format!("https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={accession}&targ=gsm&form=text&view=brief"))?,"SAMPLE")?;
         normalise_geo(accession, &summary, &series, &samples)
     }
     fn pride(&mut self, accession: &str) -> Result<CatalogueRows, String> {
@@ -289,6 +319,137 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 mod tests {
     use super::*;
     #[test]
+    fn only_same_address_confirmed_soft_gets_an_extra_retry_condition() {
+        let soft = Endpoint::ConfirmedGeoSoft;
+        let api = Endpoint::Api;
+        for source in [api, soft] {
+            for status in [429, 500, 502, 503] {
+                assert!(source.should_retry("a", "a", status, false, 0));
+            }
+            for status in [200, 400, 401, 403, 410] {
+                assert!(!source.should_retry("a", "a", status, false, 0));
+            }
+        }
+        for (status, interrupted) in [(404, false), (200, true)] {
+            assert!(soft.should_retry("a", "a", status, interrupted, MAX_RESPONSE));
+            assert!(!api.should_retry("a", "a", status, interrupted, 1));
+            assert!(!soft.should_retry("a", "b", status, interrupted, 1));
+            assert!(!soft.should_retry("a", "a", status, interrupted, MAX_RESPONSE + 1));
+        }
+    }
+
+    fn fixture(replies: &[&'static str]) -> (Intake, String) {
+        use std::io::{BufRead, BufReader};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let addr = listener.local_addr().unwrap();
+        let cache = std::env::temp_dir().join(format!(
+            "atlas-soft-test-{}-{}",
+            std::process::id(),
+            addr.port()
+        ));
+        fs::create_dir(&cache).unwrap();
+        let replies = replies.to_vec();
+        thread::spawn(move || {
+            for reply in replies {
+                let (mut stream, _) = listener.accept().unwrap();
+                for line in BufReader::new(&stream).lines() {
+                    if line.unwrap().is_empty() {
+                        break;
+                    }
+                }
+                write!(stream, "HTTP/1.1 {reply}").unwrap();
+            }
+        });
+        let client = Client::builder()
+            .no_proxy()
+            .timeout(Duration::from_secs(5))
+            .build()
+            .unwrap();
+        let intake = Intake {
+            client,
+            cache,
+            refresh: true,
+            offline: false,
+            last_request: None,
+            receipts: Vec::new(),
+        };
+        (intake, format!("http://{addr}/metadata"))
+    }
+
+    const MISSING: &str = "404 Not Found\r\nContent-Length: 0\r\n\r\n";
+
+    #[test]
+    fn interrupted_soft_keeps_all_attempts_and_only_caches_the_complete_body() {
+        let (mut intake, url) = fixture(&[
+            MISSING,
+            "200 OK\r\nContent-Length: 8\r\n\r\npart",
+            "200 OK\r\nContent-Length: 8\r\n\r\ncomplete",
+        ]);
+        assert_eq!(intake.confirmed_soft(&url).unwrap(), "complete");
+        assert_eq!(intake.receipts.len(), 3);
+        for (i, status) in [404, 200, 200].into_iter().enumerate() {
+            let r = &intake.receipts[i];
+            assert_eq!(r["http_status"], status);
+            assert_eq!(r["attempt"], i + 1);
+            assert_eq!(r["request_id"], hash(url.as_bytes()));
+            assert_eq!(r["cache_reused"], false);
+            assert_eq!(r["cache_object"].is_null(), i < 2);
+            assert_eq!(r["error"].is_null(), i == 2);
+        }
+        assert_eq!(intake.receipts[1]["bytes"], 4);
+        assert_eq!(intake.receipts[2]["sha256"], hash(b"complete"));
+        intake.refresh = false;
+        intake.offline = true;
+        assert_eq!(intake.confirmed_soft(&url).unwrap(), "complete");
+        assert_eq!(intake.receipts[3]["cache_reused"], true);
+        fs::remove_dir_all(intake.cache).unwrap();
+    }
+
+    #[test]
+    fn persistent_soft_failure_stops_at_three_and_api_miss_stops_at_one() {
+        let (mut intake, url) = fixture(&[MISSING; 3]);
+        let key = hash(url.as_bytes());
+        let prior = intake.cache.join(format!("{key}.body"));
+        fs::write(&prior, b"prior").unwrap();
+        json_write(
+            &intake.cache.join(format!("{key}.json")),
+            &json!({"url":url,"sha256":hash(b"prior"),"bytes":5}),
+        )
+        .unwrap();
+        assert!(
+            intake
+                .confirmed_soft(&url)
+                .unwrap_err()
+                .contains("after 3 attempts")
+        );
+        assert_eq!(intake.receipts.len(), 3);
+        assert!(
+            intake
+                .receipts
+                .iter()
+                .all(|r| r["http_status"] == 404 && r["cache_object"].is_null())
+        );
+        assert_eq!(fs::read(prior).unwrap(), b"prior");
+        assert_eq!(fs::read_dir(&intake.cache).unwrap().count(), 2);
+        fs::remove_dir_all(intake.cache).unwrap();
+
+        let (mut intake, url) = fixture(&[MISSING]);
+        assert!(intake.json(&url).unwrap_err().contains("HTTP 404"));
+        assert_eq!(intake.receipts.len(), 1);
+        assert_eq!(fs::read_dir(&intake.cache).unwrap().count(), 0);
+        fs::remove_dir_all(intake.cache).unwrap();
+    }
+
+    #[test]
+    fn complete_malformed_soft_is_a_parse_failure_without_retries() {
+        let (mut intake, url) = fixture(&["200 OK\r\nContent-Length: 4\r\n\r\noops"]);
+        let raw = intake.confirmed_soft(&url).unwrap();
+        assert!(parse_soft(&raw, "SERIES").is_err());
+        assert_eq!(intake.receipts.len(), 1);
+        fs::remove_dir_all(intake.cache).unwrap();
+    }
+
+    #[test]
     fn corrupted_offline_cache_fails_before_parsing() {
         let dir = std::env::temp_dir().join(format!(
             "atlas-cache-test-{}-{}",
@@ -314,7 +475,7 @@ mod tests {
         };
         assert!(
             intake
-                .get(url)
+                .get(url, Endpoint::Api)
                 .unwrap_err()
                 .contains("cache integrity/identity mismatch")
         );

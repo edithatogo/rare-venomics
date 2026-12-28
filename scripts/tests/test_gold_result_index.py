@@ -219,6 +219,11 @@ class GoldResultIndexTests(unittest.TestCase):
         paths = gold.source_paths(ROOT)
         self.assertEqual(paths, tuple(sorted(set(paths))))
         self.assertTrue(set(gold.CODE) <= set(paths))
+        self.assertIn("scripts/dense_encoder.py", paths)
+        self.assertIn("scripts/graphrag_snapshot.py", paths)
+        self.assertIn(
+            "research/qualification/silver-multimodality-2026-12-26/verify_public_keys.py", paths
+        )
         self.assertIn(".github/workflows/venomics-vit-results.yml", paths)
         self.assertIn("research/analyses/venomics-first-results-2026-12-11/v01/n1.json", paths)
         for lane, count in gold.CONSUMERS.items():

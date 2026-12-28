@@ -14,6 +14,16 @@ class PublisherWorkdirTests(unittest.TestCase):
         [upload] = [s for s in steps if "id: inputs\n" in s]
         self.assertIn("timeout-minutes: 90\n", upload)
         self.assertIn("continue-on-error: true", upload)
+        self.assertIn("set -euo pipefail", upload)
+        self.assertIn("current=$(timeout --kill-after=5s 60s git ls-remote --exit-code", upload)
+        self.assertIn('test "$current" = "$SOURCE_REVISION"', upload)
+        # Fail the process before the runner can cancel the rest of the job.
+        self.assertIn(
+            "exec timeout --kill-after=30s 87m uv run --project tools/hf-release "
+            "--frozen python tools/hf-release/pipeline.py publish-inputs",
+            upload,
+        )
+        self.assertLess(upload.index('test "$current"'), upload.index("exec timeout"))
         [inventory] = [s for s in steps if "id: inventory\n" in s]
         self.assertIn("timeout-minutes: 15\n", inventory)
         self.assertNotIn("continue-on-error", inventory)

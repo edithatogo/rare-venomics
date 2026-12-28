@@ -338,7 +338,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          current=$(timeout --kill-after=5s 60s git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          test "$current" = "$SOURCE_REVISION"
           selection=()
           if [[ "$BRONZE_SCOPE" == archive ]]; then
             flags=$(jq -er 'select(type == "array" and length > 0) | .[] | "--release=" + .' <<< "$ARCHIVE_RELEASES")
@@ -346,7 +347,9 @@ jobs:
           else
             test "$BRONZE_SCOPE" = registered
           fi
-          uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs "${selection[@]}" \
+          # A runner timeout can cancel inventory. Let the command fail first so the
+          # next step can read back the Hub and retain the last atomic checkpoint.
+          exec timeout --kill-after=30s 87m uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs "${selection[@]}" \
             --config "$PIPELINE_CONFIG" --root . --source-revision "$SOURCE_REVISION" \
             --data-root "$PIPELINE_WORK/source-cache" --fetch-sources --upload \
             --discard-verified-source-cache \

@@ -121,7 +121,12 @@ scientific and external certification acceptance remain distinct.
   16 tables. Compare the exact graph, signatures, counts and logged GET
   ranges before historical results enter Layer 3. A pass covers metadata
   only. Keep the mapping, method and sample holds above.
+- [x] Check within-publication key coverage on generated fixtures for all
+  five table contracts. The [structural checks][silver-keys] compare
+  complete objects separately from the bounded count queries. Only
+  protected main can supply the actual readback receipt.
 
+[silver-keys]: ../../../research/qualification/silver-object-keys-2026-12-27/README.md
 [silver-reads]: ../../../research/qualification/silver-multimodality-2026-12-26/README.md#how-to-verify-a-run
 
 ## Phase 3 — Modular workflow architecture (`T00.modular_workflows`)

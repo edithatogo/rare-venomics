@@ -29,9 +29,16 @@ previous dated output snapshot. `--offline` replays only the cache; it checks
 every cached response's URL, byte count and SHA-256 before parsing. `--refresh`
 explicitly retrieves new source responses. Those flags are mutually exclusive.
 No API key or authentication is required. Requests are sequential, spaced at
-least 400 ms, with three bounded attempts for transient failures. Outputs
-checkpoint after each accession; exit 2 records one or more failed records
-instead of silently dropping them.
+least 400 ms apart, with at most three attempts per address. Transport errors,
+HTTP 429 and server errors use this budget. Once ESummary confirms the exact
+GEO accession, a 404 or interrupted 200 body at the same SOFT address can use
+the remaining attempts. A redirect to another address, an oversized body or
+a parse error cannot earn this retry. EUtils and PRIDE 404s still stop after
+one attempt.
+
+Each attempt has a receipt. Refresh never falls back to a previous response.
+Outputs checkpoint after each accession. Exit 2 preserves failed records.
+The hosted refresh requires all 35 reviewed accessions in one run.
 
 ## Tables
 

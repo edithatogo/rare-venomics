@@ -1136,7 +1136,10 @@ Do not copy the shared engine into a second independent implementation.
   runs 50599410143 and 52051986268. Match the two source trees, six file
   identities, command, wall time, peak RSS and exit status. Preserve four
   warmups per job. Keep readings below display resolution in the family.
-- [ ] Require the same full log check on the next hosted PR and main jobs.
+- [x] Receive the [fresh PR and main logs][fresh-detection-logs] from
+  PR #524. Each run supplied all 16 timing records, including four warmups.
+  The two checks also verified 43 workload files and 36 output comparisons
+  per run. Neither run establishes a speedup or earns an observation day.
 - [ ] Add stage spans for parse, join, Q/C/D/P/B, views, QC, fit and export.
   Profile native subprocesses directly and record collection coverage.
 - [ ] Run separate diagnostic profiles and uninstrumented paired repetitions.
@@ -1278,8 +1281,14 @@ publication decisions retain their separate authority and evidence.
   regression sensitivity, false alarms, resource drift and artifact retention.
 - [x] Perform the real evaluator update and rollback rehearsal on the
   retained A/A input. The changed stage check rejected both invalid controls.
-- [ ] Receive the hosted rehearsal on the new PR and main. Requalify all
-  affected methods, features and consumers before any broader pin change.
+- [x] Receive the [hosted evaluator rehearsal][evaluator-receipt] on
+  PR #524 and main. The original, trial and restored evaluators agreed
+  on each run's own observations. The PR retained zero of one usable pairs
+  and main retained one of one. Both outcomes were inconclusive. Both
+  invalid controls failed as expected.
+  This adds no qualifying days and changes no production pin.
+- [ ] Requalify the affected methods, features and consumers if a broader
+  pin change is proposed.
 - [ ] Document end-to-end benefit, maintenance cost and unresolved limitations.
   Do not claim frontier-level robustness from a checklist or test count.
 - [ ] Reassess the [later-library roadmap][migration] only when its stated
@@ -2192,3 +2201,7 @@ reconcile their accepted receiving at the next substantive package.
 
 [t07-en07-first]: https://github.com/edithatogo/rare-venomics/actions/runs/52094353898/job/161080301908
 [t07-en07-second]: https://github.com/edithatogo/rare-venomics/actions/runs/52097825525/job/161091731278
+
+[evaluator-receipt]: ../../../research/qualification/t07-evaluator-rollback-2026-12-27/receiving.json
+
+[fresh-detection-logs]: ../../../research/qualification/t07-detection-profiles-2026-12-27/receiving.json

@@ -1019,6 +1019,39 @@ def write_input_receipt(path: Path, receipt: Record) -> None:
         staged.replace(pub.local_path(path.absolute().parent, path.name))
 
 
+def batch_revision(api: HfApi, path: Path, record: Record) -> str:
+    """Allow one rate-limit window before the batch starts, never replay a release."""
+    try:
+        info = api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset", timeout=30)
+    except HfHubHTTPError as exc:
+        if exc.response.status_code != 429:
+            raise
+        headers = exc.response.headers
+        after = headers.get("retry-after")
+        if after is not None and not re.fullmatch("[0-9]{1,3}", after):
+            raise
+        delay = int(after) if after is not None else None
+        if "ratelimit" in headers:
+            # Accept one complete Hub hint only. A prefix can mask a longer second wait.
+            hint = re.fullmatch(
+                r'"[a-zA-Z0-9_]+" *; *r *= *([0-9]{1,10}) *; *t *= *([0-9]{1,10})',
+                headers["ratelimit"],
+            )
+            if hint is None:
+                raise
+            if int(hint[1]) == 0:
+                delay = max(delay or 0, int(hint[2]))
+        # One Hub window if there is no hint. Allow a second for rounding.
+        seconds = (300 if delay is None else delay) + 1
+        if seconds > 301:
+            raise
+        record["hub_revision_retry"] = {"http_status": 429, "wait_seconds": seconds}
+        write_input_receipt(path, record)
+        time.sleep(seconds)
+        info = api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset", timeout=30)
+    return hex_value(info.sha, 40)
+
+
 class Arguments(argparse.Namespace):
     command: str
     config: str
@@ -1098,7 +1131,7 @@ def main() -> int:
             revision = (
                 hex_value(args.revision, 40)
                 if args.revision
-                else hex_value(read_api.repo_info(pub.HUB_REPOSITORY, repo_type="dataset").sha, 40)
+                else batch_revision(read_api, receipt, result)
             )
             result["hub_revision"] = revision
             # A stopped batch stays failed, even when its last finished release verified.
