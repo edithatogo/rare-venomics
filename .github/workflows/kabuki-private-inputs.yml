@@ -1,0 +1,244 @@
+name: Kabuki private enrichment inputs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kabuki-private-inputs
+  cancel-in-progress: false
+
+jobs:
+  receive:
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      vars.KABUKI_PRIVATE_INPUTS_ENABLED == 'true'
+    runs-on: ${{ fromJSON('["self-hosted","Linux","X64","rare-omics-local"]') }}
+    environment: rare-omics-private
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Reserve a fresh private workspace
+        id: prepare
+        timeout-minutes: 1
+        run: |
+          umask 077
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          run = os.environ["GITHUB_RUN_ID"]
+          attempt = os.environ["GITHUB_RUN_ATTEMPT"]
+          source = os.environ["GITHUB_SHA"]
+          if not (
+              re.fullmatch(r"[1-9][0-9]*", run)
+              and re.fullmatch(r"[1-9][0-9]*", attempt)
+              and re.fullmatch(r"[0-9a-f]{40}", source)
+          ):
+              raise SystemExit("Invalid execution identity")
+          name = f"private-cpg-{run}-{attempt}"
+          checkout = Path(os.environ["GITHUB_WORKSPACE"]) / name
+          public = Path(os.environ["RUNNER_TEMP"]) / f"{name}-public"
+          if any(path.exists() or path.is_symlink() for path in (checkout, public)):
+              raise SystemExit("An earlier workspace must not be reused")
+          public.mkdir(mode=0o700)
+          record = {
+              "schema": "kabuki-private-route-execution-v1",
+              "source_revision": source,
+              "run_id": run,
+              "run_attempt": attempt,
+              "process": "unobserved",
+              "receipt": "unavailable",
+              "cleanup": "pending",
+              "receive_step": "unobserved",
+              "private_execution_qualified": False,
+              "scientific_admission": False,
+              "replacement": False,
+              "publication": False,
+          }
+          (public / "route-execution.json").write_text(
+              json.dumps(record, indent=2) + "\n", encoding="utf-8"
+          )
+          checkout.mkdir(mode=0o700)
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+              handle.write(f"checkout={name}\npublic={public}\nfresh=true\n")
+          PY
+      - name: Check out the dispatched main revision
+        timeout-minutes: 2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          path: ${{ steps.prepare.outputs.checkout }}
+          persist-credentials: false
+          submodules: false
+          fetch-depth: 1
+      - name: Set up the pinned Python launcher
+        timeout-minutes: 2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Verify and project the accepted private exports
+        id: receive
+        timeout-minutes: 10
+        working-directory: ${{ steps.prepare.outputs.checkout }}
+        env:
+          KABUKI_CPG_ARCHIVE_URL: ${{ secrets.KABUKI_CPG_ARCHIVE_URL }}
+          PUBLIC_RECEIPT_DIR: ${{ steps.prepare.outputs.public }}
+        run: |
+          umask 077
+          uv run --project tools/hf-release --frozen --python 3.15.2 python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          from kabuki_enrichment_inputs import validate_public_receipt
+
+          public = Path(os.environ["PUBLIC_RECEIPT_DIR"])
+          record_path = public / "route-execution.json"
+          record = json.loads(record_path.read_text(encoding="utf-8"))
+          record["process"] = "started"
+          record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+          private = Path("data/silver")
+          private.mkdir(parents=True, exist_ok=True, mode=0o700)
+          status = 1
+          try:
+              with (private / "receiver.stdout").open("xb") as stdout:
+                  with (private / "receiver.stderr").open("xb") as stderr:
+                      completed = subprocess.run(
+                          [
+                              sys.executable,
+                              "scripts/kabuki_enrichment_inputs.py",
+                              "--out",
+                              str((private / "inputs").resolve()),
+                          ],
+                          stdin=subprocess.DEVNULL,
+                          stdout=stdout,
+                          stderr=stderr,
+                          timeout=540,
+                          check=False,
+                      )
+              record["process"] = "exited"
+              with (private / "receiver.stdout").open("rb") as handle:
+                  raw = handle.read(16385)
+              if len(raw) > 16384:
+                  raise ValueError("Receipt exceeds the aggregate limit")
+              receipt = json.loads(raw)
+              validate_public_receipt(receipt)
+              expected = {
+                  "source_revision": os.environ["GITHUB_SHA"],
+                  "run_id": os.environ["GITHUB_RUN_ID"],
+                  "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              }
+              if any(receipt[key] != value for key, value in expected.items()):
+                  raise ValueError("Receipt execution identity differs")
+              contract = Path("research/contracts/kabuki-enrichment-inputs-v1.json")
+              if receipt["status"] == "received" and receipt["contract_sha256"] != (
+                  hashlib.sha256(contract.read_bytes()).hexdigest()
+              ):
+                  raise ValueError("Receipt contract identity differs")
+              (public / "receiver-receipt.json").write_text(
+                  json.dumps(receipt, indent=2) + "\n", encoding="utf-8"
+              )
+              record["receipt"] = "validated"
+              if completed.returncode == 0 and receipt["status"] == "received":
+                  status = 0
+          except subprocess.TimeoutExpired:
+              record["process"] = "timed_out"
+          except Exception:
+              record["receipt"] = "rejected"
+          finally:
+              record_path.write_text(
+                  json.dumps(record, indent=2) + "\n", encoding="utf-8"
+              )
+          raise SystemExit(status)
+          PY
+      - name: Remove this attempt's private workspace
+        timeout-minutes: 2
+        if: always() && steps.prepare.outputs.fresh == 'true'
+        env:
+          PRIVATE_CHECKOUT: ${{ steps.prepare.outputs.checkout }}
+          PUBLIC_RECEIPT_DIR: ${{ steps.prepare.outputs.public }}
+          RECEIVE_STEP_OUTCOME: ${{ steps.receive.outcome }}
+        run: |
+          umask 077
+          python3 - <<'PY'
+          import json
+          import os
+          import shutil
+          from pathlib import Path
+
+          public = Path(os.environ["PUBLIC_RECEIPT_DIR"])
+          record_path = public / "route-execution.json"
+          previous = {}
+          try:
+              if record_path.stat().st_size <= 16384:
+                  previous = json.loads(record_path.read_text(encoding="utf-8"))
+          except Exception:
+              pass
+          if not isinstance(previous, dict):
+              previous = {}
+          record = {
+              "schema": "kabuki-private-route-execution-v1",
+              "source_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "process": "unobserved",
+              "receipt": "unavailable",
+              "cleanup": "failed",
+              "receive_step": "unobserved",
+              "private_execution_qualified": False,
+              "scientific_admission": False,
+              "replacement": False,
+              "publication": False,
+          }
+          allowed = {
+              "process": {"unobserved", "started", "exited", "timed_out"},
+              "receipt": {"unavailable", "validated", "rejected"},
+          }
+          for key, values in allowed.items():
+              if isinstance(previous.get(key), str) and previous[key] in values:
+                  record[key] = previous[key]
+          outcome = os.environ["RECEIVE_STEP_OUTCOME"]
+          if outcome in {"success", "failure", "cancelled", "skipped"}:
+              record["receive_step"] = outcome
+          checkout = Path(os.environ["GITHUB_WORKSPACE"]) / os.environ["PRIVATE_CHECKOUT"]
+          expected = f"private-cpg-{record['run_id']}-{record['run_attempt']}"
+          try:
+              if checkout.name != expected or checkout.parent != Path(os.environ["GITHUB_WORKSPACE"]):
+                  raise ValueError("Unexpected workspace")
+              if checkout.is_symlink():
+                  checkout.unlink()
+              elif checkout.exists():
+                  shutil.rmtree(checkout)
+              if checkout.exists() or checkout.is_symlink():
+                  raise ValueError("Private workspace remains")
+              record["cleanup"] = "removed"
+          except Exception:
+              pass
+          record_path.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+          raise SystemExit(0 if record["cleanup"] == "removed" else 1)
+          PY
+      - name: Retain only the aggregate execution receipts
+        timeout-minutes: 2
+        if: always() && steps.prepare.outputs.fresh == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-private-inputs-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ steps.prepare.outputs.public }}/receiver-receipt.json
+            ${{ steps.prepare.outputs.public }}/route-execution.json
+          if-no-files-found: error
+          retention-days: 14
