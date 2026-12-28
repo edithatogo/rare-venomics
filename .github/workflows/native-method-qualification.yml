@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - .github/workflows/native-method-qualification.yml
+      - scripts/native_replay_carrier.py
+      - scripts/native_qc_receive.py
+      - scripts/tests/test_native_replay_carrier.py
       - scripts/tests/qualify_rust_scale_oracle.R
       - scripts/tests/qualify_matched_masks.R
       - scripts/tests/blas_rounding_diagnostic.py
@@ -115,9 +118,21 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - name: Run pinned C CLI on the unrelated author fixture and compare to retained corrected oracle
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Verify the pinned producer, carrier and archive index
         env:
           GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          uv run --project tools/hf-release --frozen --no-dev --python 3.15.2 \
+            python scripts/native_replay_carrier.py "$RUNNER_TEMP/native-replay"
+      - name: Run pinned C CLI on the unrelated author fixture and compare to retained corrected oracle
+        env:
           PYTHONPATH: scripts
         shell: bash
         run: |
@@ -125,15 +140,11 @@ jobs:
           umask 077
           work="$RUNNER_TEMP/sesame-full"
           mkdir -p "$work" artifacts/sesame-full
-          # Receiving-main archive preserves the two original pinned reference members.
-          # CI expiry: 2026-12-23T13:16:03Z; durable archive retention remains open.
-          gh api repos/edithatogo/rare-venomics/actions/artifacts/16289190101/zip > "$work/native.zip"
-          printf '%s  %s\n' 'ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936' "$work/native.zip" | sha256sum -c -
           git clone --quiet --no-checkout https://github.com/zhou-lab/sesame.git "$work/source"
           git -C "$work/source" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
           git -C "$work/source" submodule update --init --recursive
           test "$(git -C "$work/source/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
-          make -C "$work/source" CURL=0 -j2 sesame > artifacts/sesame-full/build.log 2>&1
+          make -C "$work/source" CURL=0 -j2 sesame > "$work/build.log" 2>&1
           curl --fail --silent --show-error --proto '=https' --max-time 120 --max-filesize 4583258 \
             https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/HM450/HM450.ordering.tsv.gz \
             -o "$work/C_ordering.tsv.gz"
@@ -145,16 +156,14 @@ jobs:
             -v "$GITHUB_WORKSPACE/scripts/tests/qualify_matched_masks.R:/oracle.R:ro" \
             bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f \
             bash -euc 'Rscript --vanilla -e "BiocManager::install(c(\"sesame\",\"sesameData\"),version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)"; Rscript --vanilla /oracle.R /work' \
-            > artifacts/sesame-full/mask-oracle.log 2>&1
+            > "$work/mask-oracle.log" 2>&1
           "$work/source/YAME/yame" pack -f b "$work/R_Q.txt" > "$work/R_Q.cg"
           "$work/source/YAME/yame" pack -f b "$work/R_BG.txt" > "$work/R_BG.cg"
           cat "$work/R_Q.cg" "$work/R_BG.cg" > "$work/R_compat.cm"
           printf 'M_mapping\nM_1baseSwitchSNPcommon_1pt\n' > "$work/compat-track-names.txt"
           "$work/source/YAME/yame" index -s "$work/compat-track-names.txt" "$work/R_compat.cm"
           cp "$work/mask-oracle-receipt.tsv" artifacts/sesame-full/
-          cp "$work/mask-oracle-session.txt" artifacts/sesame-full/
-          cp "$work/control-aliases.tsv" artifacts/sesame-full/
-          sha256sum "$work"/R_Q.txt "$work"/R_BG.txt "$work"/R_compat.cm "$work"/R_compat.cm.idx > artifacts/sesame-full/compat-mask-hashes.txt
+          sha256sum "$work"/R_Q.txt "$work"/R_BG.txt "$work"/R_compat.cm "$work"/R_compat.cm.idx > "$work/compat-mask-hashes.txt"
           python3 - <<'PY'
           import csv
           import gzip
@@ -166,20 +175,26 @@ jobs:
           import subprocess
           import time
           import urllib.request
-          import zipfile
           from pathlib import Path
 
+          from native_qc_receive import (
+              CARRIER_TRANSPORT, ORIGINAL_REFERENCE, TECHNICAL_MEMBERS,
+              disagreement_changes, extract_technical, readback_technical,
+              check_technical_sequence, run_technical,
+          )
           from qualify_preprocessing import beta_value, serialized_beta, checked_file
 
           start = time.monotonic()
           work = Path(os.environ["RUNNER_TEMP"]) / "sesame-full"
-          out = Path("artifacts/sesame-full")
+          out = work
+          commands = []
           contract = json.loads(Path("research/contracts/sesame-hm450-raw-q-v1.json").read_text())
           binary = work / "source/sesame"
           receipt = {"schema_version":1, "scope":"unrelated_technical_fixture_full_QCDPB_comparison",
               "source_revision":os.environ["GITHUB_SHA"], "run_id":os.environ["GITHUB_RUN_ID"],
+              "run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],
               "python":platform.python_version(), "engine_revision":contract["source_revision"],
-              "annotation_revision":contract["annotation_revision"], "commands": [],
+              "annotation_revision":contract["annotation_revision"],
               "status":"failed", "scientific_admission":False, "sample_policy_accepted":False,
               "scientific_precision_budget_accepted":False, "production_accepted":False}
           try:
@@ -193,18 +208,19 @@ jobs:
                   if len(data)!=pin["bytes"] or hashlib.sha256(data).hexdigest()!=pin["sha256"]:
                       raise ValueError("technical fixture or annotation pin differs")
                   target.write_bytes(data)
-              pins = {"technical-cohort-qc-denominator.txt": {"bytes":4498626,
-                  "sha256":"1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"},
-                  "technical-control-correction-probes.tsv.gz":{"bytes":14101677,
-                  "sha256":"44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"}}
-              with zipfile.ZipFile(work/"native.zip") as z:
-                  if len(z.namelist())!=102 or len(set(z.namelist()))!=102:
-                      raise ValueError("unexpected native archive")
-                  for name,pin in pins.items():
-                      if z.getinfo(name).file_size!=pin["bytes"]:
-                          raise ValueError("unexpected native member length")
-                      (work/name).write_bytes(z.read(name))
-                      checked_file(work/name,pin)
+              carrier = Path(os.environ["RUNNER_TEMP"]) / "native-replay"
+              receipt["carrier_check"] = json.loads((carrier / "carrier-check.json").read_bytes())
+              if receipt["carrier_check"]["status"] != "verified":
+                  raise ValueError("native replay carrier not verified")
+              archive = carrier / "native.zip"
+              checked_file(archive, {
+                  "bytes": CARRIER_TRANSPORT["size_in_bytes"],
+                  "sha256": CARRIER_TRANSPORT["digest"].removeprefix("sha256:"),
+              })
+              extract_technical(archive, work, TECHNICAL_MEMBERS)
+              receipt["original_reference"] = ORIGINAL_REFERENCE
+              receipt["clean_readback"] = readback_technical(work, TECHNICAL_MEMBERS)
+              receipt["reference_members_retained"] = False
               eligible = (work/"technical-cohort-qc-denominator.txt").read_text().splitlines()
               if len(eligible)!=408966 or eligible!=sorted(set(eligible)):
                   raise ValueError("fixed denominator differs")
@@ -216,18 +232,17 @@ jobs:
                   "--mask",str(assets/"HM450.hg38.mask.cm"),"--min-beads","3","--threads","2",
                   "--output","beta,pval,qc","--out",str(target),"--tmp",str(work),
                   str(work/"idats/HM450"/sample)]
-              receipt["commands"].append(command)
               receipt["binary_sha256"] = hashlib.sha256(binary.read_bytes()).hexdigest()
-              subprocess.run([str(binary),"version"],check=True,env=env,stdout=(out/"version.txt").open("w"))
+              with (out/"version.txt").open("w") as stream:
+                  run_technical(commands,[str(binary),"version"],env=env,stdout=stream,timeout=30)
               with (out/"preprocess.log").open("w") as log:
-                  subprocess.run(command,env=env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+                  run_technical(commands,command,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=600)
               values={}
               for kind in ("beta","pval"):
                   command=[str(binary),"describe-probe","--platform","HM450","--all",str(target/(kind+".cg"))]
-                  receipt["commands"].append(command)
                   file=work/(kind+".tsv")
                   with file.open("w") as stream:
-                      subprocess.run(command,env=env,check=True,stdout=stream,timeout=180)
+                      run_technical(commands,command,env=env,stdout=stream,timeout=180)
                   if (target/(kind+".cg.idx")).read_text()!=sample+"\t0\n":
                       raise ValueError("sample index differs")
                   data={}
@@ -292,7 +307,7 @@ jobs:
               if seen!=fixed or counts["R_valid_M"]!=366397:
                   raise ValueError("corrected native oracle denominator differs")
               receipt.update(counts=counts,maximum_absolute_error=max_error,
-                  status="comparison_observed", exact_serialized_agreement=not any(counts[k] for k in
+                  exact_serialized_agreement=not any(counts[k] for k in
                   ("p_serialized_mismatches","beta_serialized_mismatches","detection_disagreements","valid_M_disagreements")),
                   note="Historical C annotation vs native corrected oracle; even exact common-ID agreement is technical only. Differences are not accepted by a tolerance invented after inspection.")
               receipt["qc_sha256"]=hashlib.sha256((target/"qc.tsv").read_bytes()).hexdigest()
@@ -306,13 +321,12 @@ jobs:
                       "--mask",str(assets/"HM450.hg38.mask.cm"),"--min-beads",str(beads),
                       "--threads","2","--output","beta","--out",str(stage_dir),"--tmp",str(work),
                       str(work/"idats/HM450"/sample)]
-                  receipt["commands"].append(cmd)
                   with (out/(label+".log")).open("w") as log:
-                      subprocess.run(cmd,env=env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+                      run_technical(commands,cmd,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=600)
                   export=work/(label+".tsv")
                   with export.open("w") as stream:
-                      subprocess.run([str(binary),"describe-probe","--platform","HM450","--all",
-                                      str(stage_dir/"beta.cg")],env=env,check=True,stdout=stream,timeout=180)
+                      run_technical(commands,[str(binary),"describe-probe","--platform","HM450","--all",
+                                      str(stage_dir/"beta.cg")],env=env,stdout=stream,timeout=180)
                   with export.open() as stream:
                       reader=csv.reader(stream,delimiter="\t")
                       if next(reader)!=["Probe_ID",sample]:
@@ -364,7 +378,6 @@ jobs:
               receipt["control_classification_disagreements"]=len(changed)
               receipt["original_control_semantics_equal"]=not changed
               receipt["control_alias_sha256"]=hashlib.sha256((work/"control-aliases.tsv").read_bytes()).hexdigest()
-              receipt["control_classification_changes"]=[row for row in aliases if row["C_ID"] in changed]
               alternate=work/"R-class-assets"
               shutil.copytree(work/"assets",alternate)
               new_order=alternate/"HM450/HM450.ordering.tsv.gz"
@@ -395,16 +408,14 @@ jobs:
                       "--mask",str(work/"R_compat.cm"),"--min-beads","3","--threads","2",
                       "--output","beta,pval","--out",str(compat),"--tmp",str(work),
                       str(work/"idats/HM450"/sample)]
-                  receipt["commands"].append(cmd)
                   with (out/(scenario+"-preprocess.log")).open("w") as log:
-                      subprocess.run(cmd,env=scenario_env,check=True,stdout=log,stderr=subprocess.STDOUT,timeout=600)
+                      run_technical(commands,cmd,env=scenario_env,stdout=log,stderr=subprocess.STDOUT,timeout=600)
                   aligned={}
                   for key in ("beta","pval"):
                       cmd=[str(binary),"describe-probe","--platform","HM450","--all",str(compat/(key+".cg"))]
-                      receipt["commands"].append(cmd)
                       export=work/(scenario+"-"+key+".tsv")
                       with export.open("w") as stream:
-                          subprocess.run(cmd,env=scenario_env,check=True,stdout=stream,timeout=180)
+                          run_technical(commands,cmd,env=scenario_env,stdout=stream,timeout=180)
                       with export.open() as stream:
                           reader=csv.reader(stream,delimiter="\t")
                           if next(reader)!=["Probe_ID",sample]:
@@ -416,8 +427,7 @@ jobs:
                       receipt[scenario+"_"+key+"_sha256"]=hashlib.sha256(export.read_bytes()).hexdigest()
                   summary={"compared":0,"valid_C":0,"valid_R":0,"valid_disagreements":0,
                       "detection_disagreements":0,"p_serialized_mismatches":0,"beta_serialized_mismatches":0,
-                      "p_max_abs_error":0.0,"beta_max_abs_error":0.0,"previous_disagreements_resolved":0,
-                      "new_disagreements":0}
+                      "p_max_abs_error":0.0,"beta_max_abs_error":0.0}
                   details=[]
                   with gzip.open(work/"technical-control-correction-probes.tsv.gz","rt") as stream:
                       for row in csv.DictReader(stream,delimiter="\t"):
@@ -435,10 +445,6 @@ jobs:
                           summary["valid_R"]+=int(rv)
                           summary["valid_disagreements"]+=int(cv!=rv)
                           summary["detection_disagreements"]+=int(cdet!=rdet)
-                          if probe in selected and cv==rv:
-                              summary["previous_disagreements_resolved"]+=1
-                          if probe not in selected and cv!=rv:
-                              summary["new_disagreements"]+=1
                           for key,x,y in (("p",p,rp),("beta",b,rb)):
                               summary[key+"_serialized_mismatches"]+=int((x is None)!=(y is None) or
                                   (x is not None and y is not None and x!=serialized_beta(y)))
@@ -449,22 +455,66 @@ jobs:
                                   "C_valid":cv,"R_valid":rv,"C_detection":cdet,"R_detection":rdet})
                   if summary["compared"]!=408966 or summary["valid_R"]!=366397:
                       raise ValueError("compat reference denominator differs")
+                  current = {row["probe"] for row in details}
+                  if len(current) != len(details):
+                      raise ValueError("duplicate scenario disagreement")
+                  summary.update(disagreement_changes(set(selected), current))
                   receipt[scenario+"_comparison"]=summary
                   receipt[scenario+"_scope"]="Diagnostic only: complete fixed biological family; no production acceptance or changed tolerance."
                   (out/(scenario+"-disagreements.json")).write_text(json.dumps(details,indent=2,allow_nan=False)+"\n")
+                  receipt[scenario+"_disagreement_sha256"] = hashlib.sha256(
+                      (out/(scenario+"-disagreements.json")).read_bytes()).hexdigest()
+              check_technical_sequence(commands)
+              receipt["status"]="comparison_observed"
           except Exception as exc:
               receipt["failure_type"]=type(exc).__name__
               raise
           finally:
               receipt["elapsed_seconds"]=time.monotonic()-start
-              (out/"receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
+              receipt["command_count"]=len(commands)
+              receipt["commands_sha256"]=hashlib.sha256(
+                  json.dumps(commands,separators=(",",":")).encode()).hexdigest()
+              Path("artifacts/sesame-full/receipt.json").write_text(
+                  json.dumps(receipt,indent=2,allow_nan=False)+"\n")
           PY
+      - name: Remove temporary carrier files
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -f "$RUNNER_TEMP/native-replay/native.zip" \
+            "$RUNNER_TEMP/native-replay/native-transport.json"
+          rm -f "$RUNNER_TEMP/sesame-full/technical-control-correction-probes.tsv.gz" \
+            "$RUNNER_TEMP/sesame-full/technical-cohort-qc-denominator.txt"
+          mkdir -p artifacts/sesame-full
+          if ! test -f artifacts/sesame-full/receipt.json; then
+            python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          Path("artifacts/sesame-full/receipt.json").write_text(json.dumps({
+              "source_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "status": "failed",
+              "stage": "comparison_receipt_missing",
+              "scientific_admission": False,
+              "production_accepted": False,
+          }, indent=2) + "\n")
+          PY
+          fi
+          if test -f "$RUNNER_TEMP/native-replay/carrier-check.json"; then
+            cp "$RUNNER_TEMP/native-replay/carrier-check.json" artifacts/sesame-full/
+          fi
       - name: Preserve nonclinical fixture diagnostics
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: sesame-full-${{ github.sha }}
-          path: artifacts/sesame-full
+          path: |
+            artifacts/sesame-full/carrier-check.json
+            artifacts/sesame-full/receipt.json
+            artifacts/sesame-full/mask-oracle-receipt.tsv
           if-no-files-found: error
           retention-days: 14
 

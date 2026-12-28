@@ -12,6 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import native_qc_receive as receiving
 from native_qc_receive import (
     DENOMINATOR_MEMBER,
     EXPORT_MEMBER,
@@ -20,6 +21,45 @@ from native_qc_receive import (
     receive_technical_archive,
     reconcile_technical_qc,
 )
+
+
+class DiagnosticSummaryTests(unittest.TestCase):
+    def test_complete_invocations_and_failed_first_attempt(self):
+        calls = []
+        version = ["fixture", "version"]
+        with mock.patch.object(receiving.subprocess, "run", side_effect=TimeoutError) as run:
+            with self.assertRaises(TimeoutError):
+                receiving.run_technical(calls, version, timeout=13)
+            run.assert_called_once_with(version, check=True, timeout=13)
+        self.assertEqual(calls, [version])
+        with self.assertRaises(ValueError):
+            receiving.check_technical_sequence(calls)
+        with mock.patch.object(receiving.subprocess, "run") as run:
+            for n in (2, 1, 1, 1, 1, 1, 2, 2):
+                receiving.run_technical(calls, ["fixture", "preprocess"])
+                for _ in range(n):
+                    receiving.run_technical(calls, ["fixture", "describe-probe"])
+            self.assertEqual(run.call_count, 19)
+        receiving.check_technical_sequence(calls)
+        with self.assertRaises(ValueError):
+            receiving.check_technical_sequence(calls[1:] + calls[:1])
+
+    def test_decision_changes_count_features_once_even_if_the_type_changes(self):
+        previous = {"resolved", "persistent"}
+        current = {"new", "persistent"}
+        self.assertEqual(
+            receiving.disagreement_changes(previous, current),
+            {
+                "previous_disagreements_resolved": 1,
+                "new_disagreements": 1,
+                "persistent_disagreements": 1,
+            },
+        )
+        self.assertEqual(
+            receiving.disagreement_changes(previous, set())["previous_disagreements_resolved"], 2
+        )
+        with self.assertRaises(ValueError):
+            receiving.readback_technical(Path("."), {})
 
 
 class NativeQCReceiving(unittest.TestCase):
