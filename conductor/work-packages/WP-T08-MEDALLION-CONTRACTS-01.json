@@ -297,11 +297,8 @@
         "scripts/bronze_reconcile.py",
         "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.json",
         "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.md",
-        ".github/opengrep-reviewed-findings.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "conductor/tracks/t08-graphrag-factorial/plan.md",
         "conductor/work-packages/WP-BIOMED-EMBEDDINGS-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "conductor/work-packages/WP-ASSURANCE-01.json",
         "scripts/silver_gene_identifiers.py",
         "scripts/tests/test_silver_gene_identifiers.py",
@@ -865,7 +862,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "4bb84d8c5524e2f1769427c52f054d59e939f13fec31cea53e81cdc43e426f73"
+      "sha256": "d174165d0f09c782f91c9ce127a47bf3a8fca4f8407ca207c7c657dfee0208b2"
     },
     {
       "kind": "execution",
@@ -1313,7 +1310,9 @@
     "T08 resumes custody of the spelling and publisher inventory files after the T09 repair. Both retain their received contents. T07 takes this package record to receive the performance plan.",
     "Transfer the spelling configuration to the biomedical panel package for two frozen literals only. Keep the existing entries, file coverage and shared health checks. T08 receives the T09 record for the graph reader.",
     "Received PR #533 at 2687a141c0eead1806b767577c95b108ba53b8f0, tree af7f5e086388bbdca44629d4bc616051132419b5. Strict PR 52231079652 and main 52233998664 verified all 44 checks. Run 52233998644 verified 62 of 67 registered releases. Preserve the failure, all five missing groups and the later independent attempts.",
-    "The T08 integrator receives the public identifier paths, the plan and the related package records for this review. The original Silver projections and other mapping holds remain in force. No changes to the trusted writer, discovery, patient processing, cohort linkage, gene–drug pairs or study admission."
+    "The T08 integrator receives the public identifier paths, the plan and the related package records for this review. The original Silver projections and other mapping holds remain in force. No changes to the trusted writer, discovery, patient processing, cohort linkage, gene–drug pairs or study admission.",
+    "Received PR 542 at 09bd5e0b3e54dd9616b736bce4774e3922c2d3aa. All 16 paths matched the reviewed tree. Both protected runs 52356540206 and 52359983216 passed all 44 strict checks. The two Silver tables remain public feature metadata. All 300 linkage pairs retain their holds. This change makes no new scientific or disclosure decision.",
+    "T09 receives both package records and the publisher file inventory for the technical receiving change. Only the historical reader digest changes in that inventory. Keep the three decisions and all graph and publication holds."
   ],
-  "pull_request": null
+  "pull_request": 542
 }

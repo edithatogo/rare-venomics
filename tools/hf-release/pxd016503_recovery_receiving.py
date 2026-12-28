@@ -14,6 +14,10 @@ DIRECTORY = "research/qualification/pxd016503-recovery-publication-2026-12-27/"
 CONTRACT_PATH = DIRECTORY + "receiving-contract.json"
 CONTRACT_SHA256 = "471d6a75f2275debb21daae092e91c758b40c1c42bbcb84d2c5b09dd0e6d94c9"
 SOURCE_BINDINGS_SHA256 = "e7a671229f2286d023655d78782d2e1eb48dbcfa59bd1bcd034a5543fb726910"
+HISTORICAL_CONTRACT_PATH = DIRECTORY + "technical-contract-2687a141.json"
+HISTORICAL_CONTRACT_SHA256 = "ad1f2f0cd8b158aff299e5c3d279c1285aa2e1fae022ef7c023be66debb890a4"
+HISTORICAL_SOURCE_SHA256 = "94f385b416e8882ab0774dffcc2fde91c4d3353377c57aa546b5bf0874a894b7"
+HISTORICAL_RECEIPT_SHA256 = "67299c9f9c9a5a5b335af3eeff8bd20f0e1f61ffde0c559acade20c1891e6de7"
 WORKFLOW = ".github/workflows/reusable-discovery-intake.yml"
 MEMBER = "bronze-source-inventory-receipt.json"
 RUNTIME_PATTERN = r"rustc 1\.95\.0 \([0-9a-f]{7,40} [0-9]{4}-[0-9]{2}-[0-9]{2}\)"
@@ -421,12 +425,21 @@ def receive(root: Path, binding: Record) -> tuple[Record, list[str]]:
 def _receive(root: Path, binding: Record) -> tuple[Record, list[str]]:
     paths: list[str] = []
     contract = fixed(root, CONTRACT_PATH, CONTRACT_SHA256, paths)
+    contract_path, contract_hash = CONTRACT_PATH, CONTRACT_SHA256
+    source_hash = SOURCE_BINDINGS_SHA256
+    # Only the exact reviewed receipt can select the later producer. An edited
+    # envelope cannot choose a different source bundle by changing its own fields.
+    historical = binding.get("sha256") == HISTORICAL_RECEIPT_SHA256
+    if historical:
+        contract_path, contract_hash = HISTORICAL_CONTRACT_PATH, HISTORICAL_CONTRACT_SHA256
+        contract = fixed(root, contract_path, contract_hash, paths)
+        source_hash = HISTORICAL_SOURCE_SHA256
     bundle = contract["source_bundle"]
     require(
         same(bundle["path_count"], 14)
         and len(bundle["source_bindings"]) == 14
-        and pipeline.digest(encoded(bundle["source_bindings"])) == SOURCE_BINDINGS_SHA256
-        and bundle["source_bindings_sha256"] == SOURCE_BINDINGS_SHA256,
+        and pipeline.digest(encoded(bundle["source_bindings"])) == source_hash
+        and bundle["source_bindings_sha256"] == source_hash,
         "pxd_fixed_source_bundle",
     )
     original = contract["original_contracts"]
@@ -459,11 +472,15 @@ def _receive(root: Path, binding: Record) -> tuple[Record, list[str]]:
         and same(value.get("accepted_companion_count"), 1)
         and all(value.get(key) is False for key in FALSE_FIELDS)
         and same(value["qualification_source_bindings"], bundle["source_bindings"])
-        and value["qualification_source_bindings_sha256"] == SOURCE_BINDINGS_SHA256
+        and value["qualification_source_bindings_sha256"] == source_hash
         and same(value["initial_failed_receipt"], initial)
-        and same(value["contract"], {"path": CONTRACT_PATH, "sha256": CONTRACT_SHA256}),
+        and same(value["contract"], {"path": contract_path, "sha256": contract_hash}),
         "pxd_receiving_not_accepted",
     )
+    if historical:
+        # Preserve every earlier observation without assigning additional credit.
+        for earlier in pipeline.records(value["superseded_or_failed_recovery_observations"]):
+            bound(root, earlier["receipt"], paths)
     review = bound(
         root,
         value["independent_receiving_review"],
@@ -481,7 +498,7 @@ def _receive(root: Path, binding: Record) -> tuple[Record, list[str]]:
         and review.get("record_type") == "pxd016503_recovery_independent_review"
         and review.get("status") == "approved_actual_receiving"
         and review.get("source_id") == "PXD016503"
-        and review.get("source_bindings_sha256") == SOURCE_BINDINGS_SHA256
+        and review.get("source_bindings_sha256") == source_hash
         and all(review.get(key) is False for key in FALSE_FIELDS)
         and review.get("approved_projection_sha256")
         == pipeline.digest(encoded({key: value[key] for key in PROJECTION_FIELDS})),
@@ -534,7 +551,7 @@ def _receive(root: Path, binding: Record) -> tuple[Record, list[str]]:
     for entry in source_revisions:
         require(
             same(entry["source_bindings"], bundle["source_bindings"])
-            and entry["source_bindings_sha256"] == SOURCE_BINDINGS_SHA256
+            and entry["source_bindings_sha256"] == source_hash
             and same(entry["source_git_blobs"], expected_blobs)
             and entry["verified_by"] == reviewer
             and entry["source_tree_received"] is True,
@@ -599,7 +616,7 @@ def _receive(root: Path, binding: Record) -> tuple[Record, list[str]]:
         "record_type": "pxd016503_recovery_received_identity",
         "source_id": "PXD016503",
         "status": "independently_received",
-        "source_bindings_sha256": SOURCE_BINDINGS_SHA256,
+        "source_bindings_sha256": source_hash,
         "actual_qualifying_revisions": revisions,
         "objects": objects,
         "companion": companion_identity,

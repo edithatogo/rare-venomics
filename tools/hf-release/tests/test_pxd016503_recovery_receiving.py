@@ -1,4 +1,4 @@
-"""Synthetic metadata only; these fixtures contain no downloaded original bytes."""
+"""Historical job metadata and synthetic fixtures contain no original file bytes."""
 
 import copy
 import hashlib
@@ -635,6 +635,82 @@ class RecoveryReceivingTests(unittest.TestCase):
         binding = self.write(DIRECTORY + "byte-receiving.json", value)
         with self.assertRaisesRegex(receiver.ReceivingError, "^pxd_receiving_not_accepted$"):
             receiver.receive(self.root, binding)
+
+
+class HistoricalReceiptTests(unittest.TestCase):
+    """Only the metadata of these completed jobs is used here."""
+
+    def setUp(self):
+        self.name = DIRECTORY + "byte-receiving.json"
+        self.raw = (ROOT / self.name).read_bytes()
+        self.binding = {
+            "path": self.name,
+            "sha256": receiver.HISTORICAL_RECEIPT_SHA256,
+            "size_bytes": len(self.raw),
+        }
+        self.proof, self.paths = receiver.receive(ROOT, self.binding)
+
+    def test_bound_jobs_preserve_every_earlier_observation(self):
+        self.assertEqual(self.proof["source_bindings_sha256"], receiver.HISTORICAL_SOURCE_SHA256)
+        self.assertEqual(
+            self.proof["actual_qualifying_revisions"],
+            ["2687a141c0eead1806b767577c95b108ba53b8f0"],
+        )
+        self.assertEqual(len(self.paths), 41)
+        self.assertEqual(len(set(self.paths)), 41)
+        self.assertIn(receiver.CONTRACT_PATH, self.paths)
+        self.assertIn(receiver.HISTORICAL_CONTRACT_PATH, self.paths)
+        entries = self.proof["objects"]
+        self.assertEqual([item["object_index"] for item in entries], list(range(12)))
+        self.assertEqual(len({item["actual_receipt"]["job_id"] for item in entries}), 12)
+        self.assertEqual(sum(item["size_bytes"] for item in entries), 1_900_055_265)
+        self.assertEqual(self.proof["selected_bytes"], 1_900_056_595)
+        self.assertEqual(self.proof["companion"]["source_file_credit"], 0)
+        self.assertEqual(self.proof["initial_failed_receipt_credit"], 0)
+        self.assertIsNone(self.proof["deposit_inventory_decision"])
+        for name in (*receiver.FALSE_FIELDS, "contents_reviewed"):
+            self.assertIs(self.proof[name], False)
+        value = json.loads(self.raw)
+        earlier = value["superseded_or_failed_recovery_observations"]
+        self.assertEqual(len(earlier), 19)
+        self.assertTrue(all(item["credit"] == 0 for item in earlier))
+        paths = [row["receipt"]["path"] for row in earlier + value["objects"]]
+        self.assertEqual(len(set(paths)), 31)
+        self.assertTrue(set(paths).issubset(self.paths))
+
+    def test_rewriting_history_cannot_select_the_new_contract(self):
+        value = json.loads(self.raw)
+        value["superseded_or_failed_recovery_observations"].clear()
+        content = encoded(value)
+        root = self.copy_evidence()
+        (root / self.name).write_bytes(content)
+        forged = {**self.binding, "sha256": digest(content), "size_bytes": len(content)}
+        with self.assertRaisesRegex(receiver.ReceivingError, "^pxd_receiving_not_accepted$"):
+            receiver.receive(root, forged)
+        with self.assertRaisesRegex(receiver.ReceivingError, "^pxd_evidence_size$"):
+            receiver.receive(root, self.binding)
+
+    def test_every_input_is_required_under_the_reviewed_pin(self):
+        root = self.copy_evidence()
+        self.assertEqual(receiver.receive(root, self.binding)[0], self.proof)
+        for relative in self.paths:
+            with self.subTest(path=relative):
+                path = root / relative
+                content = path.read_bytes()
+                path.write_bytes(bytes([content[0] ^ 1]) + content[1:])
+                with self.assertRaisesRegex(receiver.ReceivingError, "^pxd_evidence_digest$"):
+                    receiver.receive(root, self.binding)
+                path.write_bytes(content)
+
+    def copy_evidence(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        root = Path(scratch.name)
+        for relative in self.paths:
+            target = root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / relative).read_bytes())
+        return root
 
 
 if __name__ == "__main__":
