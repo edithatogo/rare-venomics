@@ -21,6 +21,43 @@
       "groupName": "reviewed V01 publication workflow",
       "dependencyDashboardApproval": true,
       "automerge": false
+    },
+    {
+      "description": "Hold automated updates to workflow files bound by frozen work-package SHA-256 digests (WP-ASSURANCE-01, WP-T08-MEDALLION-CONTRACTS-01, WP-T09-ENVENOMATION-INTAKE-01) until explicitly approved and re-bound",
+      "matchFileNames": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/medallion-graphrag-orchestrator.yml",
+        ".github/workflows/reusable-graphrag-build.yml",
+        ".github/workflows/reusable-silver-normalize.yml",
+        ".github/workflows/reusable-python-qualification.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/catalogue-source-refresh.yml",
+        ".github/workflows/rare-disease-foundations.yml",
+        ".github/workflows/reusable-discovery-intake.yml",
+        ".github/workflows/rare-disease-orchestration.yml"
+      ],
+      "groupName": "frozen work-package bound workflows",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Hold automated updates to the pinned Rust toolchain covered by strict verification and review bindings",
+      "matchFileNames": [
+        "rust-toolchain.toml"
+      ],
+      "groupName": "pinned rust toolchain",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Hold automated bumps to astral-sh/setup-uv and actions/setup-python version pins verified by strict-verification and workflow pin tests",
+      "matchPackageNames": [
+        "astral-sh/setup-uv",
+        "actions/setup-python"
+      ],
+      "groupName": "pinned CI runtime setup actions",
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ]
 }
