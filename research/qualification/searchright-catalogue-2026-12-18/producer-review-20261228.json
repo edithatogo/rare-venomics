@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "scope": "public_catalogue_producer_receiving",
+  "previous_live_run": {
+    "artifact_id": 18075561299,
+    "artifact_sha256": "607100f720d1ee9333c535ea7cc93d8c3ae727b70e8269d2e7ec6d8e21fac2c3",
+    "attempt": 1,
+    "decisions": {
+      "candidate": 19,
+      "excluded": 624,
+      "held": 33
+    },
+    "distinct_accessions": 674,
+    "export_sha256": "6ae36b5b52deb7c672e2b3f8c94ab789cef7e004683f8ce099f622616f308bdc",
+    "failed": [
+      {
+        "code": "invalid_response",
+        "provider": "omicsdi",
+        "request_id": "omicsdi-kabuki"
+      },
+      {
+        "code": "invalid_response",
+        "provider": "omicsdi",
+        "request_id": "omicsdi-sotos"
+      },
+      {
+        "code": "invalid_response",
+        "provider": "omicsdi",
+        "request_id": "omicsdi-adnp"
+      },
+      {
+        "code": "invalid_response",
+        "provider": "omicsdi",
+        "request_id": "omicsdi-fabry"
+      },
+      {
+        "code": "invalid_response",
+        "provider": "omicsdi",
+        "request_id": "omicsdi-gaucher"
+      },
+      {
+        "code": "invalid_response",
+        "provider": "omicsdi",
+        "request_id": "omicsdi-niemann-pick"
+      },
+      {
+        "code": "invalid_response",
+        "provider": "datacite",
+        "request_id": "datacite-fabry"
+      },
+      {
+        "code": "invalid_response",
+        "provider": "datacite",
+        "request_id": "datacite-gaucher"
+      }
+    ],
+    "manifest_sha256": "0b445ecffc79976ac87a6463027dbdd6a1a7d4bc11b5c966768695a2b9d86a3b",
+    "observations": 676,
+    "participant_admission": false,
+    "payload_acquisition": false,
+    "prior_export_rejected_by_new_pin": true,
+    "producer": "9869bb68fd37c573727ab80e8790bd5556e41f37",
+    "profile_sha256": "414914d719b61f26d7c9ebf8b47644406ecb451d2bce76a213cd29437b2613b8",
+    "revision": "694e63c54fe6dd1752c0db34413a7c6796986ffe",
+    "run": 52352572859,
+    "scientific_admission": false,
+    "sources": {
+      "complete": 10,
+      "failed": 8,
+      "partial": 0
+    },
+    "original_publication": "12ca58b71c9b7e92a6f4953db0aa6d504e50741d"
+  },
+  "upstream": {
+    "revision": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+    "tree": "8f533427a6cca602760a5b4c062d81e629b7cbcc",
+    "ci": 52239946547,
+    "focused": 52239946629,
+    "artifacts": [
+      {
+        "id": 18027417381,
+        "name": "omicsdi-live-receipt-49817a792daa3abf2e44ad8933cfb24af8cece93",
+        "digest": "sha256:565ca1de3fb85cd5896cd350e5ed24eb031779b6d19924d445c2f23c1e974a19",
+        "size": 1003,
+        "created": "2026-12-28T06:34:13Z",
+        "expires": "2027-01-11T06:34:13Z",
+        "job": 161547866668
+      },
+      {
+        "id": 18027134055,
+        "name": "dataset-collection-live-49817a792daa3abf2e44ad8933cfb24af8cece93",
+        "digest": "sha256:2ab82cdd0039b3ad75c5bb73e59a8d2270800ca33ca013e6fa673abcdb13ee3b",
+        "size": 3472,
+        "created": "2026-12-28T06:35:08Z",
+        "expires": "2027-01-11T06:35:07Z",
+        "job": 161547866668
+      }
+    ],
+    "jobs": [
+      [
+        161546885644,
+        "Static contracts and roadmap evidence"
+      ],
+      [
+        161546885952,
+        "Declared Rust version"
+      ],
+      [
+        161546885976,
+        "Rust (windows-latest)"
+      ],
+      [
+        161546886054,
+        "Rust (macos-latest)"
+      ],
+      [
+        161546886081,
+        "Rust (ubuntu-latest)"
+      ],
+      [
+        161546885731,
+        "regression"
+      ],
+      [
+        161547866668,
+        "live-qualification"
+      ]
+    ],
+    "accepted": false
+  },
+  "source_files": {
+    ".github/workflows/omicsdi-focused.yml": {
+      "bytes": 18337,
+      "blob": "4992d3eaea9a940b2b3cc9c494cb7731ec362c2d",
+      "sha256": "27fda44f5168e87388d5af9a2a0396d2895ec0ae83dfb9a9b3de48bf3b8ef13f"
+    },
+    "Cargo.lock": {
+      "bytes": 78094,
+      "blob": "5dd60f683a4813e3e208cf0dd7f1bd8384724742",
+      "sha256": "d02351e420838e46d3f819be30fea5e863661d70ad6093b96bc27c6f1b59e618"
+    },
+    "Cargo.toml": {
+      "bytes": 5636,
+      "blob": "ed5913ae9fdbfd54189b911c9e35e4ff2d082d17",
+      "sha256": "7556f743952e7b9943f72d34bc0150c036d17bb6e0981cdd32f087898ecc6de1"
+    },
+    "contracts/examples/dataset-collection-manifest.v1.json": {
+      "bytes": 1133,
+      "blob": "80253286dbc59897b296d85e033eae7eaf10f5fd",
+      "sha256": "54eed6a596849715fa448fbc795efcd4620ef0b61eb410316c3a94b220262788"
+    },
+    "crates/searchright-cli/Cargo.toml": {
+      "bytes": 577,
+      "blob": "79e429c35cb7046a7aed817f4218b36ccae97e19",
+      "sha256": "ddfb5b6de9b015b52208feaae831375f2829e0b1313bbcbbcf8ae3638e1139d3"
+    },
+    "crates/searchright-connectors/src/omicsdi.rs": {
+      "bytes": 9223,
+      "blob": "35c64e419197c58883aae68d11204d79293c6f0c",
+      "sha256": "950d07dd59b7ab5ed9103134655bc8ad55e527e348ad4359136a657d5b3f2308"
+    },
+    "crates/searchright/src/collection.rs": {
+      "bytes": 37478,
+      "blob": "65398046b95e7e305f26c3ffe87bd212c4f8e3e2",
+      "sha256": "4366ca287194cce9a885b1fd022023bbbf34775604a9f96593d90a0a30540410"
+    },
+    "docs/dataset-collection.md": {
+      "bytes": 13645,
+      "blob": "3708c86177d77b203a4cb715119b325dfb410b36",
+      "sha256": "89ff1835b90120fc3adef1d11d1413a893c9111205ffa0ef7330df46228b005b"
+    },
+    "tests/fixtures/dataset-collection-pages.json": {
+      "bytes": 5697,
+      "blob": "c83b72e70e630f7452c44d805f907f06750e9567",
+      "sha256": "d41a1c0a7200eaa3e19a26eb071a9f6301d7d06b4928dc4c93e448956c869a14"
+    }
+  },
+  "collection_control": {
+    "archive": "2ab82cdd0039b3ad75c5bb73e59a8d2270800ca33ca013e6fa673abcdb13ee3b",
+    "artifact_id": 18027134055,
+    "control_profile": {
+      "collection_manifest": "research/registries/searchright-collection.json",
+      "collection_profile_id": "bounded-source-canary",
+      "exclude_accessions": [],
+      "exclude_terms": [],
+      "organism_labels": [
+        "Homo sapiens"
+      ],
+      "producer_revision": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+      "profile_id": "human-methylation-candidates",
+      "schema_version": 1,
+      "taxonomy_ids": [
+        "9606"
+      ],
+      "terms_any": [
+        "methylation",
+        "methylome",
+        "bisulfite",
+        "450K",
+        "EPIC"
+      ]
+    },
+    "fixture_files": 8,
+    "matches_approved_collection": false,
+    "members": {
+      "dataset-collection-export.json": {
+        "bytes": 13775,
+        "sha256": "9c090d1cb0b6bc414c8a2acd13213721ddf3ad82b3a0091f633d37b62ff1d4d6"
+      },
+      "dataset-collection-export.sha256": {
+        "bytes": 65,
+        "sha256": "400e1686031c33146273d5069d14aba9bf65ec06c864a4ab6da3a5206d6c898c"
+      },
+      "dataset-collection-manifest.json": {
+        "bytes": 845,
+        "sha256": "a2934d6fc63178b7975f0c1aaaabdadb582eb6605287cf9a58a5c25509123518"
+      }
+    },
+    "negative_controls": [
+      "original_producer_pin",
+      "approved_collection_identity"
+    ],
+    "observations": 3,
+    "payload_acquisition": false,
+    "pins": {
+      "collection_manifest_sha256": "a2934d6fc63178b7975f0c1aaaabdadb582eb6605287cf9a58a5c25509123518",
+      "export_sha256": "9c090d1cb0b6bc414c8a2acd13213721ddf3ad82b3a0091f633d37b62ff1d4d6",
+      "producer_repository": "edithatogo/searchright",
+      "producer_revision": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+      "profile_sha256": "048658d428836048ba0bbcb6af5b9aa6d3942ab2ac9e5a7e60b56f2b203df8ec",
+      "receiver_repository": "edithatogo/rare-venomics",
+      "receiver_sha256": "3ba3e27ab8303d4f8a4c01517968bf6dabc07d079c9a5d51e169168f43f596cf",
+      "source_revision": "09bd5e0b3e54dd9616b736bce4774e3922c2d3aa"
+    },
+    "previous_filter_profile_sha256": "414914d719b61f26d7c9ebf8b47644406ecb451d2bce76a213cd29437b2613b8",
+    "previous_request_manifest_sha256": "0b445ecffc79976ac87a6463027dbdd6a1a7d4bc11b5c966768695a2b9d86a3b",
+    "producer": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+    "profile_differences": [
+      "collection_profile_id",
+      "producer_revision"
+    ],
+    "profile_serialization": "experiment_pipeline.canonical without a trailing newline",
+    "receiver_sha256": "3ba3e27ab8303d4f8a4c01517968bf6dabc07d079c9a5d51e169168f43f596cf",
+    "replay_identical": true,
+    "run": 52239946629,
+    "scientific_admission": false,
+    "scope": "upstream_three_request_consumer_control",
+    "selection_counts": {
+      "candidate": 0,
+      "excluded": 3,
+      "held": 0
+    },
+    "snapshot": "e1cce45e71e053087a7cc83e862519889d778182f3b55a83561d9dfd9d2a5a8c",
+    "source": "09bd5e0b3e54dd9616b736bce4774e3922c2d3aa",
+    "source_counts": {
+      "complete": 0,
+      "failed": 0,
+      "partial": 3
+    },
+    "received_files": [
+      {
+        "path": "accessions.json",
+        "sha256": "945796ad95121dae4590db767d3f5ff10a7b2f805dfc17409fa4b6760c625ebd"
+      },
+      {
+        "path": "catalogue.jsonl",
+        "sha256": "464da6322274cf98d0a3e3d7f1bc7f1852ad73b8ca241aba84a9fcd8beb03e4b"
+      },
+      {
+        "path": "collection-profile.json",
+        "sha256": "a2934d6fc63178b7975f0c1aaaabdadb582eb6605287cf9a58a5c25509123518"
+      },
+      {
+        "path": "filter-profile.json",
+        "sha256": "048658d428836048ba0bbcb6af5b9aa6d3942ab2ac9e5a7e60b56f2b203df8ec"
+      },
+      {
+        "path": "manifest.json",
+        "sha256": "8460ab55468df8d5aeb1409a1a92f5fe21a8ab10a1b19f7dc37e9bc5076020fd"
+      },
+      {
+        "path": "receipt.json",
+        "sha256": "f5ae14ba1114b52abff19dad10f278450ebb351c9f4cb6002333bb3a63c159f5"
+      },
+      {
+        "path": "source-export.json",
+        "sha256": "9c090d1cb0b6bc414c8a2acd13213721ddf3ad82b3a0091f633d37b62ff1d4d6"
+      },
+      {
+        "path": "sources.json",
+        "sha256": "119053215b41d2633adbaf1e88310220f67568a686825b6ca5c827b4b655876c"
+      }
+    ]
+  },
+  "omicsdi_diagnostic": {
+    "archive": "565ca1de3fb85cd5896cd350e5ed24eb031779b6d19924d445c2f23c1e974a19",
+    "artifact_id": 18027417381,
+    "members": {
+      "omicsdi-live-receipt.json": {
+        "bytes": 2008,
+        "sha256": "726fc8ab787e5ad2d05a4428d0f7169b3061ca625fb8747ed0e59eee0a1d9453"
+      }
+    },
+    "pages": 2,
+    "payload_acquisition": false,
+    "producer": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+    "returned": 4,
+    "run": 52239946629,
+    "scientific_admission": false,
+    "scope": "bounded_omicsdi_diagnostic",
+    "source": "09bd5e0b3e54dd9616b736bce4774e3922c2d3aa"
+  },
+  "historical": {
+    "pull_request": 868,
+    "commit": "abbd83f4ad9c69af90045a0ebf88b38c1f0393f6",
+    "ci_cancelled": 50753378731,
+    "focused_failed": 50753378754
+  },
+  "ongoing_requirements": [
+    "protected_fixture_handoff",
+    "full_subscription",
+    "immutable_readback"
+  ],
+  "scientific_admission": false,
+  "control_checks": {
+    "replayed": true,
+    "files": 8,
+    "crossed_snapshot_rejected": true,
+    "previous_inputs_in_control": "abaaf1675f66d29a17802bd8a58ca49d88c33d5341653fd58193cf176fc87a9d"
+  },
+  "candidate": {
+    "path": "research/registries/searchright-catalogue-profile.json",
+    "sha256": "795ebd74e779cd62be42d9334131051af1f5f65046e7ca0d701e94f386cf4ef1",
+    "producer": "49817a792daa3abf2e44ad8933cfb24af8cece93",
+    "only_profile_change": "producer_revision",
+    "request_count": 18,
+    "fixture_handoff_required": true,
+    "full_collection_required": true,
+    "immutable_readback_required": true,
+    "grants_selection": false,
+    "scientific_admission": false,
+    "participant_data": false
+  }
+}

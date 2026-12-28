@@ -366,3 +366,14 @@ Expect 16 unique table addresses, five publications and no missing source
 lists. The table files total 171,416,865 bytes. The 37-object readback also
 includes manifests and other metadata. A missing source list needs review.
 Keep table rows, observation keys and people separate.
+
+### 28 December 2026 — Receiving a reviewed discovery producer
+
+The [catalogue review][catalogue-pin-20261228] keeps all 18 requests
+and changes only the producer revision. Retain the previous eight
+failures. The three partial upstream controls cannot qualify the full
+subscription. Check the full source ledger and all nine objects on
+the immutable publication revision before accepting the handoff.
+No study selection, molecular admission or automatic approval follows.
+
+[catalogue-pin-20261228]: ../../../research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.md

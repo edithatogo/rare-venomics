@@ -98,7 +98,7 @@
     {
       "kind": "implementation",
       "path": "research/registries/searchright-catalogue-profile.json",
-      "sha256": "414914d719b61f26d7c9ebf8b47644406ecb451d2bce76a213cd29437b2613b8"
+      "sha256": "795ebd74e779cd62be42d9334131051af1f5f65046e7ca0d701e94f386cf4ef1"
     },
     {
       "kind": "implementation",
@@ -264,6 +264,7 @@
     "26 December 2026 Package 2 serial handoff: .github/actionlint.yaml is transferred to WP-T08-MEDALLION-CONTRACTS-01 solely to add scoped ignore rules for the 6 thin callers of $/.github/workflows/reusable-python-qualification.yml; all existing publish-hf.yml and medallion-graphrag-orchestrator.yml rules and Searchright scope remain unchanged. RV-A1 canary remains unexecuted and this package remains active.",
     "26 December 2026 Wave 1 serial handoff (on 4d112ab): transfer scripts/searchright_catalogue_receive.py, scripts/tests/test_searchright_catalogue_receive.py, .github/workflows/catalogue-source-refresh.yml, and research/qualification/searchright-catalogue-2026-12-18/ to WP-T08-MEDALLION-CONTRACTS-01 to wire and execute the read-only RV-A1 canary harness. Remains active until live hosted execution on main and source_sha-bound receiving receipts are recorded in Wave 2.",
     "Preserve the original parser acceptance test upon the historical search package receiving handoff. Preserve the former configuration and test digests at their verified source snapshots. PR #469 is a historical receipt for its original scope.",
-    "At 0d32b63d28f00fbc7b822aef02c27ee8aedd7464 the implementation pins were scripts/cii_renovate_readiness.py cf24444455d24afde39842f01ab7e0eada3199e9bde0cf0d69c78d63cecc8130 and scripts/tests/test_cii_renovate_readiness.py c3b01227c964f4bf820bae016c40251bd6cc9f9fe2c6adbc34d79ec3608b9944. WP-T08-MEDALLION-CONTRACTS-01 receives the current files to reconcile the frozen publisher workflow approvals from PR #530. Update the live digests and retain the earlier acceptance scope."
+    "At 0d32b63d28f00fbc7b822aef02c27ee8aedd7464 the implementation pins were scripts/cii_renovate_readiness.py cf24444455d24afde39842f01ab7e0eada3199e9bde0cf0d69c78d63cecc8130 and scripts/tests/test_cii_renovate_readiness.py c3b01227c964f4bf820bae016c40251bd6cc9f9fe2c6adbc34d79ec3608b9944. WP-T08-MEDALLION-CONTRACTS-01 receives the current files to reconcile the frozen publisher workflow approvals from PR #530. Update the live digests and retain the earlier acceptance scope.",
+    "WP-T08-MEDALLION-CONTRACTS-01 maintains the profile and updates its hash here. PR 469 retains its original scope. The prior profile SHA-256 was 414914d719b61f26d7c9ebf8b47644406ecb451d2bce76a213cd29437b2613b8. The previous producer was 9869bb68fd37c573727ab80e8790bd5556e41f37."
   ]
 }

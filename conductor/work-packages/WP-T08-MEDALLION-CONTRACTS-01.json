@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Link the two reviewed public feature maps to the pinned HGNC edition in Layer 1. Verify both full identifier projections before lookup and retain every unresolved key. Preserve search results, Silver objects and scientific holds.",
+  "objective": "Receive the exact Searchright producer in the existing T08 discovery consumer. Retain the fixed subscription and each failed or partial source. Require the main catalogue receipt and immutable readback before accepting the change.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -11,7 +11,7 @@
     "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "feat/check-public-identifier-index-20261228",
+  "branch": "fix/receive-reviewed-catalogue-producer-20261228",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -71,7 +71,7 @@
     "Reproduce the failed 51 of 67 publisher outcome. Verify the exact provider ledger and approvals before bounded continuation. Reject missing or altered bytes and incomplete receipts. Retain two public readers, serial release commits, the 2 GB reserve and the 120 minute workflow ceiling. Verify publication independently on main.",
     "Bind the reviewed table set, earlier range and count check, metadata graph, protected source and actual attempt. Verify all 171,416,865 public bytes by digest and size, both dimensions for each publication and the separate factual index before reporting success. Keep identifiers and values inside runner scratch.",
     "Rebuild the closed proof from the reviewed sixteen tables and bind it to the run, attempt and range receipt before any trusted Gold cache access or export. Include the full key-reader implementation in the source digest. A preview can report no protected proof.",
-    "Verify the fixed catalogue after Rust changes on a protected revision. Each Actions attempt must stand alone. Bind the five projections to their receipt and the provider artifact. Require all 35 accessions at once and keep the scientific, publication and source rights decisions separate.",
+    "Verify the fixed catalogue after Rust changes on a protected revision. Each Actions attempt must stand alone. Bind the five projections to their receipt and the provider artifact. Require all 35 accessions at once and keep the scientific, publication and source rights decisions separate. Separately receive the 18-request Searchright collection at the new reviewed revision. Verify fixture handoff, per-query status, byte identities and all nine immutable objects. Exclude the three capped upstream control queries from live coverage.",
     "Retry only an unpinned initial public revision read after HTTP 429, at most once. Preserve the failed checkpoint and the exact retry evidence through both planning inventories. Preserve reviewed release scope and never retry a publication.",
     "Reserve time for inventory and reconciliation after a slow acquisition. The publisher must preserve failures and current-main identity checks. Only a complete verified release earns transfer credit.",
     "Retain the failed hosted read. Join observations to each approved axis without expanding both dimensions first. Verify complete coverage and reject substituted keys under the existing budgets. Reuse each free Bronze reader, keep at most two in flight and stop new reads for a release on observed failure. Require a fresh hosted read before Gold delivery.",
@@ -121,7 +121,9 @@
     "research/qualification/public-feature-identifiers-2026-12-28/README.md",
     "research/qualification/public-feature-identifiers-2026-12-28/index.json",
     "scripts/silver_gene_identifiers.py",
-    "research/registries/hgnc-gene-references.json"
+    "research/registries/hgnc-gene-references.json",
+    "research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.md",
+    "research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.json"
   ],
   "writers": [
     {
@@ -302,7 +304,10 @@
         "conductor/work-packages/WP-ASSURANCE-01.json",
         "scripts/silver_gene_identifiers.py",
         "scripts/tests/test_silver_gene_identifiers.py",
-        "research/qualification/public-feature-identifiers-2026-12-28/"
+        "research/qualification/public-feature-identifiers-2026-12-28/",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/registries/searchright-catalogue-profile.json"
       ]
     },
     {
@@ -682,7 +687,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
-      "sha256": "e499f67e1a73343c28533f13edee6604acf681dcca371d85621ba00114feeac4"
+      "sha256": "d5ceaec5abd8731ef20d770bd6646b4caa469eb687e74b714872dba7d812be0a"
     },
     {
       "kind": "implementation",
@@ -1190,6 +1195,21 @@
       "kind": "implementation",
       "path": "scripts/tests/test_silver_gene_identifiers.py",
       "sha256": "74cc33455e5780c2fdc51fedfdb897be524d787df9977902d94682c335011b69"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/registries/searchright-catalogue-profile.json",
+      "sha256": "795ebd74e779cd62be42d9334131051af1f5f65046e7ca0d701e94f386cf4ef1"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.md",
+      "sha256": "56359dc811a12a9cf903603eb13f3c238308da3115c3bd747ebf35703e0bafaf"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.json",
+      "sha256": "6ed4b8e2895e7224adfafe98cb3c0ba951a495cf665362d08230b65c8b218a4b"
     }
   ],
   "exclusions": [
@@ -1312,7 +1332,9 @@
     "Received PR #533 at 2687a141c0eead1806b767577c95b108ba53b8f0, tree af7f5e086388bbdca44629d4bc616051132419b5. Strict PR 52231079652 and main 52233998664 verified all 44 checks. Run 52233998644 verified 62 of 67 registered releases. Preserve the failure, all five missing groups and the later independent attempts.",
     "The T08 integrator receives the public identifier paths, the plan and the related package records for this review. The original Silver projections and other mapping holds remain in force. No changes to the trusted writer, discovery, patient processing, cohort linkage, gene–drug pairs or study admission.",
     "Received PR 542 at 09bd5e0b3e54dd9616b736bce4774e3922c2d3aa. All 16 paths matched the reviewed tree. Both protected runs 52356540206 and 52359983216 passed all 44 strict checks. The two Silver tables remain public feature metadata. All 300 linkage pairs retain their holds. This change makes no new scientific or disclosure decision.",
-    "T09 receives both package records and the publisher file inventory for the technical receiving change. Only the historical reader digest changes in that inventory. Keep the three decisions and all graph and publication holds."
+    "T09 receives both package records and the publisher file inventory for the technical receiving change. Only the historical reader digest changes in that inventory. Keep the three decisions and all graph and publication holds.",
+    "T08 receives its own record and the T09 record after historical recovery qualification. T08 maintains the earlier Searchright package record and the producer pin. Keep the previous source and failed attempt evidence. No new requests, filtering changes, payload selection, diagnosis, subject data, publisher privilege or automatic admission.",
+    "PR 543 transferred the T08 and T09 package records on d8cd328537119e04446505baf6238d2926590b2c. PR run 52363582644 and main run 52370086843 checked the same 25-file change. The historical reader verifies 12 transfers totalling 1,900,055,265 data bytes and gives the 1,330-byte companion no source credit. The fixed inventory remains open. No payload, release selection or scientific approval changes here."
   ],
-  "pull_request": 542
+  "pull_request": null
 }
