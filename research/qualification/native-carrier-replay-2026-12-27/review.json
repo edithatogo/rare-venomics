@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "native-carrier-replay-2026-12-27",
+  "candidate_revision": "0648da2aac0ec8cd767c94c152eae7c818cbe5e7",
+  "base_revision": "4eba5f99f8baafe17b5b697af8642aaddc7c5eb6",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/workflows/model-reference-replay.yml": "5f753cd3cc45574bf0d3947cc8fc9512a06760444e20e8a64561b9c57a99eac6",
+    ".github/workflows/native-method-qualification.yml": "cedc8d605cfc7fde926e0b144068e606ab56ac3b0f44a89c34db1c4175145460",
+    ".github/workflows/native-qc-export-replay.yml": "ae76a2d38fc2872459b6eb0fb721a6c68f8f330335914de57014833a24243189",
+    "scripts/native_qc_receive.py": "6f2bad124a5a8ca365cd06f8ed9460aa4acc823c5ed2bbe2bef0f00b4ed3a1f9",
+    "scripts/native_replay_carrier.py": "61243bf4f4bba95a3212be9ea54cea9ea43db819411db3b9bb1467b04a654a5d",
+    "scripts/tests/test_native_qc_receive.py": "b5447caadb4c1266388ec7fd21f59e68c7106029ad215a9deb59db2c8ff27600",
+    "scripts/tests/test_native_replay_carrier.py": "0072823075c5f5999e67cf6fb1c655840e85cbc0d2ae36331f90bf9a08516383"
+  },
+  "tracked_diff_sha256": "23fccef350c6bfd165d8b4d529d08f55b1241933b7e322f08989f4804c8c40a0",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R04",
+      "reviewer": "conductor_rd_evidence",
+      "mode": "Static review of the six-file first candidate, seven-file repair and final invocation accounting. Checked member pins and counts."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Independently reviewed the initial receiver and three-workflow repair through the aggregate upload and clean readback. Identified the missing consumer attempt and early failure evidence. The subsequent repair also received R04 and integrator review."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Verified exact provider run, artifact and all four original member identities, reproduced workflow failure and cleanup behavior and ran the local checks."
+    }
+  ],
+  "findings": [
+    {
+      "id": "RC1",
+      "role_id": "integrator",
+      "severity": "major",
+      "claim_or_check": "Are the two original identities and the actual carrier available?",
+      "evidence": "qualification.json",
+      "observation": "The original 88-member archive and the previous 102-member transport are no longer live GitHub artifacts. The 173-member comparison archive is still available at the check date.",
+      "interpretation": "Consuming an expired archive prevents three bounded replays.",
+      "recommended_action": "Pin the separately verified producer, run, archive digest and expanded index. Check the original members without accepting the new ZIP as an original or durable object.",
+      "status": "resolved"
+    },
+    {
+      "id": "RC2",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Can the C job retain per-probe rows?",
+      "evidence": "native-method-qualification.yml",
+      "observation": "Uploading the diagnostic directory included control mappings, data rows and operational logs from the unrelated technical fixture.",
+      "interpretation": "The aggregate receipt has a narrower evidence boundary.",
+      "recommended_action": "Keep detailed outputs in disposable runner storage. Select only the carrier check, comparison receipt and aggregate oracle receipt.",
+      "status": "resolved"
+    },
+    {
+      "id": "RC3",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Do matched-mask comparisons count remaining disagreements?",
+      "evidence": "native-method-qualification.yml",
+      "observation": "Validity alone could mark a detection disagreement as resolved. Later errors could preserve an observed comparison status.",
+      "interpretation": "Only both decisions agreeing removes an earlier disagreement. Completion depends on both comparison scenarios.",
+      "recommended_action": "Count changes between sets of probes differing on either criterion. Keep the failed status through the final check and require a clean copy readback.",
+      "status": "resolved"
+    },
+    {
+      "id": "RC4",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Do commands reflect actual invocations?",
+      "evidence": "scripts/native_qc_receive.py",
+      "observation": "The earlier command log skipped version and five describe calls. It recorded the first preprocessing call before version succeeded.",
+      "interpretation": "The digest and count need the actual attempted order.",
+      "recommended_action": "Record commands immediately before invocation, require all 20 subcommands on success and test the one-attempt version failure.",
+      "status": "resolved"
+    },
+    {
+      "id": "RC5",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Can a failed preparation leave the C job with no failed comparison receipt?",
+      "evidence": "native-method-qualification.yml",
+      "observation": "Early errors could leave only the carrier check. The C receipt also lacked the consumer attempt.",
+      "interpretation": "A verified transport conveys no comparison outcome.",
+      "recommended_action": "Record the attempt. Write a typed failure if no comparison receipt exists and retain the independent job conclusion.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Technical replay transport, exact member checks and aggregate C comparison receipts. No new exposure, inference or release.",
+  "evidence": [
+    "README.md",
+    "qualification.json",
+    "scripts/tests/test_native_qc_receive.py",
+    "scripts/tests/test_native_replay_carrier.py"
+  ],
+  "reviewed_patch_sha256": "2735a6e8dacc1093b6a27f6ae3fb6bd8ba44c2954a7c5952f83322e591997965",
+  "decision": "Accept the read-only engineering candidate subject to current-base checks and separate hosted observations.",
+  "adversarial_findings": [
+    "A renamed member, stale provider record, altered byte or incomplete archive is not a valid replacement.",
+    "Files in an ostensibly diagnostic directory can include detailed technical values."
+  ],
+  "strongest_alternative_explanation": "A successful comparison can result from byte-identical members carried by a different ZIP. It cannot establish original ZIP recovery, ongoing custody, reuse rights or general method equivalence.",
+  "attempted_falsification": [
+    "Change producer identity, artifact, expiry, digest, archive membership, index bounds and selected members. Try a failed download and an existing work directory.",
+    "Supply failed provider receipts and exercise all three cleanup steps. Check that C invocation failure never counts a later unattempted command."
+  ],
+  "decision_impact": "Only the reviewed alternative transport is eligible. Never upload either carrier or the four reference and technical files. No revised numerical tolerance or cohort promotion.",
+  "limitations": [
+    "Time-limited GitHub artifact. Independent reviewers inspected source and hashes without running the workflows.",
+    "The subcommand check verifies the operation order. The command digest covers the actual arguments. Neither proves the outputs by itself."
+  ]
+}

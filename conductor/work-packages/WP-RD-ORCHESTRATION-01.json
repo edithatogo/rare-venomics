@@ -1,6 +1,6 @@
 {
   "id": "WP-RD-ORCHESTRATION-01",
-  "objective": "Receive prior bounded increments, preserve uncertain cohort links as exclusions and recover the exact native technical reference members through the existing hosted receiver, retaining scientific and publication holds.",
+  "objective": "Restore the read-only QC, vocabulary and matched-mask technical replays from the reviewed replacement carrier. Keep the original member identities, every independent comparison and all scientific holds.",
   "status": "active",
   "milestones": [
     "T01.analysis_admission",
@@ -13,7 +13,7 @@
     "T09.hf_publication"
   ],
   "integrator": "root",
-  "branch": "fix/rd-reference-linkage-20261219",
+  "branch": "fix/verify-native-replay-carrier-20261227",
   "acceptance": [
     "Derive frozen inputs, required and optional cohort roles, and stage requirements from the existing pipeline, source dispositions, reviewed release manifests and canonical Conductor graph; do not introduce numbered study definitions.",
     "Independently verify each selected cohort and every shared control at the immutable release revision; preserve failed whole-release receipts and isolate optional-only or unrelated-payload failures within mixed releases.",
@@ -48,7 +48,8 @@
     "Preserve unresolved cohort membership as an explicit retained exclusion with a null accession; uncertain alternatives cannot be chosen or counted as independent units. Retain all assay rows and complete per-study reports through the actual adapter and exporter.",
     "Verify the replacement native technical carrier against provider/run identity and exact bytes, then require the unchanged original denominator and compressed export hashes, QC counts and clean copied readback. Missing, expired, mismatched or duplicate selected members remain failures with an aggregate typed receipt.",
     "Receive the exact prior PR415, graph PR386/390 and regional/pathway PR401 engineering scopes using their actual source, native and receiving-main evidence. Correct stale package pointers with this substantive increment; keep incomplete science active.",
-    "Keep reference member redistribution held until exact member-specific rights and an approved immutable destination are recorded. This increment does not upload a full native archive or widen the trusted publisher."
+    "Keep reference member redistribution held until exact member-specific rights and an approved immutable destination are recorded. This increment does not upload a full native archive or widen the trusted publisher.",
+    "Verify the producer, exact GitHub archive and selected pinned members at execution. Require clean readback, failure accounting, narrow aggregate receipts and temporary input cleanup. Record hosted outcomes independently. No new data approval, durable retention, biological inference or participant data release."
   ],
   "context": [
     "AGENTS.md",
@@ -92,7 +93,21 @@
         "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json",
         "research/qualification/study-pipeline-2026-12-18/consolidation.json",
         "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
-        "research/qualification/study-pipeline-2026-12-19/"
+        "research/qualification/study-pipeline-2026-12-19/",
+        ".github/workflows/model-reference-replay.yml",
+        ".github/workflows/native-method-qualification.yml",
+        ".github/workflows/native-qc-export-replay.yml",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/qualification/native-carrier-replay-2026-12-27/README.md",
+        "research/qualification/native-carrier-replay-2026-12-27/qualification.json",
+        "research/qualification/native-carrier-replay-2026-12-27/review.json",
+        "scripts/native_qc_receive.py",
+        "scripts/native_replay_carrier.py",
+        "scripts/tests/test_native_qc_receive.py",
+        "scripts/tests/test_native_replay_carrier.py"
       ]
     },
     {
@@ -136,14 +151,6 @@
       "paths": [
         "scripts/tests/test_study_design.py",
         "research/study-evidence/README.md"
-      ]
-    },
-    {
-      "owner": "reference_lifecycle",
-      "paths": [
-        ".github/workflows/native-qc-export-replay.yml",
-        "scripts/native_qc_receive.py",
-        "scripts/tests/test_native_qc_receive.py"
       ]
     }
   ],
@@ -380,6 +387,21 @@
       "kind": "implementation",
       "path": "research/qualification/study-pipeline-2026-12-19/reference-linkage-review.json",
       "sha256": "19cab3cfe29b46372860ade82cdb7cd88173467c035f85312acc4ebe4f122feb"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/native-carrier-replay-2026-12-27/README.md",
+      "sha256": "b7b1e1e0cb67a153fa6e4faa31015bd34e3312688a9bc105abf603fa393dd341"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/native-carrier-replay-2026-12-27/review.json",
+      "sha256": "798e5cf3716d8e4d0b7e1af3b336b61f441e4eb0781596568284b0c0a0a9fc1e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/native-carrier-replay-2026-12-27/qualification.json",
+      "sha256": "265c321421cd5eed6f570220c959f7eedac2fb2bc4c010235f2bea6387460dd2"
     }
   ],
   "exclusions": [
@@ -444,5 +466,5 @@
     "The model-reference replay workflow transfers serially from discovery_repair to WP-T09-ENVENOMATION-INTAKE-01/root solely to add change triggers for its existing source, tests and three exact reference contracts. The original carrier/member identities, aggregate-only result, authorization guard, numerical assertions and scientific holds remain unchanged.",
     "PR #423 received at 8afba14f424db6e68ce7c4f6d8e23a5205a5c437. Transfer the RD and T02 regional records to the T02 hosted integrator for the same synthetic contract. Preserve prior reference linkage evidence and all holds."
   ],
-  "pull_request": 423
+  "pull_request": null
 }

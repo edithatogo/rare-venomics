@@ -179,7 +179,6 @@
         "conductor/index.md",
         "scripts/pmc_supplement_members.py",
         "scripts/tests/test_pmc_supplement_members.py",
-        ".github/workflows/model-reference-replay.yml",
         "tools/hf-release/tests/test_publisher_receipt.py",
         "pyproject.toml",
         "scripts/bronze_source_inventory.py",
@@ -255,9 +254,6 @@
         "research/qualification/metabolights-raw-publication-2026-12-27/",
         "tools/hf-release/tests/test_metabolights_raw_only_preservation.py",
         "conductor/tracks/t06-toxin/plan.md",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/qualification/cpic-dated-snapshots-2026-12-27/README.md",
         "research/qualification/cpic-dated-snapshots-2026-12-27/qualification.json",
         "research/qualification/cpic-dated-snapshots-2026-12-27/review.json",
@@ -643,7 +639,9 @@
     "T08 receives rare_disease_evidence.py and its tests for the Hub lookup receipt. Retain the prior hashes in hub-lookup.json.",
     "Retain the acquisition timeout amendment with T08. Refresh the shared publisher digest only. No T09 selection, permission or scientific decision changed.",
     "Root transfers only scripts/bronze_reconcile.py from T09 to T08 for the transfer summary. T08 already owns its test. Refresh both current evidence records and retain all historical receipts, selections, publisher controls and admission decisions.",
-    "PR #508 received the separate QISU check. The dated CPIC workflow moves from c10ccfc4b5a1be545a340f3aeb3e80d8267a2d2d2108a689b09553bc32eff792 to 090412cf662262f4906bbed0034494f0b8da7ff277318c181f913b8fc9559c7d. The earlier checks and source approvals retain their original scope. No changed source, permission, upload, participant processing, new clinical mapping or factorial execution. The optional export remains off by default."
+    "PR #508 received the separate QISU check. The dated CPIC workflow moves from c10ccfc4b5a1be545a340f3aeb3e80d8267a2d2d2108a689b09553bc32eff792 to 090412cf662262f4906bbed0034494f0b8da7ff277318c181f913b8fc9559c7d. The earlier checks and source approvals retain their original scope. No changed source, permission, upload, participant processing, new clinical mapping or factorial execution. The optional export remains off by default.",
+    "Received PR #535 at 820f2acc370add7ca6848cdbd4a77757f152d496, tree 54bc62dc90e4e732ca5c4ff4cf8922de2a898aa5. Strict PR 52269538064 and main 52272413628 passed 44 checks each. Verified all 10 changed files. Transfer the T09, T08 and Assurance records and the model reference replay workflow to RD for the technical carrier comparison. Keep the live CPIC queries separate from the two dated snapshots.",
+    "R05 and R06 independently checked #535. Runs 52269538008 and 52274927052 reproduced all three tables and 214,764 joined rows from 32 public files. The live comparison matched 51908945939 on the selected counts and identities. Four December files missed the October pins. Keep those holds and all 16 mapping holds. No clinical use."
   ],
-  "pull_request": null
+  "pull_request": 535
 }

@@ -6,11 +6,12 @@ import csv
 import gzip
 import re
 import shutil
+import subprocess
 import tempfile
 import zipfile
 from copy import deepcopy
 from pathlib import Path
-from typing import cast
+from typing import Any, cast
 
 from qualify_limma import require
 from qualify_preprocessing import beta_value, checked_file
@@ -111,19 +112,24 @@ ORIGINAL_REFERENCE: dict[str, object] = {
     "bytes": 39441568,
     "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
 }
-CARRIER_TRANSPORT: dict[str, object] = {
-    "id": 16289190101,
-    "name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
-    "size_in_bytes": 53089906,
-    "digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
-    "expired": False,
-}
+# This transport may only supply byte-identical technical or reference files.
+# Keep the original archive identity and the four original member pins separate.
+CARRIER_REVISION = "4fc3410fc40b36efcd9927cbf5efde0a3d0de1f7"
 CARRIER_RUN: dict[str, object] = {
-    "id": 48306234909,
+    "id": 50624402656,
     "repository_id": 1467227964,
     "head_repository_id": 1467227964,
-    "head_sha": "dbb85da7dc597812ff1b22da594122394c9297d5",
+    "head_sha": CARRIER_REVISION,
 }
+CARRIER_TRANSPORT: dict[str, object] = {
+    "id": 17368109714,
+    "name": f"native-reference-{CARRIER_REVISION}",
+    "size_in_bytes": 88441473,
+    "digest": "sha256:714a1f6b5816171ae6f3feb487bb3ba27c29d98cef7a0c75e2385590cb838886",
+    "expired": False,
+}
+CARRIER_COUNT = 173
+CARRIER_EXPANDED = 876323082
 TECHNICAL_MEMBERS: dict[str, dict[str, object]] = {
     "technical-cohort-qc-denominator.txt": {
         "bytes": 4498626,
@@ -161,6 +167,67 @@ def initial_technical_attempt(
 
 DENOMINATOR_MEMBER = "technical-cohort-qc-denominator.txt"
 EXPORT_MEMBER = "technical-control-correction-probes.tsv.gz"
+
+
+def extract_technical(archive: Path, root: Path, members: dict[str, dict[str, object]]) -> None:
+    require(
+        members.keys() == {DENOMINATOR_MEMBER, EXPORT_MEMBER},
+        "unexpected selected technical members",
+    )
+    with zipfile.ZipFile(archive) as zipped:
+        for name, pin in members.items():
+            require(
+                zipped.namelist().count(name) == 1
+                and not zipped.getinfo(name).is_dir()
+                and zipped.getinfo(name).file_size == pin.get("bytes"),
+                "missing, duplicate or wrong-size technical member",
+            )
+            target = root / name
+            with target.open("xb") as output:
+                output.write(zipped.read(name))
+            checked_file(target, pin)
+
+
+def readback_technical(
+    root: Path, members: dict[str, dict[str, object]]
+) -> dict[str, dict[str, object]]:
+    require(
+        members.keys() == {DENOMINATOR_MEMBER, EXPORT_MEMBER},
+        "unexpected selected technical members",
+    )
+    readback: dict[str, dict[str, object]] = {}
+    with tempfile.TemporaryDirectory(prefix="technical-readback-", dir=root.parent) as temp:
+        clean = Path(temp)
+        for name, pin in members.items():
+            target = clean / name
+            shutil.copyfile(root / name, target)
+            readback[name] = {
+                "bytes": target.stat().st_size,
+                "sha256": checked_file(target, pin),
+            }
+    return readback
+
+
+def run_technical(commands: list[list[str]], command: list[str], **options: Any) -> None:
+    """Count the attempted invocation even if the binary fails."""
+    commands.append(command.copy())
+    subprocess.run(command, check=True, **options)
+
+
+def check_technical_sequence(commands: list[list[str]]) -> None:
+    initial = ["preprocess", "describe-probe", "describe-probe"]
+    stages = ["preprocess", "describe-probe"] * 5
+    expected = ["version", *initial, *stages, *initial, *initial]
+    require([argv[1] for argv in commands] == expected, "incomplete C technical comparison")
+
+
+def disagreement_changes(previous: set[str], current: set[str]) -> dict[str, int]:
+    """A disagreement remains while either validity or detection differs."""
+    return {
+        "previous_disagreements_resolved": len(previous - current),
+        "new_disagreements": len(current - previous),
+        "persistent_disagreements": len(previous & current),
+    }
 
 
 def _receive_technical_archive(
@@ -203,23 +270,9 @@ def _receive_technical_archive(
         "sha256": cast(str, archive_digest).removeprefix("sha256:"),
     }
     archive_hash = checked_file(archive, archive_pin)
-    require(
-        members.keys() == {DENOMINATOR_MEMBER, EXPORT_MEMBER},
-        "unexpected selected technical members",
-    )
     with tempfile.TemporaryDirectory(prefix="technical-members-", dir=archive.parent) as folder:
         root = Path(folder)
-        with zipfile.ZipFile(archive) as zipped:
-            for name, pin in members.items():
-                require(
-                    zipped.namelist().count(name) == 1
-                    and not zipped.getinfo(name).is_dir()
-                    and zipped.getinfo(name).file_size == pin.get("bytes"),
-                    "missing, duplicate or wrong-size technical member",
-                )
-                target = root / name
-                target.write_bytes(zipped.read(name))
-                checked_file(target, pin)
+        extract_technical(archive, root, members)
         result = reconcile_technical_qc(
             root / DENOMINATOR_MEMBER,
             root / EXPORT_MEMBER,
@@ -227,16 +280,7 @@ def _receive_technical_archive(
             members[EXPORT_MEMBER],
             expected,
         )
-        readback: dict[str, dict[str, object]] = {}
-        with tempfile.TemporaryDirectory(prefix="technical-readback-", dir=archive.parent) as temp:
-            clean = Path(temp)
-            for name, pin in members.items():
-                target = clean / name
-                shutil.copyfile(root / name, target)
-                readback[name] = {
-                    "bytes": target.stat().st_size,
-                    "sha256": checked_file(target, pin),
-                }
+        readback = readback_technical(root, members)
         checked_file(archive, archive_pin)
     return {
         **result,
