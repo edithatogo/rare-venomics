@@ -2244,3 +2244,19 @@ reconcile their accepted receiving at the next substantive package.
 [resource-scope]: ../../../research/qualification/resource-counter-scope-2026-12-27/README.md
 
 [diagnostic-controls]: ../../../research/qualification/resource-counter-scope-2026-12-27/controls.md
+
+### 28 December 2026 — Hosted job counters
+
+The [resource protocol](../../../research/qualification/t07-hosted-job-usage-2026-12-28/protocol.md)
+covers 19 jobs across nine existing definitions. Keep the original job
+clocks, upload sizes, method checks and every failure. The Linux sampler
+adds CPU and block counters, simultaneous memory estimates and observed
+storage growth during setup, execution and collection. An unobserved
+peak remains possible. Require PR and main evidence before increasing
+the workload. Keep P01, performance acceptance and all scientific
+decisions open.
+
+Both earlier EN07 receiving ZIPs exceeded 12 MiB. Check the three
+lossless table copies before upload. Retain originals on failure and
+require all 48 identities. Both local replays fit. Receiving still
+needs the protected clocks, counter records and provider byte counts.

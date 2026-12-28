@@ -1454,3 +1454,19 @@ measurements, change of default or extension of the window followed.
 [limma-dec28-run]: https://github.com/edithatogo/limma-rust/actions/runs/52285606015
 [limma-dec28-observation]: ../../../research/qualification/t07-supported-domain-2026-12-28/limma-window-update.json
 [limma-dec27-summary]: ../../../research/qualification/t07-evaluator-rollback-2026-12-27/window.json
+
+### 28 December 2026 — Hosted job counters
+
+The [resource protocol](../../../research/qualification/t07-hosted-job-usage-2026-12-28/protocol.md)
+covers 19 jobs across nine existing definitions. Keep the original job
+clocks, upload sizes, method checks and every failure. The Linux sampler
+adds CPU and block counters, simultaneous memory estimates and observed
+storage growth during setup, execution and collection. An unobserved
+peak remains possible. Require PR and main evidence before increasing
+the workload. Keep P01, performance acceptance and all scientific
+decisions open.
+
+Both earlier EN07 receiving ZIPs exceeded 12 MiB. Check the three
+lossless table copies before upload. Retain originals on failure and
+require all 48 identities. Both local replays fit. Receiving still
+needs the protected clocks, counter records and provider byte counts.
