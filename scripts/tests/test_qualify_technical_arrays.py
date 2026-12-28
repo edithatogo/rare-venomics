@@ -13,6 +13,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import yaml
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import qualify_technical_arrays as q
 
@@ -26,6 +28,43 @@ def pin(path, relative):
 
 
 class TechnicalReceivingTests(unittest.TestCase):
+    def test_both_triggers_cover_the_shared_reference_and_separate_inputs(self):
+        workflow = ".github/workflows/rare-disease-foundations.yml"
+        spec = yaml.load((q.ROOT / workflow).read_text(), Loader=yaml.BaseLoader)
+        shared = "research/qualification/t07-reference-2026-11-23/"
+        required = {
+            workflow,
+            "scripts/tests/replay_technical_array_repair.py",
+            "scripts/tests/test_qualify_technical_arrays.py",
+            "research/contracts/sesame-hm450-raw-q-v1.json",
+            "research/contracts/sesame-hm450-stages-v1.json",
+            shared + "reference-sources.json",
+            shared + "reference-evidence.json",
+        }
+        for event in ("pull_request", "push"):
+            with self.subTest(event=event):
+                self.assertEqual(required.difference(spec["on"][event]["paths"]), set())
+        self.assertEqual(spec["on"]["push"]["branches"], ["main"])
+        steps = spec["jobs"]["sesame-repair-parity"]["steps"]
+        original, additional = [
+            item["run"]
+            for item in steps
+            if "python scripts/tests/replay_technical_array_repair.py" in item.get("run", "")
+        ]
+        self.assertIn("sesame-repair/technical-arrays --profiles", original)
+        self.assertNotIn("--hm450", original)
+        self.assertIn("sesame-repair/hm450 --hm450", additional)
+        (intake,) = [x for x in steps if x.get("id") == "receive_sources"]
+        self.assertIn("receive_r_sources(root,", intake["run"])
+        self.assertIn("uv run --no-project --python 3.15.2", intake["run"])
+        (check,) = [x for x in steps if x.get("name") == "Confirm source identity after execution"]
+        self.assertEqual(
+            check["if"], "(success() || failure()) && steps.receive_sources.outcome == 'success'"
+        )
+        self.assertIn("check_r_sources(root,", check["run"])
+        self.assertIn("source-hashes.json", check["run"])
+        self.assertLess(steps.index(intake), steps.index(check))
+
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)

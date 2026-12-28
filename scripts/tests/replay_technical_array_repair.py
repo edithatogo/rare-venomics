@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay two frozen public technical arrays; retain aggregate evidence only.
+"""Replay a fixed public technical family. Retain aggregate evidence only.
 
 The caller supplies the qualified serial R runtime, unchanged original R
 sources, clean pinned SeSAMe/YAME checkout, corrected C adapter and Rust release
@@ -51,8 +51,103 @@ IDENTITY_CHUNK_BYTES = 64 * 1024
 PARENT_MEMORY = 512 * 1024 * 1024
 CHILD_MEMORY = 3584 * 1024 * 1024
 R_DRIVER = ROOT / "scripts/tests/technical_array_reference.R"
-R_DRIVER_SHA256 = "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c"
+R_DRIVER_SHA256 = "0a6ba8e20ca8998e1717f30fac21e4ed362ba23dfdd9da7944fa6f2cced1af80"
 STAGES = ("raw", "Q", "QC", "QCD", "QCDP", "QCDPB")
+
+
+HM450_REFERENCE = ROOT / "research/qualification/t07-reference-2026-11-23/reference-evidence.json"
+HM450_RAW = ROOT / "research/contracts/sesame-hm450-raw-q-v1.json"
+HM450_STAGES = ROOT / "research/contracts/sesame-hm450-stages-v1.json"
+HM450_SHA256 = "b09ca98e2a85a89a701cd600bb85c3799fd99e6f67dfc5126144683092375a99"
+
+
+def technical_family(contract: Record, *, hm450: bool) -> tuple[Record, Record, Record]:
+    """Bind the extra technical pair without extending the frozen EPIC family."""
+    if not hm450:
+        return (
+            contract["platforms"],
+            epic.load_contract(epic.CONTRACT)["platforms"],
+            read_object(receiver.EVIDENCE / "platform-fixture-source-audit.json"),
+        )
+    require(digest(HM450_STAGES) == HM450_SHA256, "HM450 stage contract drift")
+    supplement: Record = read_object(HM450_STAGES)
+    require(digest(HM450_RAW) == supplement["raw_q_sha256"], "HM450 raw/Q source drift")
+    require(
+        digest(HM450_REFERENCE) == supplement["reference_evidence_sha256"],
+        "HM450 earlier reference drift",
+    )
+    raw: Record = read_object(HM450_RAW)
+    mask = supplement["mask"]
+    require(
+        raw["source_revision"] == contract["source_revision"]
+        and raw["yame_revision"] == contract["yame_revision"]
+        and raw["reference"]["r_source_revision"] == contract["r_source_revision"]
+        and raw["annotation_revision"] == epic.REVISION
+        and raw["ordered_probe_ids_sha256"] == mask["ordered_full_ids_sha256"]
+        and raw["probe_count"] == mask["rows"] == 486427
+        and raw["q_tracks"] == Q_TRACKS
+        and raw["minimum_beads"] == 0,
+        "HM450 reference differs from reviewed scope",
+    )
+    assets = {}
+    for kind, suffix in epic.ASSETS.items():
+        filename = f"HM450.{suffix}"
+        path = f"HM450/{filename}"
+        pin = raw["inputs"]["assets/" + path]
+        require(pin["url"] == epic.BASE_URL + path, "HM450 annotation origin differs")
+        assets[kind] = {
+            **pin,
+            "path": path,
+            "git_blob": supplement["annotation_blob_ids"][filename],
+        }
+    objects = {}
+    selection = []
+    for channel in ("Grn", "Red"):
+        name = f"{raw['sample']}_{channel}.idat"
+        pin = raw["inputs"]["idats/HM450/" + name]
+        objects[name] = pin
+        selection.append(
+            {
+                "platform": "HM450",
+                "name": name,
+                "url": pin["url"],
+                "channel": channel,
+                "source_listed_bytes": pin["bytes"],
+            }
+        )
+    spec = {
+        "barcode": raw["sample"].split("_", 1)[0],
+        "rows": mask["rows"],
+        "raw_objects": objects,
+        "assets": {**assets, "quality": mask["quality"]},
+    }
+    audit = {
+        "selection": selection,
+        "stage_mask_track_inputs": [mask],
+        "raw_rehosting_authorised": supplement["raw_rehosting_authorised"],
+    }
+    return {"HM450": spec}, {"HM450": assets}, audit
+
+
+def hm450_history(summary: list[dict[str, str]]) -> bool:
+    """Check the independent, unthresholded raw/Q and final beta counts."""
+    prior: Record = read_object(HM450_REFERENCE)
+    raw = prior["raw_q"]
+    counts = raw["missing"]
+    anchors = {
+        "raw": {
+            "methylated_na": counts["M_signal"],
+            "unmethylated_na": counts["U_signal"],
+            "beta_na": counts["raw_beta"],
+        },
+        "Q": {"masked": raw["q_masked"], "beta_na": counts["q_beta"]},
+        "QCDPB": {"beta_na": prior["qcdpb_internal"]["reference_missing"]},
+    }
+    return [row.get("stage") for row in summary] == list(STAGES) and all(
+        row.get("probes") == str(raw["rows"])
+        and all(row.get(k) == str(v) for k, v in anchors.get(row["stage"], {}).items())
+        for row in summary
+    )
 
 
 def wall_expired(_signum: int, _frame: object) -> None:
@@ -364,15 +459,16 @@ def download_with_receipt(
     started = time.monotonic()
     transfer_deadline = min(deadline, started + batch.limits["timeout_seconds"])
     attempts: list[Record] = []
+    reference = batch.adapter == "pinned-original-source"
     row: Record = {
-        "kind": "raw",
+        "kind": "reference" if reference else "raw",
         "name": source.name,
         "source_url": source.url,
         "expected_bytes": pin["bytes"],
         "expected_sha256": pin["sha256"],
         "status": "failed",
         "attempts": attempts,
-        "mirror_used": False,
+        "mirror_used": reference and source.url != pin["url"],
     }
     evidence.append(row)
     try:
@@ -411,10 +507,30 @@ def download_with_receipt(
                 )
                 require(time.monotonic() < transfer_deadline, "download deadline exceeded")
                 attempt["status"] = "passed"
-            except (OSError, ValueError) as error:
-                failure = error
-                attempt.update(transfer_error_record(error))
-                attempt["retryable"] = retryable_transport_error(error)
+            except Exception as error:
+                # The common downloader closes HTTP errors before returning.
+                # A failure during close chains the original HTTP status.
+                prior = error.__context__
+                if isinstance(prior, urllib.error.HTTPError) and not isinstance(
+                    error, urllib.error.HTTPError
+                ):
+                    failure = prior
+                    attempt.update(
+                        response_close_status="failed",
+                        response_close_error_type=type(error).__name__,
+                    )
+                elif isinstance(error, (OSError, ValueError)):
+                    failure = error
+                else:
+                    raise
+                attempt.update(transfer_error_record(failure))
+                attempt["retryable"] = retryable_transport_error(failure)
+                if (
+                    reference
+                    and isinstance(failure, urllib.error.HTTPError)
+                    and (failure.headers or {}).get("Retry-After") is not None
+                ):
+                    attempt.update(retryable=False, retry_stopped="provider_retry_after")
             finally:
                 attempt["elapsed_seconds"] = round(time.monotonic() - attempt_started, 6)
                 try:
@@ -422,7 +538,8 @@ def download_with_receipt(
                         record_downloaded_identity(target, attempt, pin["bytes"])
                 finally:
                     try:
-                        close_transport_response(failure, attempt)
+                        if attempt.get("response_close_status") != "failed":
+                            close_transport_response(failure, attempt)
                     finally:
                         if attempt["status"] != "passed":
                             cleanup_ok = remove_download_partial(target, attempt)
@@ -447,6 +564,89 @@ def download_with_receipt(
         row["elapsed_seconds"] = round(time.monotonic() - started, 6)
 
 
+R_SOURCES = ROOT / "research/qualification/t07-reference-2026-11-23/reference-sources.json"
+R_INTAKE = (
+    ROOT
+    / "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-source-intake.json"
+)
+R_SOURCES_SHA256 = "e32fd18e262f821380a681b0a078dce1d0ac3394555e937706b9178b27cb903b"
+R_INTAKE_SHA256 = "f6cf231bd3ed7ab0e4195c6bbdb2889e8f733ce8a792991f7aafdb1ad00ca8b1"
+
+
+def pinned_r_sources() -> list[Record]:
+    """Load the fixed ten R scripts and the serial preprocessCore archive."""
+    require(
+        digest(R_SOURCES) == R_SOURCES_SHA256 and digest(R_INTAKE) == R_INTAKE_SHA256,
+        "R source inventory differs",
+    )
+    original: Record = read_object(R_SOURCES)
+    intake: Record = read_object(R_INTAKE)
+    files: list[Record] = intake["files"]
+    require(
+        intake["source_revision"]
+        == original["source_revision"]
+        == "8b1fcfaed89b28e0def8b031a81611a0a770053c"
+        and files[:10] == original["sources"]
+        and len(files) == len({v["name"] for v in files}) == 11
+        and all(Path(v["name"]).name == v["name"] for v in files),
+        "expected eleven R sources",
+    )
+    return files
+
+
+def check_r_sources(root: Path, receipt: Path) -> None:
+    """Check the complete inventory against its pins before checking local files."""
+    pins = pinned_r_sources()
+    require(
+        read_object(receipt) == {pin["name"]: pin["sha256"] for pin in pins},
+        "incomplete R source receipt",
+    )
+    for pin in pins:
+        checked_file(root / pin["name"], pin)
+
+
+def receive_r_sources(root: Path, evidence: Path) -> None:
+    """Run in a separate setup process. Retain attempts even if an input fails."""
+    sources = evidence / "source-hashes.json"
+    journal = evidence / "source-transfers.json"
+    require(
+        not any(p.exists() or p.is_symlink() for p in (sources, journal)),
+        "occupied R source evidence",
+    )
+    transfers: list[Record] = []
+    received: dict[str, str] = {}
+    for pin in pinned_r_sources():
+        name = pin["name"]
+        url = pin["url"]
+        if name == "preprocessCore_1.72.0.tar.gz":
+            # The original endpoint redirects. Use the same reviewed bytes directly.
+            url = "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.22/bioc/src/contrib/preprocessCore_1.72.0.tar.gz"
+        source = acquisition.Source("sesame-reference", name, url, pin["bytes"], pin["sha256"])
+        batch = acquisition.Batch(
+            "sesame-repair",
+            "pinned-original-source",
+            str(R_INTAKE.relative_to(ROOT)),
+            R_SOURCES_SHA256,
+            R_INTAKE_SHA256,
+            (source,),
+            {"max_object_bytes": 150000, "timeout_seconds": DOWNLOAD_SECONDS, "retries": 0},
+        )
+        target = root / name
+        previous = signal.signal(signal.SIGALRM, wall_expired)
+        try:
+            signal.alarm(DOWNLOAD_SECONDS)
+            download_with_receipt(
+                source, target, batch, pin, transfers, time.monotonic() + DOWNLOAD_SECONDS
+            )
+        finally:
+            signal.alarm(0)
+            signal.signal(signal.SIGALRM, previous)
+            journal.write_text(json.dumps(transfers, indent=2) + "\n")
+        received[name] = checked_file(target, pin)
+    with sources.open("x") as handle:
+        handle.write(json.dumps(received, indent=2) + "\n")
+
+
 def download_inputs(
     name: str,
     spec: Record,
@@ -460,12 +660,13 @@ def download_inputs(
     pins: dict[str, Record] = {}
     selected = [item for item in audit["selection"] if item["platform"] == name]
     require(len(selected) == 2, "exact frozen paired source selection required")
+    hm450 = name == "HM450"
     batch = acquisition.Batch(
-        batch_id="frozen-gm12878-technical-replay",
+        batch_id="frozen-hm450-technical-replay" if hm450 else "frozen-gm12878-technical-replay",
         adapter="public-idat",
-        ledger="platform-fixture-source-audit.json",
-        batch_sha256=receiver.CONTRACT_SHA256,
-        ledger_sha256=contract_audit_hash(audit),
+        ledger=HM450_RAW.name if hm450 else "platform-fixture-source-audit.json",
+        batch_sha256=HM450_SHA256 if hm450 else receiver.CONTRACT_SHA256,
+        ledger_sha256=contract_audit_hash(audit, hm450=hm450),
         sources=(),
         limits={
             "max_object_bytes": DOWNLOAD_MAX_BYTES,
@@ -529,10 +730,10 @@ def download_inputs(
     return paths, pins
 
 
-def contract_audit_hash(audit: Record) -> str:
-    # load_contract has already checked the exact source-audit bytes.
+def contract_audit_hash(audit: Record, *, hm450: bool) -> str:
+    # The family selector has verified the corresponding source audit.
     require(audit["raw_rehosting_authorised"] is False, "unexpected source-use scope")
-    return digest(receiver.EVIDENCE / "platform-fixture-source-audit.json")
+    return digest(HM450_RAW if hm450 else receiver.EVIDENCE / "platform-fixture-source-audit.json")
 
 
 def decode_masks(
@@ -835,6 +1036,9 @@ def main(argv: list[str] | None = None) -> int:
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--profiles", action="store_true", help="diagnostic Python/R profiles only")
+    parser.add_argument(
+        "--hm450", action="store_true", help="only the separately pinned HM450 fixture"
+    )
     args = parser.parse_args(argv)
     require(
         sys.platform == "linux" and os.getenv("GITHUB_ACTIONS") == "true",
@@ -850,7 +1054,9 @@ def main(argv: list[str] | None = None) -> int:
     output.mkdir(parents=True, mode=0o700)
     receipt: Record = {
         "schema_version": 1,
-        "scope": "two_frozen_public_GM12878_technical_arrays_only",
+        "scope": "one_unrelated_public_HM450_technical_pair"
+        if args.hm450
+        else "two_frozen_public_GM12878_technical_arrays_only",
         "resource_schema_version": 2,
         "process_id": os.getpid(),
         "status": "failed",
@@ -919,13 +1125,15 @@ def main(argv: list[str] | None = None) -> int:
             and contract["comparison"]["relative_tolerance"] == 1e-12,
             "frozen numerical tolerance differs",
         )
-        audit = read_object(receiver.EVIDENCE / "platform-fixture-source-audit.json")
-        annotation = epic.load_contract(epic.CONTRACT)
+        if args.hm450:
+            receipt["hm450_stage_contract_sha256"] = HM450_SHA256
+            receipt["hm450_raw_q_sha256"] = digest(HM450_RAW)
+        platforms, annotation, audit = technical_family(contract, hm450=args.hm450)
         before = source_bindings(args, contract)
         receipt["source_sha256"] = before
         temporary_root = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
         require(not temporary_root.is_relative_to(output), "scratch overlaps uploaded output")
-        for name, spec in contract["platforms"].items():
+        for name, spec in platforms.items():
             result: Record = {"status": "failed", "full_families_validated": False}
             receipt["platforms"][name] = result
             if time.monotonic() >= deadline:
@@ -940,7 +1148,7 @@ def main(argv: list[str] | None = None) -> int:
                         spec,
                         args,
                         contract,
-                        annotation["platforms"][name],
+                        annotation[name],
                         audit,
                         Path(temporary),
                         result,
@@ -954,7 +1162,18 @@ def main(argv: list[str] | None = None) -> int:
                 subprocess.SubprocessError,
             ) as error:
                 result.update(status="failed", error_type=type(error).__name__, error=str(error))
+        if args.hm450:
+            result = receipt["platforms"]["HM450"]
+            if result["full_families_validated"]:
+                result["historical_counts_matched"] = hm450_history(result["r_stage_summary"])
+                if result["status"] == "passed" and not result["historical_counts_matched"]:
+                    result["status"] = "held"
+                    result["reason"] = "HM450_independent_reference_counts_differ"
         require(receiver.load_contract() == contract, "frozen contracts changed")
+        require(
+            technical_family(contract, hm450=args.hm450) == (platforms, annotation, audit),
+            "technical family changed",
+        )
         require(source_bindings(args, contract) == before, "source or runtime changed")
         results = list(receipt["platforms"].values())
         receipt["full_families_validated"] = all(x["full_families_validated"] for x in results)

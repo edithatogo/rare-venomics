@@ -1470,3 +1470,12 @@ Both earlier EN07 receiving ZIPs exceeded 12 MiB. Check the three
 lossless table copies before upload. Retain originals on failure and
 require all 48 identities. Both local replays fit. Receiving still
 needs the protected clocks, counter records and provider byte counts.
+
+## 28 December — separate HM450 technical replay
+
+The [paired comparison](../../../research/qualification/t07-hm450-stages-2026-12-28/README.md)
+keeps the two EPIC fixtures in their original invocation. A second invocation
+checks the unrelated HM450 pair against independent mask hashes and earlier
+missing-value counts. Confirm the complete six stages on the proposed and
+receiving trees before deciding SR-07 or SR-08. All sample and rollout
+decisions remain separate.

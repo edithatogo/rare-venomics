@@ -13,7 +13,7 @@ ordering_path <- normalizePath(args[4L], mustWork=TRUE)
 mask_path <- normalizePath(args[5L], mustWork=TRUE)
 r_source <- normalizePath(args[6L], mustWork=TRUE)
 output <- args[7L]
-stopifnot(platform %in% c("EPIC", "EPICv2"), getRversion() == "4.5.2",
+stopifnot(platform %in% c("EPIC", "EPICv2", "HM450"), getRversion() == "4.5.2",
     Sys.getenv("OPENBLAS_NUM_THREADS") == "1", Sys.getenv("OMP_NUM_THREADS") == "1",
     !file.exists(output), nzchar(Sys.getenv("R_LIBS_USER")))
 stopifnot(packageVersion("preprocessCore") == "1.72.0",
