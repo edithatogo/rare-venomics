@@ -7,13 +7,16 @@ from __future__ import annotations
 import errno
 import hashlib
 import io
+import json
 import os
 import socket
 import sys
 import tempfile
+import time
 import unittest
 import urllib.error
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -21,6 +24,330 @@ import replay_technical_array_repair as replay
 
 PAYLOAD = b"abc"
 PIN: replay.Record = {"bytes": 3, "sha256": hashlib.sha256(PAYLOAD).hexdigest()}
+
+
+@unittest.skipUnless(sys.platform == "linux", "Linux resource accounting")
+class TechnicalCommandAccountingTests(unittest.TestCase):
+    def test_direct_child_and_serial_wait_counters_remain_separate(self):
+        rows: list[replay.Record] = []
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "out"
+            replay.run_command(
+                [sys.executable, "-I", "-S", "-c", "import os; print(os.getpid())"],
+                root,
+                output,
+                rows,
+                "invented",
+                time.monotonic() + 30,
+            )
+            self.assertEqual(rows[0]["child_pid"], int(output.read_text()))
+            self.assertEqual(rows[0]["stdout"]["sha256"], replay.digest(output))
+            self.assertEqual(rows[0]["stderr"]["sha256"], hashlib.sha256(b"").hexdigest())
+            self.assertNotEqual(rows[0]["child_pid"], os.getpid())
+            self.assertEqual(rows[0]["parent_pid"], os.getpid())
+            self.assertEqual(rows[0]["command_index"], 0)
+            self.assertEqual(rows[0]["status"], "passed")
+            counters = rows[0]["resource_observation"]
+            self.assertIn("waited", counters["scope"])
+            self.assertFalse(counters["performance_acceptance"])
+            self.assertNotIn(directory, json.dumps(rows))
+            with self.assertRaisesRegex(ValueError, "producer failed"):
+                replay.run_command(
+                    [sys.executable, "-I", "-S", "-c", "raise SystemExit(5)"],
+                    root,
+                    root / "failure",
+                    rows,
+                    "invented",
+                    time.monotonic() + 30,
+                )
+            self.assertEqual(rows[1]["command_index"], 1)
+            self.assertEqual(rows[1]["returncode"], 5)
+            self.assertIsInstance(rows[1]["child_pid"], int)
+            self.assertEqual(rows[1]["status"], "failed")
+            self.assertFalse(rows[1]["resource_observation"]["performance_acceptance"])
+
+    def test_timeout_records_the_reaped_exit_and_preserves_failure(self):
+        rows: list[replay.Record] = []
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with self.assertRaises(replay.subprocess.TimeoutExpired):
+                replay.run_command(
+                    [sys.executable, "-I", "-S", "-c", "import time; time.sleep(30)"],
+                    root,
+                    root / "timeout",
+                    rows,
+                    "invented",
+                    time.monotonic() + 0.35,
+                )
+            (row,) = rows
+            self.assertEqual(row["status"], "timeout")
+            self.assertEqual(row["returncode"], -replay.signal.SIGKILL)
+            self.assertIsInstance(row["child_pid"], int)
+            self.assertFalse(row["resource_observation"]["performance_acceptance"])
+            with self.assertRaises(ChildProcessError):
+                os.waitpid(row["child_pid"], os.WNOHANG)
+
+    def test_unconfirmed_wait_cannot_supply_child_counters(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows: list[replay.Record] = []
+            with (
+                patch.object(replay.subprocess, "Popen") as spawn,
+                patch.object(replay.os, "killpg") as stop,
+                self.assertRaises(TimeoutError),
+            ):
+                child = spawn.return_value
+                child.pid = 1234
+                child.returncode = None
+                child.wait.side_effect = [TimeoutError(), TimeoutError()]
+                replay.run_command(
+                    [sys.executable], root, root / "out", rows, "invented", time.monotonic() + 30
+                )
+            stop.assert_called_once_with(1234, replay.signal.SIGKILL)
+            (row,) = rows
+            self.assertEqual(row["status"], "timeout")
+            self.assertIsNone(row["resource_observation"])
+            self.assertIsNone(row["returncode"])
+
+    def test_inconsistent_wait_result_cannot_establish_success(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows: list[replay.Record] = []
+            with (
+                patch.object(replay.subprocess, "Popen") as spawn,
+                self.assertRaisesRegex(ValueError, "child accounting failed"),
+            ):
+                child = spawn.return_value
+                child.pid = 1234
+                child.returncode = None
+                child.wait.return_value = 0
+                replay.run_command(
+                    [sys.executable], root, root / "out", rows, "invented", time.monotonic() + 30
+                )
+            self.assertEqual(rows[0]["status"], "failed")
+            self.assertIsNone(rows[0]["resource_observation"])
+
+    def test_output_hashing_does_not_extend_the_command_timer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rows: list[replay.Record] = []
+            clock = {"now": 5.0}
+            original = hashlib.file_digest
+
+            def read_log(*args):
+                clock["now"] = 20.0
+                return original(*args)
+
+            def finish(**_kwargs):
+                clock["now"] = 9.0
+                return 0
+
+            with (
+                patch.object(replay.subprocess, "Popen") as spawn,
+                patch.object(replay.time, "monotonic", side_effect=lambda: clock["now"]),
+                patch.object(replay.hashlib, "file_digest", side_effect=read_log),
+            ):
+                child = spawn.return_value
+                child.pid = 1234
+                child.returncode = 0
+                child.wait.side_effect = finish
+                replay.run_command([sys.executable], root, root / "out", rows, "invented", 50)
+            self.assertEqual(rows[0]["elapsed_seconds"], 4.0)
+
+    def test_stale_output_cannot_be_claimed_on_exclusive_open_failure(self):
+        for key, name in (("stdout", "out"), ("stderr", "out.stderr")):
+            with self.subTest(key=key), tempfile.TemporaryDirectory() as directory:
+                rows: list[replay.Record] = []
+                root = Path(directory)
+                stale = root / name
+                stale.write_bytes(b"previous run")
+                with self.assertRaises(FileExistsError):
+                    replay.run_command(
+                        [sys.executable],
+                        root,
+                        root / "out",
+                        rows,
+                        "invented",
+                        time.monotonic() + 30,
+                    )
+                self.assertEqual(stale.read_bytes(), b"previous run")
+                self.assertNotIn(key, rows[0])
+                self.assertIsNone(rows[0]["child_pid"])
+                self.assertIsNone(rows[0]["resource_observation"])
+
+    def test_invalid_child_counters_preserve_exit_and_original_failure(self):
+        sample = dict(ru_utime=1.0, ru_stime=0.5, ru_inblock=1, ru_oublock=3, ru_maxrss=2)
+        for code, delta in (
+            (0, {"ru_stime": 0.0}),
+            (0, {"ru_utime": float("nan")}),
+            (0, {"ru_oublock": 4.5}),
+            (0, {"ru_maxrss": 1}),
+            (4, {"ru_inblock": False}),
+        ):
+            with self.subTest(code=code, delta=delta), tempfile.TemporaryDirectory() as directory:
+                rows: list[replay.Record] = []
+                root = Path(directory)
+                with (
+                    patch.object(
+                        replay.resource,
+                        "getrusage",
+                        side_effect=[
+                            SimpleNamespace(**sample),
+                            SimpleNamespace(**(sample | delta)),
+                        ],
+                    ),
+                    self.assertRaisesRegex(ValueError, "producer failed" if code else "accounting"),
+                ):
+                    replay.run_command(
+                        [sys.executable, "-I", "-S", "-c", f"raise SystemExit({code})"],
+                        root,
+                        root / "out",
+                        rows,
+                        "invented",
+                        time.monotonic() + 30,
+                    )
+                (row,) = rows
+                self.assertEqual(row["returncode"], code)
+                self.assertEqual(row["status"], "failed")
+                self.assertIsNone(row["resource_observation"])
+                self.assertEqual(row["accounting_error_type"], "ValueError")
+                json.dumps(row, allow_nan=False)
+
+    def test_profile_failure_keeps_primary_evidence_for_all_outcomes(self):
+        for status in ("failed", "held", "passed"):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                receipt = {"status": status, "platforms": {"case": {"status": status}}}
+                exception = OSError if status == "failed" else None
+                if exception:
+                    receipt["error_type"] = exception.__name__
+                with patch.object(replay.profiling, "PythonProfile") as fake:
+                    fake.return_value.__exit__.side_effect = ValueError("invalid counter")
+                    replay.finish_receipt(
+                        root, receipt, time.monotonic(), fake.return_value, exception
+                    )
+                    fake.return_value.__exit__.assert_called_once_with(exception, None, None)
+                recorded = json.loads((root / "receipt.json").read_text())
+                self.assertEqual(recorded["platforms"], receipt["platforms"])
+                self.assertEqual(recorded["status"], "held" if status == "held" else "failed")
+                self.assertEqual(recorded["profile_error_type"], "ValueError")
+                self.assertEqual(recorded["replay_status"], status)
+                self.assertNotIn("python_profile_sha256", recorded)
+                self.assertEqual(recorded.get("error_type"), "OSError" if exception else None)
+
+    def test_main_keeps_failure_receipt_with_and_without_profiling(self):
+        for profiles in (False, True):
+            with self.subTest(profiles=profiles), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory).resolve()
+                for filename in (
+                    "scripts/performance_profile.py",
+                    "scripts/tests/performance_reference_profile.R",
+                    "research/contracts/performance-workloads-v1.json",
+                ):
+                    path = root / filename
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_text("fixture")
+                output = root / "artifacts" / "run"
+                argv = ["--output", str(output)]
+                for name in ("rscript", "r-source", "native-source", "c-adapter", "rust-adapter"):
+                    argv.extend(["--" + name, "missing"])
+                if profiles:
+                    argv.append("--profiles")
+                with (
+                    patch.dict(os.environ, {"GITHUB_ACTIONS": "true", "R_LIBS_USER": ""}),
+                    patch.object(replay, "ROOT", root),
+                    patch.object(replay.signal, "signal"),
+                    patch.object(replay.signal, "setitimer"),
+                    patch.object(replay, "replay_platform") as run,
+                    patch("sys.stdout", io.StringIO()),
+                ):
+                    self.assertEqual(replay.main(argv), 1)
+                    run.assert_not_called()
+                doc = json.loads((output / "receipt.json").read_text())
+                self.assertEqual(doc["status"], "failed")
+                self.assertEqual(doc["error_type"], "ValueError")
+                self.assertIn("R_LIBS_USER", doc["error"])
+                self.assertEqual(doc["resource_schema_version"], 2)
+                self.assertIn("reap the direct child", doc["limits"]["subprocess_cleanup"])
+                self.assertFalse(doc["scientific_admission"])
+                self.assertFalse(doc["parity_accepted"])
+                self.assertEqual("python_profile_sha256" in doc, profiles)
+                if profiles:
+                    report = json.loads((output / "python-profile.json").read_text())
+                    self.assertEqual(report["exception_type"], doc["error_type"])
+                    self.assertEqual(report["process_id"], doc["process_id"])
+
+    def test_held_replay_is_not_a_python_exception(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "python-profile.json"
+            profile = replay.profiling.PythonProfile(path)
+            finish = replay.finish_receipt
+            profile.__enter__()
+            finish(root, {"status": "held"}, time.monotonic(), profile, None)
+            doc = json.loads((root / "receipt.json").read_text())
+            self.assertEqual(doc["status"], "held")
+            self.assertEqual(doc["python_profile_sha256"], replay.digest(path))
+            self.assertIsNone(json.loads(path.read_text())["exception_type"])
+
+    def test_output_read_errors_do_not_mask_the_original_exit(self):
+        for code in (0, 7):
+            with self.subTest(code=code), tempfile.TemporaryDirectory() as directory:
+                rows: list[replay.Record] = []
+                root = Path(directory)
+                with (
+                    patch.object(replay.hashlib, "file_digest", side_effect=[OSError, MemoryError]),
+                    self.assertRaisesRegex(
+                        ValueError, "producer failed" if code else "output accounting"
+                    ),
+                ):
+                    replay.run_command(
+                        [sys.executable, "-I", "-S", "-c", f"raise SystemExit({code})"],
+                        root,
+                        root / "out",
+                        rows,
+                        "invented",
+                        time.monotonic() + 30,
+                    )
+                (row,) = rows
+                self.assertEqual(row["status"], "failed")
+                self.assertEqual(row["returncode"], code)
+                self.assertNotIn("stdout", row)
+                self.assertNotIn("stderr", row)
+                self.assertCountEqual(row["output_accounting_errors"], ("stdout", "stderr"))
+                self.assertCountEqual(
+                    row["output_accounting_errors"].values(), ("OSError", "MemoryError")
+                )
+
+    def test_streamed_logs_match_bytes_and_keep_their_open_file_identity(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            row: replay.Record = {}
+            target = root / "out"
+            data = b"fixture" * 65536
+            with replay.command_log(row, "stdout", target) as stream:
+                stream.write(data)
+                target.rename(root / "original")
+                target.write_bytes(b"replacement")
+            self.assertEqual(
+                row["stdout"], {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+            )
+
+    def test_failed_spawn_cannot_claim_child_counters(self):
+        rows: list[replay.Record] = []
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with (
+                patch.object(replay.subprocess, "Popen", side_effect=OSError),
+                self.assertRaises(OSError),
+            ):
+                replay.run_command(
+                    [sys.executable], root, root / "out", rows, "invented", time.monotonic() + 30
+                )
+            self.assertEqual(rows[0]["status"], "failed")
+            self.assertIsNone(rows[0]["child_pid"])
+            self.assertIsNone(rows[0]["resource_observation"])
 
 
 class TechnicalReplayTransportTests(unittest.TestCase):

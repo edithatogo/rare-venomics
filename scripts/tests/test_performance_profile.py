@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 import tempfile
 import tracemalloc
@@ -28,6 +29,11 @@ class ProfileTests(unittest.TestCase):
             self.assertFalse(record["scientific_admission"])
             self.assertGreaterEqual(record["python_allocations"]["peak_bytes"], len(retained))
             self.assertTrue(record["functions"])
+            self.assertEqual(record["schema_version"], 2)
+            self.assertEqual(record["process_id"], os.getpid())
+            self.assertIn("waited", record["io_scope"])
+            self.assertNotIn("storage_read_bytes", record["own_process"])
+            self.assertIn("read_bytes", record["storage_io"])
             self.assertGreater(record["elapsed_instrumented_seconds"], 0)
             self.assertFalse(tracemalloc.is_tracing())
 
@@ -79,6 +85,95 @@ class ProfileTests(unittest.TestCase):
                 self.assertTrue(tracemalloc.is_tracing())
             finally:
                 tracemalloc.stop()
+
+    def test_storage_counters_are_not_attributed_to_python_alone(self):
+        with patch.object(
+            Path,
+            "read_text",
+            side_effect=[
+                "read_bytes: 9\nwrite_bytes: 0\n",
+                "read_bytes: 12\nwrite_bytes: 4096\n",
+            ],
+        ):
+            before = profile.process_snapshot()
+            after = profile.process_snapshot()
+        receipt = profile.process_window(before, after)
+        self.assertEqual(receipt["process_id"], os.getpid())
+        self.assertNotIn("storage_read_bytes", receipt["own_process"])
+        self.assertNotIn("storage_write_bytes", receipt["own_process"])
+        if sys.platform == "linux":
+            self.assertEqual(receipt["storage_io"]["read_bytes"], 3)
+            self.assertEqual(receipt["storage_io"]["write_bytes"], 4096)
+        self.assertIn("waited", receipt["io_scope"])
+        self.assertIn("lifetime", receipt["rss_scope"])
+        self.assertEqual(
+            receipt["own_process"]["lifetime_max_rss_kib_linux"],
+            after["lifetime_max_rss_kib_linux"],
+        )
+
+    def test_invalid_samples_cannot_form_a_resource_window(self):
+        before = profile.process_snapshot()
+        for changed in (
+            {"process_id": os.getpid() + 1},
+            {"process_id": True},
+            {"user_cpu_seconds": -0.001},
+            {"user_cpu_seconds": float("nan")},
+            {"major_faults": False},
+            {"storage_read_bytes": float("inf")},
+            {"unexpected": 11},
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                profile.process_window(before, before | changed)
+        with self.assertRaises(ValueError):
+            profile.process_window(before | {"major_faults": 3}, before | {"major_faults": 2})
+        bad = before.copy()
+        bad.pop("process_id")
+        with self.assertRaises(ValueError):
+            profile.process_window(bad, bad)
+
+    def test_invalid_or_incomplete_windows_are_rejected_even_when_both_sides_match(self):
+        original = profile.process_snapshot()
+        for pair in (
+            original | {"major_faults": 1.25},
+            original | {"major_faults": None},
+            original | {"system_cpu_seconds": "1.5"},
+            original | {"unknown": 4},
+            original | {"storage_read_bytes": 1 << 64},
+            {k: v for k, v in original.items() if k != "storage_write_bytes"},
+        ):
+            with self.subTest(keys=sorted(pair)), self.assertRaises(ValueError):
+                profile.process_window(pair, pair)
+
+    def test_one_missing_endpoint_keeps_io_unknown_and_preserves_cpu(self):
+        before = profile.process_snapshot()
+        after = before | {
+            "storage_read_bytes": None,
+            "storage_write_bytes": None,
+            "user_cpu_seconds": 4.5,
+        }
+        before["user_cpu_seconds"] = 3.5
+        before["storage_read_bytes"] = 4096
+        receipt = profile.process_window(before, after)
+        self.assertEqual(receipt["storage_io"], {"read_bytes": None, "write_bytes": None})
+        self.assertEqual(receipt["own_process"]["user_cpu_seconds"], 1.0)
+        with self.assertRaisesRegex(ValueError, "changed"):
+            profile.counter_delta({"cpu": 1.0}, {"wait": 2.0})
+
+    def test_missing_or_malformed_storage_is_unknown(self):
+        for text in (
+            "read_bytes: 5\n",
+            "read_bytes: -1\nwrite_bytes: 9\n",
+            "read_bytes: 1_000\nwrite_bytes: 9\n",
+            "read_bytes: 18446744073709551616\nwrite_bytes: 9\n",
+            "write_bytes: broken\nread_bytes: 2\n",
+            "read_bytes: 4\nwrite_bytes: 5\nread_bytes: 6\n",
+        ):
+            with self.subTest(text=text), patch.object(Path, "read_text", return_value=text):
+                obs = profile.process_snapshot()
+                self.assertIsNone(obs["storage_read_bytes"])
+                self.assertIsNone(obs["storage_write_bytes"])
+        with patch.object(sys, "platform", "darwin"):
+            self.assertIsNone(profile.process_snapshot()["lifetime_max_rss_kib_linux"])
 
     def test_counter_scope_and_missing_io_remain_explicit(self):
         self.assertEqual(

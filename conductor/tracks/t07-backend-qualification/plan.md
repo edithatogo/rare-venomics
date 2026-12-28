@@ -93,8 +93,10 @@ qualification keep T07 in progress; no new source inherits old acceptance.
   preprocessing separately, including actual exported precision if SeSAMe2 is
   selected. A backend validation reserve must be distinct from the clinical
   replication claim, or handled under a prespecified blinded numerical check
-  with no scientific retuning. Canonical primary discovery is independently
-  received; the position-model discovery exports and global gate remain open.
+  with no scientific retuning. The [accepted CpG record][t07-cpg-complete]
+  covers all six discovery cells, all six replication cells and all three
+  frozen replication summaries. The four position-adjusted discovery
+  selections were empty. The separate backend comparison remains open.
 - [x] **T07.05:** Observe the selected workload's actual revision-bound
   execution on a free standard hosted runner where eligible, otherwise on the
   approved required environment. An official owner-device runner is conditional
@@ -1089,6 +1091,8 @@ Two array-row discovery attempts failed with native exit 137 and unknown
 partial-fit state. Row-plus-column discovery was not observed at the receipt
 cutoff. All six discovery cells and selections must be received before
 replication. This history reports metadata, not effects or selection values.
+The [later PR 206 receipt][t07-cpg-accepted] records completion of the frozen
+first-stage analyses after this cutoff.
 
 The old-source admission does not qualify PR202's changed source. Its exact
 source/workload receiving and execution binding remain separate. Broader T07
@@ -1404,7 +1408,49 @@ PR 443's main commit and the later preservation runs.
 - [x] Source-bound original artifacts and immutable Hub readback.
 - [ ] Actual 14-day observation, update/rollback and supported-domain review.
 
-The independent urn recurrence stays diagnostic until its full native-tail
-and decision comparison passes. The original native method remains available.
-No time window, speed gain, scientific admission or release maturity can be
-inferred from source implementation or a single successful workflow.
+### 28 December 2026 — Receiving the synthetic EN07 comparison
+
+The [PR and main archives][t07-en07-received] from PR 529 contain the
+same 23 historical tables and the same comparison output. The two runs
+cover one experiment with 3,072 cases and 33,792 set outcomes. The first
+main Strict attempt was cancelled. The second passed all 44 checks.
+
+The frozen absolute-or-relative tolerance was 1e-12. Of the 14,522 outcomes
+outside that tolerance, 10,968 differed in the raw probability and 9,125
+in the adjusted value. Both differed in 5,571 outcomes.
+No Benjamini–Hochberg decision changed. The hosted comparison
+classified the differences as native approximations within this fixture.
+The strong-threshold power result remains inconclusive.
+
+Keep the original native method. The recurrence remains diagnostic.
+[Empirical use][t07-consumer-limits] needs eligible access to the retained
+selection and tested universe, plus a separate method freeze. The
+[accepted CpG analyses][t07-cpg-accepted] stay complete. This synthetic
+comparison earns no observation days, speed claim or scientific admission.
+
+[t07-cpg-complete]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.json
+[t07-cpg-accepted]: ../../../research/qualification/kabuki-cpg-receiving-main-2026-12-11.json
+[t07-en07-received]: ../../../research/qualification/t07-supported-domain-2026-12-28/archive-readback.json
+[t07-consumer-limits]: ../../../research/qualification/t07-supported-domain-2026-12-28/consumer-decision.md
+
+### 28 December 2026 — Ninth scheduled limma check
+
+The [ninth scheduled run][limma-dec28-run] succeeded. All six block
+archives arrived. The CPU and kernel records differed across workers.
+The five runtime groups contained two blocks, then one each. No group
+reached the required six. Verification matched 48 block evaluations and
+40 comparisons by runtime group across the eight cases and modes.
+
+The [new observation][limma-dec28-observation] supplements the
+[unchanged first eight dates][limma-dec27-summary]. Four dates failed and
+five split across runtimes. None qualified. Five dates remain, so the
+ten-date minimum is out of reach. Preserve the 20 December anchor and all
+failed dates. Keep the 3 January 2027 assessment at 13:17 in Brisbane.
+
+The checks covered 52 scheduled blocks and six blocks from the separate
+diagnostic push. They verified 3,712 recorded invocations. No new
+measurements, change of default or extension of the window followed.
+
+[limma-dec28-run]: https://github.com/edithatogo/limma-rust/actions/runs/52285606015
+[limma-dec28-observation]: ../../../research/qualification/t07-supported-domain-2026-12-28/limma-window-update.json
+[limma-dec27-summary]: ../../../research/qualification/t07-evaluator-rollback-2026-12-27/window.json

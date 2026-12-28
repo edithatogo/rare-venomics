@@ -1,0 +1,1680 @@
+{
+  "schema_version": 1,
+  "source_pull_request": 524,
+  "source_tree": "85f9c04f48760f11eedcc552ed0e36f382547171",
+  "scope": "Observed CI transport and clocks. Resource budgets apply only to future diagnostics in these jobs.",
+  "production_accepted": false,
+  "scientific_admission": false,
+  "qualifying_days": 0,
+  "counts": [
+    {
+      "event": "pull_request",
+      "jobs": 19,
+      "job_seconds": 13278,
+      "stored_bytes": 76541235,
+      "artifacts": 38
+    },
+    {
+      "event": "push",
+      "jobs": 19,
+      "job_seconds": 12547,
+      "stored_bytes": 76540572,
+      "artifacts": 38
+    }
+  ],
+  "lanes": {
+    "native-methylaid-qc": {
+      "workflow": ".github/workflows/native-methylaid-qc.yml",
+      "instances_per_event": 1,
+      "job_timeout_minutes": 45,
+      "prospective_working_memory_gib": 12,
+      "prospective_working_disk_gib": 10,
+      "prospective_stored_total_mib_per_job": 2,
+      "artifacts_per_job": 3,
+      "retention_days": 14,
+      "by_event": {
+        "pull_request": {
+          "jobs": 1,
+          "job_seconds": 297,
+          "stored_bytes": 42577,
+          "min_seconds": 297,
+          "max_seconds": 297
+        },
+        "push": {
+          "jobs": 1,
+          "job_seconds": 306,
+          "stored_bytes": 42569,
+          "min_seconds": 306,
+          "max_seconds": 306
+        }
+      }
+    },
+    "platform-references": {
+      "workflow": ".github/workflows/rare-disease-foundations.yml",
+      "instances_per_event": 1,
+      "job_timeout_minutes": 20,
+      "prospective_working_memory_gib": 4,
+      "prospective_working_disk_gib": 4,
+      "prospective_stored_total_mib_per_job": 1,
+      "artifacts_per_job": 1,
+      "retention_days": 14,
+      "by_event": {
+        "pull_request": {
+          "jobs": 1,
+          "job_seconds": 129,
+          "stored_bytes": 17959,
+          "min_seconds": 129,
+          "max_seconds": 129
+        },
+        "push": {
+          "jobs": 1,
+          "job_seconds": 139,
+          "stored_bytes": 17950,
+          "min_seconds": 139,
+          "max_seconds": 139
+        }
+      }
+    },
+    "sesame-repair-parity": {
+      "workflow": ".github/workflows/rare-disease-foundations.yml",
+      "instances_per_event": 1,
+      "job_timeout_minutes": 35,
+      "prospective_working_memory_gib": 12,
+      "prospective_working_disk_gib": 10,
+      "prospective_stored_total_mib_per_job": 2,
+      "artifacts_per_job": 1,
+      "retention_days": 14,
+      "by_event": {
+        "pull_request": {
+          "jobs": 1,
+          "job_seconds": 877,
+          "stored_bytes": 40042,
+          "min_seconds": 877,
+          "max_seconds": 877
+        },
+        "push": {
+          "jobs": 1,
+          "job_seconds": 1191,
+          "stored_bytes": 40193,
+          "min_seconds": 1191,
+          "max_seconds": 1191
+        }
+      }
+    },
+    "synthetic-integration": {
+      "workflow": ".github/workflows/rare-disease-foundations.yml",
+      "instances_per_event": 1,
+      "job_timeout_minutes": 35,
+      "prospective_working_memory_gib": 8,
+      "prospective_working_disk_gib": 6,
+      "prospective_stored_total_mib_per_job": 1,
+      "artifacts_per_job": 1,
+      "retention_days": 14,
+      "by_event": {
+        "pull_request": {
+          "jobs": 1,
+          "job_seconds": 63,
+          "stored_bytes": 34621,
+          "min_seconds": 63,
+          "max_seconds": 63
+        },
+        "push": {
+          "jobs": 1,
+          "job_seconds": 54,
+          "stored_bytes": 34625,
+          "min_seconds": 54,
+          "max_seconds": 54
+        }
+      }
+    },
+    "en07-contracts": {
+      "workflow": ".github/workflows/performance-rust-qualification.yml",
+      "instances_per_event": 1,
+      "job_timeout_minutes": 10,
+      "prospective_working_memory_gib": 2,
+      "prospective_working_disk_gib": 2,
+      "prospective_stored_total_mib_per_job": 1,
+      "artifacts_per_job": 1,
+      "retention_days": 14,
+      "by_event": {
+        "pull_request": {
+          "jobs": 1,
+          "job_seconds": 19,
+          "stored_bytes": 2669,
+          "min_seconds": 19,
+          "max_seconds": 19
+        },
+        "push": {
+          "jobs": 1,
+          "job_seconds": 22,
+          "stored_bytes": 2669,
+          "min_seconds": 22,
+          "max_seconds": 22
+        }
+      }
+    },
+    "enrichment-and-profiles": {
+      "workflow": ".github/workflows/performance-rust-qualification.yml",
+      "instances_per_event": 1,
+      "job_timeout_minutes": 45,
+      "prospective_working_memory_gib": 12,
+      "prospective_working_disk_gib": 10,
+      "prospective_stored_total_mib_per_job": 16,
+      "artifacts_per_job": 2,
+      "retention_days": 14,
+      "by_event": {
+        "pull_request": {
+          "jobs": 1,
+          "job_seconds": 1600,
+          "stored_bytes": 11084698,
+          "min_seconds": 1600,
+          "max_seconds": 1600
+        },
+        "push": {
+          "jobs": 1,
+          "job_seconds": 1403,
+          "stored_bytes": 11084211,
+          "min_seconds": 1403,
+          "max_seconds": 1403
+        }
+      }
+    },
+    "known-truth-batches": {
+      "workflow": ".github/workflows/performance-rust-qualification.yml",
+      "instances_per_event": 8,
+      "job_timeout_minutes": 45,
+      "prospective_working_memory_gib": 12,
+      "prospective_working_disk_gib": 10,
+      "prospective_stored_total_mib_per_job": 12,
+      "artifacts_per_job": 3,
+      "retention_days": 14,
+      "by_event": {
+        "pull_request": {
+          "jobs": 8,
+          "job_seconds": 10125,
+          "stored_bytes": 57606363,
+          "min_seconds": 1109,
+          "max_seconds": 1478
+        },
+        "push": {
+          "jobs": 8,
+          "job_seconds": 9256,
+          "stored_bytes": 57606179,
+          "min_seconds": 971,
+          "max_seconds": 1432
+        }
+      }
+    },
+    "known-truth-receiving": {
+      "workflow": ".github/workflows/performance-rust-qualification.yml",
+      "instances_per_event": 1,
+      "job_timeout_minutes": 20,
+      "prospective_working_memory_gib": 8,
+      "prospective_working_disk_gib": 6,
+      "prospective_stored_total_mib_per_job": 12,
+      "artifacts_per_job": 1,
+      "retention_days": 14,
+      "by_event": {
+        "pull_request": {
+          "jobs": 1,
+          "job_seconds": 22,
+          "stored_bytes": 7630819,
+          "min_seconds": 22,
+          "max_seconds": 22
+        },
+        "push": {
+          "jobs": 1,
+          "job_seconds": 29,
+          "stored_bytes": 7630689,
+          "min_seconds": 29,
+          "max_seconds": 29
+        }
+      }
+    },
+    "rust-portability": {
+      "workflow": ".github/workflows/performance-rust-qualification.yml",
+      "instances_per_event": 4,
+      "job_timeout_minutes": 15,
+      "prospective_working_memory_gib": 4,
+      "prospective_working_disk_gib": 6,
+      "prospective_stored_total_mib_per_job": 1,
+      "artifacts_per_job": 1,
+      "retention_days": 14,
+      "by_event": {
+        "pull_request": {
+          "jobs": 4,
+          "job_seconds": 146,
+          "stored_bytes": 81487,
+          "min_seconds": 31,
+          "max_seconds": 42
+        },
+        "push": {
+          "jobs": 4,
+          "job_seconds": 147,
+          "stored_bytes": 81487,
+          "min_seconds": 31,
+          "max_seconds": 46
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "id": 52144757983,
+      "workflow": ".github/workflows/native-methylaid-qc.yml",
+      "event": "pull_request",
+      "head": "680599e2e5807e7caafdfe6858801863353f60da",
+      "source": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+      "created": "2026-12-27T17:25:16Z",
+      "started": "2026-12-27T17:25:16Z",
+      "updated": "2026-12-27T17:30:37Z",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "native-methylaid-qc",
+          "job": 161241653272,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:25:39Z",
+          "ended": "2026-12-27T17:30:36Z",
+          "wall_seconds": 297,
+          "artifacts": [
+            {
+              "name": "meth-qc-summary-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17990870021,
+              "created": "2026-12-27T17:30:35Z",
+              "expires": "2027-01-10T17:30:34Z",
+              "size_bytes": 21613,
+              "sha256": "ec83d4266b0ffcb3882022568888995d50af390d00b11544a9c77e197e7057dc"
+            },
+            {
+              "name": "performance-canary-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17989717872,
+              "created": "2026-12-27T17:30:33Z",
+              "expires": "2027-01-10T17:30:32Z",
+              "size_bytes": 17096,
+              "sha256": "1b96ab3b242e5ee993118349c2e2aec006b8ad1cb96f72cda09198ee09b8a14b"
+            },
+            {
+              "name": "native-methylaid-qc-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17990630628,
+              "created": "2026-12-27T17:30:34Z",
+              "expires": "2027-01-10T17:30:33Z",
+              "size_bytes": 3868,
+              "sha256": "65d49e46a54d06afd5986ff1870939f787c422dc0653d5320b6712cf5788009a"
+            }
+          ]
+        }
+      ],
+      "code_sha256": "6f6a010b20ca888031867fdf9861efdcc98ab264b335e2165ddf6fa1777d56f9"
+    },
+    {
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "id": 52150970576,
+      "workflow": ".github/workflows/native-methylaid-qc.yml",
+      "event": "push",
+      "head": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+      "source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+      "created": "2026-12-27T18:16:02Z",
+      "started": "2026-12-27T18:16:02Z",
+      "updated": "2026-12-27T18:21:11Z",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "native-methylaid-qc",
+          "job": 161261558187,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:04Z",
+          "ended": "2026-12-27T18:21:10Z",
+          "wall_seconds": 306,
+          "artifacts": [
+            {
+              "name": "meth-qc-summary-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17993056842,
+              "created": "2026-12-27T18:21:07Z",
+              "expires": "2027-01-10T18:21:06Z",
+              "size_bytes": 21618,
+              "sha256": "b55de1760c2a6a607677fbc3e33744b678ac629db8a85ab4150766391d927ca0"
+            },
+            {
+              "name": "performance-canary-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17992886910,
+              "created": "2026-12-27T18:21:05Z",
+              "expires": "2027-01-10T18:21:04Z",
+              "size_bytes": 17084,
+              "sha256": "ca3ca1f0721b3efbb34ff5f744319546f597fa25dc05fb8c7ddac13572a53857"
+            },
+            {
+              "name": "native-methylaid-qc-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17992384469,
+              "created": "2026-12-27T18:21:06Z",
+              "expires": "2027-01-10T18:21:05Z",
+              "size_bytes": 3867,
+              "sha256": "2482bdd28f32ae6c352f2ed03e441dde3205c2b5d94390b43704e4cc0569a846"
+            }
+          ]
+        }
+      ],
+      "code_sha256": "6f6a010b20ca888031867fdf9861efdcc98ab264b335e2165ddf6fa1777d56f9"
+    },
+    {
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "id": 52144758021,
+      "workflow": ".github/workflows/rare-disease-foundations.yml",
+      "event": "pull_request",
+      "head": "680599e2e5807e7caafdfe6858801863353f60da",
+      "source": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+      "created": "2026-12-27T17:25:16Z",
+      "started": "2026-12-27T17:25:16Z",
+      "updated": "2026-12-27T17:40:15Z",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "platform-references",
+          "job": 161241653973,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:26:15Z",
+          "ended": "2026-12-27T17:28:24Z",
+          "wall_seconds": 129,
+          "artifacts": [
+            {
+              "name": "rare-disease-platform-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17990092310,
+              "created": "2026-12-27T17:28:21Z",
+              "expires": "2027-01-10T17:28:21Z",
+              "size_bytes": 17959,
+              "sha256": "4834e11d8e4cec2b7d487bc5944402c8295ccafec5e5003c7e48dd011aeb05b7"
+            }
+          ]
+        },
+        {
+          "name": "sesame-repair-parity",
+          "job": 161241653594,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:25:38Z",
+          "ended": "2026-12-27T17:40:15Z",
+          "wall_seconds": 877,
+          "artifacts": [
+            {
+              "name": "sesame-repair-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17991315434,
+              "created": "2026-12-27T17:40:10Z",
+              "expires": "2027-01-10T17:40:10Z",
+              "size_bytes": 40042,
+              "sha256": "db9d78e58a6241bdefcb85c4ab3bc650335980fd798f9209731956e1d4502d4b"
+            }
+          ]
+        },
+        {
+          "name": "synthetic-integration",
+          "job": 161241653906,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:25:57Z",
+          "ended": "2026-12-27T17:27:00Z",
+          "wall_seconds": 63,
+          "artifacts": [
+            {
+              "name": "rare-disease-synthetic-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17990650064,
+              "created": "2026-12-27T17:26:55Z",
+              "expires": "2027-01-10T17:26:54Z",
+              "size_bytes": 34621,
+              "sha256": "3d8b815fd8fbe8a5c322f6ad3f460923d8d4d6bd9a59bf9c4c9339aebba21aec"
+            }
+          ]
+        }
+      ],
+      "code_sha256": "a7a9fc0d7bdcb39e27963e3177e103b55c8705ecf40039bc2b047b71981f3c5b"
+    },
+    {
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "id": 52150970644,
+      "workflow": ".github/workflows/rare-disease-foundations.yml",
+      "event": "push",
+      "head": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+      "source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+      "created": "2026-12-27T18:16:02Z",
+      "started": "2026-12-27T18:16:02Z",
+      "updated": "2026-12-27T18:35:56Z",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "platform-references",
+          "job": 161261558482,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:05Z",
+          "ended": "2026-12-27T18:18:24Z",
+          "wall_seconds": 139,
+          "artifacts": [
+            {
+              "name": "rare-disease-platform-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17993040499,
+              "created": "2026-12-27T18:18:22Z",
+              "expires": "2027-01-10T18:18:22Z",
+              "size_bytes": 17950,
+              "sha256": "4d7b4e2b5bb9fc6a7fcdcd286880209e93958603f3c8dcf7ce63d864b4307373"
+            }
+          ]
+        },
+        {
+          "name": "sesame-repair-parity",
+          "job": 161261558666,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:04Z",
+          "ended": "2026-12-27T18:35:55Z",
+          "wall_seconds": 1191,
+          "artifacts": [
+            {
+              "name": "sesame-repair-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17993846242,
+              "created": "2026-12-27T18:35:52Z",
+              "expires": "2027-01-10T18:35:51Z",
+              "size_bytes": 40193,
+              "sha256": "c53ae535fce3a5b25c1a9c77512ed6e6775eb08220c6ca11397b2b3f3e745c00"
+            }
+          ]
+        },
+        {
+          "name": "synthetic-integration",
+          "job": 161261558517,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:04Z",
+          "ended": "2026-12-27T18:16:58Z",
+          "wall_seconds": 54,
+          "artifacts": [
+            {
+              "name": "rare-disease-synthetic-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17992850991,
+              "created": "2026-12-27T18:16:55Z",
+              "expires": "2027-01-10T18:16:54Z",
+              "size_bytes": 34625,
+              "sha256": "976c7855c61f32dca19c1cd6671c12189f777a8bfc6b3a7c5a30451e9d3b71e4"
+            }
+          ]
+        }
+      ],
+      "code_sha256": "a7a9fc0d7bdcb39e27963e3177e103b55c8705ecf40039bc2b047b71981f3c5b"
+    },
+    {
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "id": 52144757996,
+      "workflow": ".github/workflows/performance-rust-qualification.yml",
+      "event": "pull_request",
+      "head": "680599e2e5807e7caafdfe6858801863353f60da",
+      "source": "0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+      "created": "2026-12-27T17:25:16Z",
+      "started": "2026-12-27T17:25:16Z",
+      "updated": "2026-12-27T18:14:53Z",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "en07-contracts",
+          "job": 161241653012,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:25:24Z",
+          "ended": "2026-12-27T17:25:43Z",
+          "wall_seconds": 19,
+          "artifacts": [
+            {
+              "name": "en07-contracts-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1",
+              "id": 17990097798,
+              "created": "2026-12-27T17:25:40Z",
+              "expires": "2027-01-10T17:25:39Z",
+              "size_bytes": 2669,
+              "sha256": "b3b3bb6e09354e25fd509f5e7961b9f8ff3d45d733144e50ae88a83f5a3dc41a"
+            }
+          ]
+        },
+        {
+          "name": "enrichment-and-profiles",
+          "job": 161241832416,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:26:17Z",
+          "ended": "2026-12-27T17:52:57Z",
+          "wall_seconds": 1600,
+          "artifacts": [
+            {
+              "name": "en07-native-anchor-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1.json",
+              "id": 17991731496,
+              "created": "2026-12-27T17:52:54Z",
+              "expires": "2027-01-10T17:52:53Z",
+              "size_bytes": 1595,
+              "sha256": "4e0515a730210dcaab2c7fe0a803c6b902c99cc81a4c023dead5e26798470457"
+            },
+            {
+              "name": "performance-rust-qualification-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17991870667,
+              "created": "2026-12-27T17:52:53Z",
+              "expires": "2027-01-10T17:52:51Z",
+              "size_bytes": 11083103,
+              "sha256": "302b7e32500b4c894dcef99d64c8b2ebca76dd86946bdc4bbd34b89d43442d5c"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (0)",
+          "job": 161241832453,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:26:26Z",
+          "ended": "2026-12-27T17:45:34Z",
+          "wall_seconds": 1148,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-0",
+              "id": 17991038201,
+              "created": "2026-12-27T17:45:31Z",
+              "expires": "2027-01-10T17:45:30Z",
+              "size_bytes": 32719,
+              "sha256": "4d39a1c7b1618b72768df7067199a697099f1f996b05bbe3b82f153e26d19424"
+            },
+            {
+              "name": "en07-payload-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-0.zip",
+              "id": 17991186324,
+              "created": "2026-12-27T17:45:28Z",
+              "expires": "2027-01-10T17:45:26Z",
+              "size_bytes": 7163756,
+              "sha256": "b435f8a9d38af5163c3c01cb1cb55d0d8bd7bb99707b0b3c1d9fb5b194339cfa"
+            },
+            {
+              "name": "en07-receipt-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-0.json",
+              "id": 17990922365,
+              "created": "2026-12-27T17:45:29Z",
+              "expires": "2027-01-10T17:45:28Z",
+              "size_bytes": 6068,
+              "sha256": "63391b99377fea5a6bd22d4ab859c71518e827076c14acd16e31e9c6ecf0488a"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (1)",
+          "job": 161241832455,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:26:29Z",
+          "ended": "2026-12-27T17:44:58Z",
+          "wall_seconds": 1109,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-1",
+              "id": 17991207098,
+              "created": "2026-12-27T17:44:55Z",
+              "expires": "2027-01-10T17:44:53Z",
+              "size_bytes": 32713,
+              "sha256": "0f17da818445536bb1ff94a269b1387fcb2d8996d11191a1133d5e61a25eacdc"
+            },
+            {
+              "name": "en07-payload-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-1.zip",
+              "id": 17990773052,
+              "created": "2026-12-27T17:44:51Z",
+              "expires": "2027-01-10T17:44:49Z",
+              "size_bytes": 7153700,
+              "sha256": "296a92a347000b326f2617cfcf53200833526dd301a315ea6edcdb59e7dea3a5"
+            },
+            {
+              "name": "en07-receipt-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-1.json",
+              "id": 17991420982,
+              "created": "2026-12-27T17:44:53Z",
+              "expires": "2027-01-10T17:44:52Z",
+              "size_bytes": 6068,
+              "sha256": "80ec9ca3e4fa117478b7051ca387651181765b1c6fa5a6e19cabf32742b520e5"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (2)",
+          "job": 161241832429,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:26:27Z",
+          "ended": "2026-12-27T17:49:49Z",
+          "wall_seconds": 1402,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-2",
+              "id": 17990308518,
+              "created": "2026-12-27T17:49:47Z",
+              "expires": "2027-01-10T17:49:47Z",
+              "size_bytes": 32737,
+              "sha256": "2f16c84b26ed6dda56d3bef3888db6eb93e4b5568f04bcc94beaae57879cbc90"
+            },
+            {
+              "name": "en07-payload-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-2.zip",
+              "id": 17990832401,
+              "created": "2026-12-27T17:49:46Z",
+              "expires": "2027-01-10T17:49:45Z",
+              "size_bytes": 7161856,
+              "sha256": "5e58c94d85d322d129327a9137514be07e86e994ffb648290be25e0b5bc695f8"
+            },
+            {
+              "name": "en07-receipt-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-2.json",
+              "id": 17990173962,
+              "created": "2026-12-27T17:49:46Z",
+              "expires": "2027-01-10T17:49:46Z",
+              "size_bytes": 6068,
+              "sha256": "7c56e94103a4225759b982534fe763f964b04d9749010f8a6b3cc9630d0dff62"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (3)",
+          "job": 161241832434,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:26:17Z",
+          "ended": "2026-12-27T17:46:02Z",
+          "wall_seconds": 1185,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-3",
+              "id": 17991126195,
+              "created": "2026-12-27T17:45:59Z",
+              "expires": "2027-01-10T17:45:58Z",
+              "size_bytes": 32745,
+              "sha256": "96f183ea4ec3a0b1322c569cb5abc64cd02cf5ad5a245a836ae62af892a37cab"
+            },
+            {
+              "name": "en07-payload-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-3.zip",
+              "id": 17990647476,
+              "created": "2026-12-27T17:45:56Z",
+              "expires": "2027-01-10T17:45:55Z",
+              "size_bytes": 7162544,
+              "sha256": "7691d2501005381ab586868a424a516276daa80fe42891ff534fef43c24816da"
+            },
+            {
+              "name": "en07-receipt-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-3.json",
+              "id": 17990173525,
+              "created": "2026-12-27T17:45:58Z",
+              "expires": "2027-01-10T17:45:57Z",
+              "size_bytes": 6068,
+              "sha256": "c1b0ed11d8c7bb5fa57e7bcb517aebf2b06fcada9507551639a9e3aa986da860"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (4)",
+          "job": 161241832475,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:45:00Z",
+          "ended": "2026-12-27T18:06:21Z",
+          "wall_seconds": 1281,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-4",
+              "id": 17992535104,
+              "created": "2026-12-27T18:06:18Z",
+              "expires": "2027-01-10T18:06:17Z",
+              "size_bytes": 32738,
+              "sha256": "177d713eab83bd07f830b4125500d87405881eca2abc725b5b9a529373b6f77b"
+            },
+            {
+              "name": "en07-payload-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-4.zip",
+              "id": 17992022994,
+              "created": "2026-12-27T18:06:16Z",
+              "expires": "2027-01-10T18:06:15Z",
+              "size_bytes": 7167591,
+              "sha256": "fa81b535a9922d9684a70fc148b289e431282992e13fd312f238c1d8328f8cf4"
+            },
+            {
+              "name": "en07-receipt-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-4.json",
+              "id": 17991548468,
+              "created": "2026-12-27T18:06:17Z",
+              "expires": "2027-01-10T18:06:16Z",
+              "size_bytes": 6068,
+              "sha256": "0ca1b8639a396f7e65c9d0b8fb933ba19903de2aadda334616d96887550384b2"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (5)",
+          "job": 161241832507,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:45:36Z",
+          "ended": "2026-12-27T18:05:26Z",
+          "wall_seconds": 1190,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-5",
+              "id": 17992156295,
+              "created": "2026-12-27T18:05:24Z",
+              "expires": "2027-01-10T18:05:22Z",
+              "size_bytes": 32726,
+              "sha256": "1be14a28de919443f539bcc95a01b836b828bbe13d52277df61fb871af3b3251"
+            },
+            {
+              "name": "en07-payload-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-5.zip",
+              "id": 17992186248,
+              "created": "2026-12-27T18:05:20Z",
+              "expires": "2027-01-10T18:05:18Z",
+              "size_bytes": 7168600,
+              "sha256": "9ddfc1a0710ec10e520f6e0282407fa47cd124e0efe1147258b1ae720e2fca83"
+            },
+            {
+              "name": "en07-receipt-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-5.json",
+              "id": 17991529884,
+              "created": "2026-12-27T18:05:22Z",
+              "expires": "2027-01-10T18:05:21Z",
+              "size_bytes": 6068,
+              "sha256": "b649c0ce0a1ae3edf5f130630af1e0b17252cdb06c685df759189a7351907bb3"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (6)",
+          "job": 161241832478,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:46:03Z",
+          "ended": "2026-12-27T18:08:15Z",
+          "wall_seconds": 1332,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-6",
+              "id": 17991737174,
+              "created": "2026-12-27T18:08:13Z",
+              "expires": "2027-01-10T18:08:13Z",
+              "size_bytes": 32731,
+              "sha256": "d653be3e0739517799b99b231d4748c22a9c8947db340b2c497d88c193b2edd1"
+            },
+            {
+              "name": "en07-payload-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-6.zip",
+              "id": 17991193545,
+              "created": "2026-12-27T18:08:12Z",
+              "expires": "2027-01-10T18:08:11Z",
+              "size_bytes": 7156962,
+              "sha256": "fb63df3bb5ed6aaac4c53886eabb0fce1f1bf2ac4744bee75096c864fbb0b913"
+            },
+            {
+              "name": "en07-receipt-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-6.json",
+              "id": 17992270771,
+              "created": "2026-12-27T18:08:13Z",
+              "expires": "2027-01-10T18:08:12Z",
+              "size_bytes": 6068,
+              "sha256": "0b4149b0dfbb3857506b1a23720962eb95f741945ec6845d385878e4c8ce8961"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (7)",
+          "job": 161241832487,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:49:50Z",
+          "ended": "2026-12-27T18:14:28Z",
+          "wall_seconds": 1478,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-7",
+              "id": 17991264364,
+              "created": "2026-12-27T18:14:26Z",
+              "expires": "2027-01-10T18:14:25Z",
+              "size_bytes": 32730,
+              "sha256": "b60e19de4842e657dc71bc0a9ad153530682c746e75e23a12ad330bd2fa07d8c"
+            },
+            {
+              "name": "en07-payload-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-7.zip",
+              "id": 17992336417,
+              "created": "2026-12-27T18:14:24Z",
+              "expires": "2027-01-10T18:14:23Z",
+              "size_bytes": 7160971,
+              "sha256": "4b29679457ef5510cbba66b80fe12e3778be2e32534d663e2e2d608198e9719e"
+            },
+            {
+              "name": "en07-receipt-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1-7.json",
+              "id": 17992211729,
+              "created": "2026-12-27T18:14:25Z",
+              "expires": "2027-01-10T18:14:24Z",
+              "size_bytes": 6068,
+              "sha256": "3f0b96dc05d131806c808dc6c0d35b4dcacd8fbcc839c4c18c478f1cab01c16d"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-receiving",
+          "job": 161260902154,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:14:30Z",
+          "ended": "2026-12-27T18:14:52Z",
+          "wall_seconds": 22,
+          "artifacts": [
+            {
+              "name": "en07-receiving-0c77b9f0c98d4c08837b57ef330a4e05c2df6993-52144757996-1",
+              "id": 17992278749,
+              "created": "2026-12-27T18:14:51Z",
+              "expires": "2027-01-10T18:14:49Z",
+              "size_bytes": 7630819,
+              "sha256": "6fea920d46a8f01dce3873b58e0da9be4ca910a14413f4a506ac7049e7bb57d1"
+            }
+          ]
+        },
+        {
+          "name": "rust-portability (ubuntu-24.04-arm, 1.100.1)",
+          "job": 161241653216,
+          "runner": "ubuntu-24.04-arm",
+          "status": "success",
+          "started": "2026-12-27T17:25:35Z",
+          "ended": "2026-12-27T17:26:06Z",
+          "wall_seconds": 31,
+          "artifacts": [
+            {
+              "name": "rust-portability-ubuntu-24.04-arm-1.100.1-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17990186081,
+              "created": "2026-12-27T17:26:04Z",
+              "expires": "2027-01-10T17:26:04Z",
+              "size_bytes": 20497,
+              "sha256": "cfdd0b32cbd6245d05743289715d213a6547352f2f42e90d179ea8a191300923"
+            }
+          ]
+        },
+        {
+          "name": "rust-portability (ubuntu-24.04-arm, 1.95.0)",
+          "job": 161241653437,
+          "runner": "ubuntu-24.04-arm",
+          "status": "success",
+          "started": "2026-12-27T17:26:08Z",
+          "ended": "2026-12-27T17:26:50Z",
+          "wall_seconds": 42,
+          "artifacts": [
+            {
+              "name": "rust-portability-ubuntu-24.04-arm-1.95.0-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17989998469,
+              "created": "2026-12-27T17:26:48Z",
+              "expires": "2027-01-10T17:26:47Z",
+              "size_bytes": 20252,
+              "sha256": "a5e007c0729f2eca4562c4f056d5c5494fda33676cc36ab6dbce198d0f0a93d1"
+            }
+          ]
+        },
+        {
+          "name": "rust-portability (ubuntu-24.04, 1.100.1)",
+          "job": 161241653625,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:26:12Z",
+          "ended": "2026-12-27T17:26:45Z",
+          "wall_seconds": 33,
+          "artifacts": [
+            {
+              "name": "rust-portability-ubuntu-24.04-1.100.1-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17990127065,
+              "created": "2026-12-27T17:26:43Z",
+              "expires": "2027-01-10T17:26:41Z",
+              "size_bytes": 20495,
+              "sha256": "2098b6a80cb14c5694cf727c0a1311d54de95aaea05b5646bf9c1f982ef05bd2"
+            }
+          ]
+        },
+        {
+          "name": "rust-portability (ubuntu-24.04, 1.95.0)",
+          "job": 161241653321,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T17:25:42Z",
+          "ended": "2026-12-27T17:26:22Z",
+          "wall_seconds": 40,
+          "artifacts": [
+            {
+              "name": "rust-portability-ubuntu-24.04-1.95.0-0c77b9f0c98d4c08837b57ef330a4e05c2df6993",
+              "id": 17989936947,
+              "created": "2026-12-27T17:26:20Z",
+              "expires": "2027-01-10T17:26:20Z",
+              "size_bytes": 20243,
+              "sha256": "62217ffe8fdb8351ffce125f96fb9200790eb6fe13d1d2ea0a1accd51cedb24b"
+            }
+          ]
+        }
+      ],
+      "code_sha256": "4ac4dbc7acaea926907a676bf01c8fc52cb0e09a4173e4e8c11be4711407a889"
+    },
+    {
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "id": 52150970522,
+      "workflow": ".github/workflows/performance-rust-qualification.yml",
+      "event": "push",
+      "head": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+      "source": "a1a0c9ccb8b212b0749b152469af5f7362abd408",
+      "created": "2026-12-27T18:16:02Z",
+      "started": "2026-12-27T18:16:02Z",
+      "updated": "2026-12-27T19:00:46Z",
+      "attempt": 1,
+      "jobs": [
+        {
+          "name": "en07-contracts",
+          "job": 161261558078,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:05Z",
+          "ended": "2026-12-27T18:16:27Z",
+          "wall_seconds": 22,
+          "artifacts": [
+            {
+              "name": "en07-contracts-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1",
+              "id": 17992661298,
+              "created": "2026-12-27T18:16:24Z",
+              "expires": "2027-01-10T18:16:23Z",
+              "size_bytes": 2669,
+              "sha256": "fdfd279592b7c4dd19a7ebff49f96c6bfd213afa36ab88cbf88edbd4ee675e08"
+            }
+          ]
+        },
+        {
+          "name": "enrichment-and-profiles",
+          "job": 161261727004,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:55Z",
+          "ended": "2026-12-27T18:40:18Z",
+          "wall_seconds": 1403,
+          "artifacts": [
+            {
+              "name": "en07-native-anchor-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1.json",
+              "id": 17993970678,
+              "created": "2026-12-27T18:40:13Z",
+              "expires": "2027-01-10T18:40:12Z",
+              "size_bytes": 1595,
+              "sha256": "5d661cfac321e757cf3dfd02776ef5986b3158d740c6da94bbbe7707020c8984"
+            },
+            {
+              "name": "performance-rust-qualification-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17993108660,
+              "created": "2026-12-27T18:40:12Z",
+              "expires": "2027-01-10T18:40:09Z",
+              "size_bytes": 11082616,
+              "sha256": "909e676bb0dd4fcbadf71a1344b07853113c204eeb520ebaf054fa437743906e"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (0)",
+          "job": 161261727217,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:17:00Z",
+          "ended": "2026-12-27T18:36:42Z",
+          "wall_seconds": 1182,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-0",
+              "id": 17993741212,
+              "created": "2026-12-27T18:36:39Z",
+              "expires": "2027-01-10T18:36:38Z",
+              "size_bytes": 32699,
+              "sha256": "8d1ecbc35c5b723724988eeb4c9f4278d9eea2df16a030b31057f0904c9cbbfe"
+            },
+            {
+              "name": "en07-payload-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-0.zip",
+              "id": 17994125193,
+              "created": "2026-12-27T18:36:36Z",
+              "expires": "2027-01-10T18:36:34Z",
+              "size_bytes": 7163756,
+              "sha256": "b435f8a9d38af5163c3c01cb1cb55d0d8bd7bb99707b0b3c1d9fb5b194339cfa"
+            },
+            {
+              "name": "en07-receipt-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-0.json",
+              "id": 17994095235,
+              "created": "2026-12-27T18:36:37Z",
+              "expires": "2027-01-10T18:36:36Z",
+              "size_bytes": 6068,
+              "sha256": "196b1a4ba48124b02db08766a8d12a45ffe5b5e7326c3dcbcb1d19b1b3eb6034"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (1)",
+          "job": 161261727193,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:33Z",
+          "ended": "2026-12-27T18:34:43Z",
+          "wall_seconds": 1090,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-1",
+              "id": 17992623436,
+              "created": "2026-12-27T18:34:41Z",
+              "expires": "2027-01-10T18:34:41Z",
+              "size_bytes": 32703,
+              "sha256": "fff2470c1b8a8f3cecfa3395d3b2a5e43e2ace387cebbbde79748cdd902ae0a0"
+            },
+            {
+              "name": "en07-payload-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-1.zip",
+              "id": 17993735433,
+              "created": "2026-12-27T18:34:40Z",
+              "expires": "2027-01-10T18:34:39Z",
+              "size_bytes": 7153700,
+              "sha256": "296a92a347000b326f2617cfcf53200833526dd301a315ea6edcdb59e7dea3a5"
+            },
+            {
+              "name": "en07-receipt-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-1.json",
+              "id": 17993650672,
+              "created": "2026-12-27T18:34:40Z",
+              "expires": "2027-01-10T18:34:40Z",
+              "size_bytes": 6068,
+              "sha256": "ee3f08b081877d7b868c5582511f033be96be70b767cd1d74312cb322c31c106"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (2)",
+          "job": 161261727243,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:57Z",
+          "ended": "2026-12-27T18:34:38Z",
+          "wall_seconds": 1061,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-2",
+              "id": 17992329045,
+              "created": "2026-12-27T18:34:36Z",
+              "expires": "2027-01-10T18:34:35Z",
+              "size_bytes": 32698,
+              "sha256": "9ce032c5ba535fb5d14b39070e1411452d944a2a51454bd89899220a732a026c"
+            },
+            {
+              "name": "en07-payload-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-2.zip",
+              "id": 17992438824,
+              "created": "2026-12-27T18:34:34Z",
+              "expires": "2027-01-10T18:34:33Z",
+              "size_bytes": 7161856,
+              "sha256": "5e58c94d85d322d129327a9137514be07e86e994ffb648290be25e0b5bc695f8"
+            },
+            {
+              "name": "en07-receipt-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-2.json",
+              "id": 17993396367,
+              "created": "2026-12-27T18:34:35Z",
+              "expires": "2027-01-10T18:34:34Z",
+              "size_bytes": 6068,
+              "sha256": "4b7cc4fad8638c90800872f5d1ca02109b5feea9e9704d2d2cf80d11a9f1ad65"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (3)",
+          "job": 161261727269,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:58Z",
+          "ended": "2026-12-27T18:36:21Z",
+          "wall_seconds": 1163,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-3",
+              "id": 17992658545,
+              "created": "2026-12-27T18:36:19Z",
+              "expires": "2027-01-10T18:36:17Z",
+              "size_bytes": 32702,
+              "sha256": "4a602482b49f177c27c544e22986a063aa432c9a62e6a1d2f9cb47b00117bae0"
+            },
+            {
+              "name": "en07-payload-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-3.zip",
+              "id": 17993281946,
+              "created": "2026-12-27T18:36:15Z",
+              "expires": "2027-01-10T18:36:13Z",
+              "size_bytes": 7162544,
+              "sha256": "7691d2501005381ab586868a424a516276daa80fe42891ff534fef43c24816da"
+            },
+            {
+              "name": "en07-receipt-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-3.json",
+              "id": 17993336801,
+              "created": "2026-12-27T18:36:17Z",
+              "expires": "2027-01-10T18:36:16Z",
+              "size_bytes": 6068,
+              "sha256": "949d7e5ae815062df9ba8871d5e9d9ec630886d6fd21c586aad5475012ccf6a4"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (4)",
+          "job": 161261727244,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:34:40Z",
+          "ended": "2026-12-27T18:56:11Z",
+          "wall_seconds": 1291,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-4",
+              "id": 17993992500,
+              "created": "2026-12-27T18:56:08Z",
+              "expires": "2027-01-10T18:56:07Z",
+              "size_bytes": 32723,
+              "sha256": "8f363bee875a77310ef050aa7707d56ad5e68f3202f6c3ecdbbb34477a97e20d"
+            },
+            {
+              "name": "en07-payload-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-4.zip",
+              "id": 17993992492,
+              "created": "2026-12-27T18:56:05Z",
+              "expires": "2027-01-10T18:56:03Z",
+              "size_bytes": 7167591,
+              "sha256": "fa81b535a9922d9684a70fc148b289e431282992e13fd312f238c1d8328f8cf4"
+            },
+            {
+              "name": "en07-receipt-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-4.json",
+              "id": 17993379124,
+              "created": "2026-12-27T18:56:07Z",
+              "expires": "2027-01-10T18:56:06Z",
+              "size_bytes": 6068,
+              "sha256": "1ab18233eb87a3fe74c5324025d1bd7c3fb7311209ae77e8870fbbb5ae201db1"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (5)",
+          "job": 161261727203,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:34:44Z",
+          "ended": "2026-12-27T18:50:55Z",
+          "wall_seconds": 971,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-5",
+              "id": 17994730326,
+              "created": "2026-12-27T18:50:53Z",
+              "expires": "2027-01-10T18:50:52Z",
+              "size_bytes": 32718,
+              "sha256": "5596c1c0f565463804cd99a23693b0ae0bcf604556c1321f0223592c204708f2"
+            },
+            {
+              "name": "en07-payload-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-5.zip",
+              "id": 17994670405,
+              "created": "2026-12-27T18:50:51Z",
+              "expires": "2027-01-10T18:50:50Z",
+              "size_bytes": 7168600,
+              "sha256": "9ddfc1a0710ec10e520f6e0282407fa47cd124e0efe1147258b1ae720e2fca83"
+            },
+            {
+              "name": "en07-receipt-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-5.json",
+              "id": 17994276743,
+              "created": "2026-12-27T18:50:52Z",
+              "expires": "2027-01-10T18:50:51Z",
+              "size_bytes": 6068,
+              "sha256": "629fb41e2edd455340c0ab853803accdb948e0893c6c831d9b940c25206204f7"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (6)",
+          "job": 161261727305,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:36:23Z",
+          "ended": "2026-12-27T19:00:15Z",
+          "wall_seconds": 1432,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-6",
+              "id": 17994267877,
+              "created": "2026-12-27T19:00:13Z",
+              "expires": "2027-01-10T19:00:12Z",
+              "size_bytes": 32702,
+              "sha256": "fce39a1518a959815906bfcd8e22bbfa164718201545be00987f2371a6a822ae"
+            },
+            {
+              "name": "en07-payload-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-6.zip",
+              "id": 17994422407,
+              "created": "2026-12-27T19:00:11Z",
+              "expires": "2027-01-10T19:00:09Z",
+              "size_bytes": 7156962,
+              "sha256": "fb63df3bb5ed6aaac4c53886eabb0fce1f1bf2ac4744bee75096c864fbb0b913"
+            },
+            {
+              "name": "en07-receipt-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-6.json",
+              "id": 17995056134,
+              "created": "2026-12-27T19:00:12Z",
+              "expires": "2027-01-10T19:00:11Z",
+              "size_bytes": 6068,
+              "sha256": "bbef56f793d710417406d861f9fc590c9fed6dd15ac31da2d5c5913478f8e168"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-batches (7)",
+          "job": 161261727237,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:36:43Z",
+          "ended": "2026-12-27T18:54:29Z",
+          "wall_seconds": 1066,
+          "artifacts": [
+            {
+              "name": "en07-diagnostics-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-7",
+              "id": 17993443808,
+              "created": "2026-12-27T18:54:27Z",
+              "expires": "2027-01-10T18:54:26Z",
+              "size_bytes": 32710,
+              "sha256": "6cd166a2d3ab202cfd645c7434c2adf428b31e3bd85a19798a2e42ccaabff357"
+            },
+            {
+              "name": "en07-payload-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-7.zip",
+              "id": 17994116968,
+              "created": "2026-12-27T18:54:25Z",
+              "expires": "2027-01-10T18:54:24Z",
+              "size_bytes": 7160971,
+              "sha256": "4b29679457ef5510cbba66b80fe12e3778be2e32534d663e2e2d608198e9719e"
+            },
+            {
+              "name": "en07-receipt-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1-7.json",
+              "id": 17994680547,
+              "created": "2026-12-27T18:54:26Z",
+              "expires": "2027-01-10T18:54:25Z",
+              "size_bytes": 6068,
+              "sha256": "aa0f4b65d81ead16556d487267f156307792651e118580497bbad92451384c08"
+            }
+          ]
+        },
+        {
+          "name": "known-truth-receiving",
+          "job": 161278723568,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T19:00:17Z",
+          "ended": "2026-12-27T19:00:46Z",
+          "wall_seconds": 29,
+          "artifacts": [
+            {
+              "name": "en07-receiving-a1a0c9ccb8b212b0749b152469af5f7362abd408-52150970522-1",
+              "id": 17994412566,
+              "created": "2026-12-27T19:00:44Z",
+              "expires": "2027-01-10T19:00:43Z",
+              "size_bytes": 7630689,
+              "sha256": "ea3e5f2ceed74c58de44778c795037d9d7f1c2f3185186d8016154aeaa9144c8"
+            }
+          ]
+        },
+        {
+          "name": "rust-portability (ubuntu-24.04-arm, 1.100.1)",
+          "job": 161261558350,
+          "runner": "ubuntu-24.04-arm",
+          "status": "success",
+          "started": "2026-12-27T18:16:06Z",
+          "ended": "2026-12-27T18:16:38Z",
+          "wall_seconds": 32,
+          "artifacts": [
+            {
+              "name": "rust-portability-ubuntu-24.04-arm-1.100.1-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17993185238,
+              "created": "2026-12-27T18:16:37Z",
+              "expires": "2027-01-10T18:16:36Z",
+              "size_bytes": 20502,
+              "sha256": "b1a48045602aea56de27a77cc465ed8b4cb1863e932dd28a9ce70de67d7e0729"
+            }
+          ]
+        },
+        {
+          "name": "rust-portability (ubuntu-24.04-arm, 1.95.0)",
+          "job": 161261558615,
+          "runner": "ubuntu-24.04-arm",
+          "status": "success",
+          "started": "2026-12-27T18:16:07Z",
+          "ended": "2026-12-27T18:16:53Z",
+          "wall_seconds": 46,
+          "artifacts": [
+            {
+              "name": "rust-portability-ubuntu-24.04-arm-1.95.0-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17992107465,
+              "created": "2026-12-27T18:16:51Z",
+              "expires": "2027-01-10T18:16:49Z",
+              "size_bytes": 20244,
+              "sha256": "7daa5c32721c24b48c6ed104da8a8300f033f01c275af245cf1afbd7c2b720b4"
+            }
+          ]
+        },
+        {
+          "name": "rust-portability (ubuntu-24.04, 1.100.1)",
+          "job": 161261558526,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:05Z",
+          "ended": "2026-12-27T18:16:36Z",
+          "wall_seconds": 31,
+          "artifacts": [
+            {
+              "name": "rust-portability-ubuntu-24.04-1.100.1-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17992352612,
+              "created": "2026-12-27T18:16:33Z",
+              "expires": "2027-01-10T18:16:31Z",
+              "size_bytes": 20497,
+              "sha256": "c36ebef1e919e3bdd75600448ecc88a041edafd55f8578260e33e5af90dfde0a"
+            }
+          ]
+        },
+        {
+          "name": "rust-portability (ubuntu-24.04, 1.95.0)",
+          "job": 161261558417,
+          "runner": "ubuntu-24.04",
+          "status": "success",
+          "started": "2026-12-27T18:16:04Z",
+          "ended": "2026-12-27T18:16:42Z",
+          "wall_seconds": 38,
+          "artifacts": [
+            {
+              "name": "rust-portability-ubuntu-24.04-1.95.0-a1a0c9ccb8b212b0749b152469af5f7362abd408",
+              "id": 17991942822,
+              "created": "2026-12-27T18:16:40Z",
+              "expires": "2027-01-10T18:16:40Z",
+              "size_bytes": 20244,
+              "sha256": "df02f85129b4924e0c0f9e507db5a7575eab0b22f4d047e4d32134ae45870d03"
+            }
+          ]
+        }
+      ],
+      "code_sha256": "4ac4dbc7acaea926907a676bf01c8fc52cb0e09a4173e4e8c11be4711407a889"
+    }
+  ],
+  "original_failures": {
+    "sources": [
+      {
+        "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/receipt.json",
+        "bytes": 136423,
+        "sha256": "74998f0de537919a996591a581fbc7279ed0caa1d6295dcd6b9e8bf7af5440d8"
+      },
+      {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receipt.json",
+        "bytes": 112587,
+        "sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77"
+      },
+      {
+        "path": "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json",
+        "bytes": 12611,
+        "sha256": "362dd998b442e5d6192d5d9de4ce6cd1f37ce009177315e339eccbcc3e13d7c6"
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/manifest.json",
+        "bytes": 19244,
+        "sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614"
+      }
+    ],
+    "sesame": {
+      "platforms": {
+        "EPIC": {
+          "rows_per_stage": 866553,
+          "primary_pairs": {
+            "raw": {
+              "C_vs_R": {
+                "parity_passed": false,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              },
+              "C_vs_Rust": {
+                "parity_passed": false,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              }
+            },
+            "Q": {
+              "C_vs_R": {
+                "parity_passed": false,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              },
+              "C_vs_Rust": {
+                "parity_passed": false,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              }
+            },
+            "QC": {
+              "C_vs_R": {
+                "parity_passed": false,
+                "mask_mismatches": 0,
+                "channel_mismatches": 53
+              },
+              "C_vs_Rust": {
+                "parity_passed": false,
+                "mask_mismatches": 0,
+                "channel_mismatches": 53
+              }
+            },
+            "QCD": {
+              "C_vs_R": {
+                "parity_passed": false,
+                "mask_mismatches": 0,
+                "channel_mismatches": 53
+              },
+              "C_vs_Rust": {
+                "parity_passed": false,
+                "mask_mismatches": 0,
+                "channel_mismatches": 53
+              }
+            },
+            "QCDP": {
+              "C_vs_R": {
+                "parity_passed": false,
+                "mask_mismatches": 19061,
+                "channel_mismatches": 53
+              },
+              "C_vs_Rust": {
+                "parity_passed": false,
+                "mask_mismatches": 25411,
+                "channel_mismatches": 53
+              }
+            },
+            "QCDPB": {
+              "C_vs_R": {
+                "parity_passed": false,
+                "mask_mismatches": 19061,
+                "channel_mismatches": 53
+              },
+              "C_vs_Rust": {
+                "parity_passed": false,
+                "mask_mismatches": 25411,
+                "channel_mismatches": 53
+              }
+            }
+          }
+        },
+        "EPICv2": {
+          "rows_per_stage": 937690,
+          "primary_pairs": {
+            "raw": {
+              "C_vs_R": {
+                "parity_passed": true,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              },
+              "C_vs_Rust": {
+                "parity_passed": true,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              }
+            },
+            "Q": {
+              "C_vs_R": {
+                "parity_passed": true,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              },
+              "C_vs_Rust": {
+                "parity_passed": true,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              }
+            },
+            "QC": {
+              "C_vs_R": {
+                "parity_passed": true,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              },
+              "C_vs_Rust": {
+                "parity_passed": true,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              }
+            },
+            "QCD": {
+              "C_vs_R": {
+                "parity_passed": true,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              },
+              "C_vs_Rust": {
+                "parity_passed": false,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              }
+            },
+            "QCDP": {
+              "C_vs_R": {
+                "parity_passed": true,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              },
+              "C_vs_Rust": {
+                "parity_passed": false,
+                "mask_mismatches": 1361,
+                "channel_mismatches": 0
+              }
+            },
+            "QCDPB": {
+              "C_vs_R": {
+                "parity_passed": true,
+                "mask_mismatches": 0,
+                "channel_mismatches": 0
+              },
+              "C_vs_Rust": {
+                "parity_passed": false,
+                "mask_mismatches": 1361,
+                "channel_mismatches": 0
+              }
+            }
+          }
+        }
+      },
+      "failed_primary_pairs": 15,
+      "primary_pairs": 24,
+      "supplementary_overrides_primary": false,
+      "per_probe_values_retained": false
+    },
+    "limma": {
+      "receiving_run": 48949542351,
+      "technical_comparison_rows": 817932,
+      "failed_pairs": 742,
+      "families": [
+        {
+          "samples": 18,
+          "artifact_id": 16606062835,
+          "archive_sha256": "6764aab0c0feea3b44dab1956e3e7fe378f8a274c6f583729cdfa518f7e4db97",
+          "archive_bytes": 86995794,
+          "rows": 408966,
+          "numeric_comparisons": 4907592,
+          "mismatches": {
+            "estimate": 0,
+            "stdev_unscaled": 0,
+            "s2_post": 0,
+            "ordinary_se": 0,
+            "moderated_se": 0,
+            "df_residual": 0,
+            "df_total": 0,
+            "t": 20,
+            "p_value": 0,
+            "adj_p_value": 0,
+            "ci_lower": 0,
+            "ci_upper": 0
+          },
+          "prior_comparison": {
+            "unchanged_full_member_count": 6,
+            "changed_full_member_names": [],
+            "previous_failed_pairs": 20,
+            "current_failed_pairs": 20,
+            "retained_failed_pairs": 20,
+            "previous_only_failed_pairs": 0,
+            "current_only_failed_pairs": 0
+          }
+        },
+        {
+          "samples": 22,
+          "artifact_id": 16605879779,
+          "archive_sha256": "f3c702c729e3dc20a5591579167b0bb5ddcf59b0228a760d7e0efe2f0a0733f0",
+          "archive_bytes": 90520573,
+          "rows": 408966,
+          "numeric_comparisons": 4907592,
+          "mismatches": {
+            "estimate": 0,
+            "stdev_unscaled": 0,
+            "s2_post": 0,
+            "ordinary_se": 0,
+            "moderated_se": 0,
+            "df_residual": 0,
+            "df_total": 0,
+            "t": 722,
+            "p_value": 0,
+            "adj_p_value": 0,
+            "ci_lower": 0,
+            "ci_upper": 0
+          },
+          "prior_comparison": {
+            "unchanged_full_member_count": 5,
+            "changed_full_member_names": [
+              "fixture/oracle.csv"
+            ],
+            "previous_failed_pairs": 761,
+            "current_failed_pairs": 722,
+            "retained_failed_pairs": 715,
+            "previous_only_failed_pairs": 46,
+            "current_only_failed_pairs": 7
+          }
+        }
+      ],
+      "separate_preservation_manifest_artifacts": [
+        {
+          "run_id": 48934076361,
+          "artifact_id": 16599017900,
+          "sha256": "0df9bd51bea95c750e7fafcb5cddc30feabbf731d40d7a4794d881f5cdd51490",
+          "size_bytes": 90531620
+        },
+        {
+          "run_id": 48934076361,
+          "artifact_id": 16599157588,
+          "sha256": "24453878bf495ad10bc3d9aea649f1a0094679742b33ba617f1965503169ea02",
+          "size_bytes": 86995794
+        },
+        {
+          "run_id": 48366741842,
+          "artifact_id": 16314663577,
+          "sha256": "1142da42285f1a84955e292856efc9b7f32d5cedd3889b7cdb0a521bd1451f8f",
+          "size_bytes": 30038
+        },
+        {
+          "run_id": 48366741842,
+          "artifact_id": 16313389968,
+          "sha256": "8472622024fa00c38c66a6de0100879309a8e402d1cc6261a166a66bef432371",
+          "size_bytes": 5214
+        },
+        {
+          "run_id": 48366741842,
+          "artifact_id": 16315790647,
+          "sha256": "feacb56ced2fa7b0021b04c721dd2f658dbefe3be2ad8d2c067af9abcfe81d4b",
+          "size_bytes": 124474
+        },
+        {
+          "run_id": 48366741842,
+          "artifact_id": 16313174120,
+          "sha256": "ebe028699f80171c3e9491f1b6a7e604c27a2d4ea617a6799c2d7cbc9ca2ba10",
+          "size_bytes": 17599
+        }
+      ]
+    }
+  }
+}

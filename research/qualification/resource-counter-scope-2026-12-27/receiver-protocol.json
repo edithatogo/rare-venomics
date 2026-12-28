@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "purpose": "Local diagnostic for one complete three-file comparison. No inference or throughput acceptance.",
+  "source": "2687a141c0eead1806b767577c95b108ba53b8f0",
+  "baseline_sha256": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4",
+  "candidate_sha256": "183c9cb09c6b57a76338e6f9b9d14adbfb96fc38fd491d99d9ea07c9d56f9d8c",
+  "shared_sources": {
+    "scripts/qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "scripts/bootstrap.py": "ae497745fecc37171d888adba85ba0789c3e957ecf9e5ee4f298015ae539c970",
+    "scripts/repo_context.py": "5897b7aeda16b74d22e6460f863d9a8485984f6b82272964a87b7d8b9bf2bd67",
+    "research/qualification/resource-counter-scope-2026-12-27/receiver-fixture.py": "638a80128f2ba6ab4af6d179920d55144a360e9d912350df8985c8f99a4bc174"
+  },
+  "tests_sha256": "5aebc4279da589909c94855e0a97de256c109b7797276d51a2ee643ec46cac37",
+  "collector": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "613422dc046d858c39866e61bea6dcab67ebdd7f",
+    "runtime_sha256": "27dc1044dd3f41463e7ff733a8fc9306e9f59e813d1b4f0a2f7a3678cf07a4a1",
+    "adapter_sha256": "15ab6b3456e75ed6ff7205fc2545fc981eadf6d1daac6c74d66970281d2980d3"
+  },
+  "runtime": {
+    "python": "3.15.2",
+    "python_sha256": "26e2d181de783ce64ffddfe6c3bedc276aa001547f2e20d5164d113210b2dae5",
+    "architecture": "x86_64",
+    "system": "Linux",
+    "single_thread": true,
+    "affinity_count": 5
+  },
+  "rows_per_file": 40000,
+  "order": [
+    "equal",
+    "mixed",
+    "unequal",
+    "missing"
+  ],
+  "workloads": {
+    "equal": {
+      "first_arm": "baseline",
+      "inputs": {
+        "C.tsv": {
+          "sha256": "a74117226991d8e13e66987833d08ecb7a88955ce9f457d840c1d89581605033",
+          "bytes": 1828977
+        },
+        "R.tsv": {
+          "sha256": "a74117226991d8e13e66987833d08ecb7a88955ce9f457d840c1d89581605033",
+          "bytes": 1828977
+        },
+        "Rust.tsv": {
+          "sha256": "7f2cd85d38ffca07606e153b55de071daf111810a4cea28bba21b9238b56d043",
+          "bytes": 2017883
+        }
+      },
+      "stdout_bytes": 43476,
+      "expected_stdout_sha256": "663a1662653167ca8c80419a1f11425a1c02892bb2c790d5a4796e3015e97011"
+    },
+    "mixed": {
+      "first_arm": "candidate",
+      "inputs": {
+        "C.tsv": {
+          "sha256": "4dd15ea39b1b297d45a5744612a4d85751686db5297283f26943f125f57a2b36",
+          "bytes": 1790327
+        },
+        "R.tsv": {
+          "sha256": "da83b25a43dabe8b50a4afcc3c5f9320b4f135f8dac8fc3e6e247acbab76ffe8",
+          "bytes": 1900327
+        },
+        "Rust.tsv": {
+          "sha256": "52bfe099be475be4b622429159347e598d6df615ffd14997c36a2109b5f21e2e",
+          "bytes": 2009233
+        }
+      },
+      "stdout_bytes": 43662,
+      "expected_stdout_sha256": "76e1d17e679e021e79cdcacd661428982fb61f454e1dd2d9a5330fca1577a5ae"
+    },
+    "unequal": {
+      "first_arm": "baseline",
+      "inputs": {
+        "C.tsv": {
+          "sha256": "442ecab870dea5adaec6f898fa9000fd54ffa930693bfa43d1fb3af25baf02bb",
+          "bytes": 1624877
+        },
+        "R.tsv": {
+          "sha256": "a21a3f4b7f94da3adc7c1d01ddf9ecfbe7e88f4837a3c810ddc85758671da216",
+          "bytes": 1625027
+        },
+        "Rust.tsv": {
+          "sha256": "7939c61423ec360da2c95bdb29376de0263fc4d8f31fd24b07af71a0af552e26",
+          "bytes": 1814083
+        }
+      },
+      "stdout_bytes": 43635,
+      "expected_stdout_sha256": "d10f4fa37057ed625545dce4e0ba0a6dc42bacf6b1175813644b8a5c8da96845"
+    },
+    "missing": {
+      "first_arm": "candidate",
+      "inputs": {
+        "C.tsv": {
+          "sha256": "f5d252c6f6ce14c6ee452491a10f0f96d635e2118df33ce1cf757fbed38aef25",
+          "bytes": 1251506
+        },
+        "R.tsv": {
+          "sha256": "4bfa5d43ddf06d2c4ffb5d9497d855ae0e9024def1dc56e00dceaeeec419fdf5",
+          "bytes": 1251507
+        },
+        "Rust.tsv": {
+          "sha256": "aed822657565d4fa5b8b71d67179a3d1d25c965718862184bdbac21e74cf1031",
+          "bytes": 1440412
+        }
+      },
+      "stdout_bytes": 43677,
+      "expected_stdout_sha256": "54aa31ef92ab8cb631da8d6be79d86ad144a29e2cca3ed75d9f731bb8a5d4e13"
+    }
+  },
+  "environment": {
+    "LC_ALL": "C",
+    "LANG": "C"
+  },
+  "schedule": {
+    "warmups": 1,
+    "repetitions": 9,
+    "timeout_seconds": 3,
+    "output_limit_bytes": 65536,
+    "max_spread_basis_points": 2000
+  },
+  "budget_basis_points": 500,
+  "expected_pairs_per_workload": 1,
+  "selected_criteria": "For the exact-match, mixed and unequal fixtures, compare the three full stdout streams with the frozen oracles. Also require the missing-value fixture. Keep the candidate for hosted checks only if every observation matches its oracle, the equal and mixed medians decrease and neither other median increases by over five percent. Record unstable spreads and withhold any performance decision. Retain failures and the original denominator. No replacement run may contribute to the first block.",
+  "planned_storage_mib": 128,
+  "planned_wall_seconds": 480,
+  "planned_memory_mib": 512,
+  "scope": "One local process per command after setup. All four cases use the same host and are separate workloads. No cold-start, independent runner, supported-method, production or scientific acceptance.",
+  "performance_acceptance": false,
+  "scientific_admission": false
+}

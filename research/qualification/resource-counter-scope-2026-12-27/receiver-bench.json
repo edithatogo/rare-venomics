@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "scope": "Local single-host short CLI observations on four separate invented workloads",
+  "protocol_sha256": "e2e7ba10397d3f0feabe6dcdee9f99bf143713f74d70841736069b6baf1ac968",
+  "workloads": {
+    "equal": {
+      "block": "e94af315e2b47f2f50b22b8575875c9cacb952b8262deee8733e396b0aefed51",
+      "plan_sha256": "8c7def4996cbd9a45b97cca9b1879c23da3b84f5f9a6c1b282bac108222b7d15",
+      "raw_sha256": "f156ddb51e9fd5ac3c77e0b65c36dbf0d2ea3dfdcfcf083d374144bc0a063464",
+      "assessment_sha256": "09823a28a5b1f2a824b42e2fbe40377f2c50b6908f4c7bb9504f424944a599cb",
+      "first_arm": "baseline",
+      "wall_ns_in_execution_order": [
+        694757347,
+        482245599,
+        455469565,
+        597566491,
+        606222936,
+        384713945,
+        487618689,
+        589127856,
+        611134251,
+        424706328,
+        453223848,
+        593037230,
+        602408466,
+        461883843,
+        472739314,
+        592633439,
+        621460649,
+        420660037,
+        447789957,
+        602053452
+      ],
+      "median_ns": {
+        "baseline": 602053452,
+        "candidate": 453223848
+      },
+      "over_spread": [
+        "candidate"
+      ],
+      "completed_and_matched": 20,
+      "stdout_sha256": "663a1662653167ca8c80419a1f11425a1c02892bb2c790d5a4796e3015e97011",
+      "classification": "inconclusive",
+      "rejection_reasons": [
+        "within_block_spread"
+      ]
+    },
+    "mixed": {
+      "block": "1977353d51e664146ee03892f58582b61163cfe652dec88eea225ca031b63264",
+      "plan_sha256": "dc09f3f0bf4e48809727b2379e85cfd8875722f1f73fe1ec87a9b5156c064af7",
+      "raw_sha256": "c56e92353c09dc6980fa55db2c74282a0330427632e84fb4129e16e90a14c02f",
+      "assessment_sha256": "600c790f8725f86a833fba56e392c60298c66b2cd111ec6ba76cedebf16fcf06",
+      "first_arm": "candidate",
+      "wall_ns_in_execution_order": [
+        496996214,
+        728099884,
+        655873710,
+        555744940,
+        486628369,
+        661020508,
+        581707850,
+        458744930,
+        448686292,
+        667857143,
+        614056648,
+        434718485,
+        501799053,
+        587856963,
+        595433142,
+        439439096,
+        453926259,
+        603822969,
+        584544311,
+        417905891
+      ],
+      "median_ns": {
+        "candidate": 453926259,
+        "baseline": 603822969
+      },
+      "over_spread": [
+        "candidate"
+      ],
+      "completed_and_matched": 20,
+      "stdout_sha256": "76e1d17e679e021e79cdcacd661428982fb61f454e1dd2d9a5330fca1577a5ae",
+      "classification": "inconclusive",
+      "rejection_reasons": [
+        "within_block_spread"
+      ]
+    },
+    "unequal": {
+      "block": "62d4fa0e882ba0a1a4e4d39199f2dcab126d0b46de48597ade63510e895e9803",
+      "plan_sha256": "7a730bf88f6fbe6b1d2ef1bb67b0cde8cf42b0c23249f31397eacdd7f570d9ac",
+      "raw_sha256": "02ce6afdb99960f130a69b5233881b1e733c7845c8edbbf1806a4f916f919049",
+      "assessment_sha256": "ac8c7742650c3bbbdd7c45b110318d675f238960fcd6607a5b19a8ecf9680134",
+      "first_arm": "baseline",
+      "wall_ns_in_execution_order": [
+        568315513,
+        579031485,
+        596924030,
+        595837453,
+        717331022,
+        668754457,
+        700465377,
+        897338404,
+        721420782,
+        715254500,
+        687693396,
+        722419224,
+        800218258,
+        724505196,
+        680048954,
+        760201221,
+        749038578,
+        677522001,
+        699650983,
+        726878866
+      ],
+      "median_ns": {
+        "baseline": 726878866,
+        "candidate": 687693396
+      },
+      "over_spread": [
+        "baseline"
+      ],
+      "completed_and_matched": 20,
+      "stdout_sha256": "d10f4fa37057ed625545dce4e0ba0a6dc42bacf6b1175813644b8a5c8da96845",
+      "classification": "inconclusive",
+      "rejection_reasons": [
+        "within_block_spread"
+      ]
+    },
+    "missing": {
+      "block": "329fcc84cbef677621e1702a0be8f2dc8e06064c094f0eba72893d1d5c45091c",
+      "plan_sha256": "cc4851dec4f57d540124c2c41e519093b70be74f3c5b9ba83217990be0b8bc0f",
+      "raw_sha256": "0e480e73da06f296d9c19a76c6c2967b37171a09d69ad693d68bcbbbaba6113c",
+      "assessment_sha256": "4dfd8fec402bdaa3cc55ff2f7d4e9af6634dc0e43c6da80a7e939b0aa3823b3b",
+      "first_arm": "candidate",
+      "wall_ns_in_execution_order": [
+        542502265,
+        560035882,
+        616113361,
+        472911349,
+        465809266,
+        456219742,
+        607051219,
+        525230661,
+        532920076,
+        503245936,
+        551933951,
+        489898105,
+        502398488,
+        488489709,
+        578379966,
+        477085306,
+        419421376,
+        513737889,
+        462426407,
+        524055743
+      ],
+      "median_ns": {
+        "candidate": 489898105,
+        "baseline": 513737889
+      },
+      "over_spread": [
+        "baseline",
+        "candidate"
+      ],
+      "completed_and_matched": 20,
+      "stdout_sha256": "54aa31ef92ab8cb631da8d6be79d86ad144a29e2cca3ed75d9f731bb8a5d4e13",
+      "classification": "inconclusive",
+      "rejection_reasons": [
+        "within_block_spread"
+      ]
+    }
+  },
+  "differential": {
+    "pairs": 2577,
+    "limits": 18,
+    "prefixes": 46386,
+    "singleton_checks": 46386,
+    "seed": 271228,
+    "comparison_sha256": "99a8e58b4223f068c8cd7173bc78e543ccbad9f4ae07e807ed27bcd694767b7d"
+  },
+  "attempts": 1,
+  "totals": {
+    "commands": 80,
+    "warmups": 8,
+    "matched": 80,
+    "independent_blocks_verified": 0,
+    "qualifying_days": 0,
+    "stable_workloads": 0
+  },
+  "performance_acceptance": false,
+  "scientific_admission": false,
+  "production_default_changed": false
+}

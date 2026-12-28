@@ -1109,12 +1109,29 @@ from a general runtime change or a completed observation period.
   check all 43 scratch files on invented fixtures. Verify both dependency
   locks and the installed executables around the existing comparison.
   The PR and main runs must supply their own observations.
-- [ ] Create source/lock/input/oracle manifests with exact identities,
-  supported options, sizes, seeds, thread budgets and expected full outputs.
-- [ ] Record existing timing coverage and unavailable metrics; preserve the
-  original SeSAMe and limma failed families as regression inputs.
-- [ ] Predeclare per-lane minutes, RAM, disk, artifact size/retention and
-  stopping rules, with free standard public hosted execution only.
+- [x] Freeze the [EN07 synthetic workload][verified-uploads] at the PR #524
+  tree. Verify the source, lock, seed, thread settings, batch inputs and
+  full output inventory. Both events matched on 200 batch file positions
+  and 27 of 30 derived files. The [three differences][hosted-resources]
+  recorded run identities and checksums. Keep one inconclusive experiment.
+- [x] Freeze the [foundation fixtures][verified-uploads] on that tree.
+  Recheck 44 selected files. Rebuild the eligible and mapping
+  inputs, verify the saved comparisons and reproduce the statistical
+  receipt. Retain all five [run-specific differences][hosted-resources],
+  the expected mapping difference and every held family member.
+- [ ] Create source/lock/input/oracle manifests for the remaining workloads
+  with exact identities, supported options, sizes, seeds, thread budgets
+  and expected full outputs.
+- [x] Reconcile the [job clocks and uploads][hosted-resources] for the
+  three profiled workflows at PR #524. Record unavailable counters and
+  preserve the original SeSAMe comparisons and both limma failure histories
+  as regression inputs. The 38 jobs provide no qualifying days.
+- [x] Predeclare time, RAM, disk, stored artifact limits, retention and
+  stopping rules for future diagnostics on those nine job definitions.
+  Use free standard public hosted execution only.
+- [ ] Measure the missing whole-job resources before accepting a workload
+  increase. Review changed definitions, other lanes and external producer
+  budgets separately.
 
 Exit: reviewed frozen workload and resource protocol; no benchmark claim.
 
@@ -1122,6 +1139,9 @@ Exit: reviewed frozen workload and resource protocol; no benchmark claim.
 
 - [x] Use existing F04 paired evaluation and research evidence components.
   Map actual native/Python/R outputs and add only a missing bounded adapter.
+- [x] Verify [diagnostic resource accounting][resource-scope] for the
+  Python process and serial command runner. Retain the waited-child
+  boundary and check the original failure and output identities.
 - [ ] Qualify input validation, units, process scope, parent/child identity,
   provenance and rejected stale/partial/malformed evidence.
 - [x] Keep common code in repository-standards; retain local method workloads.
@@ -1144,8 +1164,12 @@ Do not copy the shared engine into a second independent implementation.
   Profile native subprocesses directly and record collection coverage.
 - [ ] Run separate diagnostic profiles and uninstrumented paired repetitions.
   Keep cold/setup/network/build and warm-compute questions distinct.
-- [ ] Exercise no-change, deliberate slowdown, excess allocation, wrong-output,
-  skipped-work and incomplete-run controls.
+- [x] Exercise [six diagnostic controls][diagnostic-controls] on the
+  synthetic workloads. The unchanged receipt matched, the delayed control
+  exceeded budget in all 103 usable cases, and the heap decision rejected
+  three individual increases. The readers rejected incorrect outputs,
+  skipped work and incomplete observations. These checks confer no timing
+  acceptance, independent runner block or qualifying day.
 - [ ] Calibrate variance and consumer-specific budgets. Preserve every raw
   observation and distinguish repeats from independent matched runner blocks.
 
@@ -1188,6 +1212,13 @@ No automatic producer/default-method switch follows.
   baseline. Both synthetic runs report 36 successful output comparisons.
   Replaying both heap profiles confirms the lower allocation counts and
   bytes at global peak. Keep the two libc versions separate.
+- [x] Rank the [public technical receiver][receiver-diag] on both PR #524
+  profiles. Keep all 180 numeric summaries and 36 table identities. Match
+  all 80 invented outputs after avoiding redundant arithmetic on equal
+  values. All four blocks were unstable. Keep performance unqualified.
+- [ ] Receive both new hosted technical comparisons against the full
+  original stage family with all failures retained. Distinguish the
+  instrumented stage comparison from uninstrumented whole-job timing.
 - [ ] Rank whole-workload costs and compare avoided copies/work, bounded
   cache/layout/batching changes and thread budgets before new dependencies.
 - [ ] At the limma owner, examine factorisation reuse for identical effective
@@ -1199,6 +1230,8 @@ No automatic producer/default-method switch follows.
 
 Exit: useful measured improvement with uncertainty and preserved semantics,
 or a documented decision to retain the simpler implementation.
+
+[receiver-diag]: ../../../research/qualification/resource-counter-scope-2026-12-27/receiver.md
 
 ### P07 — Implement P1 numerical QC
 
@@ -2205,3 +2238,9 @@ reconcile their accepted receiving at the next substantive package.
 [evaluator-receipt]: ../../../research/qualification/t07-evaluator-rollback-2026-12-27/receiving.json
 
 [fresh-detection-logs]: ../../../research/qualification/t07-detection-profiles-2026-12-27/receiving.json
+
+[verified-uploads]: ../../../research/qualification/resource-counter-scope-2026-12-27/verified-uploads.json
+[hosted-resources]: ../../../research/qualification/resource-counter-scope-2026-12-27/hosted.md
+[resource-scope]: ../../../research/qualification/resource-counter-scope-2026-12-27/README.md
+
+[diagnostic-controls]: ../../../research/qualification/resource-counter-scope-2026-12-27/controls.md

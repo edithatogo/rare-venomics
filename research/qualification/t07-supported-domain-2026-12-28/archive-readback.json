@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "scope": "One synthetic EN07 experiment on the PR and main, with separate historical CpG status",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 529,
+  "revision": "1941571af137576cf0380d65b4a51e41dbd0b91c",
+  "tree": "3ae41dcc6e17d075d009a3ade6ba3d6180d72e99",
+  "strict": {
+    "pr": 52195754290,
+    "main": 52202072854,
+    "first_main_attempt": "cancelled",
+    "accepted_main_attempt": 2,
+    "checks_each": 44
+  },
+  "runs": [
+    {
+      "event": "pull_request",
+      "run_id": 52195754235,
+      "attempt": 1,
+      "event_head": "23f4d601190f4efafb4e58bd4567b4089ede2452",
+      "checkout": "197154f2d61700b2580fbdf1510a3289c4681947",
+      "receiving_job": 161424162115,
+      "batch_jobs": [
+        161405844862,
+        161405844869,
+        161405844873,
+        161405844874,
+        161405844890,
+        161405844895,
+        161405844922,
+        161405844952
+      ],
+      "archive_id": 18012377056,
+      "archive_bytes": 14584461,
+      "archive_sha256": "6182e6de434390faadf57a2c02172578cda5aad68956b3c17f7bcd1e0c1f00ce",
+      "archive_members": 48,
+      "summary_sha256": "b6cc5f7e3aa4057b37779f2e15ff4c3bb4be86107d749144a080fbe7112a4cd7",
+      "execution_sha256": "9dd430a3f9a9e13d5e7d30f6263aa4b4f33c24bd8d2d279b772732b3c9b9da29",
+      "originals_check_sha256": "430b0f6fe8bc8e3c6af0a5e7106cc20bccb07522a8168420d8386c9cee1f16aa"
+    },
+    {
+      "event": "push",
+      "run_id": 52202072784,
+      "attempt": 1,
+      "event_head": "1941571af137576cf0380d65b4a51e41dbd0b91c",
+      "checkout": "1941571af137576cf0380d65b4a51e41dbd0b91c",
+      "receiving_job": 161443690745,
+      "batch_jobs": [
+        161426063352,
+        161426063356,
+        161426063359,
+        161426063372,
+        161426063411,
+        161426063426,
+        161426063437,
+        161426063484
+      ],
+      "archive_id": 18014083307,
+      "archive_bytes": 14584276,
+      "archive_sha256": "85bb1dbe7e506d20f27238de8975286dc575d0f089f9b932d824efdbe5eff18a",
+      "archive_members": 48,
+      "summary_sha256": "102d40b1c902a33f86b8f2bb55a788cc2c00e7d987bbecbfb5e9e40da5d3de9f",
+      "execution_sha256": "69c376af5c78c3492e64ac329eb777c4f6f02355e5f06348809ecd9bf377292a",
+      "originals_check_sha256": "430b0f6fe8bc8e3c6af0a5e7106cc20bccb07522a8168420d8386c9cee1f16aa"
+    }
+  ],
+  "verification": {
+    "original_record": "research/qualification/t07-evaluator-rollback-2026-12-27/qualification.json",
+    "original_record_sha256": "c4ed81f9e082bbc1b12b34a7a73761d742629708f4786bd2b97759fce4d5a6b1",
+    "original_tables": 23,
+    "input_hashes_per_run": 31,
+    "source_hashes_per_run": 15,
+    "comparison": {
+      "bytes": 39240760,
+      "rows": 33792,
+      "sha256": "b3b028987b938772abb85be28ba2e19c714f7be5697691743efc2f4f79f3dfe6"
+    },
+    "cases": 3072,
+    "sets_per_case": 11,
+    "distinct_outcomes": 33792,
+    "concordant": 19270,
+    "raw_differences": 10968,
+    "adjusted_differences": 9125,
+    "raw_and_adjusted_differences": 5571,
+    "distinct_differences": 14522,
+    "tolerance": "1e-12",
+    "tolerance_rule": "absolute_or_relative",
+    "classification": "native_approximation",
+    "changed_decisions": 0,
+    "unresolved": 0
+  },
+  "method": [
+    "Verify the two successful receiving job uploads against their provider IDs, archive SHA-256 values, lengths and CRCs. Check the complete set of 23 historical table digests and all 31 recorded inputs in each archive.",
+    "Check that both source trees match the accepted tree. Count each case and set pair once. All 3,072 cases have the same ordered set of 11 outcomes. Match all 12 comparison flags and the union of raw and adjusted differences beyond the original absolute-or-relative tolerance to the archived summaries.",
+    "The independent interval evaluation ran on Actions. This receiving pass checks the stored evidence and does not repeat that computation or assert a cause within the native implementation."
+  ],
+  "accepted_cpg_history": {
+    "pull_request": 206,
+    "commit": "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+    "completion_path": "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+    "completion_sha256": "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89",
+    "receiving_path": "research/qualification/kabuki-cpg-receiving-main-2026-12-11.json",
+    "receiving_sha256": "dd7400542d7cfd3be1ff0c814044a28cd304c2ad6f7e366876682a635f724134",
+    "protocol_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+    "discovery_gate_sha256": "a63fff56286736f75976fe63295f9388d808d54bd32eb066707a13f188df64e7",
+    "accepted_inference_cells": 12,
+    "accepted_replication_summaries": 3,
+    "empty_position_adjusted_selections": 4
+  },
+  "primary_result": "inconclusive",
+  "independent_experiments": 1,
+  "standalone_qualification": false,
+  "performance_acceptance": false,
+  "method_acceptance": false,
+  "production_default_changed": false,
+  "new_sample_admission": false,
+  "new_scientific_admission": false,
+  "participant_values": false
+}

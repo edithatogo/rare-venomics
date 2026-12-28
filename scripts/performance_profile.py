@@ -11,6 +11,7 @@ import math
 import os
 import re
 import resource
+import sys
 import time
 import tracemalloc
 from pathlib import Path
@@ -43,12 +44,13 @@ class RFunctionObservation(TypedDict):
 
 
 def process_snapshot() -> dict[str, int | float | None]:
-    """Own-process counters; high-water RSS is lifetime, never a stage/tree peak."""
+    """Sample self usage and the separate Linux process I/O counters."""
     usage = resource.getrusage(resource.RUSAGE_SELF)
     counters: dict[str, int | float | None] = {
+        "process_id": os.getpid(),
         "user_cpu_seconds": usage.ru_utime,
         "system_cpu_seconds": usage.ru_stime,
-        "lifetime_max_rss_kib_linux": usage.ru_maxrss,
+        "lifetime_max_rss_kib_linux": usage.ru_maxrss if sys.platform == "linux" else None,
         "major_faults": usage.ru_majflt,
         "minor_faults": usage.ru_minflt,
         "filesystem_input_operations": usage.ru_inblock,
@@ -56,27 +58,83 @@ def process_snapshot() -> dict[str, int | float | None]:
         "storage_read_bytes": None,
         "storage_write_bytes": None,
     }
-    try:
-        values = dict(
-            line.split(": ", 1) for line in Path("/proc/self/io").read_text().splitlines()
-        )
-        counters["storage_read_bytes"] = int(values["read_bytes"])
-        counters["storage_write_bytes"] = int(values["write_bytes"])
-    except (OSError, ValueError, KeyError):
-        pass
+    if sys.platform == "linux":
+        try:
+            lines = Path("/proc/self/io").read_text().splitlines()
+            values = dict(line.split(": ", 1) for line in lines)
+            reads, writes = values["read_bytes"], values["write_bytes"]
+            if len(lines) == len(values) and all(
+                re.fullmatch(r"[0-9]{1,20}", v) and int(v) < 2**64 for v in (reads, writes)
+            ):
+                counters.update(storage_read_bytes=int(reads), storage_write_bytes=int(writes))
+        except (OSError, ValueError, KeyError):
+            pass
     return counters
 
 
 def counter_delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    """Difference compatible counters, retaining lifetime peaks and unknowns."""
+    if before.keys() != after.keys():
+        raise ValueError("resource counters changed during observation")
     result: dict[str, Any] = {}
-    for key in before:
-        first, last = before[key], after[key]
-        result[key] = (
-            last
-            if key.startswith("lifetime_")
-            else (None if first is None or last is None else last - first)
-        )
+    for key, first in before.items():
+        last = after[key]
+        for value in (first, last):
+            if value is not None and (
+                type(value) not in (int, float)
+                or type(value) is float
+                and not math.isfinite(value)
+                or value < 0
+            ):
+                raise ValueError("invalid resource counter")
+        if first is None or last is None:
+            result[key] = None
+        elif last < first:
+            raise ValueError("resource counter decreased")
+        else:
+            result[key] = last if key.startswith("lifetime_") else last - first
     return result
+
+
+def process_window(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
+    """A Linux /proc/PID/io total includes waited-for children."""
+    pid = before.get("process_id")
+    if (
+        type(pid) is not int
+        or pid <= 0
+        or type(after.get("process_id")) is not int
+        or pid != after["process_id"]
+    ):
+        raise ValueError("resource observations require the same process")
+    cpu = {"user_cpu_seconds", "system_cpu_seconds"}
+    optional = {"lifetime_max_rss_kib_linux", "storage_read_bytes", "storage_write_bytes"}
+    counts = {
+        "major_faults",
+        "minor_faults",
+        "filesystem_input_operations",
+        "filesystem_output_operations",
+    }
+    for sample in (before, after):
+        if sample.keys() != cpu | optional | counts | {"process_id"}:
+            raise ValueError("unexpected resource fields")
+        for key in counts | optional:
+            value = sample[key]
+            if value is None and key in optional:
+                continue
+            if type(value) is not int or value >= 2**64:
+                raise ValueError("expected an integer counter")
+        if any(type(sample[key]) is not float for key in cpu):
+            raise ValueError("expected CPU seconds")
+    delta = counter_delta(before, after)
+    delta.pop("process_id")
+    io = {key: delta.pop("storage_" + key) for key in ("read_bytes", "write_bytes")}
+    return {
+        "process_id": pid,
+        "own_process": delta,
+        "rss_scope": "Linux RUSAGE_SELF lifetime high-water in KiB",
+        "storage_io": io,
+        "io_scope": "Linux /proc/self/io includes waited-for children. Cache hits may require no storage read.",
+    }
 
 
 def source_label(filename: str) -> str:
@@ -140,17 +198,17 @@ class PythonProfile:
             )
         rows.sort(key=lambda row: (-row["cumulative_seconds"], row["file"], row["line"]))
         receipt: dict[str, Any] = {
-            "schema_version": 1,
+            "schema_version": 2,
             "diagnostic_only": True,
             "performance_acceptance": False,
             "scientific_admission": False,
-            "scope": "Python parent only; native and R children require separate profiles",
+            "scope": "Python profiler and parent process counters with separate Linux storage I/O",
+            "github_run_id": os.getenv("GITHUB_RUN_ID"),
+            "github_run_attempt": os.getenv("GITHUB_RUN_ATTEMPT"),
             "status": "completed" if kind is None else "failed",
             "exception_type": None if kind is None else kind.__name__,
             "elapsed_instrumented_seconds": elapsed,
-            "own_process": counter_delta(self.before, after),
-            "rss_scope": "Linux lifetime own-process high-water; not stage or process-tree peak",
-            "io_scope": "own-process storage counters; cache hits are not physical storage reads",
+            **process_window(self.before, after),
             "python_allocations": memory,
             "allocation_scope": "tracemalloc Python allocator only; native heap and copies unavailable",
             "functions_total": len(rows),

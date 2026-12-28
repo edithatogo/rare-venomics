@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Complete the remaining performance engineering and P1 Rust migration programme through independently qualified numerical, profiling, evidence, robustness, portability, consumer rollout, update/rollback and observed maturity gates.",
+  "objective": "Report parent and serial child resources with the correct units. Preserve timeout, producer and profiling failures independently. Keep diagnostic accounting separate from the performance gate. Reconcile the hosted clocks and retain the original failed comparison families. Compare all frozen technical stage aggregates and remove redundant arithmetic for equal finite values. Preserve every input check, error counter and original timing claim.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,8 +10,8 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "feat/t07-private-enrichment-inputs-20261228",
-  "pull_request": 534,
+  "branch": "fix/measure-waited-child-resources-20261227",
+  "pull_request": null,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
@@ -37,7 +37,15 @@
     "Count 36 non-anchor comparisons from 40 checked exports in 20 synthetic directories. Verify the three inputs, both dependency locks and installed builds, including profiler and warmup outputs. Require fresh PR and main receipts.",
     "Both R files share 60 seconds. Keep exact source and size pins. Never restart a body read. Record an interrupted response as a failure without response bytes. Reproduce the synthetic comparison including the legacy difference. Keep both earlier attempts and require fresh PR and main receipts.",
     "Allow at most two bounded retries for a pre-response 503 within the original 120 seconds. Stop on changed content or any incomplete body. Require all original platform pins. Record an unsuccessful retry as a failed observation.",
-    "Implement a manual trusted-main private Actions route for the accepted Kabuki primary-model discovery exports. Bind the exact archive, seven members, complete ordered primary/sensitivity families, frozen selections, eligibility audit, native receipt, N1, admission and protocol. Reuse existing execution/path guards and bounded transport. Keep URL, raw rows, archive and logs private; retain only validated aggregate receipts and truthful cleanup disposition. Qualify invented fixtures in existing hosted CI and independent review. Actual private runner configuration and archive receiving remain distinct observed requirements; no fit, enrichment, publication, empirical replacement or production adoption is authorized by transport."
+    "Implement a manual trusted-main private Actions route for the accepted Kabuki primary-model discovery exports. Bind the exact archive, seven members, complete ordered primary/sensitivity families, frozen selections, eligibility audit, native receipt, N1, admission and protocol. Reuse existing execution/path guards and bounded transport. Keep URL, raw rows, archive and logs private; retain only validated aggregate receipts and truthful cleanup disposition. Qualify invented fixtures in existing hosted CI and independent review. Actual private runner configuration and archive receiving remain distinct observed requirements; no fit, enrichment, publication, empirical replacement or production adoption is authorized by transport.",
+    "Reject missing or inconsistent process identities, malformed counters and decreasing observations. Retain both exact log digests without a whole-file allocation. Check startup, success, failed, interrupted and held outcomes. Describe Linux I/O attribution and lifetime RSS explicitly.",
+    "Recheck the diagnostic controls on the retained synthetic fixtures and reproduced local files. Distinguish usable pairs from independent blocks. Keep partial data, mismatched outputs and individual allocation failures visible. Add no performance, timing-window or scientific credit.",
+    "Recount 38 hosted jobs and 76 artifact uploads for the reviewed tree. Distinguish prospective limits from measurements and retain the original SeSAMe and limma failures. A missing measurement, expired artifact or revised workflow cannot earn performance credit.",
+    "Verify all 76 original downloads for PR 524 and reproduce the two EN07 assembly records from their 16 batch payloads. Match all 23 historical result tables. Distinguish run-specific files, repeated synthetic inputs and scientific limits.",
+    "Reproduce the fixed synthetic integration checks on both PR 524 archives, verify 44 selected files, retain the seven held family entries and distinguish all five run-dependent files from the 30 identical ones.",
+    "Check every changed path once against the current T07 and T08 reservations. When the only trigger is the T07 record, check its explicit active receiver too. Retain all applicable global conflict reports. Reject every missing or overlapping assignment.",
+    "Match the 36 stage-file identities and all 180 field summaries on the two original technical profiles. Verify every one of 80 invented outputs, all 92,772 diagnostic states and the eight separate annotation replays. Receive the full original family on the candidate and main before accepting the new receiver. Retain the four unstable workloads and zero performance decisions.",
+    "Verify the first attempt on 28 December against the six block archives and the cohort receipt. Preserve all eight earlier scheduled days, the 20 December anchor and the diagnostic push. Keep the final assessment separate from the observation."
   ],
   "context": [
     "AGENTS.md",
@@ -51,7 +59,11 @@
     "research/qualification/t07-supported-domain-2026-12-28/consumer-decision.md",
     "research/contracts/kabuki-enrichment-inputs-v1.json",
     "research/qualification/t07-private-input-route-2026-12-28/README.md",
-    "research/qualification/t07-supported-domain-2026-12-28/receiving.json"
+    "research/qualification/t07-supported-domain-2026-12-28/receiving.json",
+    "research/qualification/resource-counter-scope-2026-12-27/qualification.json",
+    "research/qualification/resource-counter-scope-2026-12-27/receiver.md",
+    "research/qualification/resource-counter-scope-2026-12-27/receiver-protocol.json",
+    "scripts/qualify_technical_arrays.py"
   ],
   "writers": [
     {
@@ -97,7 +109,34 @@
         "research/contracts/kabuki-enrichment-inputs-v1.json",
         "research/qualification/t07-private-input-route-2026-12-28/",
         "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
-        ".github/workflows/kabuki-inputs-qualification.yml"
+        ".github/workflows/kabuki-inputs-qualification.yml",
+        "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "research/qualification/resource-counter-scope-2026-12-27/README.md",
+        "research/qualification/resource-counter-scope-2026-12-27/qualification.json",
+        "research/qualification/resource-counter-scope-2026-12-27/review.json",
+        "scripts/tests/replay_technical_array_repair.py",
+        "scripts/tests/test_replay_technical_array_repair.py",
+        "research/qualification/resource-counter-scope-2026-12-27/controls.json",
+        "research/qualification/resource-counter-scope-2026-12-27/reproduced.json",
+        "research/qualification/resource-counter-scope-2026-12-27/comparison-controls.json",
+        "research/qualification/resource-counter-scope-2026-12-27/controls.md",
+        "research/qualification/resource-counter-scope-2026-12-27/hosted.json",
+        "research/qualification/resource-counter-scope-2026-12-27/hosted.md",
+        "scripts/tests/test_performance_history.py",
+        "research/qualification/resource-counter-scope-2026-12-27/verified-uploads.json",
+        "research/qualification/resource-counter-scope-2026-12-27/receiver-protocol.json",
+        "research/qualification/resource-counter-scope-2026-12-27/receiver-review.json",
+        "research/qualification/resource-counter-scope-2026-12-27/receiver-profile.json",
+        "research/qualification/resource-counter-scope-2026-12-27/receiver-bench.json",
+        "research/qualification/resource-counter-scope-2026-12-27/receiver.md",
+        "research/qualification/resource-counter-scope-2026-12-27/receiver-fixture.py",
+        "scripts/qualify_technical_arrays.py",
+        "scripts/tests/test_qualify_technical_arrays.py",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "scripts/kabuki_input_ownership.py",
+        "scripts/tests/test_kabuki_input_ownership.py"
       ]
     },
     {
@@ -290,6 +329,156 @@
       "path": "research/qualification/t07-detection-profiles-2026-12-27/receiving.json",
       "sha256": "f77ffbd9d2b6ad9b2a2474df1bf40f0aae77367cde9f4dd4cd5895dc4f884b77",
       "source_sha": "a1a0c9ccb8b212b0749b152469af5f7362abd408"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/performance_profile.py",
+      "sha256": "47cfe4412cd593cda0c30798ee6bfdbb4124c9f74b1ef5851070f473e8d9e749"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/replay_technical_array_repair.py",
+      "sha256": "abeccc8e378b9f03d94e3b71ec72fd964d3ef7d97483515d96616e34826b2283"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_performance_profile.py",
+      "sha256": "5ba4a49b497c33f7a7158c95a82c70695b0d271841793f5ed0c3a3d1825d6dd4"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_replay_technical_array_repair.py",
+      "sha256": "bc1f338726851995f772bc7fbc89c9cfea3a74b07da0e0da612421165342454a"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/README.md",
+      "sha256": "fea8cc2197d22ba38ec69020fa6660a359dff894919a926ab77c7419e2a8a0aa"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/review.json",
+      "sha256": "7b5d110fda0e7fe6125c58667560bf7332817f170fbf1bb3c20b3b263d4615bf"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/qualification.json",
+      "sha256": "cdeaff57518fa6bf450e01d9ca129c53145eaea54a891d376e40a1bdfa1f8603"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/controls.json",
+      "sha256": "290e46142ce798384c2874ad1d175f2775642eabb193f2e26f5a796c2fe7abb7"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/reproduced.json",
+      "sha256": "43d18547a605899d017da736585311cfb3fe1ebe699f4401591f1ad935b52e69"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/comparison-controls.json",
+      "sha256": "529a3e447fb31a7f110e85677c8b2db6d1d50cce5208fa5278aa19e79e015e5b"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/controls.md",
+      "sha256": "bf5358e024b342e8dd655abd45932227b8abed0d9e06a8620d05891272cad66a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/hosted.json",
+      "sha256": "69826a5cbbaa78026827172cf960949c1e7d0d09792cc76ccb480587e08f2654"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/hosted.md",
+      "sha256": "fc780b67927d1d236e03618975907731d7283fca7535507f818db24511d612b3"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_performance_history.py",
+      "sha256": "1f0fff8755ba33e3351fcbe9d38c186da9febdbb75296fa3def04e084e40f1e5"
+    },
+    {
+      "kind": "implementation",
+      "path": "conductor/tracks/t07-backend-qualification/plan.md",
+      "sha256": "e5f0910f047e5623bda95805c1e9e3ef2f91403f53a54f3e5b6c4ff2141a3335"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t07-supported-domain-2026-12-28/archive-readback.json",
+      "sha256": "47da2a424b0bca1dc60503983a8f056bc9bf6cff7f809932afa819971a3873e6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/verified-uploads.json",
+      "sha256": "6153f88beb547edcc9de5c1fa6343e3332b4c144a8587b544601fcea90b7836c"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/receiver-protocol.json",
+      "sha256": "e2e7ba10397d3f0feabe6dcdee9f99bf143713f74d70841736069b6baf1ac968"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/receiver-review.json",
+      "sha256": "8e1a258e417952c9081eff8921555a6c824725ed18651c94e29f57b38020b399"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/receiver-profile.json",
+      "sha256": "99fe5551ad59ab591476ed6590c36178fff4e25f50cd9b653111e4f8be5b0cfc"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/receiver-bench.json",
+      "sha256": "1ac5cd9c0655478049eba1b33b3e417a64c2a743031355791a8aab4707765301"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/receiver.md",
+      "sha256": "10588a4536c4ba54e90ea63bdee4c3e767e3cb115a65bcf0a8ced631b09ea356"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/resource-counter-scope-2026-12-27/receiver-fixture.py",
+      "sha256": "d6de282e1ff96286a075fdf43118f8b2ca3e612d652c097200d3d8b0a0c9c017"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/qualify_technical_arrays.py",
+      "sha256": "183c9cb09c6b57a76338e6f9b9d14adbfb96fc38fd491d99d9ea07c9d56f9d8c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_qualify_technical_arrays.py",
+      "sha256": "5aebc4279da589909c94855e0a97de256c109b7797276d51a2ee643ec46cac37"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t07-supported-domain-2026-12-28/limma-window-update.json",
+      "sha256": "42e98e9321ac88a7c68009d598db6ac188a7ac0d9d5b8068ba44daf9b6cde7be"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "5a585179f61298aec0b3fe7cd32d3fc86a940d3a181e2480ebe9526bf1b32b81"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-private-input-route-2026-12-28/README.md",
+      "sha256": "a067232e0d45f5f39fd8b95d0dd473f7b98b91908672babe6f994193ec90dad0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "0ca77039442d3c48507e13977e3ffe111f9e6d3e326e280bc8afa6bbe6a3e6e2"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_kabuki_input_ownership.py",
+      "sha256": "b327ef15d965ac78c24ff159178ec84bce922dbc29d22676e628d5064b450b30"
     }
   ],
   "exclusions": [
@@ -345,6 +534,20 @@
     "R06 identified the missing denominators. Both original evaluation.json files match their ZIP members. Retain the usable counts of zero and one with the corresponding receipt. Both runs remain inconclusive.",
     "28 December 2026 private input route continuation: PR529 was received at 1941571af137576cf0380d65b4a51e41dbd0b91c, tree 3ae41dcc6e17d075d009a3ade6ba3d6180d72e99. P1 52202072784 passed all15 jobs; Strict52202072854 attempt2 passed44 checks, privacy and coverage; Assurance52202073447 attempt2 passed. The complete3072/33792 experiment resolves numerical attribution but retains the inconclusive strong-threshold scientific endpoint and every replacement/admission hold. Record its full receiving at research/qualification/t07-supported-domain-2026-12-28/receiving.json. Release only the completed qualification_scope source reservations; preserve the active broader T07 programme and observation window.",
     "The user's instruction to implement the identified private input route extends this existing package on feat/t07-private-enrichment-inputs-20261228. Main a7c71869cbaa29b802bf8ed28707279f958c28c1 and all107 work-package records were inspected; the new paths and this package metadata are unreserved by other active packages. Root is sole integrator and owns the workflow, contract and documentation; private_route_receiver contributes only its exact two source paths. Review contexts are read-only. No local project execution or private archive access occurred. Existing main Strict52219710608 passed44 checks before this increment. Retain actual current-base hook, full CI, independent review and receiving-main requirements.",
-    "Root integrates .github/actionlint.yaml and the single historical evidence-locator repair in conductor/work-packages/WP-ASSURANCE-01.json as bounded contributions from their existing WP-T08-MEDALLION-CONTRACTS-01/root owner. Declare the fixed rare-omics-local runner label after Assurance run 52225476713 rejected it as unknown. Preserve the original config blob byte for byte at research/qualification/t07-private-input-route-2026-12-28/prior-source/actionlint.yaml.txt and keep its evidence SHA256 unchanged. Retain T08 ownership, every T08 package-record byte and the separate seven-path PR533 candidate. The public qualification observes all actual changed paths and partitions only those two exact contributed paths to T08; every other path is checked against T07. Both pinned conflicts calls retain global overlap checks and nonzero propagation, with complete/disjoint path coverage recorded explicitly. This is two-package contribution coverage, not a single-package changed-from pass. No lint exclusion, runner-target change, metadata takeover or gate waiver is introduced."
+    "Root integrates .github/actionlint.yaml and the single historical evidence-locator repair in conductor/work-packages/WP-ASSURANCE-01.json as bounded contributions from their existing WP-T08-MEDALLION-CONTRACTS-01/root owner. Declare the fixed rare-omics-local runner label after Assurance run 52225476713 rejected it as unknown. Preserve the original config blob byte for byte at research/qualification/t07-private-input-route-2026-12-28/prior-source/actionlint.yaml.txt and keep its evidence SHA256 unchanged. Retain T08 ownership, every T08 package-record byte and the separate seven-path PR533 candidate. The public qualification observes all actual changed paths and partitions only those two exact contributed paths to T08; every other path is checked against T07. Both pinned conflicts calls retain global overlap checks and nonzero propagation, with complete/disjoint path coverage recorded explicitly. This is two-package contribution coverage, not a single-package changed-from pass. No lint exclusion, runner-target change, metadata takeover or gate waiver is introduced.",
+    "The diagnostic sample uses three invented sizes. No real input, CPU threshold, elapsed-time acceptance, production change, native-method promotion or new qualifying day.",
+    "The three PR 524 workflow definitions supplied 25,825 job seconds across both events. Retain all 15 original SeSAMe failures among 24 primary comparisons, the 20 and 722 failed limma pairs and the prior 761 at 22 samples. The earlier six archival references and the later two exchange artifacts are separate. No production change, method promotion or qualifying day. Recheck each new workflow revision independently.",
+    "R04 and R06 independently checked the static P01 addition at tree 07d55b00c8cb965bbd29aa53af5676dd4389bf25. Clarified the runner labels and fixed batch matrix. The tests now bind the historical workflow observations and all copied archive lengths, comparison counts and retention flags. An offline exercise changed 14 individual fields in temporary copies. The initial tests rejected six changes. The revised tests rejected all 14. Preserve the original measurements and do not infer processor identity or whole-job memory and disk use.",
+    "PR 529 at 1941571af137576cf0380d65b4a51e41dbd0b91c passed 44 Strict checks on its PR and again on main after a cancelled first attempt. Recounted the two provider archives and matched all 23 historical tables. R04 and R06 independently checked the stored evidence. Named the frozen tolerance, distinguished overlapping raw and adjusted differences from causal classifications and linked the later CpG completion at the historical cutoff. Keep the original inconclusive power result, complete first-stage CpG status, and the separate backend, timing and empirical holds.",
+    "The 76 artifacts occupied 153,081,807 stored bytes. The 1,356 ZIP members and 18 standalone JSON files expanded to 398,484,670 bytes. The 27 matching derived files per run and three run-specific records preserve one fixed inconclusive experiment. No numerical replacement, independent trial, qualifying day or durable provider retention follows.",
+    "R04 verified the 16 synthetic batches, assignment keys, reconstructed tables and historical outputs at local tree 94391446c45e56d5966742b2028a385a243758cf. R06 independently checked the 76 upload inventories and reproduced the native checksums. Clarified the receipt covers all 25 files and the native checksum list covers the other 24. Kept provider retention and empirical qualification outside the result.",
+    "The paired archives contain the same synthetic fixtures. The 24 closed-form comparisons do not qualify empirical Bayes. Retain the expected first-finite mapping difference. The statistical receipt covers the 26 verified synthetic files only. No production, scientific, timing or observation-window acceptance follows.",
+    "At local tree 162efd31181ffe0ca1b94b3e4beddac87e8b2d40 R06 verified both synthetic archives, member inventories and all five differences. R04 independently reproduced the arithmetic and noted missing local imports and the two adjustment denominators. The revised inventory names 44 selected inputs including the local imports, Rust crate files and the isolated R syntax input. The adjustment records distinguish six tested features from the eight in the full family.",
+    "The PR 534 qualification runs 52227767602 and 52230350255 each passed 17 invented-input tests. Both archives assigned 11 files to T07 and two to T08. Preserve those historical decisions as the Assurance record moves to T07. No private data, host, environment or permission changed.",
+    "Independent R04 and R06 source reviews agreed on the handoff. The public workflow reproduced the prior 11 and two assignments. In the isolated 23-path projection all paths belonged to T07 and T08 still had a global conflict check. Both reviewers rejected using the combined 60 paths as this package. The hosted run on the actual base remains authoritative. No private execution or handoff of participant values was attempted.",
+    "Independent R04 checked the numerical shortcut and two original profiles. R06 checked the six shared runtime files, four separate local blocks and expected disagreements. There are no new qualifying days, private inputs, methods, defaults or scientific results. Keep the seven inputs per platform distinct from the separate standalone check.",
+    "Preserve PR 534 at 72923beecb2091f5160fe8ccfc4b7b0494d81f4d and its private input boundaries. Keep the supported-domain receipt and the archive comparison separate. No protected input was opened, processed or released for diagnostic resource checks.",
+    "R04 and R06 independently reviewed a preliminary 35-path handoff. The original two contexts stay mandatory. The additional receiver must own the T07 record and have no other route edits. The original 19-path retrieval case and the revised 22-path case both failed the older partition. New controls cover the valid transfer, unknown paths, ambiguity and a protected route edit. Do not count a public exercise as a private host result.",
+    "The projected retrieval handoff reproduced an ownership failure on 19 changed paths. Check the explicit receiver of the T07 record when all route files are unchanged. Preserve both original contexts and both global conflict checks. No changes to the private execution route or its permissions."
   ]
 }
