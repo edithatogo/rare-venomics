@@ -75,6 +75,29 @@ jobs:
           runner=(uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 python)
           "${runner[@]}" -m unittest discover -s "$directory" -p test_receive_plan.py
           "${runner[@]}" "$directory/receive_plan.py" | tee artifacts/medallion/silver-range-check.json
+      - name: Exercise public table key controls without data access
+        run: |
+          set -euo pipefail
+          directory=research/qualification/silver-multimodality-2026-12-26
+          uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python -m unittest discover -s "$directory" -p test_verify_public_keys.py
+      - name: Verify the complete public Silver objects and their keys
+        if: >-
+          github.repository == 'edithatogo/rare-venomics' &&
+          github.repository_id == '1467227964' &&
+          github.ref == 'refs/heads/main' &&
+          (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
+        timeout-minutes: 7
+        env:
+          HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          directory=research/qualification/silver-multimodality-2026-12-26
+          timeout --signal=TERM --kill-after=10s 360s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
+            python "$directory/verify_public_keys.py" | tee artifacts/medallion/silver-key-check.json
       - name: Receive the two fixed complete historical result families
         if: >-
           github.repository == 'edithatogo/rare-venomics' &&

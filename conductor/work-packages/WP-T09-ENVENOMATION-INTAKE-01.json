@@ -196,8 +196,6 @@
         "scripts/proteomexchange_source_inventory.py",
         "scripts/tests/test_proteomexchange_source_inventory.py",
         "research/releases/2026-12-25-pmc-supplements/",
-        "tools/hf-release/rare_disease_evidence.py",
-        "tools/hf-release/tests/test_rare_disease_evidence.py",
         "research/qualification/venomics-rerun-2026-12-19/independent-review.json",
         "research/qualification/venomics-rerun-2026-12-19/execution-bindings.json",
         "scripts/pgx_cpic_catalogue.jq",
@@ -331,8 +329,8 @@
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json","sha256":"c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5"},
     {"kind":"implementation","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-receiving-review-2026-12-25.json","sha256":"13e31cf7a1414894c30a051801792283acdfbbfa28d48b7f31a8e1cca6fef855"},
     {"kind":"implementation","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/bronze-panel-2026-12-25.md","sha256":"f277abfffac36ce81af9d9e9f50f403d0bcb79b4da2523afa73740f96646b57d"},
-    {"kind":"implementation","path":"tools/hf-release/rare_disease_evidence.py","sha256":"eb7a2bd36d9adeaae98afbefffb74cca2f94cd524906f405e5f77bca4231a5ec"},
-    {"kind":"implementation","path":"tools/hf-release/tests/test_rare_disease_evidence.py","sha256":"4f3e447db8ce4f765c9f2a1d6f57e2825e5a31d511354d9521116bcedaf5541f"},
+    {"kind":"implementation","path":"tools/hf-release/rare_disease_evidence.py","sha256":"e013d50aeb56fd4377fa562bb51805bb72f61856fc555f372962f8646fdb3ef5"},
+    {"kind":"implementation","path":"tools/hf-release/tests/test_rare_disease_evidence.py","sha256":"33397d04c870b2d25115ef5f91a4879cb08c33b324a88bf416f2ba99b2d4e043"},
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/publisher-listing-overlap-2026-12-25.json","sha256":"6d50a0ce1ff19ba65f6233c48414e4c5c73a5fd2eb1fb4e16540cc3b93fc0184"},
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/reference-catalogue-review-2026-12-25.json","sha256":"8f03e539d5ae3a24fda2b2c3957a6a8d549b03c2573d952fbeeaaa70030c0f15"},
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/scheduled-discovery-receiving-2026-12-25.json","sha256":"09a37d323653aac252491099464abdc073a6a8db8a82f6950da73b17dd107b83"},
@@ -343,7 +341,7 @@
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-export-observation-2026-12-25.json","sha256":"50f17991be4d9b6460e56421d7ef0fbcf1bdde7c13976215d4fdc106298af29c"},
     {"kind":"implementation","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/registered-transfer-2026-12-25.md","sha256":"ea2db069ea533662a186a9d440a8a011d4aa910d2795c39d2d6f03d02a56ee01"},
     {"kind":"implementation","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/registered-transfer-2026-12-25-review.json","sha256":"5f865cec0274ecb46623c044b35c9a37b475374f59946d35bb7483f4e0eefdc1"},
-    {"kind":"implementation","path":".github/workflows/publish-hf.yml","sha256":"7e9d1272554db272a4e8b3f777e1519ee42b296b761cc956aff58be6bbf55a3f"},
+    {"kind":"implementation","path":".github/workflows/publish-hf.yml","sha256":"a0ee9871c6b312a8182cbd59e842163d55cbbfa42b88fa8fc90389b2387b7b4d"},
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/clinical-publication-review-2026-12-26.json","sha256":"78a38d1e21a681a4aa8e017e5078e0456b68a684d3c8e42130df2e4924683e92"},
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/cpic-rights-2026-12-26.json","sha256":"fb9cedbeca4126b59a302b1491e5815506394fc435986e6f58e447acadb4fb91"},
     {"kind":"execution","path":"research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json","sha256":"d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6"},
@@ -504,7 +502,7 @@
     {"kind":"implementation","path":"scripts/proteomexchange_source_inventory.py","sha256":"f9a51421d343ed97012ce84b9972613e75ea4c05fc035908a4cc91b70d60af0f"},
     {"kind":"implementation","path":"scripts/tests/test_proteomexchange_source_inventory.py","sha256":"a8618e10ef493a23c19c8351292cbf3f6372346733f72f4bada834ae67d52179"},
     {"kind":"implementation","path":"research/qualification/t09-source-integration-2026-12-27/review.json","sha256":"b24f8e0721b3ec63a95c2a21b78de54497d8448a1dd2c7047b297654fe01a55d"},
-    {"kind":"implementation","path":".github/opengrep-reviewed-findings.json","sha256":"b81d4ccc1cc321bdbfbd23ae83915112e4ae2a34d4e4ee8aaf80647983730adc"},
+    {"kind":"implementation","path":".github/opengrep-reviewed-findings.json","sha256":"1cf7069957f17401b4f0b075c0c5bee669699f92d4ce7fe847cbe120807be6df"},
     {"kind":"execution","path":"research/qualification/pxd016503-byte-qualification-2026-12-27/receiving-main.json","sha256":"93d4cfdd75df014ae0b67fdb3e340087ebfceb488e7d2a8d16978cb1ae1c137e"},
     {"kind":"execution","path":"research/qualification/qisu-context-2026-12-27/receiving-source-matching.json","sha256":"357185276fa0409cb77d1a9cdb45b9bba9117e303561272321429546e438af56"},
     {"kind":"acceptance","path":"research/qualification/t09-publication-integration-2026-12-27/contribution-map.json","sha256":"3cde221d3941709f609541378098ce31ca4964c982fb3c1d6629c81711743a0f"},
@@ -629,7 +627,9 @@
     "Independently checked PR #520 at b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4, tree c6fc03c836c8bb7dc8235c3a60caa1c80723d61a. Verified 150 paths, PR Strict 52135978646 and main Strict 52141100749. Transfer the affected work package records to T07 and retain all scientific and receiving limits.",
     "Transfer the source inventory and affected package records to T07 for the performance evidence reader update. The 27 December trial ledger retains both inventory digests. All three dispositions are unchanged. No scope, scanner or publication permission changes.",
     "Received the failed PR 520 publisher outcome at b8005e67. T08 owns the shared workflow and reconciliation test update. All 16 preservation releases, 224 whole-file identities and prior holds remain fixed.",
-    "Retain the exact pipeline.py inventory update when reconciling new T09 contributions. Preserve all three reviewed findings and require the full checks on each receiving tree."
+    "Retain the exact pipeline.py inventory update when reconciling new T09 contributions. Preserve all three reviewed findings and require the full checks on each receiving tree.",
+    "T08 receives rare_disease_evidence.py and its tests for the Hub lookup receipt. Retain the prior hashes in hub-lookup.json.",
+    "Retain the acquisition timeout amendment with T08. Refresh the shared publisher digest only. No T09 selection, permission or scientific decision changed."
   ],
   "pull_request": 520
 }

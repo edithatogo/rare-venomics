@@ -58,13 +58,11 @@
         "conductor/archive/README.md",
         "conductor/archive/t07_performance_rust_qualification_20261220/",
         "research/experiments/performance-evidence-history/2026-12-27-synthetic-canary.json",
-        "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
         "REUSE.toml",
         "scripts/a04_reuse_spdx_audit.py",
         "scripts/tests/test_a04_reuse_spdx_audit.py",
         "conductor/performance-harness-trial.json",
         "conductor/tracks/t07-backend-qualification/plan.md",
-        "conductor/work-packages/WP-T02-HOSTED-WORKFLOW-01.json",
         "research/qualification/t07-detection-profiles-2026-12-27/README.md",
         "research/qualification/t07-detection-profiles-2026-12-27/qualification.json",
         "research/qualification/t07-detection-profiles-2026-12-27/review.json",
@@ -259,6 +257,30 @@
       "kind": "implementation",
       "path": "scripts/qualify_preprocessing.py",
       "sha256": "9c49bc81647bd204cdf869d846f932809bbf9435cc3a9a28d472ddea35784d3f"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-evaluator-rollback-2026-12-27/receiving.json",
+      "sha256": "aede64b8326a08c8e9e615b658268b737d2fd06941c449d35d024b93c0b3c957",
+      "source_sha": "680599e2e5807e7caafdfe6858801863353f60da"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/t07-evaluator-rollback-2026-12-27/receiving.json",
+      "sha256": "aede64b8326a08c8e9e615b658268b737d2fd06941c449d35d024b93c0b3c957",
+      "source_sha": "a1a0c9ccb8b212b0749b152469af5f7362abd408"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-detection-profiles-2026-12-27/receiving.json",
+      "sha256": "f77ffbd9d2b6ad9b2a2474df1bf40f0aae77367cde9f4dd4cd5895dc4f884b77",
+      "source_sha": "680599e2e5807e7caafdfe6858801863353f60da"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/t07-detection-profiles-2026-12-27/receiving.json",
+      "sha256": "f77ffbd9d2b6ad9b2a2474df1bf40f0aae77367cde9f4dd4cd5895dc4f884b77",
+      "source_sha": "a1a0c9ccb8b212b0749b152469af5f7362abd408"
     }
   ],
   "exclusions": [
@@ -307,6 +329,10 @@
     "PR #501 at 6eea34ccf71e87a8b059420de7234faa8698d26a preceded #500. The source-bound readback of all three publications covered 42 objects and ten original archives. The trial changes only an isolated evaluator. Keep the active pin, archived failures, the complete and interrupted EN-07 observations, all 120 native residuals and clinical, inference, speed and release holds. Four failed dates and four split dates earn no credit through 27 December. The original January assessment remains due.",
     "PR 524 was received at a1a0c9ccb8b212b0749b152469af5f7362abd408, tree 85f9c04f48760f11eedcc552ed0e36f382547171. The Strict checks on PR 52144757989 and main 52150970589 passed and all 36 changed paths were verified. Assurance receives the T07, T08 and Assurance package records for the privacy prerequisite. The T09 record stays with T07 until the serial publisher handoff.",
     "Release the shared publisher inventory to T08 after PR 524. The three existing review decisions stay unchanged.",
-    "The T09 package record transfers to T08 for the reviewed publisher repair after the privacy prerequisite. Keep the evaluator and timing limits unchanged."
+    "The T09 package record transfers to T08 for the reviewed publisher repair after the privacy prerequisite. Keep the evaluator and timing limits unchanged.",
+    "Transfer the hosted T02 record to T08 for its receiving decision. T08 retains its existing record scope for the protected Silver key readback. Keep trial evidence, active measurements and observation dates unchanged.",
+    "The second T07 receipt covers all 32 synthetic detection logs from the two runs. Sampling order, cross-run inference, independent blocks and speedup remain unqualified.",
+    "The two hosted evaluator observations and both local replays are recorded separately. Keep performance acceptance, actual-device support and observation-window credit open. Pass the plan and receiving file to the T08 integrator for this receipt only.",
+    "R06 identified the missing denominators. Both original evaluation.json files match their ZIP members. Retain the usable counts of zero and one with the corresponding receipt. Both runs remain inconclusive."
   ]
 }

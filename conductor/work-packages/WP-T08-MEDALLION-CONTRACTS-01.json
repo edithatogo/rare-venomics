@@ -1,16 +1,17 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Recover interrupted downloads of reviewed MetaboLights originals through the existing protected Bronze publisher. Preserve the registered plan, full-file and immutable readback checks, and failed transfer evidence.",
+  "objective": "Verify all sixteen published Silver table objects in the existing graph workflow. Receive technical key coverage and explicit workbook denominators separately from count-only checks. Preserve every scientific hold and the preceding source and release boundaries. Preserve per-attempt evidence and qualify a bounded retry for confirmed GEO metadata. Keep approvals moving across a temporary Hub rate limit before release processing.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
     "T08.layered_hybrid_graphrag",
     "T08.factorial_analysis_pipeline",
     "T00.modular_workflows",
-    "T09.complete_dataset_backup"
+    "T09.complete_dataset_backup",
+    "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "fix/resume-reviewed-bronze-20261227",
+  "branch": "feat/verify-silver-object-keys-20261227",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -67,7 +68,12 @@
     "Check the exact shared health action against the combined changes. Preserve both reviewed gitlinks and all source dispositions. Qualify the existing two permitted retries with a longer final wait. Preserve pins and all publisher prerequisites. Check the actual main receipt and publication separately.",
     "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving.",
     "Verify signatures, counts and exact logged trailer and footer ranges at 16 addresses from five receipts. Reject stale cache and graph identities. Require hosted evidence. Keep all scientific holds.",
-    "Reproduce the failed 51 of 67 publisher outcome. Verify the exact provider ledger and approvals before bounded continuation. Reject missing or altered bytes and incomplete receipts. Retain two public readers, serial release commits, the 2 GB reserve and the 120 minute workflow ceiling. Verify publication independently on main."
+    "Reproduce the failed 51 of 67 publisher outcome. Verify the exact provider ledger and approvals before bounded continuation. Reject missing or altered bytes and incomplete receipts. Retain two public readers, serial release commits, the 2 GB reserve and the 120 minute workflow ceiling. Verify publication independently on main.",
+    "Bind the reviewed table set, earlier range and count check, metadata graph, protected source and actual attempt. Verify all 171,416,865 public bytes by digest and size, both dimensions for each publication and the separate factual index before reporting success. Keep identifiers and values inside runner scratch.",
+    "Rebuild the closed proof from the reviewed sixteen tables and bind it to the run, attempt and range receipt before any trusted Gold cache access or export. Include the full key-reader implementation in the source digest. A preview can report no protected proof.",
+    "Verify the fixed catalogue after Rust changes on a protected revision. Each Actions attempt must stand alone. Bind the five projections to their receipt and the provider artifact. Require all 35 accessions at once and keep the scientific, publication and source rights decisions separate.",
+    "Retry only an unpinned initial public revision read after HTTP 429, at most once. Preserve the failed checkpoint and the exact retry evidence through both planning inventories. Preserve reviewed release scope and never retry a publication.",
+    "Reserve time for inventory and reconciliation after a slow acquisition. The publisher must preserve failures and current-main identity checks. Only a complete verified release earns transfer credit."
   ],
   "context": [
     "AGENTS.md",
@@ -266,7 +272,24 @@
         "scripts/tests/test_publisher_workdir.py",
         "tools/hf-release/pipeline.py",
         "tools/hf-release/tests/test_pipeline.py",
-        ".github/opengrep-reviewed-findings.json"
+        ".github/opengrep-reviewed-findings.json",
+        "research/qualification/t02-synthetic-family-receiving-2026-12-27/receiving.json",
+        "conductor/work-packages/WP-T02-HOSTED-WORKFLOW-01.json",
+        "research/qualification/catalogue-transport-2026-12-27/README.md",
+        "research/qualification/catalogue-transport-2026-12-27/observations.json",
+        "research/qualification/catalogue-transport-2026-12-27/review.json",
+        "research/qualification/silver-object-keys-2026-12-27/README.md",
+        "research/qualification/silver-object-keys-2026-12-27/qualification.json",
+        "research/qualification/silver-object-keys-2026-12-27/review.json",
+        "tools/catalogue/README.md",
+        "tools/catalogue/src/main.rs",
+        "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
+        "research/qualification/t07-evaluator-rollback-2026-12-27/receiving.json",
+        "research/qualification/t07-detection-profiles-2026-12-27/receiving.json",
+        "tools/hf-release/rare_disease_evidence.py",
+        "tools/hf-release/tests/test_rare_disease_evidence.py",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/hub-lookup.md",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/hub-lookup.json"
       ]
     },
     {
@@ -390,7 +413,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-graphrag-build.yml",
-      "sha256": "3657dc5d1fab2dc872e823c9ebaf88273acdb2e06cc11212ea56df1c4ec96443"
+      "sha256": "810388fc8bdbffddab4f8627e4840f8a90d2c76ccab00227dc6e3bfe8f487b4e"
     },
     {
       "kind": "implementation",
@@ -420,7 +443,7 @@
     {
       "kind": "implementation",
       "path": "scripts/gold_result_index.py",
-      "sha256": "9a4897f990be19d417adb763fdd14ce6cfb3f939d8270aeb0781c3f3bae91c2f"
+      "sha256": "012cde0d3be17216f9cab2d05cd2d21f83c1457a702b91d1155a2fa9337df90f"
     },
     {
       "kind": "implementation",
@@ -445,7 +468,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_gold_result_index.py",
-      "sha256": "e37d6a6740d989cdd6cfd1fc737dc3dc9be2657edc69c648ab1077735df252f5"
+      "sha256": "4eea49f2d609219924d15dc99d01adb0572a2d32124bf642553a76bf92e24095"
     },
     {
       "kind": "implementation",
@@ -611,7 +634,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/publish-hf.yml",
-      "sha256": "7e9d1272554db272a4e8b3f777e1519ee42b296b761cc956aff58be6bbf55a3f"
+      "sha256": "a0ee9871c6b312a8182cbd59e842163d55cbbfa42b88fa8fc90389b2387b7b4d"
     },
     {
       "kind": "implementation",
@@ -646,7 +669,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
-      "sha256": "7540d03b1e71d276031eb9011ec570dce0dcbf932f46a0c64ac48ff0d7f30ac7"
+      "sha256": "e99cbdbf1de7525f5a0f91a3576dfd38ac2c220f53c17de98e8ca489c0812f29"
     },
     {
       "kind": "implementation",
@@ -696,7 +719,7 @@
     {
       "kind": "implementation",
       "path": "software-release-manifest.json",
-      "sha256": "ce61230e147e4c7422131bf916c06b8be8a239ec80ae63042b261bff334d6223"
+      "sha256": "e8ee954cf60461093bc4bc9b3305c893b6423f7d3e8ad9ff1a95eca36b651496"
     },
     {
       "kind": "implementation",
@@ -721,7 +744,7 @@
     {
       "kind": "implementation",
       "path": "scripts/medallion_gold.py",
-      "sha256": "1ac0bcf2699fe81fd4ff1bdd6949a7ab4e98c3cf59052f0d968c5f3e7121ef84"
+      "sha256": "52c8cc77cbad7b20723f1a7d8e49a495cc6c7b7d6d5e3d8535bf1e5c0cefafa7"
     },
     {
       "kind": "implementation",
@@ -736,7 +759,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_medallion_gold.py",
-      "sha256": "ad753f55683e0f25a556c17ba456fdfb29a6707490f9e19b1ccda1c6b547b87d"
+      "sha256": "4aad087831dba4c46513e447db1c4f7412920717d28f1228b6086474bf40c3b1"
     },
     {
       "kind": "implementation",
@@ -781,7 +804,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/catalogue-source-refresh.yml",
-      "sha256": "8c14b40da89000bea3ffbe6f913b9776926786d88854490d114aabc6bf7c0dae"
+      "sha256": "f50393c1e962fd64aaad1c9d0a1db9a3e2a08f943f465df97a7b836ea5d0c494"
     },
     {
       "kind": "implementation",
@@ -826,7 +849,7 @@
     {
       "kind": "implementation",
       "path": ".github/opengrep-reviewed-findings.json",
-      "sha256": "b81d4ccc1cc321bdbfbd23ae83915112e4ae2a34d4e4ee8aaf80647983730adc"
+      "sha256": "1cf7069957f17401b4f0b075c0c5bee669699f92d4ce7fe847cbe120807be6df"
     },
     {
       "kind": "execution",
@@ -993,17 +1016,17 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_publisher_workdir.py",
-      "sha256": "646233d21481b0dfe52b50abfaacb7a04c8d206b7fca341db33eca1be3fe115d"
+      "sha256": "9fdf8c1a93fcac41a68f0e7143d9501d0a0097637713c2a9e343d39b0588e7d1"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/pipeline.py",
-      "sha256": "f1143400d030390df5a3253c0bf3476370242d7876ce584c9d7f77e96ce6992d"
+      "sha256": "1d6d13ef590a42a3c7712f8d07c991578d567525947c57745f9a7ec1b84703f2"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_pipeline.py",
-      "sha256": "1f8025e0bd39d59ba4395c1878747e3bb396abbb640e13d955154fca64d73c1e"
+      "sha256": "9a9281aea7d4da36955405cade53c5c7cfe94aec9e47a88e931021731da6c376"
     },
     {
       "kind": "implementation",
@@ -1019,6 +1042,76 @@
       "kind": "execution",
       "path": "research/qualification/bronze-transfer-recovery-2026-12-27/qualification.json",
       "sha256": "ab4d7efb664f069c29f7edddaba851d9fe7b33e7b12a2242a1d6a91faf5fe6ea"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-object-keys-2026-12-27/README.md",
+      "sha256": "ab37ac2daa6fe891b6838b59895232093e94f83b5c1cbecc446e296378af0c80"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/silver-object-keys-2026-12-27/review.json",
+      "sha256": "67e9eb95bcc0edd104d08c06472fa6d2f7d757182512d4559245f7893f24ed17"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/silver-object-keys-2026-12-27/qualification.json",
+      "sha256": "1debd56944453742b4525404e8b300a69091cdd27bf5db0392ae1d33dd520ced"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/verify_public_keys.py",
+      "sha256": "c62cfc208f62af3d1d12c89b2c58f18462de0a8d642741c116e58884c9ba2de2"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/silver-multimodality-2026-12-26/test_verify_public_keys.py",
+      "sha256": "8ecbe8a76355ecc5c88f28dc5a367e3915f7d4eb2b4fa11170384b947123f4fb"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/catalogue/README.md",
+      "sha256": "0af677dff46f75b5598a1569df4badd2090659fa314cc40a8f3cee2ea6cd1476"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/catalogue/src/main.rs",
+      "sha256": "bb94676ef6237eaf40d32e4ab67c4f8bdbbbf3d13532db656fe9a9d726e83028"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/catalogue-transport-2026-12-27/README.md",
+      "sha256": "7104259205265fe008dc7092e03ecaec58cbd29fe02a7efbbe777b40437947a0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/catalogue-transport-2026-12-27/review.json",
+      "sha256": "d4beaf11d210badb0a0df51e6f3f7766737f9033bc0fe6c71899b3bbd9b564fe"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/catalogue-transport-2026-12-27/observations.json",
+      "sha256": "bd3b0149cbcf94c1190cf9506b8bcdbb81345d9ae0c811a6d003a099d2b3958c"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/rare_disease_evidence.py",
+      "sha256": "e013d50aeb56fd4377fa562bb51805bb72f61856fc555f372962f8646fdb3ef5"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
+      "sha256": "33397d04c870b2d25115ef5f91a4879cb08c33b324a88bf416f2ba99b2d4e043"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/hub-lookup.md",
+      "sha256": "be631675c72fce00af8555def7c39e5a1f4eb3c1a637f707497fd3f55d7f13a2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/hub-lookup.json",
+      "sha256": "daee585997e0e10d7280aab0ec917fba6adf8ab9501a40226d6283466bb3b83d"
     }
   ],
   "exclusions": [
@@ -1105,7 +1198,18 @@
     "PR 526 first ran repository assurance on 3d1bf439. Run 52155185754 stopped at the source inventory comparison. Update only the pipeline.py digest in the existing 15-file inventory and require new protected checks. The current publisher and transport eligibility rules stay fixed.",
     "PR 527 received at 621ffdcd80c463ba699364dd240fad8809282955, tree 1204673aa58c7d5b633afa9fc6ca39bd0ded0c92. Strict PR 52161847881 and main 52164473961 verified all 44 checks. All ten received blobs match. Assurance keeps the CI plan and prior privacy package. T08 receives the shared package records for PR 526.",
     "The recorded transport qualification covers the original six source transitions at 3d1bf439. The receiving change adds a bounded job log of the existing public transfer totals and immutable inventory revision. Keep release-level diagnostics in the existing summary. Test successful and failed pipes and preserve the full result and gate. No new source, upload, release or credential path is introduced.",
-    "Independent review of b801aea8 found two more receiving cases. Require exact remote path membership and keep the limited-batch warning. Preserve the earlier review and check the new head separately. Run 52166627009 reported a previous base and has no integration credit."
+    "Independent review of b801aea8 found two more receiving cases. Require exact remote path membership and keep the limited-batch warning. Preserve the earlier review and check the new head separately. Run 52166627009 reported a previous base and has no integration credit.",
+    "Preserve the T07 detection log and workload checks as a distinct evidence record under the same limited plan transfer.",
+    "Receive the T07 rehearsal record and its plan entry alongside the T02 hosted workflow evidence. The performance evaluation and production runtime remain independent of the Silver readback.",
+    "The 27 December public key review lists both prior and updated workflow and plan digests. It preserves the previous Silver publication inventory and older reviews. No new publication, participant processing, biological linkage, rights decision, frozen numerical execution or scientific admission. Fresh protected readback must be observed separately.",
+    "Run 52135978522 reached 22, 33 and 35 complete records on the previous client. Only the final attempt passed. Retain the other two failures. Neither those observations nor synthetic retries qualify the updated live client. The separate Searchright collection cannot complete this fixed catalogue.",
+    "PR 526 received at ed76a2ce8d48ab40eb02d20b98e887f3a88356a1, tree 7b125f29d426cc4feedef53901b45bc562bb6741. All 14 blobs matched. The installed local hook, PR run 52169495673 and main run 52177450351 each passed 44 checks. The automatic publisher has its own receipt. Keep the T07, T08, T09 and Assurance records in the existing T08 scope for this readback.",
+    "The original assurance retry on PR 526 main was a separate Actions attempt. The bounded automatic retry has offline controls. Only an observed provider recovery can demonstrate it in production.",
+    "R04 confirmed that the reader requires each reviewed workbook group to begin at row two. The review covered code and tests only. The first version of the qualification note allowed later starts. The implementation and its rejection controls already enforce row two.",
+    "R06 checked both original evaluation files and their counts. R04 and R06 reviewed the documentation changes at 2362bf389aa5583d5209c4462448b340045301f1. These were independent static reviews. Neither reviewer reran hosted jobs or inspected live workbooks.",
+    "Publisher run 52164473928 reached the 90-minute job limit on 621ffdcd and skipped inventory. PR 526 subsequently raised the job limit to 120 minutes and set a separate 90-minute acquisition limit. The interrupted receipt had no complete release evidence. Keep the outer 90-minute step, 15-minute inventory and 120-minute job limits. Bound the remote main check to 60 seconds with a five-second kill grace and the acquisition command to 87 minutes with a 30-second grace. A timed-out command still fails the run. Cancellation, machine loss or a failed inventory can still leave incomplete evidence. A later invocation must check the immutable Hub state again.",
+    "The new publisher regression failed before the repair. Actionlint and 72 focused tests then passed. A local replay shortened the two deadlines to 0.6 seconds and their kill grace to 0.2 seconds. Stand-ins for git and uv preserved both selections and exit 18. Stale main, a failed lookup after output, a delayed lookup, an empty archive and an invalid scope blocked launch. The two stalled processes returned shell statuses 124 and 137. No live timeout recovery is inferred.",
+    "At 2362bf389aa5583d5209c4462448b340045301f1 the fixed catalogue run 52182880598 observed 35 complete records in 138 successful requests. The separate GraphRAG run 52182880620 failed at encoder runtime inventory after three HTTP 503 responses. Preserve the failure and require fresh verification on the replacement tree."
   ],
-  "pull_request": 526
+  "pull_request": null
 }
