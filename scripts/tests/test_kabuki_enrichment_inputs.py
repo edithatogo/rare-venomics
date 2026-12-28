@@ -271,8 +271,7 @@ class PrivateInputReceiving(unittest.TestCase):
 
     def test_complete_audit_and_frozen_selection_boundary_and_order(self):
         audit = (
-            self.members["discovery/audit.tsv"]
-            + b"cg00000004\tTRUE\t0\t0\t0\t0\tFALSE\tFALSE\n"
+            self.members["discovery/audit.tsv"] + b"cg00000004\tTRUE\t0\t0\t0\t0\tFALSE\tFALSE\n"
         )
         tables = {"discovery/audit.tsv": audit}
         selected = [["cg00000002", "TRUE"], ["cg00000001", "TRUE"]]
@@ -310,12 +309,8 @@ class PrivateInputReceiving(unittest.TestCase):
                         (output / f"{family}-foreground.tsv").read_bytes(),
                         tsv(["probe", "selected"], selected),
                     )
-                    self.assertEqual(
-                        receipt["families"][family], self.contract["families"][family]
-                    )
-                    self.assertNotIn(
-                        "cg00000004", (output / f"{family}-universe.tsv").read_text()
-                    )
+                    self.assertEqual(receipt["families"][family], self.contract["families"][family])
+                    self.assertNotIn("cg00000004", (output / f"{family}-universe.tsv").read_text())
 
     def test_source_identity_success_binds_every_file(self):
         for name in receiving.SOURCE_FILES:
