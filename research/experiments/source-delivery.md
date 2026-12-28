@@ -140,6 +140,17 @@ upload and recovery from new failures. It grants no transfer credit.
 
 [source-reader-check]: ../qualification/silver-object-keys-2026-12-27/bounded-readers.json
 
+For the registered upload, the fourteen reviewed MTBLS5430 preservation
+groups share the remaining time through a [rotating order][group-order].
+Other approvals and groups listed with a provenance file go through the
+usual checks first. The Hub listing grants no credit. Rotation requires
+the complete independent group selection and affects release order only.
+Partial group selections, explicit revision reads, dry runs and inventories
+keep their registered order. Read each publication row by release ID.
+The reconciler still reports in registered order.
+
+[group-order]: ../qualification/bronze-transfer-recovery-2026-12-27/rotation.md
+
 The hosted pipeline allows up to 90 minutes for input publication and 15
 minutes for inventory within its 120-minute job. Setup, reconciliation and
 receipt upload share the remaining time. Runner loss, job cancellation or

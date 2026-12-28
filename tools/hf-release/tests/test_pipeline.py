@@ -14,6 +14,7 @@ import sys
 import tempfile
 import time
 import unittest
+from dataclasses import replace
 from http.client import IncompleteRead
 from pathlib import Path
 from types import SimpleNamespace
@@ -1800,6 +1801,128 @@ class TransportTests(unittest.TestCase):
             }
         )
         self.sync()
+
+    def study_plan(self):
+        return transport.read_plan(TOOL_ROOT.parents[1], "research/experiments/pipeline.json")
+
+    def study_groups(self, plan):
+        return [r for r in plan.releases if r.id.startswith("2026-12-27-mtbls5430-raw-batch-")]
+
+    def test_study_turn_reaches_all_groups_without_changing_the_selection(self):
+        plan = self.study_plan()
+        groups = self.study_groups(plan)
+        prefix = [r for r in plan.releases if r not in groups]
+        releases = prefix + groups
+        self.assertEqual(
+            [r.id for r in groups],
+            [f"2026-12-27-mtbls5430-raw-batch-{i:02d}" for i in range(3, 17)],
+        )
+        # With no listed groups, each group leads once in 14 consecutive
+        # workflow numbers. An unrelated approval still goes first.
+        selected = [*releases, self.release]
+        first = []
+        for turn in range(1, 15):
+            queue = transport.publication_order(selected, set(), str(turn))
+            self.assertEqual(queue[:-14], [*prefix, self.release])
+            self.assertCountEqual([id(r) for r in queue], [id(r) for r in selected])
+            first.append(queue[-14].id)
+            self.assertEqual(queue, transport.publication_order(selected, set(), str(turn + 14)))
+        self.assertCountEqual(first, [r.id for r in groups])
+        self.assertEqual(selected, [*prefix, *groups, self.release])
+
+    def test_study_turn_stays_in_scope(self):
+        groups = self.study_groups(self.study_plan())
+        for number in ("", "0", "+4", "4 ", "１２", "9" * 100):
+            self.assertEqual(transport.publication_order(groups, set(), number), groups)
+        for changed in (
+            groups[:-1],
+            [replace(groups[0], mode="reuse"), *groups[1:]],
+            [replace(groups[0], consumers=["Other"]), *groups[1:]],
+            [replace(groups[0], content=b"changed"), *groups[1:]],
+            [*groups, replace(self.release, manifest=groups[0].manifest)],
+        ):
+            self.assertEqual(transport.publication_order(changed, set(), "1"), changed)
+
+    def test_study_turn_preserves_order_on_cache_only_or_output_only_overlap(self):
+        groups = self.study_groups(self.study_plan())
+        original = groups[0].manifest["objects"][0]
+        for field in ("cache_path", "path_in_repo"):
+            with self.subTest(field=field):
+                extra = copy.deepcopy(original)
+                extra["path_in_repo"] = "bronze/test/separate.raw"
+                extra["cache_path"] = "inputs/test/separate.raw"
+                extra[field] = original[field]
+                manifest = {**self.manifest, "objects": [extra]}
+                release = replace(self.release, manifest=manifest, content=encoded(manifest))
+                self.assertTrue(
+                    set(pub.generated_paths(manifest)).isdisjoint(
+                        pub.generated_paths(groups[0].manifest)
+                    )
+                )
+                selected = [*groups, release]
+                self.assertEqual(transport.publication_order(selected, set(), "1"), selected)
+
+    def test_study_turn_rechecks_hints_then_records_the_actual_interrupted_order(self):
+        plan = self.study_plan()
+        groups = self.study_groups(plan)
+        selected = [*groups, self.release]
+        marker = pub.generated_paths(groups[4].manifest)[1]
+        listing = [SimpleNamespace(rfilename=marker), SimpleNamespace(rfilename="irrelevant")]
+        head = SimpleNamespace(sha=self.hub.head, private=False, siblings=listing)
+        observed = []
+
+        def stop(_read, _write, _plan, release, *_args, **_kwargs):
+            observed.append(release.id)
+            if len(observed) == 3:
+                raise KeyboardInterrupt
+            raise pub.ReleaseError("listing alone grants no credit")
+
+        direct = replace(plan, releases=selected)
+        with (
+            patch.dict("os.environ", GITHUB_RUN_NUMBER="1"),
+            patch.object(transport, "read_plan", return_value=direct),
+            patch.object(self.hub, "repo_info", return_value=head) as lookup,
+            patch.object(transport, "publish_input", side_effect=stop),
+            self.assertRaises(KeyboardInterrupt),
+        ):
+            self.invoke("publish-inputs", "--upload", "--fetch-sources")
+        lookup.assert_called_once()
+        self.assertEqual(observed, [groups[4].id, self.release.id, groups[5].id])
+        partial = json.loads((self.work / "receipt.json").read_bytes())
+        self.assertEqual(partial["status"], "failed")
+        self.assertEqual([r["release_id"] for r in partial["releases"]], observed[:2])
+        self.assertEqual([r["status"] for r in partial["releases"]], ["failed", "failed"])
+        self.assertNotIn("irrelevant", json.dumps(partial))
+        self.assertNotIn(marker, json.dumps(partial))
+
+    def test_study_turn_preserves_inventory_dry_run_and_explicit_revision_order(self):
+        plan = self.study_plan()
+        groups = self.study_groups(plan)
+        direct = replace(plan, releases=groups)
+        for command, flags in (
+            ("inventory-inputs", ["--fetch-sources", "--upload"]),
+            ("publish-inputs", ["--fetch-sources"]),
+            ("publish-inputs", ["--upload"]),
+            ("publish-inputs", ["--upload", "--fetch-sources", "--revision", self.hub.head]),
+        ):
+            observed = []
+
+            def record(release, observed=observed):
+                observed.append(release.id)
+                return {"release_id": release.id, "status": "test"}
+
+            with (
+                self.subTest(command=command, flags=flags),
+                patch.dict("os.environ", GITHUB_RUN_NUMBER="1"),
+                patch.object(transport, "read_plan", return_value=direct),
+                patch.object(transport, "known_outputs", return_value=[]),
+                patch.object(transport, "inspect_input", side_effect=lambda *a: record(a[2])),
+                patch.object(transport, "publish_input", side_effect=lambda *a, **kw: record(a[3])),
+            ):
+                code, receipt = self.invoke(command, *flags)
+                self.assertEqual(code, 0)
+                self.assertEqual(observed, [r.id for r in groups])
+                self.assertEqual([r["release_id"] for r in receipt["releases"]], observed)
 
     def test_interrupt_keeps_only_finished_releases_and_never_reuses_the_receipt(self):
         self.add_second_release()
