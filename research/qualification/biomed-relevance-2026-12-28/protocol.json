@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "question": "Does fusing the fixed BGE-small ranking with the existing lexical baseline improve retrieval of a judged public reference or concept in this panel?",
+  "scope": "Finite engineering comparison. No participant data, relevance training, action, scientific adoption or journal target.",
+  "sample": {
+    "candidates": 36,
+    "queries": 30,
+    "answerable": 26,
+    "absent": 4,
+    "query_document_pairs": 1080,
+    "foil_pairs": 31,
+    "split": "All questions held out from development. Hand-selected topic, study and concept groups from sources.json. Keep each stream and group intact. No training, covariates, development split or tuning. No assertion of biological independence or absence from model pretraining.",
+    "stream_counts": {
+      "RD": 7,
+      "V01": 7,
+      "V02": 7,
+      "HP": 9
+    },
+    "tasks": [
+      "literature",
+      "deduplication",
+      "phenotype"
+    ],
+    "unit": "Descriptions and shortened bibliographic citations identify works only. Concept lookup uses asymmetric retrieval on original text. No clinical embedding task.",
+    "answerable_clusters": 16,
+    "all_clusters": 20
+  },
+  "methods": {
+    "baseline": "lexical",
+    "encoders": [
+      "minilm",
+      "bge-small",
+      "medembed-small-int8"
+    ],
+    "primary": "bge-small+lexical",
+    "reference": "lexical",
+    "exploratory": "Each available dense encoder and its two-list fusion against the same lexical baseline. Missing execution remains unavailable. No substitution.",
+    "unavailable": {
+      "google/embeddinggemma-2": "Runtime and reference qualification pending.",
+      "google/embeddinggemma-biomed": "Gated weights and reference qualification pending."
+    },
+    "inputs": "All 36 candidates for each question. Encode description title and text, query question alone. No task, group, source, relevance, answer ID or foil in tokens. Use locked model prefixes, chunking and normalization. No WP, accession, PMID or DOI lookup. Rank positive binary token cosine matches, rank all normalized vector dot products. Use existing full-list reciprocal rank fusion with k=60 and equal weights. Sort by descending score and then ascending opaque document ID.",
+    "detection": "Candidate retrieval only. No confidence threshold. Preserve all empty-truth outputs separately. Abstain from assertions, identity merges, decisions and source assignments."
+  },
+  "quality": {
+    "primary": "Per-answerable-query binary nDCG@10. Mean over questions. Ideal order places every relevant card first. Missing or unretrieved positions receive zero credit.",
+    "secondary": "Recall@5, recall@10, first relevant reciprocal rank@10, first candidate matches an adjudicated source at rank one. Report top one and ten foil appearances, any hard foil retrieved ahead of the first relevant result, unjudged positions, and candidate returns on no-match queries. Count per question. For an unretrieved target, a foil returned in top ten counts as ahead.",
+    "slices": "Pooled and separately for each stream, task and their intersections. Exclude empty-truth queries from relevance averages and paired contrasts. Retain separate candidate counts and false alternatives for these cases. No unjudged pairs in this panel. Report foil exposure in top one and top ten for all questions and separately for absent targets. Count a question at most once per measure.",
+    "contrast": "Differences from lexical mean nDCG@10. No-improvement null at zero. Minimum worthwhile difference +0.05 and lower noninferiority limit -0.02 specified for interpretation. Small convenience sample with shared candidates and agent judgments. No hypothesis test, selection or promotion.",
+    "bootstrap": {
+      "method": "Paired group percentile interval. Sort (stream, group) keys, sample that many keys with replacement and use sum of per-query differences over total sampled query count. Reuse the T05 cluster bootstrap. No interval for fewer than two groups.",
+      "replicates": 4096,
+      "seed": 28122026,
+      "percentiles": [
+        0.025,
+        0.975
+      ]
+    }
+  },
+  "execution": {
+    "backend": "onnxruntime-cpu",
+    "dimensions": 384,
+    "max_unit_norm_error": 0.0001,
+    "max_replay_absolute_difference": 1e-06,
+    "ranking_replay": "Exact order for all candidate lists required. Full cold and offline warm receipts. Truncation reported as a hold. No reference qualification.",
+    "resources": "Measure process wall and encoder/inference seconds, records per second, process peak RSS, raw asset bytes, token counts, effective limits and truncation. Count document index in float32-equivalent bytes separately from serialized vector storage. Distinguish cold download, fresh process with a populated cache and offline replay."
+  },
+  "scientific_admission": false,
+  "quality_qualified": false,
+  "writes_enabled": false
+}

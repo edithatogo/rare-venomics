@@ -26,7 +26,7 @@ from work_package_receiving_audit import (
 SCHEMA_VERSION = 1
 HASH_ENCODING = "canonical-json-utf8-v1"
 MAX_JSON_BYTES = 4 * 1024 * 1024
-MAX_PACKAGE_BYTES = 128 * 1024
+MAX_PACKAGE_BYTES = dense.MAX_PACKAGE_BYTES
 MAX_ITEMS = 32
 MAX_CANDIDATES = 256
 MAX_PAIRS = 512
@@ -265,10 +265,10 @@ def _packages(root: Path) -> tuple[list[dict[str, Any]], list[dict[str, str]]]:
     total_bytes = 0
     for path in paths:
         raw = _read_bytes(path, MAX_PACKAGE_BYTES)
-        record = _parse_json(raw)
         total_bytes += len(raw)
         if total_bytes > MAX_JSON_BYTES:
             raise ValueError("Conductor package bytes exceed the total bound")
+        record = _parse_json(raw)
         package_id = _identifier(record.get("id"), "package.id")
         status = _text(record.get("status", "unknown"), "package.status", 32)
         if status not in PACKAGE_STATUSES:

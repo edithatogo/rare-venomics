@@ -1,0 +1,9 @@
+# Independent relevance review
+
+Use panel.json alone for the first pass. Treat each document as an original description of a public work or a concept. Every question has the same 36 candidates. Judge the literal text of each description, including its heading. Do not use information about participants, external searches, query groups, other reviewers or retrieval results. No model ranking or decision threshold has been observed.
+
+For a literature request, count a work as relevant if it satisfies all stated constraints. For a shortened reference, match the bibliographic work itself. Sharing an author, dataset, species, setting or clinical population is insufficient. No inference about shared participants follows. For a concept, respect the direction, age and exclusions in the question. Prefer the most specific period supported by the wording. A feature already present at birth and one first appearing later in the newborn interval have different meanings. A missing feature does not imply its opposite.
+
+Consider all 36 candidates per query. Return all clearly matching IDs, leaving an empty list for a request with no matching record. Return genuinely indeterminate candidates separately and state what is missing. Mark one especially plausible incorrect alternative per query and keep its ID separate from the relevant and indeterminate sets. All other candidates count as judged irrelevant. Do not choose a correct answer for a poorly specified question by guessing.
+
+Two independent agent reviews precede adjudication. Preserve differences. If the reviewers disagree on relevance, a third agent adjudicates from the same evidence before scoring. Preserve unresolved pairs as unjudged. For hard negatives, retain the union of reviewer nominations that adjudication confirms as irrelevant. This is a finite metadata evaluation. The reviewers are agents, with no human reference or clinical validation.

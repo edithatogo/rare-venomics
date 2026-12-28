@@ -19,7 +19,8 @@ from repo_context import MANIFEST_PATH, load_manifest
 
 Record = dict[str, Any]
 MAX_JSON_BYTES = 16 * 1024 * 1024
-MAX_PACKAGE_BYTES = 128 * 1024
+# Match the pinned Conductor engine for individual files and the split registry.
+MAX_PACKAGE_BYTES = 1024 * 1024
 MAX_DOCUMENTS = 512
 MAX_QUERIES = 32
 MAX_TEXT = 32000
@@ -251,10 +252,14 @@ def build_corpus(root: Path, catalogue: Path | None = None, *, advisory: bool = 
         if not 1 <= len(paths) <= MAX_DOCUMENTS:
             raise ValueError("Invalid package count")
         packages: list[Record] = []
+        total_bytes = 0
         for path in paths:
             if path.suffix != ".json":
                 raise ValueError("Unexpected package directory entry")
             raw = _read_bytes(path, MAX_PACKAGE_BYTES)
+            total_bytes += len(raw)
+            if total_bytes > MAX_JSON_BYTES:
+                raise ValueError("Conductor package bytes exceed the total bound")
             package = _decode(raw)
             if package.get("id") != path.stem:
                 raise ValueError("Package filename mismatch")
@@ -402,8 +407,14 @@ def _tokens(value: str) -> set[str]:
     return set(re.findall(r"[a-z0-9][a-z0-9_-]+", value.casefold()))
 
 
-def retrieve(corpus: Record, queries: Record, receipt: Record, top_k: int = 5) -> Record:
-    documents, items = validate_corpus(corpus), validate_queries(queries)
+def rank_candidates(
+    corpus: Record, queries: Record, receipt: Record, *, top_k: int
+) -> tuple[list[Record], dict[str, dict[str, float]]]:
+    """Rank sealed text inputs without access to labels or relevance judgments."""
+    _check_seal(corpus, "corpus_sha256")
+    _check_seal(queries, "queries_sha256")
+    documents = _rows(corpus, "documents", MAX_DOCUMENTS)
+    items = _rows(queries, "items", MAX_QUERIES)
     top_k = _number(top_k, MAX_DOCUMENTS, "top_k")
     _check_seal(receipt, "receipt_sha256")
     for field, value in (("corpus_sha256", corpus), ("queries_sha256", queries)):
@@ -414,15 +425,13 @@ def retrieve(corpus: Record, queries: Record, receipt: Record, top_k: int = 5) -
         raise ValueError("Missing embedding specification")
     dimension = _number(cast(Record, spec).get("dimensions"), MAX_DIMENSIONS, "dimensions")
     known = {document["id"] for document in documents}
-    if any(set(item["relevant_ids"]) - known for item in items):
-        raise ValueError("Relevance refers to an unknown document")
     document_vectors = _vectors(receipt, "documents", known, dimension)
     query_vectors = _vectors(receipt, "queries", {item["id"] for item in items}, dimension)
     tokens = {doc["id"]: _tokens(doc["title"] + "\n" + doc["text"]) for doc in documents}
     packages = {
         doc["id"][8:].upper(): doc["id"]
         for doc in documents
-        if doc["kind"] == "package" and doc["id"].startswith("package:")
+        if doc.get("kind") == "package" and doc["id"].startswith("package:")
     }
     output: list[Record] = []
     complete_scores: dict[str, dict[str, float]] = {}
@@ -468,6 +477,16 @@ def retrieve(corpus: Record, queries: Record, receipt: Record, top_k: int = 5) -
                 "hybrid": reciprocal_rank_fusion(lexical, dense, top_k=top_k, exact_ids=exact),
             }
         )
+    return output, complete_scores
+
+
+def retrieve(corpus: Record, queries: Record, receipt: Record, top_k: int = 5) -> Record:
+    documents, items = validate_corpus(corpus), validate_queries(queries)
+    known = {document["id"] for document in documents}
+    if any(set(item["relevant_ids"]) - known for item in items):
+        raise ValueError("Relevance refers to an unknown document")
+    output, complete_scores = rank_candidates(corpus, queries, receipt, top_k=top_k)
+    spec = receipt["embedding_spec"]
     return sealed(
         {
             "schema_version": 1,

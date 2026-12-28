@@ -10,7 +10,7 @@
     "V02.source_feasibility"
   ],
   "integrator": "root",
-  "branch": "fix/biomed-cpu-preflight-20261227",
+  "branch": "feat/qualify-public-retrieval-panel-20261228",
   "pull_request": null,
   "acceptance": [
     "Record the publisher model identity, terms, access gate, source URLs, supported modality and dimensionality claims separately from observed runtime evidence; resolve exact immutable revisions and SHA-256 asset hashes before any executable lock entry.",
@@ -21,7 +21,10 @@
     "Keep literature and phenotype retrieval distinct from source attribution and scientific inference; qualify modalities independently, use original-source confirmation, retain hard negatives and abstention, and make no diagnostic, patient linkage, omics transportability or action-authority claim.",
     "Record actual current-base native-hook and required hosted checks, proportionate independent review, changed-blob and receiving-main evidence; do not archive incomplete runtime or scientific phases or mutate milestone readiness.",
     "Retain a disjoint, offline, fixed-synthetic LiteRT-LM smoke harness before extending the shared encoder. Validate independently reviewed bytes, CPU backend, publisher task prefixes, supported dimensions and finite unit vectors. This is not an alternative retrieval pipeline or model-reference qualification.",
-    "27 December 2026. Verify the public CPU wheel and its installed payload in a separate runtime-only job. Require exact protected source, lock, wheel, checkout and run-attempt identity. Distinguish engine consistency, caller-provided digest and actual reference approval. Record explicit hold dispositions and reuse the shared small-encoder pilot without changing its scientific scope."
+    "27 December 2026. Verify the public CPU wheel and its installed payload in a separate runtime-only job. Require exact protected source, lock, wheel, checkout and run-attempt identity. Distinguish engine consistency, caller-provided digest and actual reference approval. Record explicit hold dispositions and reuse the shared small-encoder pilot without changing its scientific scope.",
+    "Freeze public descriptions, source links and blinded agent judgments before observing rankings. Evaluate references, concept lookup and short citations separately from the historical repository snapshot. Preserve digests, hard alternatives, source review and no-match cases.",
+    "Verify exact offline replay of the three public encoders, rank and report parity on earlier retrieval inputs and grouped paired estimates by stream. Retain missing Google comparisons, reference checks and external clinical judgments as holds.",
+    "Accept an individual package up to the pinned engine limit of one MiB. Check the four MiB advisory and sixteen MiB dense totals before parsing. Preserve every field limit and full source digest. Rerun the frozen relevance report and all twelve earlier development comparisons."
   ],
   "context": [
     "AGENTS.md",
@@ -36,7 +39,11 @@
     "research/qualification/biomed-embeddings-2026-12-18/README.md",
     "research/qualification/biomed-embeddings-2026-12-18/access-smoke-receipt.json",
     "scripts/biomed_litert_smoke.py",
-    "scripts/tests/test_biomed_litert_smoke.py"
+    "scripts/tests/test_biomed_litert_smoke.py",
+    "research/qualification/biomed-relevance-2026-12-28/README.md",
+    "research/qualification/biomed-relevance-2026-12-28/protocol.json",
+    "scripts/biomed_relevance.py",
+    "scripts/dense_retrieval.py"
   ],
   "writers": [
     {
@@ -53,7 +60,27 @@
         "research/qualification/biomed-runtime-2026-12-27/README.md",
         "research/qualification/biomed-runtime-2026-12-27/qualification.json",
         "research/qualification/biomed-runtime-2026-12-27/review.json",
-        "tools/biomed-litert/requirements-linux-x64-py312.lock"
+        "tools/biomed-litert/requirements-linux-x64-py312.lock",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "scripts/dense_retrieval.py",
+        "_typos.toml",
+        "research/qualification/biomed-relevance-2026-12-28/README.md",
+        "research/qualification/biomed-relevance-2026-12-28/freeze.json",
+        "research/qualification/biomed-relevance-2026-12-28/judgments.json",
+        "research/qualification/biomed-relevance-2026-12-28/observed.json",
+        "research/qualification/biomed-relevance-2026-12-28/panel.json",
+        "research/qualification/biomed-relevance-2026-12-28/protocol.json",
+        "research/qualification/biomed-relevance-2026-12-28/repository.json",
+        "research/qualification/biomed-relevance-2026-12-28/review-rules.txt",
+        "research/qualification/biomed-relevance-2026-12-28/review.json",
+        "research/qualification/biomed-relevance-2026-12-28/sources.json",
+        "scripts/biomed_relevance.py",
+        "scripts/tests/test_biomed_relevance.py",
+        "scripts/advisory_triage.py",
+        "scripts/tests/test_advisory_triage.py",
+        "scripts/tests/test_dense_retrieval.py"
       ]
     }
   ],
@@ -72,6 +99,46 @@
       "kind": "execution",
       "path": "research/qualification/biomed-runtime-2026-12-27/qualification.json",
       "sha256": "8f62d1b2838e4692575b707f882da36055d74a940bfc92bc6fec1d811f5b3669"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/biomed-relevance-2026-12-28/README.md",
+      "sha256": "063127e8cdd27892944b545ee7d61ebd04dfc04a06f17e21c40666c4a3caaefe"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/biomed-relevance-2026-12-28/review.json",
+      "sha256": "875edbd559230b681175c222d2ee68c043a11d2e0b34ffc528c265dab84aebbf"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/biomed-relevance-2026-12-28/observed.json",
+      "sha256": "45665cf6988aa2a0b7a5bfea4cc5cdbfc7a3a41ca311c99dc618524350e247ec"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/advisory_triage.py",
+      "sha256": "e552e5ede40b0c85fdebaef76391d3d5efce38167e17a1ea92ca5eaa403c9573"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/dense_retrieval.py",
+      "sha256": "9a90c9bbe1ffeddc315a3487a0e4a851f07f0de23f1e1dceb0a137359d55692d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_advisory_triage.py",
+      "sha256": "18d4fde1eb028c1a6bae865d07e8e7334b7437c2569a19af866560606d0be7df"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_biomed_relevance.py",
+      "sha256": "8ec16b086f7393a4b5aa738488cdd81bad90039bd1b72584c3edd736c3bb2682"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_dense_retrieval.py",
+      "sha256": "ff2180322449b26df9bdd1928b2df4e6ecef78238c97d63c7f294cd1ca283def"
     }
   ],
   "exclusions": [
@@ -80,6 +147,9 @@
     "No restricted human text, images, participant records or proprietary raw source content on public runners. No inference on patient or specimen identity, treatment, diagnostic status or biological independence.",
     "No bulk transcriptomic, methylation, venom proteomic or other assay equivalence inferred from single-cell benchmarks; no toxin optimisation or new perturbation.",
     "No label writes, agent dispatch, issue closure, clinical deployment, scientific admission, generated track edits or milestone promotion. The model is a non-executable candidate until its own gates pass.",
-    "PR #371 was received at d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7. The shared retrieval workflow now also supports the public runtime preflight. Its ordinary triggers keep the two existing public pilots. A separate manual option skips both. The candidate model lock, weights, credential handling, public and scientific admission remain unchanged."
+    "PR #371 was received at d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7. The shared retrieval workflow now also supports the public runtime preflight. Its ordinary triggers keep the two existing public pilots. A separate manual option skips both. The candidate model lock, weights, credential handling, public and scientific admission remain unchanged.",
+    "Received PR #510 at 39b6e6d0b03075fee0718fa0e7af5753360889d4, tree e8d4cabb1993aaead72d0a5dafafd7aee60b3f04. Verified nine files, the two successful Strict workflows 52128711446 and 52130571697 and 44 local receiving checks. Its gated model access and reference holds continue.",
+    "28 December 2026. The earlier intake download restriction remains in force for the gated candidate. This comparison used only public, ungated MiniLM, BGE-small and MedEmbed INT8 under the existing asset and environment locks. No model redistribution, new workflow, action authority or scientific result.",
+    "Both readers rejected valid package files above 128 KiB. T09 approached that limit. The four new controls reproduced both reader failures and both parsing order failures. The changed module digest then failed two report checks. Replay of the six original vector receipts preserved all 210 rankings and 105 summaries. All twelve development comparisons and all 155 focused tests passed after the report was rebuilt. No ranking rule, measurement, judgment, model or approval changed."
   ]
 }

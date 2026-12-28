@@ -3,7 +3,13 @@
 extend-glob = ['focused-validation-initial.json', 'focused-validation.json']
 extend-ignore-re = ['0 errors, 0 warnings, 0 informations']
 
+# Preserve the exact wildcard and field in the frozen PubMed search.
+[default]
+extend-ignore-re = ['\bretriev\*\[Title/Abstract\]']
+
 [default.extend-identifiers]
+# Opaque identifier for one question in the 28 December retrieval panel.
+"q4ba6b" = "q4ba6b"
 "unparseable" = "unparseable"
 "ACI" = "ACI"
 "CAF" = "CAF"
