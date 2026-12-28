@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "scope": "human_gene_identifier_context_only",
+  "authority": "HGNC",
+  "authority_registry": "research/registries/hgnc-gene-references.json",
+  "authority_registry_sha256": "541d0d5c34e74287b86b96243011329502efa729ac53746c49de120b4eac8b86",
+  "authority_sizes": [
+    16973125,
+    258994
+  ],
+  "authority_version": "2026-10-06",
+  "license": "CC0-1.0",
+  "attribution": "HGNC, HUGO Gene Nomenclature Committee at the University of Cambridge, RRID:SCR_002827",
+  "modalities": {
+    "expression": {
+      "column": "entrez_gene_id",
+      "rows": 25132,
+      "counts": {
+        "exact": 24469,
+        "control": 92,
+        "unmatched": 570,
+        "ambiguous": 1,
+        "withdrawn": 0
+      },
+      "relation_bytes": 785404,
+      "relation_sha256": "e1202a7300e3b4e2f7514519c3e5b1667d7eec542b6e895e60364e08326319f2"
+    },
+    "pgx_reference": {
+      "column": "gene_symbol",
+      "rows": 16,
+      "counts": {
+        "exact": 15,
+        "control": 0,
+        "unmatched": 0,
+        "ambiguous": 1,
+        "withdrawn": 0
+      },
+      "relation_bytes": 490,
+      "relation_sha256": "37bc934473a933f2dc615746c88184d52bd494686910be046ce84ff8d083df85"
+    }
+  },
+  "exact_distinct": 24470,
+  "shared_identifiers": 14,
+  "subject_linkage": false,
+  "scientific_admission": false,
+  "participant_measurements": false
+}

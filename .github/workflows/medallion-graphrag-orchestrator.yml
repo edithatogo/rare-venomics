@@ -3,6 +3,11 @@ name: Medallion GraphRAG Orchestrator
 on:
   workflow_dispatch:
     inputs:
+      qualify_gene_identifiers:
+        description: Verify both public gene identifier maps against the pinned HGNC edition
+        type: boolean
+        required: false
+        default: false
       qualify_methylation:
         description: Recheck all reviewed public matrices in runner scratch and retain only technical receipts
         type: boolean
@@ -23,6 +28,10 @@ on:
       - 'research/registries/**'
       - 'scripts/dataset_backup_inventory.py'
       - 'scripts/silver_feature_lake.py'
+      - 'scripts/expression_silver.py'
+      - 'scripts/silver_gene_identifiers.py'
+      - 'scripts/tests/test_silver_gene_identifiers.py'
+      - 'research/qualification/public-feature-identifiers-2026-12-28/**'
       - 'scripts/methylation_silver.py'
       - 'scripts/tests/test_methylation_silver.py'
       - 'research/qualification/methylation-silver-2026-12-26/**'
@@ -176,6 +185,8 @@ jobs:
     permissions:
       contents: read
     uses: $/.github/workflows/reusable-graphrag-build.yml
+    with:
+      qualify_gene_identifiers: ${{ github.event_name == 'workflow_dispatch' && inputs.qualify_gene_identifiers == true }}
 
   analysis-tranche:
     name: Gated analysis tranche

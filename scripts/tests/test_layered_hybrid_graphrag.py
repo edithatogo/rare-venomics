@@ -220,6 +220,103 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         provenance["nodes"].append(None)
         self.assertIn("node identity", errors())
 
+    def test_public_gene_index_only_on_reviewed_edges_after_resealing(self):
+        snap = lhg.build_layered_graphrag(ROOT)
+        name = "layer_1_biological_anchors"
+        layer = snap["layers"][name]
+        links = [edge for edge in layer["edges"] if edge["relation"] == lhg.genes.RELATION]
+        self.assertEqual(len(links), 2)
+        self.assertEqual(
+            {e["identifier_index"]["modality"] for e in links}, {"expression", "pgx_reference"}
+        )
+        self.assertTrue(all(e["source"].startswith("release:") for e in links))
+        self.assertFalse(any(n["id"].startswith("HGNC:") for n in layer["nodes"]))
+        original = lhg.input_graph_rev(snap)
+        first, second = links
+        for edge in links:
+            self.assertEqual(edge["status"], "identifier_context_only")
+            (hit,) = lhg.hybrid_query(snap, edge["source"], mode="identifier")
+            self.assertNotIn(lhg.genes.TARGET, hit["neighbors"])
+        (root,) = lhg.hybrid_query(snap, lhg.genes.TARGET, mode="identifier")
+        self.assertTrue(all(e["source"] not in root["neighbors"] for e in links))
+
+        def check():
+            snap["snapshot_id"] = lhg._canonical_sha256(
+                {k: snap[k] for k in ("schema_version", "hub_repository", "layers")}
+            )
+            self.assertNotEqual(lhg.input_graph_rev(snap), original)
+            ok, errors = lhg.verify_graph_gate(snap)
+            self.assertFalse(ok)
+            self.assertRegex(" ".join(errors), "Layer 1|Silver identifier")
+
+        record = first["identifier_index"]
+        for mapping, key, altered in (
+            (record, "hub_revision", "a" * 40),
+            (record, "subject_linkage", True),
+            (record, "scientific_admission", 0),
+            (record["projection"], "relation_sha256", "a" * 64),
+            (record["object"], "path_in_repo", "silver/unreviewed/feature_entity_map.parquet"),
+            (record["authority_sources"][0], "version", "later edition"),
+            (first, "source", second["source"]),
+            (first, "relation", "has_anchor_bridge"),
+            (first, "status", "confirmed"),
+        ):
+            with self.subTest(key=key):
+                saved = mapping[key]
+                mapping[key] = altered
+                check()
+                mapping[key] = saved
+        offset = layer["edges"].index(first)
+        layer["edges"].pop(offset)
+        check()
+        layer["edges"].insert(offset, first)
+        layer["edges"].append(second)
+        check()
+        layer["edges"].pop()
+        study = snap["layers"]["layer_2_study_context"]
+        study["edges"].append(first)
+        check()
+        study["edges"].pop()
+        study["nodes"][0]["identifier_index"] = record
+        check()
+
+    def test_gene_lookup_verifies_graph_before_any_remote_read(self):
+        snap = lhg.build_layered_graphrag(ROOT)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(lhg.genes, "verify") as lookup:
+            source = Path(tmp) / "snapshot.json"
+            target = Path(tmp) / "check.json"
+            original = json.dumps(snap)
+            source.write_text(original)
+            args = ["verify-genes", "--snapshot", str(source)]
+            for blocked in (
+                ["verify-genes"],
+                ["build", "--hgnc", "HGNC:1"],
+                args + ["--out", str(source)],
+                args + ["--root", tmp],
+            ):
+                self.assertEqual(lhg.main(blocked), 1)
+            lookup.assert_not_called()
+            self.assertEqual(source.read_text(), original)
+            lookup.return_value = {"verified": True, "matches": []}
+            self.assertEqual(lhg.main(args + ["--out", str(target), "--expression-id", "10"]), 0)
+            lookup.assert_called_once_with(None, "10", None)
+            self.assertEqual(
+                json.loads(target.read_bytes()),
+                {
+                    "snapshot_id": snap["snapshot_id"],
+                    "input_graph_rev": lhg.input_graph_rev(snap),
+                    "verified": True,
+                    "matches": [],
+                },
+            )
+            lookup.reset_mock()
+            target.unlink()
+            snap["scientific_admission"] = True
+            source.write_text(json.dumps(snap))
+            self.assertEqual(lhg.main(args + ["--out", str(target)]), 1)
+            self.assertFalse(target.exists())
+            lookup.assert_not_called()
+
     def test_resealed_search_indices_must_match_the_input_nodes(self):
         for learned in (False, True):
             original = self.learned_snapshot() if learned else lhg.build_layered_graphrag(ROOT)

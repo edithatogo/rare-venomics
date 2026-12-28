@@ -123,6 +123,12 @@ scientific and external certification acceptance remain distinct.
   the existing biomedical/dense-retrieval components after evaluation, and
   enforce semantic graph and provenance-bound Gold result contracts.
   A modality anchor does not establish biological linkage.
+  The [public gene lookup][gene-lookup] covers the two reviewed expression
+  and CPIC maps. It retains all 25,148 feature keys in the checksums and
+  distinguishes 24,470 unique HGNC IDs. Fourteen IDs occur in both maps.
+  The two Layer 1 links support identifier lookup. All 300 planned pairs
+  still lack reviewed linkage. Check the separate receipt before claiming
+  hosted reconstruction. Other entity and sample mappings remain open.
   The [public catalogue evaluation](../../../research/qualification/public-graphrag-relevance-2026-12-23/README.md)
   covers metadata and file links. It leaves biological relevance, numerical
   validation and clinical use open.
@@ -144,6 +150,7 @@ scientific and external certification acceptance remain distinct.
   complete objects separately from the bounded count queries. Only
   protected main can supply the actual readback receipt.
 
+[gene-lookup]: ../../../research/qualification/public-feature-identifiers-2026-12-28/README.md
 [protected-snapshots]: ../../../research/qualification/release-metadata-readback-2026-12-27/protected-medallion-2026-12-28.json
 [historical-index]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/manual-publication-receiving-2026-12-20.json
 [silver-keys]: ../../../research/qualification/silver-object-keys-2026-12-27/README.md

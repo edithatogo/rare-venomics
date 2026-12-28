@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-28",
+  "scope": "local_public_identifier_review",
+  "baseline": "2687a141c0eead1806b767577c95b108ba53b8f0",
+  "implementation_tree": "88e6cbe9fdbd6e8389a00e42fa8f0fa1f6e1e0fb",
+  "files": {
+    ".github/workflows/medallion-graphrag-orchestrator.yml": "28b6a0e2aaaf0a98f2bbe64b7d1e166b153306134146b9673b11ce7c16904912",
+    ".github/workflows/reusable-graphrag-build.yml": "7812a4085e8ba0ca5d68e31395f6c54084c6e20a46f3296724ade56e86f5a84a",
+    "research/qualification/public-feature-identifiers-2026-12-28/index.json": "2108a1d5157175b0aff00eba8a7cdf19642e0de7a4ceb53be7ed14ba83fa87c8",
+    "scripts/gold_result_index.py": "b1a75ff8d73d866a5056aeb239a8076cf17c9aecd54e1f428b7dbf64d9153529",
+    "scripts/graphrag_snapshot.py": "2fccc8e85a550c58a74148d65840810f9285d600fdc03d41e629c91ba4c7ff38",
+    "scripts/layered_hybrid_graphrag.py": "9e03254d5641f0848109ff35ad6faddd96c2dee4af3a82e4af3434de5809038e",
+    "scripts/silver_gene_identifiers.py": "8f838ceee12ea20a8c8565c3e1e3b966e245a3d7590ac2f989b24012f5377866",
+    "scripts/tests/test_layered_hybrid_graphrag.py": "d1884cb2e31d86b5f76dea734d1f69323980d7f6132f22a47c36f2bc4e0385c2",
+    "scripts/tests/test_silver_gene_identifiers.py": "20629b3e4f0e122fa7c6a25da1f6a42793531f2c758367015399828f08efe959"
+  },
+  "registry_sha256": "541d0d5c34e74287b86b96243011329502efa729ac53746c49de120b4eac8b86",
+  "input_bytes": {
+    "authority": [
+      16973125,
+      258994
+    ],
+    "expression_map": 113405,
+    "reference_map": 1828
+  },
+  "checks": {
+    "related": 150,
+    "log_sha256": "1636f18c211b17cabdb88339ccef1903dfc7c019dd1b924f279973d662362c47",
+    "new_module": {
+      "statements": 160,
+      "branches": 40,
+      "missed": 0
+    },
+    "tests": [
+      "test_layered_hybrid_graphrag",
+      "test_graphrag_snapshot",
+      "test_graphrag_workflow",
+      "test_modular_workflows",
+      "test_factorial_pipeline",
+      "test_medallion_gold",
+      "test_scientific_tranche_pipeline",
+      "test_gold_result_index",
+      "test_silver_feature_lake",
+      "test_silver_gene_identifiers"
+    ]
+  },
+  "graph_comparison": {
+    "baseline_tree": "af7f5e086388bbdca44629d4bc616051132419b5",
+    "before": "961b1c70c4fedb27e259a719dc1703a55449606da99301b614ac61e4c832e8f1",
+    "after": "1125af462159a0ed1d7932c98ea1fff61baac7d9f923d337a7814fe5112220e1",
+    "metadata_snapshot_id": "149d07331836b9d10d277cd17c452ff2c75b06234a4d95d8988b7255199afc16",
+    "unchanged_prior_layers_sha256": "23ce05b8af8675e2fe4ff0e518c14729657854b67a1065f4c792f808c72a64ab",
+    "new_context_edges": 2,
+    "earlier_layer_1_edges": 33,
+    "unchanged_node_count": 726,
+    "node_documents_sha256": "b1b7f35db1d2c9ae6fdafbe0858b1db19fbfc162b4c40c2b9e3753dafcab92ad",
+    "question_files": {
+      "cases.json": "8a1eb97c2df52415a6886800634bf9df2d91583b84f327d20c2eed7760721daa",
+      "confirmation.json": "0215bb4034acc43b2c75221ca34e91c8547d5104b03a6074bf177eec21075043"
+    },
+    "question_count": 44,
+    "methods": [
+      "identifier",
+      "lexical",
+      "dense",
+      "hybrid"
+    ],
+    "embedding_backend": "deterministic_hash_projection_v1",
+    "ordered_lists": 176,
+    "returned_entries": 29712,
+    "rankings_sha256": "05db6f74682db41784fd6922ef2ecd317f81e0264153c43b3836b788ef6d1b40",
+    "changed_lists": 0,
+    "decisions": {
+      "scheduled": 41,
+      "skipped_cached": 0,
+      "held": 302,
+      "not_applicable": 107
+    },
+    "cell_descriptors_sha256": "efde07e26b8d3c71822a7f4648454d45baf077ed80566d20bd071b1d37f8d711",
+    "changed_decisions": 0,
+    "overlapping_cell_ids": 0,
+    "held_pairs": 300,
+    "scientific_admission": false
+  },
+  "local_test_of_workflow_step": {
+    "implementation_staged": true,
+    "step_sha256": "be98f04b6d3291e391d1e64501773871c2035fa2f5e23e68b2ad53a51cde0705",
+    "fixture_run": 1,
+    "fixture_attempt": 2,
+    "elapsed_seconds": 21.573,
+    "initial_graph_sha256": "73b7439c4e5849a6047b7e717edf0c9860f19bd4971169c58f5a38138a7fbb98",
+    "aggregate_bytes": 1516,
+    "aggregate_sha256": "11c65846176cacc9e88f1f6b774865bff004408d8a5a141fcd5a3cbb62408131",
+    "occupied_receipt_rejected": true,
+    "provider_execution": false
+  },
+  "individual_lookup_checks": {
+    "in_memory_public_reads": 4,
+    "reuses": 48,
+    "output_description": "HGNC lookups report exact matches. For keys, the second field is a status or absence and the third counts exact assignments.",
+    "representatives": [
+      [
+        "common",
+        2
+      ],
+      [
+        "expression",
+        1
+      ],
+      [
+        "reference",
+        1
+      ],
+      [
+        "absent",
+        0
+      ],
+      [
+        "expression",
+        "ambiguous",
+        0
+      ],
+      [
+        "expression",
+        "control",
+        0
+      ],
+      [
+        "expression",
+        "exact",
+        1
+      ],
+      [
+        "expression",
+        "unmatched",
+        0
+      ],
+      [
+        "expression",
+        "absent",
+        0
+      ],
+      [
+        "pgx_reference",
+        "ambiguous",
+        0
+      ],
+      [
+        "pgx_reference",
+        "exact",
+        1
+      ],
+      [
+        "pgx_reference",
+        "absent",
+        0
+      ]
+    ]
+  },
+  "review": [
+    {
+      "role": "R04",
+      "kind": "independent_agent",
+      "decision": "cleared_local_scope",
+      "observations": [
+        "Independently reconstructed both complete relations twice using the four public identifier sources. Both digests matched. One current spelling was an alias for another ID. Accepting it would raise the shared count from 14 to 15.",
+        "Requested an explicit error for a missing Silver receipt. The revised reader rejects missing and non-dictionary inputs. Rechecked that both index links stay out of confirmed traversal in both directions."
+      ]
+    },
+    {
+      "role": "R06",
+      "kind": "independent_agent",
+      "decision": "cleared_local_scope",
+      "observations": [
+        "Requested a separate receipt for the optional check and all five inputs in the diagnostic source list. Both were added.",
+        "The first workflow rehearsal recorded the unchanged base tree. Repeated after staging all nine files. Reconstructed and verified the final 1516-byte aggregate. Run and attempt numbers are fixtures."
+      ]
+    },
+    {
+      "role": "integrator",
+      "kind": "implementation_and_local_execution",
+      "decision": "hold_hosted_receiving",
+      "observations": [
+        "An early run reported the new missing endpoint before the original Silver error. The final gate preserves both causes. The earlier result is superseded only for this implementation.",
+        "Gold rejected a plan while source files were changing. The frozen run passed. Recomputed both plans independently on stable trees. Every metadata disposition matched and every cell ID changed.",
+        "No current hosted verification, learned model comparison, publication, independent biological linkage or clinical claim follows from these tests."
+      ]
+    }
+  ],
+  "subject_linkage": false,
+  "scientific_admission": false,
+  "participant_measurements": false
+}
