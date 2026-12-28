@@ -54,7 +54,6 @@ jobs:
           mkdir -p artifacts/verification/kabuki-inputs
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             -m coverage run --branch \
-            --include='*/scripts/kabuki_enrichment_inputs.py' \
             --data-file=artifacts/verification/kabuki-inputs/.coverage \
             -m unittest discover -s scripts/tests \
             -p test_kabuki_enrichment_inputs.py -v \
@@ -62,6 +61,7 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             -m coverage report \
             --data-file=artifacts/verification/kabuki-inputs/.coverage \
+            --include='*/scripts/kabuki_enrichment_inputs.py' \
             --show-missing | tee artifacts/verification/kabuki-inputs/coverage.txt
       - name: Check exact candidate ownership
         run: |
@@ -75,7 +75,7 @@ jobs:
             scripts/repo_context.py conflicts WP-T07-PERFORMANCE-RUST-01 \
             --changed-from "$BASE_SHA" \
             > artifacts/verification/kabuki-inputs/conflicts.json
-      - name: Show bounded source formatting diagnostics
+      - name: Check receiver formatting and types
         run: |
           uv run --project tools/hf-release --frozen --python 3.15.2 ruff check \
             scripts/kabuki_enrichment_inputs.py \
@@ -83,6 +83,8 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 ruff format --diff \
             scripts/kabuki_enrichment_inputs.py \
             scripts/tests/test_kabuki_enrichment_inputs.py
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            -m pyright scripts/kabuki_enrichment_inputs.py
       - name: Retain public synthetic qualification
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
