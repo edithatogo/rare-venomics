@@ -1,2 +1,4 @@
 # The shared actionlint pin reads self-repository calls directly. No exclusions.
-{}
+self-hosted-runner:
+  labels:
+    - rare-omics-local

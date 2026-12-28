@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "Offline CPIC catalogue and archive descriptors with simulated projection results",
+  "source": {
+    "base": "2abdd6107aadcbef25aae3a9d5d8f90ba5a22612",
+    "tree": "13ba9a48057c221d0d5a7c5240807bebca37d77d",
+    "patch": "f6e510c2bbbb309866e5b2795ef9450e5116a227f230b3c97357b75a67436a32",
+    "changed": {
+      ".github/workflows/t06-cpic-source.yml": "090412cf662262f4906bbed0034494f0b8da7ff277318c181f913b8fc9559c7d",
+      "scripts/pgx_cpic_snapshot.py": "f99af3eee7a15afa7b1476785b0df7f6700078eb98344d543afeb774dc35abfd",
+      "scripts/tests/test_pgx_cpic_snapshot.py": "fe5f413a2872bf8c015df0bed5a987b288bc4f2751c97fe27ffac4578fda8f23"
+    }
+  },
+  "editions": [
+    {
+      "edition": "2026-10-26",
+      "pin_register_sha256": "849a9f953f2ff4d17e9772bfcff4bcf65ebfe0d2d56e4dc5447a5801dbf4e777",
+      "selected": 15,
+      "storage_only": 1,
+      "metadata_only": 769,
+      "archived_bytes": 2214871
+    },
+    {
+      "edition": "2026-12-11",
+      "pin_register_sha256": "07ffecc69d57adce360d7c0d496149efd5373bb5e66e217e08590dab6f5725b5",
+      "selected": 15,
+      "storage_only": 1,
+      "metadata_only": 769,
+      "archived_bytes": 2215989
+    }
+  ],
+  "hub_revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+  "profile_sha256": "4230724892b80497c25e3a475dd725c1048c6121cb6882a8eaa65b414bef73f1",
+  "source_manifest_set_sha256": "568c77c697108d8999033c941f7a995b1a2605d669e189e62912cb7df5e1d859",
+  "archive_paths": 32,
+  "archive_bytes": 4430860,
+  "workbook_downloads": 0,
+  "checks": {
+    "python_focused": 29,
+    "changed_lines": 60,
+    "changed_lines_covered": 60,
+    "workflow_python": 23,
+    "workflow_shell_groups": 6,
+    "actionlint": "passed",
+    "ruff": "passed",
+    "pyright": "passed"
+  },
+  "public_reproduction": "requires_hosted_observation",
+  "live_fidelity": "requires_separate_protected_main_observation",
+  "scientific_acceptance": false,
+  "publication": false,
+  "participant_measurements": false,
+  "native_support_admitted": false
+}

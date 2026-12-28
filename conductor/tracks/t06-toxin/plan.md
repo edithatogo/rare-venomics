@@ -621,12 +621,16 @@ in the [dependency graph](../../dependencies.json).
 
 ## 18 December — versioned CPIC snapshots and factorial tranches
 
-- [ ] Adopt versioned dated external CPIC snapshot pins (decoupling live
-  `2026-12-11` drift from code PRs) and wire `pgx_corpus_replay` plus
-  `transcriptomics_response` tranches into `T08.factorial_analysis_pipeline`
-  after `T08.layered_hybrid_graphrag` Layers 0–2 complete, writing summary
-  edges to Layer 3: see [the GraphRAG and factorial track][t08-graphrag-t06].
+- [x] Separate [dated CPIC archive checks][dated-cpic] from mutable provider
+  measurements on code PRs. Reconcile both 15-workbook selections and the
+  two separate storage objects. Check hosted archive reproduction and
+  current live fidelity independently before citing either result.
+- [ ] Wire `pgx_corpus_replay` and `transcriptomics_response` tranches into
+  `T08.factorial_analysis_pipeline` after `T08.layered_hybrid_graphrag`
+  Layers 0–2 complete, writing summary edges to Layer 3.
+  See [the GraphRAG and factorial track][t08-graphrag-t06].
 
+[dated-cpic]: ../../../research/qualification/cpic-dated-snapshots-2026-12-27/README.md
 [t08-graphrag-t06]: ../t08-graphrag-factorial/index.md
 
 ## Checking public aggregate inputs

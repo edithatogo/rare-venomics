@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "policy": "rare-venomics-agentic-panel-v2",
+  "review_id": "cpic-dated-snapshots-2026-12-27",
+  "candidate_revision": "13ba9a48057c221d0d5a7c5240807bebca37d77d",
+  "base_revision": "2abdd6107aadcbef25aae3a9d5d8f90ba5a22612",
+  "candidate_kind": "Isolated engineering tree with the implementation and tests listed here. Later integrations, plans and receiving records have separate identities.",
+  "reviewed_sources": {
+    ".github/workflows/t06-cpic-source.yml": "090412cf662262f4906bbed0034494f0b8da7ff277318c181f913b8fc9559c7d",
+    "scripts/pgx_cpic_snapshot.py": "f99af3eee7a15afa7b1476785b0df7f6700078eb98344d543afeb774dc35abfd",
+    "scripts/tests/test_pgx_cpic_snapshot.py": "fe5f413a2872bf8c015df0bed5a987b288bc4f2751c97fe27ffac4578fda8f23"
+  },
+  "tracked_diff_sha256": "94870ec31bb4e87129896e9f731d1f2f501dadce3fbd14f6ab380f71bfd88b1b",
+  "execution_mode": "Independent read-only agent review and integrator verification. The agents share a model family. No external or human approval is claimed.",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "reviewer": "conductor_toxicology_evidence",
+      "mode": "Static review of the three original files, independent enumeration of the two registers and three manifests, mapping holds and historical permissions. The verifier stayed unchanged after this review."
+    },
+    {
+      "role_id": "R06",
+      "reviewer": "conductor_assurance_evidence",
+      "mode": "Static review of both patches. Recomputed the 30 selected identities, two storage objects and source set. Rechecked the job split and test."
+    },
+    {
+      "role_id": "integrator",
+      "mode": "Isolated offline tests, changed-line coverage, shell fixtures and workflow validation."
+    }
+  ],
+  "findings": [
+    {
+      "id": "CP1",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Can an unavailable archive suppress a live observation?",
+      "evidence": ".github/workflows/t06-cpic-source.yml",
+      "observation": "In the first patch the archived check preceded the live corpus in one job.",
+      "interpretation": "An archive failure would skip the independently useful current measurement.",
+      "recommended_action": "Use a separate job without a job dependency. Test the two paths independently.",
+      "status": "resolved"
+    },
+    {
+      "id": "CP2",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Are the selected and storage-only identities conflated?",
+      "evidence": "scripts/pgx_cpic_snapshot.py",
+      "observation": "Both registers retain one held record and 15 selected identities each. The two later storage objects have a separate manifest.",
+      "interpretation": "The approved Silver projection includes all 32 workbooks. Inclusion leaves the earlier selection, scientific and native support boundaries intact.",
+      "recommended_action": "Keep counts separate. Never treat a verified object as approval of its use.",
+      "status": "resolved"
+    }
+  ],
+  "scope": "Verify the exact CPIC reference archives for 26 October and 11 December, separately from current provider observations.",
+  "evidence": [
+    "README.md",
+    "qualification.json",
+    "scripts/tests/test_pgx_cpic_snapshot.py"
+  ],
+  "reviewed_patch_sha256": "f6e510c2bbbb309866e5b2795ef9450e5116a227f230b3c97357b75a67436a32",
+  "previous_patch_sha256": "1e7e498e6dd7dfd1355dde38e169f48bd940df3b99d26269a122c679d7e430d3",
+  "decision": "Cleared for archive engineering review. Observe real archive and live results separately. No change to rights, admissibility or native support.",
+  "adversarial_findings": [
+    "A provider outage could prevent a distinct observation. The split removes the dependency.",
+    "File count alone cannot detect a replaced workbook or a changed output join."
+  ],
+  "strongest_alternative_explanation": "A frozen reference can reproduce while the live provider changes. An aggregate match can hide different files.",
+  "attempted_falsification": [
+    "Alter the revision, file identity, register, edition, storage assignment, projected counts, flag types or digest. Check rejection before a success receipt.",
+    "Check read-only permissions, the three fixed manifests and the two exact pin sets. Check that live API jobs only run on main dispatch."
+  ],
+  "decision_impact": "Require exact bytes and table digests. Continue to report current fidelity separately.",
+  "limitations": [
+    "Neither reviewer ran remote calls. Offline tests substitute the projection result. Public immutable reads still require network access.",
+    "No clinical, scientific or biological interpretation. No approval of gene mappings or of the separate factorial work."
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "schema_version": 2,
+  "review_id": "t07-private-input-route-source-review-2026-12-28",
+  "candidate_revision": "b94c510826b93c6bae0da449d683c348919c8b7f",
+  "candidate_tree": "4585b02b49200a4a3491b8e2b3c6164f4dec9e19",
+  "repair_tree": "73fdc88d667adfe4c0460a29a3c9703038230d58",
+  "scope": "Engineering source, recorded input identities and lossless projection of the accepted primary-model discovery exports; private execution and scientific replacement are separate.",
+  "execution_mode": "Two actual separate read-only agent contexts; source inspection without project execution or private archive access.",
+  "reviewers": [
+    {
+      "agent": "/root/private_route_inventory",
+      "model": "GPT-6 Astra Pro",
+      "roles": [
+        "R04",
+        "R05"
+      ],
+      "independent_of_author": true,
+      "provider_build": "not exposed"
+    },
+    {
+      "agent": "/root/private_route_review",
+      "model": "GPT-6 Astra Pro",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "independent_of_author": true,
+      "provider_build": "not exposed"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PIR-01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Bound public receipt allocation before parsing.",
+      "evidence": [
+        "workflow53b47919d1d41231aff5d21d0afa69c756f3a3ce",
+        "workflowfb8f3b27f09a4c198ca8a12622810f941ce8321c"
+      ],
+      "observation": "Initial source read all captured stdout before its length check. Repaired source reads at most16385 bytes and rejects more than16384.",
+      "interpretation": "The intended allocation bound is enforced before parsing.",
+      "recommended_action": "Retain the bounded read.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Reserve time for cleanup after ordinary step timeouts.",
+      "evidence": [
+        "workflowfb8f3b27f09a4c198ca8a12622810f941ce8321c"
+      ],
+      "observation": "The initial15-minute job lacked individual setup and cleanup deadlines. The repaired20-minute job has explicit1,2,2,10,2,2-minute step budgets.",
+      "interpretation": "Ordinary timeout handling leaves explicit cleanup and retention headroom. Runner loss remains a distinct limitation.",
+      "recommended_action": "Retain failure receipts and never interpret pending cleanup as removed.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Workflow and public receipt success interface match.",
+      "evidence": [
+        "receiver2e2d43a831fc2554ebe8c59abe166a3384691055",
+        "workflowfb8f3b27f09a4c198ca8a12622810f941ce8321c"
+      ],
+      "observation": "An initial concern from ambiguous shorthand was withdrawn after actual source inspection. Status is received or failed; input_projection_validated is a separate boolean.",
+      "interpretation": "Both workflow success comparisons are correct.",
+      "recommended_action": "No functional repair required.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-04",
+      "role_id": "R04",
+      "severity": "minor",
+      "claim_or_check": "Fixtures demonstrate complete held denominators, inclusive threshold and ordered foreground.",
+      "evidence": [
+        "tests5afba6f45e97f03e0251f413852f00cf3830ade5",
+        "testsaf8b673e04501c44f66c62f81f52d24120213e03"
+      ],
+      "observation": "Initial fixtures lacked a row held from both families and multiple selected rows; one sensitivity-only row had complete counts. The repair adds a zero-valid held row, exact full-audit preservation, two selected rows including recorded BH0.05, reordered-list rejection and plausible incomplete counts.",
+      "interpretation": "The repaired invented cases exercise the missing functional boundaries without real data or statistical recomputation.",
+      "recommended_action": "Require actual hosted execution of the repaired17-test suite.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-05",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Record exact archive and historical-source bindings.",
+      "evidence": [
+        "contract4295e109d9ada358fe5f6aa39a4d1d84d250a588",
+        "accepted sourcefc490de0f6a4613c6054d0c229c7210fb85914f9",
+        "native_named_consumer.R85f3a82813a9ddd9ccb85f74486fa2916cfcb2f2",
+        "native_cohort_inference.R6bd212c084e767391d41f962f82863446c5101c9",
+        "cohort_inference.pye3f142cdd16930d317294eb8451bbb2222002a2f"
+      ],
+      "observation": "All7 contract member sizes/hashes, archive metadata, governing pins and family counts match the retained delivery metadata. Original exporters confirm audit numeric fields, family inclusion and recorded BH selection order.",
+      "interpretation": "Metadata and source compatibility are established; actual private archive bytes were not received by these reviewers.",
+      "recommended_action": "Keep fresh archive-byte verification distinct from this metadata comparison.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-06",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Actual private execution and source delivery are accepted.",
+      "evidence": [
+        "https://github.com/edithatogo/rare-venomics/pull/534"
+      ],
+      "observation": "Source review and initial invented-input tests do not establish approved runner configuration, archive access or receiving-main acceptance. These remain separate observed gates.",
+      "interpretation": "Static engineering review supports integration, with actual execution and delivery evidence retained in the PR.",
+      "recommended_action": "Receive current CI/native-hook/privacy/provider/main evidence. Keep private execution unobserved until a real approved attempt succeeds.",
+      "status": "held"
+    },
+    {
+      "id": "PIR-07",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Transport grants new enrichment or replacement admission.",
+      "evidence": [
+        "receivera864df5b3b892d59773cd3965a89fea9f7dd18b8",
+        "research/qualification/t07-supported-domain-2026-12-28/consumer-decision.md"
+      ],
+      "observation": "The fixed scope is primary_model_discovery. No refit, BH recomputation or enrichment is called; scientific_admission, replacement and publication remain false.",
+      "interpretation": "Other models, replication and scientific replacement are outside this engineering increment.",
+      "recommended_action": "Preserve the separate empirical protocol and method requirements.",
+      "status": "not_applicable"
+    },
+    {
+      "id": "PIR-08",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Declare the private runner label while preserving existing shared ownership.",
+      "evidence": [
+        "Assurance run 52225476713 / Universal repository health job 161501004027",
+        "repair tree ee13752d9200d9dfd75f8463ca729853c781709b",
+        "actionlint config blob 1e61c019472d323d33675818468d4fd32fd86cb8",
+        "public workflow blob 19f7ddeb6ad5cbcda6dbd46217adcfb703953463",
+        "unchanged T08 package blob 4ec1ea5b909a18a071257d63fcbbec792404f207"
+      ],
+      "observation": "Repository assurance rejected the previously undeclared rare-omics-local label. The repair declares that exact custom label under the existing T08/root owner. The candidate qualification uses existing adapter APIs to check the complete actual path set in disjoint T08-config and T07 partitions, retaining both global conflict checks and nonzero propagation.",
+      "interpretation": "The fixed private runner target and lint rules remain intact. No T08 metadata transfer or overlap with the seven-path PR533 is introduced.",
+      "recommended_action": "Require fresh full hosted qualification and protected receiving for the combined source.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-09",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Preserve the earlier Assurance configuration evidence after the active label declaration.",
+      "evidence": [
+        "focused run 52226965530 / job 161505722494",
+        "original Assurance record d9bb777b381facbfbd2bba361d1726b7267226b2",
+        "repaired Assurance record 3b310000e463c2b897e371d09e2e5ad4249d547b",
+        "original and retained config blob 48e02f408a0500d1084d44c94b284dcc46c86a32"
+      ],
+      "observation": "The focused job passed all17 tests and measured98% coverage, then the global context validator rejected a historical Assurance evidence digest still bound to the live config. Preserve the exact original blob under prior-source and change only evidence[55].path; retain its original SHA256. The Assurance package record is already owned by T08/root and is disjoint from PR533.",
+      "interpretation": "Historical acceptance remains bound to its original bytes; current-label acceptance still requires new hosted checks. The two-path T08 partition retains complete candidate coverage.",
+      "recommended_action": "Keep the original digest and all other Assurance fields unchanged; qualify the repaired combined candidate.",
+      "status": "resolved"
+    },
+    {
+      "id": "PIR-10",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Keep route setup documentation within the repository Markdown format.",
+      "evidence": [
+        "Assurance run 52226965824 / Universal repository health job 161505724338"
+      ],
+      "observation": "Three setup-table rows exceeded the80-character line limit. Shortened table values and retained the original account, storage and approval details in adjacent prose; wrapped an additional prose line without changing instructions.",
+      "interpretation": "The documentation remains complete and the existing formatting rule is retained.",
+      "recommended_action": "Receive the actual current-source Markdown and universal-health results.",
+      "status": "resolved"
+    }
+  ],
+  "attempted_falsification": [
+    "Compared each recorded input pin against delivery metadata and the frozen public protocol.",
+    "Compared the audit and selection parser to the original accepted exporter and wrapper, including held rank/df representation.",
+    "Traced source URL, captured logs, public validator and exact artifact paths without executing a private request.",
+    "Identified and rechecked bounded-read and timeout-reserve repairs.",
+    "Identified and reinspected the corrected held-row, threshold and foreground-order fixtures.",
+    "Distinguished ephemeral projection from a durable dataset and from actual private execution."
+  ],
+  "adversarial_findings": {
+    "method": "Ordinary defensive source and scientific-claim review only; no exploit or reproduction campaign.",
+    "resolved_source_findings": [
+      "PIR-01",
+      "PIR-02",
+      "PIR-03",
+      "PIR-04",
+      "PIR-05",
+      "PIR-08",
+      "PIR-09",
+      "PIR-10"
+    ],
+    "retained_external_hold": "PIR-06"
+  },
+  "strongest_alternative_explanation": "Hosted synthetic success can coexist with an absent runner or unavailable archive. Even later successful private projection establishes retained input identity, not new biological replication or scientific replacement.",
+  "decision": "No remaining scientific projection or provenance defect identified in the inspected source. The integrated engineering design is acceptable subject to current hosted qualification, protected receiving and the separately held actual private execution.",
+  "decision_impact": "Continue the existing candidate; do not widen the primary-model scope, private release, scientific or production claims.",
+  "limitations": [
+    "Separate agent contexts use the same exposed model; no independent model diversity or human peer review is claimed.",
+    "Reviewers did not execute code, download private archive bytes, change repository source or dispatch workflows.",
+    "R01/R02 clinical and epidemiological admission and new assay judgments are not applicable to immutable output transport.",
+    "Private configuration was absent in the subsequently observed live repository settings; no runner or environment was created by this source increment.",
+    "Initial Actions52223630297 passed15 invented tests and actual Conductor checks but failed formatting; repaired17-test execution and full/current receiving outcomes belong in the PR evidence record."
+  ],
+  "evidence": [
+    {
+      "path": ".github/workflows/kabuki-private-inputs.yml",
+      "blob": "fb8f3b27f09a4c198ca8a12622810f941ce8321c"
+    },
+    {
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "blob": "f04345443f8bff39b748b97a79393f14ad50e1d5"
+    },
+    {
+      "path": "scripts/kabuki_enrichment_inputs.py",
+      "blob": "a864df5b3b892d59773cd3965a89fea9f7dd18b8"
+    },
+    {
+      "path": "scripts/tests/test_kabuki_enrichment_inputs.py",
+      "blob": "af8b673e04501c44f66c62f81f52d24120213e03"
+    },
+    {
+      "path": "research/contracts/kabuki-enrichment-inputs-v1.json",
+      "blob": "4295e109d9ada358fe5f6aa39a4d1d84d250a588"
+    }
+  ],
+  "formatter_followthrough": {
+    "run_id": 52224241232,
+    "job_id": 161497053225,
+    "tests_passed": 17,
+    "lint": "passed",
+    "ownership": "passed",
+    "failed_gate": "test formatting",
+    "exact_test_patch_applied_from": "af8b673e04501c44f66c62f81f52d24120213e03",
+    "formatted_test_blob": "0ec831f14013cd5789755d5ec67e696db5db65cd",
+    "runtime_semantics_changed": false
+  },
+  "typing_followthrough": {
+    "failed_run_id": 52225006910,
+    "failed_job_id": 161499481923,
+    "tests_passed": 17,
+    "coverage_percent": 98,
+    "coverage_statements": 359,
+    "coverage_missing_statements": 4,
+    "coverage_branches": 76,
+    "coverage_partial_branches": 5,
+    "ownership": "passed",
+    "ruff_lint": "passed",
+    "ruff_format": "passed",
+    "pyright_errors": 19,
+    "previous_blob": "a864df5b3b892d59773cd3965a89fea9f7dd18b8",
+    "repaired_blob": "b0eb3016966d6feebb2090a5ca088ea1e6cd05b7",
+    "independent_reviewer": "/root/private_route_review",
+    "independent_decision": "Accept for integration: every cast follows the existing runtime dictionary and inventory guards; aliases preserve all values, checks and control flow.",
+    "repaired_execution": {
+      "run_id": 52225476181,
+      "job_id": 161500971806,
+      "revision": "98225bdfa7a9f7879ed89942e9dfa755a182a610",
+      "tree": "e7d9e20737d7aab6fd67eabf0e6fdc0d5ab9c4fd",
+      "tests_passed": 17,
+      "coverage_percent": 98,
+      "coverage_statements": 366,
+      "coverage_missing_statements": 4,
+      "coverage_branches": 76,
+      "coverage_partial_branches": 5,
+      "pyright_errors": 0,
+      "lint": "passed",
+      "formatting": "passed",
+      "ownership": "passed",
+      "artifact_id": 18022790528,
+      "artifact_sha256": "def2f92a5b3bf6f7847ce28c1cb90da388466ce15c4e67dd327feb0eafde90f6"
+    },
+    "retained_diagnostic_failure": {
+      "run_id": 52224715032,
+      "reason": "Coverage run --include conflicted with the existing source configuration; failed before tests. The repair moved filtering to report without suppressing warnings or changing a gate."
+    }
+  },
+  "actionlint_followthrough": {
+    "failed_run_id": 52225476713,
+    "failed_job_id": 161501004027,
+    "previous_config_blob": "48e02f408a0500d1084d44c94b284dcc46c86a32",
+    "reviewed_repair_tree": "ee13752d9200d9dfd75f8463ca729853c781709b",
+    "config_blob": "1e61c019472d323d33675818468d4fd32fd86cb8",
+    "qualification_workflow_blob": "19f7ddeb6ad5cbcda6dbd46217adcfb703953463",
+    "independent_reviewer": "/root/private_route_review",
+    "independent_decision": "Accepted exact source after checking existing owner, unchanged T08 evidence and PR533 scope, complete/disjoint path partition, both global checks and normal failure propagation.",
+    "ownership_review": "/root/private_route_inventory independently confirmed the supported two-package contribution and adapter API; /root/private_route_receiver independently confirmed current PR533 scope and unchanged config.",
+    "private_runtime_changed": false,
+    "receiving": "Fresh current-source hosted qualification and receiving-main observations are retained in PR534."
+  },
+  "historical_evidence_followthrough": {
+    "failed_run_id": 52226965530,
+    "failed_job_id": 161505722494,
+    "tests_passed": 17,
+    "coverage_percent": 98,
+    "failure": "WP-ASSURANCE-01 evidence digest mismatch .github/actionlint.yaml",
+    "reviewed_tree": "6d4733e005823dcaa6d802e0d76f4b9b1f57d806",
+    "original_config_blob": "48e02f408a0500d1084d44c94b284dcc46c86a32",
+    "retained_path": "research/qualification/t07-private-input-route-2026-12-28/prior-source/actionlint.yaml.txt",
+    "unchanged_evidence_sha256": "a755b786529975188023769f044185d889ddd2bb118f9adaf2b921b7b4648103",
+    "assurance_record_blob": "3b310000e463c2b897e371d09e2e5ad4249d547b",
+    "independent_reviewer": "/root/private_route_inventory",
+    "independent_decision": "Accepted exact original-blob preservation, single evidence locator change, existing T08 ownership and complete/disjoint13-path coverage; T08 metadata and PR533 remain unchanged.",
+    "registry_binding_inspection": {
+      "observer": "root",
+      "base": "a7c71869cbaa29b802bf8ed28707279f958c28c1",
+      "package_records_read": 107,
+      "missing_records": 0,
+      "bindings_to_changed_paths": 1
+    },
+    "failed_artifact": {
+      "id": 18021953166,
+      "size_bytes": 1727,
+      "sha256": "bffdf5b33ecbae13a1ebbc68f6e25752d9f806140109eac8f4ac0383af026689"
+    },
+    "receiving": "Fresh current-source qualification and receiving-main evidence are retained in PR534.",
+    "engineering_review": {
+      "agent": "/root/private_route_review",
+      "tree": "c047d930966fbd0f0cd4e8b2d9c07d1c0e3870b0",
+      "decision": "Accepted exact single-locator replacement, original-byte snapshot, finite existing-owner partition and unchanged failure propagation. Final README retains every setup requirement and has maximum line length80.",
+      "readme_blob": "5eba3e1135154da269c6729acfb71e0babcbebb6"
+    }
+  }
+}

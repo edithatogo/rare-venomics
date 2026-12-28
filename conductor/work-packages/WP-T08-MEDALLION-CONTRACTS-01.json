@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Verify all sixteen published Silver table objects in the existing graph workflow. Receive technical key coverage and explicit workbook denominators separately from count-only checks. Preserve every scientific hold and the preceding source and release boundaries. Preserve per-attempt evidence and qualify a bounded retry for confirmed GEO metadata. Keep approvals moving across a temporary Hub rate limit before release processing. Bound memory during full Silver key checks and keep both Bronze readers busy within the existing transfer limits. Keep later approvals reachable when repeated source failures interrupt the same registered batch.",
+  "objective": "Show how the current study and article selections relate to verified paths in each Bronze transfer. Reconcile the 21 fixed releases with the earlier census without changing a receipt or a source decision.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -11,7 +11,7 @@
     "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "fix/rotate-reviewed-bronze-groups-20261228",
+  "branch": "fix/t08-preservation-report-20261228",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -62,7 +62,7 @@
     "Verify all holds and replay attempts. Keep numerical families in Actions. Rebuild the eight public files and verify immutable readback and warm reuse.",
     "Wire RV-A1 canary, add Bothrops proteomics Silver route, and receive 51981918396 contact-review.",
     "Check the retained ZIP and both members offline in approved private storage. Reject substitutes, checkout drift and CI. Keep comparison, rights and private custody separate.",
-    "Reconcile 18 sources and five supporting reviews in both publisher scopes. Retain unknown totals and rights holds. Count missing selections separately. Verify the native hook, protected checks and main receipts.",
+    "Reconcile 18 sources and five supporting reviews in both publisher scopes. Retain unknown totals and rights holds. Count missing selections separately. Verify the native hook, protected checks and main receipts. Report study files and article attachments separately in each transfer scope. Keep current selections, verified paths, unverified paths and links to source distinct. Preserve unknown values when reading earlier receipts. Require stable output after a JSON round trip and retain all whole-source and private retention holds.",
     "Record both PXD021561 publisher declarations without changing the dated inventory, disclosure hold or selection. Keep T09.complete_dataset_backup open.",
     "Keep both source receipts, verify the pinned multi-gitlink consumer, retain the previous package evidence and check the actual shared health outcome. Confirm the completed cleanup is inert and preserve all prior findings.",
     "Check the exact shared health action against the combined changes. Preserve both reviewed gitlinks and all source dispositions. Qualify the existing two permitted retries with a longer final wait. Preserve pins and all publisher prerequisites. Check the actual main receipt and publication separately.",
@@ -115,7 +115,9 @@
     "research/qualification/t09-publication-integration-2026-12-27/strict-receipt-13a0363f.json",
     "research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json",
     "research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json",
-    "research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json"
+    "research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json",
+    "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.json",
+    "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.md"
   ],
   "writers": [
     {
@@ -263,9 +265,6 @@
         "research/qualification/context-outage-2026-12-27/review.json",
         "scripts/repo_context.py",
         "scripts/tests/test_repo_context.py",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/experiments/source-delivery.md",
         "research/qualification/bronze-transfer-recovery-2026-12-27/README.md",
         "research/qualification/bronze-transfer-recovery-2026-12-27/qualification.json",
@@ -296,7 +295,10 @@
         "scripts/cii_renovate_readiness.py",
         "scripts/tests/test_cii_renovate_readiness.py",
         "research/qualification/bronze-transfer-recovery-2026-12-27/rotation.json",
-        "research/qualification/bronze-transfer-recovery-2026-12-27/rotation.md"
+        "research/qualification/bronze-transfer-recovery-2026-12-27/rotation.md",
+        "scripts/bronze_reconcile.py",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.json",
+        "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.md"
       ]
     },
     {
@@ -676,7 +678,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
-      "sha256": "e99cbdbf1de7525f5a0f91a3576dfd38ac2c220f53c17de98e8ca489c0812f29"
+      "sha256": "859c0e502463dbddeb94199866e66f6f59c10b99f68ace984ce50073ebe7c31b"
     },
     {
       "kind": "implementation",
@@ -881,12 +883,12 @@
     {
       "kind": "implementation",
       "path": "scripts/bronze_reconcile.py",
-      "sha256": "3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0"
+      "sha256": "82c7f48dc6560c858b8fb3b8f68380e7a1e31c879ba86bd38ee5b551bc7c76d4"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "24201018e959dcfed3d928db645582be6473cb33cc013ced7c97a8679dc71e8a"
+      "sha256": "15948f5575af1479907acd438c8504d61db2979a90b4f544aa528ff74b207baa"
     },
     {
       "kind": "implementation",
@@ -1144,6 +1146,16 @@
       "kind": "acceptance",
       "path": "research/qualification/bronze-transfer-recovery-2026-12-27/rotation.md",
       "sha256": "56d3ac11318c6fafbd3e57d9c8249551f4c6c3fc8959adc37aea8dd3929d49e4"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.json",
+      "sha256": "d080aecbf5e831da822d84a714d737c41d8d29c236b2d93c4d1e9ead4261b210"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-transfer-recovery-2026-12-27/selection-accounting.md",
+      "sha256": "4e5a08ae8ae23b8a56ec5cf8ea271aeb5162caca195fb225d169ea0f075249cc"
     }
   ],
   "exclusions": [
@@ -1248,7 +1260,13 @@
     "R04 verified the eight incoming files, the prior Silver and Bronze changes, and both historical source pins. R06 found that an ordinary runtime update in publish-hf.yml could escape the file approval in the advisory audit. A failing test reproduced that classification before the fix. The repair retains the file approval and distinguishes the same update in an ungated fixture.",
     "The earlier push and scheduled run verified 53 and 54 releases respectively. Both jobs stopped during acquisition. Keep all registration, provenance, approval, reader, resource and retry boundaries unchanged. No archive completion or numerical estimate of live throughput follows from these simulations.",
     "Independent static reviews by R04 and R06 covered code tree de6223de5b8a234eea53f5fb8aadf295c2b1096c. R06 qualified the cycle claim for missing groups and consecutive run numbers. R04 requested a cache-only collision case and a deferred import so Gold does not load an additional registry. Tree 0d70eea63b95984ed12d313b38d5201d6a038712 includes the clarification, separate cache and destination cases and deferred import. Both trees reproduced the two prior reconciliations and all 952 held interruptions.",
-    "Received PR #531 at 427d172ef75290aa8eb09c66776ab763fc49048e, tree 61bfb71a96edfb0bd1d4135967ab7e1abd2bffde. Strict PR 52206227579 and main 52208436728 passed 44 checks each. Verified all 13 changed files. Keep the live publisher and Silver results separate. R04 and R06 reviewed the revised nine files at 38ee79df545bce383b9da98a20e25e088bbc922d. All 722 related tests passed. Coverage reached all 33 changed publisher statements and 14 branch exits. Clarified the consecutive numbers and empty listing assumption in one test comment and updated the corresponding evidence pins."
+    "Received PR #531 at 427d172ef75290aa8eb09c66776ab763fc49048e, tree 61bfb71a96edfb0bd1d4135967ab7e1abd2bffde. Strict PR 52206227579 and main 52208436728 passed 44 checks each. Verified all 13 changed files. Keep the live publisher and Silver results separate. R04 and R06 reviewed the revised nine files at 38ee79df545bce383b9da98a20e25e088bbc922d. All 722 related tests passed. Coverage reached all 33 changed publisher statements and 14 branch exits. Clarified the consecutive numbers and empty listing assumption in one test comment and updated the corresponding evidence pins.",
+    "Received PR #532 at a7c71869cbaa29b802bf8ed28707279f958c28c1, tree 563df6e619ef88d4c9fd4e9d2f0eb07c1096873f. All 9 changed paths matched. Native PR Strict 52210526723 and receiving main Strict 52219710608 each passed 44 checks. This accepts the code and fixture checks only. Keep the new test in scripts/tests/test_bronze_reconcile.py alongside the reporting cases. The worked examples retain their original review hashes. Hosted transfers, Silver readback, source rights, coverage and scientific use require their own evidence.",
+    "Root transfers only scripts/bronze_reconcile.py from T09 to T08 for the transfer summary. T08 already owns its test. Refresh both current evidence records and retain all historical receipts, selections, publisher controls and admission decisions.",
+    "Received PR #533 at 2687a141c0eead1806b767577c95b108ba53b8f0, tree af7f5e086388bbdca44629d4bc616051132419b5. Strict PR 52231079652 and main 52233998664 passed 44 checks each. Verified all 7 changed files. Transfer the T08, T09 and Assurance package records to T09 for the dated CPIC comparison. Preserve the registered Bronze selections, their actual transfer states and the independent T07 route.",
+    "After PR #531, protected runs 52210452243 and 52211631873 verified the same 16 public Silver tables and 18,964,286 distinct observation keys. The latter reproduced 72 temporary outputs for 24 methylation matrices. Only GSE299394 cell lines supplied public methylation measurements.",
+    "Run 52222099622 after PR #532 checked the same public Silver releases. Its results belong to that software revision. The later publication used a different producer.",
+    "After PR #533 merged at 2687a141c0eead1806b767577c95b108ba53b8f0, protected run 52236121295 checked the approved Silver inputs. Publisher run 52266218956 verified eight Gold metadata files at c3a920bcf5f1fcb1955232fd335eb10212d63291. Independent readback matched all eight. Run 52267181739 reused the 41 eligible metadata decisions with zero new shards. All 450 scientific decisions remain held."
   ],
-  "pull_request": null
+  "pull_request": 533
 }

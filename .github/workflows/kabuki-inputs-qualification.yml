@@ -1,0 +1,124 @@
+name: Kabuki input route qualification
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/kabuki-inputs-qualification.yml'
+      - '.github/workflows/kabuki-private-inputs.yml'
+      - 'scripts/kabuki_enrichment_inputs.py'
+      - 'scripts/tests/test_kabuki_enrichment_inputs.py'
+      - 'research/contracts/kabuki-enrichment-inputs-v1.json'
+      - 'research/qualification/t07-private-input-route-2026-12-28/**'
+      - 'research/qualification/t07-supported-domain-2026-12-28/**'
+      - 'conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/kabuki-inputs-qualification.yml'
+      - '.github/workflows/kabuki-private-inputs.yml'
+      - 'scripts/kabuki_enrichment_inputs.py'
+      - 'scripts/tests/test_kabuki_enrichment_inputs.py'
+      - 'research/contracts/kabuki-enrichment-inputs-v1.json'
+      - 'research/qualification/t07-private-input-route-2026-12-28/**'
+      - 'research/qualification/t07-supported-domain-2026-12-28/**'
+      - 'conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kabuki-inputs-qualification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+      PYTHONWARNINGS: error
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Run invented-input receiving controls
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p artifacts/verification/kabuki-inputs
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            -m coverage run --branch \
+            --data-file=artifacts/verification/kabuki-inputs/.coverage \
+            -m unittest discover -s scripts/tests \
+            -p test_kabuki_enrichment_inputs.py -v \
+            2>&1 | tee artifacts/verification/kabuki-inputs/synthetic.log
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            -m coverage report \
+            --data-file=artifacts/verification/kabuki-inputs/.coverage \
+            --include='*/scripts/kabuki_enrichment_inputs.py' \
+            --show-missing | tee artifacts/verification/kabuki-inputs/coverage.txt
+      - name: Check exact candidate ownership
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/repo_context.py bootstrap
+          uv run --project tools/hf-release --frozen --python 3.15.2 python - <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          from repo_context import ROOT, changed_paths, run_engine
+
+          output = Path("artifacts/verification/kabuki-inputs")
+          paths = changed_paths(ROOT, os.environ["BASE_SHA"])
+          shared = {
+              ".github/actionlint.yaml",
+              "conductor/work-packages/WP-ASSURANCE-01.json",
+          }
+          owners = {
+              "WP-T07-PERFORMANCE-RUST-01": [p for p in paths if p not in shared],
+              "WP-T08-MEDALLION-CONTRACTS-01": [p for p in paths if p in shared],
+          }
+          covered = [p for group in owners.values() for p in group]
+          if sorted(covered) != paths or len(covered) != len(set(covered)):
+              raise ValueError("Ownership partition must cover every changed path once")
+          (output / "ownership.json").write_text(
+              json.dumps({"base": os.environ["BASE_SHA"], "paths": paths, "owners": owners},
+                         indent=2) + "\n", encoding="utf-8"
+          )
+          for package, changed in owners.items():
+              for command in ("context", "conflicts"):
+                  result = run_engine(
+                      ROOT, command, package,
+                      changed=changed if command == "conflicts" else None,
+                  )
+                  (output / f"{package}-{command}.json").write_text(
+                      json.dumps(result, indent=2) + "\n", encoding="utf-8"
+                  )
+          PY
+      - name: Check receiver formatting and types
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 ruff check \
+            scripts/kabuki_enrichment_inputs.py \
+            scripts/tests/test_kabuki_enrichment_inputs.py
+          uv run --project tools/hf-release --frozen --python 3.15.2 ruff format --diff \
+            scripts/kabuki_enrichment_inputs.py \
+            scripts/tests/test_kabuki_enrichment_inputs.py
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            -m pyright scripts/kabuki_enrichment_inputs.py
+      - name: Retain public synthetic qualification
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-input-route-qualification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/verification/kabuki-inputs/
+          if-no-files-found: error
+          retention-days: 14

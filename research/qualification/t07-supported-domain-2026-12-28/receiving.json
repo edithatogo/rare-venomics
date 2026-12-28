@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "scope": "PR529 EN07 supported-domain numerical attribution receiving; no empirical or production replacement admission",
+  "pull_request": 529,
+  "source_revision": "1941571af137576cf0380d65b4a51e41dbd0b91c",
+  "source_tree": "3ae41dcc6e17d075d009a3ade6ba3d6180d72e99",
+  "parent_revision": "6da23fcca82c5c42d0ed66c2ff25a3a3f06a85a3",
+  "receiving": {
+    "p1": {
+      "run_id": 52202072784,
+      "run_attempt": 1,
+      "receiving_job_id": 161443690745,
+      "jobs_passed": 15
+    },
+    "strict": {
+      "run_id": 52202072854,
+      "run_attempt": 2,
+      "checks_passed": 44,
+      "privacy": "passed",
+      "measured_coverage": "passed",
+      "provider_patch_coverage": "success"
+    },
+    "assurance": {
+      "run_id": 52202073447,
+      "run_attempt": 2,
+      "status": "success"
+    },
+    "foundations": {
+      "run_id": 52202072868,
+      "run_attempt": 1,
+      "jobs_passed": 3
+    },
+    "prior_scientific_outputs_unchanged": 23
+  },
+  "retained_output": {
+    "artifact_id": 18014083307,
+    "artifact_bytes": 14584276,
+    "artifact_sha256": "85bb1dbe7e506d20f27238de8975286dc575d0f089f9b932d824efdbe5eff18a",
+    "summary_bytes": 12895,
+    "summary_sha256": "102d40b1c902a33f86b8f2bb55a788cc2c00e7d987bbecbfb5e9e40da5d3de9f",
+    "ledger_bytes": 39240760,
+    "ledger_rows": 33792,
+    "ledger_sha256": "b3b028987b938772abb85be28ba2e19c714f7be5697691743efc2f4f79f3dfe6",
+    "artifact_expiry_aest": "2027-01-11T12:13:13+10:00",
+    "full_summary_and_execution_receipt": "https://github.com/edithatogo/rare-venomics/pull/529",
+    "this_record_is_new_receiving_not_a_new_experiment": true
+  },
+  "numerical": {
+    "planned_cases": 3072,
+    "completed_cases": 3072,
+    "planned_outcomes": 33792,
+    "completed_outcomes": 33792,
+    "concordant": 19270,
+    "native_approximation": 14522,
+    "candidate_error": 0,
+    "parameter_rounding_contribution": 0,
+    "unavailable": 0,
+    "unresolved": 0,
+    "bh_decision_differences": 0,
+    "native_raw_p_disagreements": 10968,
+    "native_bh_disagreements": 9125,
+    "disagreement_union": 14522
+  },
+  "scientific": {
+    "status": "inconclusive",
+    "null_criteria_passed": 5,
+    "strong_threshold": {
+      "successes": 99,
+      "trials": 128,
+      "simultaneous_interval": [
+        0.6600338774957484,
+        0.8641142043842689
+      ],
+      "required_power": 0.8
+    },
+    "strong_top": {
+      "successes": 126,
+      "trials": 128,
+      "simultaneous_interval": [
+        0.9265431362173009,
+        0.9993179302846209
+      ],
+      "required_power": 0.8
+    },
+    "replays_are_additional_trials": false,
+    "scientific_admission": false,
+    "replacement": false,
+    "sample_acceptance": false,
+    "performance_acceptance": false,
+    "production_adoption": false,
+    "publication": false
+  },
+  "reconciliation": {
+    "observed_descendant_main": "a7c71869cbaa29b802bf8ed28707279f958c28c1",
+    "unchanged_implementation_files": 7,
+    "strict_baseline_run_id": 52219710608,
+    "strict_baseline_checks_passed": 44,
+    "broad_t07_status": "active",
+    "next_increment": "Private retrieval and lossless input projection of the accepted Kabuki CpG exports",
+    "actual_private_transfer_observed": false,
+    "empirical_enrichment_executed": false
+  },
+  "limitations": [
+    "The exact full numerical summary remains in PR529; the intervals above are binary64 JSON representations of the retained summary values.",
+    "A numerical attribution result does not change the predeclared scientific thresholds or the inconclusive strong-threshold endpoint.",
+    "This record receives prior execution and does not rerun native models, add trials, release private data or qualify a new execution environment."
+  ]
+}

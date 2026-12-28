@@ -1998,26 +1998,40 @@ def summary(result: Record) -> None:
     print(
         f"\n**Source coverage {coverage['status']}**. These groups overlap and must not be added.\n"
     )
-    sources = coverage["fixed_sources"]["sources"]
+    fixed = coverage["fixed_sources"]
+    sources = fixed["sources"]
+    # Earlier receipts predate the selection review and the reference comparison.
+    review = gap = ""
+    if "register_sources_checked" in fixed:
+        review = f"Selections checked against the earlier review for {fixed['register_sources_checked']} sources. "
+        gap = f" Unverified selections {sum(r['unverified_selections'] for r in sources)}."
     print(
-        f"- Fixed register of {len(sources)} sources. "
-        f"Selections checked against the earlier review for {coverage['fixed_sources']['register_sources_checked']} sources. "
+        f"- Fixed register of {len(sources)} sources. {review}"
         f"Source–file references verified {sum(r['verified_files'] for r in sources)}/{sum(r['qualified_files'] for r in sources)}. "
         f"Unknown file totals {sum(r['expected_files'] is None for r in sources)}. "
-        f"Rights held {sum(r['status'] == 'rights_hold' for r in sources)}. "
-        f"Unverified selections {sum(r['unverified_selections'] for r in sources)}."
+        f"Rights held {sum(r['status'] == 'rights_hold' for r in sources)}.{gap}"
     )
-    studies = [
-        row.get("current_deposit_selection", row["study_inventory"]["current_deposit"])
-        for row in sources
-        if "study_inventory" in row
-    ]
-    if studies:
-        print(
-            f"- Current public study files matched to provider checksums {sum(r['matched_native_digest'] for r in studies)}. "
-            f"Selected {sum(r['selected'] for r in studies)}, with {sum(r['hub_verified'] for r in studies)} verified on the Hub. "
-            "Article attachments are separate."
-        )
+    for origin, label in (
+        ("current_deposit", "Current public study files"),
+        ("article", "Article attachments"),
+    ):
+        totals: Counter[str] = Counter()
+        for row in sources:
+            group = row.get("study_inventory", {}).get(origin)
+            if group is None:
+                continue
+            if origin == "current_deposit":
+                # A later decision replaces the dated selection for this deposit.
+                group = row.get("current_deposit_selection", group)
+            totals.update(group)
+        if totals:
+            selected, verified = totals["selected"], totals["hub_verified"]
+            print(
+                f"- {label} matched to provider checksums {totals['matched_native_digest']}. "
+                f"Selected {selected}, with {verified} verified on the Hub. "
+                f"Unverified selections {selected - verified}. "
+                f"Source-linked only {totals['source_linked_only']}."
+            )
     if result["verification_scope"] == "reviewed_archive_batch":
         print("\nNo whole-source completion or scientific admission is inferred.")
         return
@@ -2025,15 +2039,15 @@ def summary(result: Record) -> None:
         f"- Disposition coverage includes {coverage['historical_release_count']} historical and {len(coverage['supplemental_releases'])} later registrations."
     )
     print(
-        f"- Provider listings observed for {coverage['fixed_sources']['provider_listing_count']} sources. The listings do not establish redistribution rights or complete file totals."
+        f"- Provider listings observed for {fixed['provider_listing_count']} sources. The listings do not establish redistribution rights or complete file totals."
     )
     print(
-        f"- The article register lists {coverage['fixed_sources']['article_media_declared']} non-image media entries. {coverage['fixed_sources']['article_media_unqualified']} are outside the approved selection."
+        f"- The article register lists {fixed['article_media_declared']} non-image media entries. {fixed['article_media_unqualified']} are outside the approved selection."
     )
-    counts = coverage["fixed_sources"]["supplemental_catalogues"]
+    counts = fixed["supplemental_catalogues"]
     links = ", ".join(
         f"{key} {rec['visible_file_links'] if rec['visible_file_links'] is not None else 'unknown'}"
-        for key, rec in counts.items()
+        for key, rec in sorted(counts.items())
         if "visible_file_links" in rec
     )
     print(
@@ -2068,8 +2082,14 @@ def summary(result: Record) -> None:
             f"- CPIC {name} selection verified {snap['verified']}/{snap['selected']}, held {snap['held']}."
         )
     members = coverage["reference_members"]
+    comparison = ""
+    if "matched_in_distinct_carrier" in members:
+        comparison = (
+            f" Matched {members['matched_in_distinct_carrier']} in a different public archive."
+        )
     print(
-        f"- Separate reference members {members['declared']} ({members['public_disposition']}). Matched {members['matched_in_distinct_carrier']} in a different public archive. Private retention was not checked."
+        f"- Separate reference members {members['declared']} ({members['public_disposition']})."
+        f"{comparison} Private retention was not checked."
     )
     print("\nNo whole-source completion or scientific admission is inferred.")
 

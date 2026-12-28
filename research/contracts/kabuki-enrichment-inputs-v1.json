@@ -1,0 +1,54 @@
+{
+  "schema": "kabuki-enrichment-inputs-v1",
+  "accepted_source_revision": "fc490de0f6a4613c6054d0c229c7210fb85914f9",
+  "protocol_sha256": "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417",
+  "n1_sha256": "0981be5e12a828ff83d05b04ed4005165a69a23d98391acac27f65bb2777bf9b",
+  "admission_sha256": "a2b3a3062869066fef6d88aef9903dc2dbfb2bbb71d2669d43518fcaa2be415f",
+  "archive": {
+    "bytes": 116335165,
+    "sha256": "761be63e2582845e50833929f5537a7b11cb104a2d736a4b5d7a911d9bfc3cf0",
+    "members": 55,
+    "uncompressed_bytes": 307147874
+  },
+  "members": {
+    "discovery/primary.tsv": {
+      "bytes": 67023141,
+      "sha256": "c798894e67dbf0ed577424d96a974153e5bac8f8d2b52b356ed0f17c68160909"
+    },
+    "discovery/sensitivity.tsv": {
+      "bytes": 70140526,
+      "sha256": "d251e34c9db7c9f317d66b3f1ef5cc439062e9d9985f2af96084a47863c4da2e"
+    },
+    "discovery/audit.tsv": {
+      "bytes": 15146302,
+      "sha256": "58ecfdf29449d8858a7d4d138609b9333b4f70b36cf650db5f58b74860a037b7"
+    },
+    "discovery/receipt.tsv": {
+      "bytes": 941,
+      "sha256": "f70ce18a89e92305e8e73a1924eb0fa50bbc453ae0a415f61907ad9b925ea28e"
+    },
+    "discovery-primary-selected.tsv": {
+      "bytes": 4543,
+      "sha256": "f7f9d9a578b1f66aac63a0509492c3a03b426e4e15d6cc743b9ffb27ed245f58"
+    },
+    "discovery-sensitivity-selected.tsv": {
+      "bytes": 4367,
+      "sha256": "c6bb4b56839d3ce16afd028b1a2f742fbbe44825c634da05983020330d090573"
+    },
+    "discovery-selection.tsv": {
+      "bytes": 674,
+      "sha256": "93190e7ddee6349256688f4f296353af674e74f1b83602b61318c36facf18b38"
+    }
+  },
+  "families": {
+    "primary": {
+      "tested": 385605,
+      "selected": 283
+    },
+    "sensitivity": {
+      "tested": 401271,
+      "selected": 272
+    }
+  },
+  "audit_rows": 408966
+}

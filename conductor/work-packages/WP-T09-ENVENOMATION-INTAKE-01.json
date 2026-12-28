@@ -1,6 +1,6 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Preserve the separately qualified PXD016503 originals and 224 source-reviewed public nonhuman MetaboLights RAW files through the existing bounded publisher, retain actual independent source outcomes, and receive the next fixed PRIDE and iProX source checks. Keep complete-dataset and scientific acceptance tied to their own evidence.",
+  "objective": "Verify both archived CPIC editions against the existing pin registers and the 32 reviewed Bronze workbooks. Reproduce the exact Silver projection independently of current API availability.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
@@ -8,10 +8,11 @@
     "T06.toxicology_sources",
     "V02.animal_evidence",
     "T09.complete_dataset_backup",
-    "T00.modular_workflows"
+    "T00.modular_workflows",
+    "T06.pgx_reference"
   ],
   "integrator": "root",
-  "branch": "archive/t09-reviewed-originals-20261227",
+  "branch": "feat/verify-dated-cpic-snapshots-20261227",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
@@ -39,7 +40,6 @@
     "Archive exactly the three 25 December reviewed ZIPs and NOTICE.md with zero new consumers. Verify their size and SHA-256 on an immutable Hub revision. Keep all unresolved source denominators, raw deposits and third-party rights decisions separate.",
     "Preserve historical catalogue and planning receipts. Check the new storage-only binding against the retained observation and unchanged study definitions.",
     "Keep the historical publisher baseline and both original scientific freezes intact. Refresh only the operational publisher digest and matching review references after independent review of the three exact archive URLs.",
-    "Receive two dated storage-only workbook identities for provider record 1405723 from the existing hosted CPIC job. Bind the exact provider identity and archive structure without adding to the 15-file clinical replay, changing existing pins or treating a filename as a licence.",
     "Keep the verified 25 December transfer and the new public metadata observations distinct from source completeness. Reconcile omissions, holds, missing evidence and transfer failures independently and keep incomplete source totals unknown.",
     "Use the existing publisher and strict current-main verification for eligible additions. Require immutable Hub readback and separate source completeness before claiming the full archive.",
     "Receive the T08 Bronze reconciler, tests, release workflow and track plan under the same root integrator. The manual hosted-archive target selects only the four exact preservation manifests and skips all consumers, other publication routes and analysis. Require identical scoped inputs and readback, full evidence retention and an explicit failure for any missing qualified file.",
@@ -76,7 +76,8 @@
     "Register 224 approved RAW originals as the separate 35-file and 25-file MTBLS9306 releases and fourteen original MTBLS5430 inventory groups. Preserve source-specific EMBL-EBI terms, opaque-content limitations, contact-bearing exclusions, original measurement failures and distinct run conclusions. Keep every release below the unchanged 4 GB limit and reuse the existing 2 GB disk reserve, serial publisher, verified-cache cleanup, immutable parent checks and complete readback.",
     "Combine the independently reviewed publication and later source-check implementations on current main, preserving all unrelated entries. Require the actual installed native-hook replay, all applicable protected hosted checks and receiving-main evidence. Any changed SAST source pin or positional finding identity requires its own exact-source review and actual hosted diagnostic; no new scanner exemption or prospective acceptance.",
     "After protected receiving, use the existing publisher for the exact 224 independently qualified MetaboLights RAW additions and verify all immutable remote objects. Separately execute only reviewed default-off PRIDE recovery and iProX HEAD jobs on current main, preserving their exact source contracts and actual outcomes. Receive the complete PXD016503 recovery before any new PXD publication; do not repeat the unchanged bulk qualifier as a substitute. PXD021561 execution must use the independently received shared transfer behavior and its own fixed limits. Metadata, HEAD or workflow success alone cannot establish original-byte preservation, rights, full-source completion or scientific admission.",
-    "Retain the first 101-path publication preflight and all actual failed gates. Resolve the independently observed inactive dependency, type, formatting and exact-source finding mismatches, and require fresh installed-hook, hosted and receiving-main evidence. A metadata-only source census or an unexecuted implementation is not successful qualification."
+    "Retain the first 101-path publication preflight and all actual failed gates. Resolve the independently observed inactive dependency, type, formatting and exact-source finding mismatches, and require fresh installed-hook, hosted and receiving-main evidence. A metadata-only source census or an unexecuted implementation is not successful qualification.",
+    "Receive two dated storage-only workbook identities for provider record 1405723 from the existing hosted CPIC job. Bind the exact provider identity and archive structure without adding to the 15-file clinical replay, changing existing pins or treating a filename as a licence. Reconcile all 30 selected identities and the two storage-only objects. Keep the 769 metadata-only records per edition separate. Require complete digest, size, count and join agreement on the public reference tables. Retain a separate protected live measurement, its individual failures and all scientific holds."
   ],
   "context": [
     "AGENTS.md",
@@ -219,7 +220,6 @@
         "scripts/qisu_public_source.py",
         "scripts/tests/test_qisu_public_source.py",
         "research/qualification/pxd016503-byte-qualification-2026-12-27/",
-        "scripts/bronze_reconcile.py",
         "research/qualification/bronze-backup-reconciliation-2026-12-19/",
         "research/releases/2026-12-27-pxd016503-originals/",
         "research/qualification/pxd016503-publication-2026-12-27/",
@@ -253,7 +253,16 @@
         "tools/hf-release/tests/test_mtbls5430_preservation.py",
         "research/qualification/pride-remaining-source-census-2026-12-27/",
         "research/qualification/metabolights-raw-publication-2026-12-27/",
-        "tools/hf-release/tests/test_metabolights_raw_only_preservation.py"
+        "tools/hf-release/tests/test_metabolights_raw_only_preservation.py",
+        "conductor/tracks/t06-toxin/plan.md",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/qualification/cpic-dated-snapshots-2026-12-27/README.md",
+        "research/qualification/cpic-dated-snapshots-2026-12-27/qualification.json",
+        "research/qualification/cpic-dated-snapshots-2026-12-27/review.json",
+        "scripts/pgx_cpic_snapshot.py",
+        "scripts/tests/test_pgx_cpic_snapshot.py"
       ]
     }
   ],
@@ -315,7 +324,7 @@
     {"kind":"implementation","path":"scripts/pgx_cpic_corpus.sh","sha256":"534a643ea44b82340cd0b3b317522eae736225395981f88bb4081a9c061cf987"},
     {"kind":"implementation","path":"scripts/tests/test_pgx_cpic_catalogue.sh","sha256":"65a368d83cb0d4be7e881a5777b48f818cca4cd0a26912d350fe339c99380c23"},
     {"kind":"implementation","path":"scripts/tests/test_pgx_cpic_corpus.sh","sha256":"e3ef2f05c1f3abffbe81fef56367dff821b1635fd7cf0e2046bafc7e30794155"},
-    {"kind":"implementation","path":".github/workflows/t06-cpic-source.yml","sha256":"c10ccfc4b5a1be545a340f3aeb3e80d8267a2d2d2108a689b09553bc32eff792"},
+    {"kind":"implementation","path":".github/workflows/t06-cpic-source.yml","sha256":"090412cf662262f4906bbed0034494f0b8da7ff277318c181f913b8fc9559c7d"},
     {"kind":"implementation","path":"scripts/pgx_cpic_storage.jq","sha256":"0c0d149926bc992018a6b99e23f0309a627f76149505a214025127797ecaa875"},
     {"kind":"implementation","path":"research/releases/2026-12-25-cpic-storage/manifest.json","sha256":"f0584aa32166071bd118f74e67432cac17033ed63a2a276a615fcd4f72f70dab"},
     {"kind":"implementation","path":"research/releases/2026-12-25-cpic-storage/NOTICE.md","sha256":"e301f1da558df69e924f440ae8c4d380411e3a3b083fa1e246dd009ada4e6e23"},
@@ -389,9 +398,9 @@
     {"kind":"implementation","path":"research/releases/2026-12-26-bronze-inventory/reference-status.json","sha256":"29ecea46018f712d3add2d0a9221d099764548c9704846ed3180cc7f76d37d18"},
     {"kind":"implementation","path":"research/releases/2026-12-26-bronze-inventory/source-status.json","sha256":"303c75c6598aa1657553b3ac36ac03948d37f3f3855c253fa609a6d91787634d"},
     {"kind":"implementation","path":"research/releases/2026-12-26-bronze-inventory/study-files.json","sha256":"2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01"},
-    {"kind":"implementation","path":"scripts/bronze_reconcile.py","sha256":"3342030246346e1237740c14caa5e0d334329ec41b83299fb8c8fcfc47cfbdd0"},
+    {"kind":"implementation","path":"scripts/bronze_reconcile.py","sha256":"82c7f48dc6560c858b8fb3b8f68380e7a1e31c879ba86bd38ee5b551bc7c76d4"},
     {"kind":"implementation","path":"scripts/layered_hybrid_graphrag.py","sha256":"7fc7381efaafbc90573f6ea83ca19be049d9df9e906cf47de40307c45fb68c07"},
-    {"kind":"implementation","path":"scripts/tests/test_bronze_reconcile.py","sha256":"24201018e959dcfed3d928db645582be6473cb33cc013ced7c97a8679dc71e8a"},
+    {"kind":"implementation","path":"scripts/tests/test_bronze_reconcile.py","sha256":"15948f5575af1479907acd438c8504d61db2979a90b4f544aa528ff74b207baa"},
     {"kind":"implementation","path":"tools/hf-release/envenomation_archive.py","sha256":"c4468b2e0cd866b5388179491d3086ea1d6689e29e9d4b9b91f6753aedcb0fc5"},
     {"kind":"implementation","path":"tools/hf-release/tests/test_envenomation_archive.py","sha256":"5f471002ce7b6ebc94708c20a5a61945fa4a8263a12e9368bd31338057b45e79"},
     {"kind":"implementation","path":"scripts/tests/test_dataset_backup_inventory.py","sha256":"94fd8389d8453294cb2faa93aa4a777b573aaaf5d4e82ec2b46b6f1811ccea1d"},
@@ -546,7 +555,10 @@
     {"kind":"acceptance","path":"research/qualification/t09-publication-integration-2026-12-27/strict-receiving-13a0363f.json","sha256":"55ac16702c760497035a5d0e725bf56d99492527fb218bac25abe1bc709c7282"},
     {"kind":"implementation","path":"research/qualification/t09-publication-integration-2026-12-27/harness-fixture-followup.json","sha256":"ee82ef23fb4492576e4187407a32d061766206b0b207b0059465147166bcd5c1"},
     {"kind":"implementation","path":"research/qualification/t09-publication-integration-2026-12-27/crc-literal-followup.json","sha256":"7bf0fbcb8c0565f01a5aa506cb6f7c36afc2268eec263f2a02b4d75da2ee85be"},
-    {"kind":"implementation","path":"research/qualification/t09-publication-integration-2026-12-27/package-byte-bound-followup.json","sha256":"30157bf6aaecf517524d7ea72f354070a2c856cccbc5d0a375f7ba3e4a648938"}
+    {"kind":"implementation","path":"research/qualification/t09-publication-integration-2026-12-27/package-byte-bound-followup.json","sha256":"30157bf6aaecf517524d7ea72f354070a2c856cccbc5d0a375f7ba3e4a648938"},
+    {"kind":"implementation","path":"research/qualification/cpic-dated-snapshots-2026-12-27/README.md","sha256":"d9e2628efc94bf9ad9c99b350b49b665da72f8927f03288584a3d1a7008edfd6"},
+    {"kind":"acceptance","path":"research/qualification/cpic-dated-snapshots-2026-12-27/review.json","sha256":"71254be687409f19e5e4e445ee3a16878ce6d5e6f1ec002c56f595649b6a2129"},
+    {"kind":"execution","path":"research/qualification/cpic-dated-snapshots-2026-12-27/qualification.json","sha256":"0772451f62d9c9f3bb8ba49c09207f5739056d20d3605a1e64adbe128cd469b8"}
   ],
   "exclusions": [
     "No new scientific execution, cohort admission, participant/run linkage, toxin modelling or change to frozen results or Conductor readiness.",
@@ -629,7 +641,9 @@
     "Received the failed PR 520 publisher outcome at b8005e67. T08 owns the shared workflow and reconciliation test update. All 16 preservation releases, 224 whole-file identities and prior holds remain fixed.",
     "Retain the exact pipeline.py inventory update when reconciling new T09 contributions. Preserve all three reviewed findings and require the full checks on each receiving tree.",
     "T08 receives rare_disease_evidence.py and its tests for the Hub lookup receipt. Retain the prior hashes in hub-lookup.json.",
-    "Retain the acquisition timeout amendment with T08. Refresh the shared publisher digest only. No T09 selection, permission or scientific decision changed."
+    "Retain the acquisition timeout amendment with T08. Refresh the shared publisher digest only. No T09 selection, permission or scientific decision changed.",
+    "Root transfers only scripts/bronze_reconcile.py from T09 to T08 for the transfer summary. T08 already owns its test. Refresh both current evidence records and retain all historical receipts, selections, publisher controls and admission decisions.",
+    "PR #508 received the separate QISU check. The dated CPIC workflow moves from c10ccfc4b5a1be545a340f3aeb3e80d8267a2d2d2108a689b09553bc32eff792 to 090412cf662262f4906bbed0034494f0b8da7ff277318c181f913b8fc9559c7d. The earlier checks and source approvals retain their original scope. No changed source, permission, upload, participant processing, new clinical mapping or factorial execution. The optional export remains off by default."
   ],
-  "pull_request": 520
+  "pull_request": null
 }

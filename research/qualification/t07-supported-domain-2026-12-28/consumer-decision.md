@@ -2,8 +2,8 @@
 
 Decision date: 28 December 2026, Australia/Brisbane.
 
-Status: named input and method prerequisite identified; empirical enrichment
-replacement is not qualified.
+Status: private input retrieval and projection route implemented; actual private
+execution and empirical enrichment replacement remain unqualified.
 
 ## Received work
 
@@ -43,13 +43,19 @@ The retained package and its companion member identities have been located in
 the owner's private Library. This establishes location and recorded metadata,
 not fresh verification of the archive bytes or clearance for public release.
 
-The remaining execution prerequisite is either an artifact-cleared public
-projection of those exact inputs, with immutable location and byte identities,
-or an eligible GitHub Actions route to the retained package that preserves its
-existing classification and releases only approved aggregates. Neither route
-is established by the located records. Reduced contents alone do not establish
-public clearance. This continuation does not publish or reconstruct private
-exports.
+The [private input route][input-route] now implements manual trusted-main
+retrieval on an approved self-hosted runner. Its fixed contract checks the
+recorded archive and seven member identities before projecting the complete
+families and frozen selections. Raw exports and projections remain private and
+are removed after the job; only schema-validated aggregate receipts can leave
+it. The URL is supplied through an environment secret.
+
+The remaining operational prerequisite is a configured approved private runner,
+protected environment and read-only HTTPS source for that exact archive,
+followed by an observed successful receiving attempt. No such attempt is claimed
+by the implementation or synthetic tests. Reduced contents alone do not
+establish public clearance. A future empirical consumer must execute inside the
+same approved private job before cleanup.
 
 ## Method boundary
 
@@ -101,3 +107,5 @@ tested experiment after observing it.
   ../../../scripts/t02_regional_pathway_runner.py
 [pathway-review]:
   ../t02-admission-boundary-2026-12-19/source-review.json
+[input-route]:
+  ../t07-private-input-route-2026-12-28/README.md
