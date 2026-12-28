@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - .github/workflows/native-methylaid-qc.yml
+      - scripts/qualification_resources.py
+      - scripts/tests/test_qualification_resources.py
       - scripts/tests/test_native_methylaid_qc.R
       - scripts/tests/performance_harness_canary.py
       - scripts/tests/performance_update.py
@@ -29,6 +31,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/native-methylaid-qc.yml
+      - scripts/qualification_resources.py
+      - scripts/tests/test_qualification_resources.py
       - scripts/tests/test_native_methylaid_qc.R
       - scripts/tests/performance_harness_canary.py
       - scripts/tests/performance_update.py
@@ -71,6 +75,13 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - name: Start hosted workload counters before setup
+        id: resource_start
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          /usr/bin/python3 -I -B scripts/qualification_resources.py sample </dev/null >/dev/null 2>&1 &
+          /usr/bin/python3 -I -B scripts/qualification_resources.py ready
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
@@ -311,3 +322,8 @@ jobs:
           path: artifacts/meth-qc
           if-no-files-found: error
           retention-days: 14
+      - name: Report hosted workload counters after uploads
+        if: always() && steps.resource_start.outcome == 'success'
+        timeout-minutes: 1
+        shell: bash
+        run: /usr/bin/python3 -I -B scripts/qualification_resources.py finish

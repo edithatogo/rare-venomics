@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - .github/workflows/performance-rust-qualification.yml
+      - scripts/qualification_resources.py
+      - scripts/tests/test_qualification_resources.py
       - scripts/performance_profile.py
       - tools/hf-release/performance_evidence.py
       - tools/hf-release/tests/test_performance_evidence.py
@@ -26,6 +28,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/performance-rust-qualification.yml
+      - scripts/qualification_resources.py
+      - scripts/tests/test_qualification_resources.py
       - scripts/performance_profile.py
       - tools/hf-release/performance_evidence.py
       - tools/hf-release/tests/test_performance_evidence.py
@@ -75,6 +79,13 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - name: Start hosted workload counters before setup
+        id: resource_start
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          /usr/bin/python3 -I -B scripts/qualification_resources.py sample </dev/null >/dev/null 2>&1 &
+          /usr/bin/python3 -I -B scripts/qualification_resources.py ready
       - name: Qualify the declared compiler and feature combinations
         shell: bash
         run: |
@@ -105,6 +116,11 @@ jobs:
           path: artifacts/rust-portability
           if-no-files-found: error
           retention-days: 14
+      - name: Report hosted workload counters after uploads
+        if: always() && steps.resource_start.outcome == 'success'
+        timeout-minutes: 1
+        shell: bash
+        run: /usr/bin/python3 -I -B scripts/qualification_resources.py finish
 
   en07-contracts:
     if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
@@ -116,6 +132,13 @@ jobs:
           persist-credentials: false
           submodules: false
           fetch-depth: 2
+      - name: Start hosted workload counters before setup
+        id: resource_start
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          /usr/bin/python3 -I -B scripts/qualification_resources.py sample </dev/null >/dev/null 2>&1 &
+          /usr/bin/python3 -I -B scripts/qualification_resources.py ready
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
@@ -266,6 +289,11 @@ jobs:
           path: artifacts/en07-contracts
           if-no-files-found: error
           retention-days: 14
+      - name: Report hosted workload counters after uploads
+        if: always() && steps.resource_start.outcome == 'success'
+        timeout-minutes: 1
+        shell: bash
+        run: /usr/bin/python3 -I -B scripts/qualification_resources.py finish
 
   enrichment-and-profiles:
     needs: en07-contracts
@@ -286,6 +314,13 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - name: Start hosted workload counters before setup
+        id: resource_start
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          /usr/bin/python3 -I -B scripts/qualification_resources.py sample </dev/null >/dev/null 2>&1 &
+          /usr/bin/python3 -I -B scripts/qualification_resources.py ready
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
@@ -876,6 +911,11 @@ jobs:
           EXPECTED_SHA256: ${{ steps.native-anchor.outputs.sha256 }}
           UPLOADED_SHA256: ${{ steps.upload-native-anchor.outputs.artifact-digest }}
         run: test "$EXPECTED_SHA256" = "$UPLOADED_SHA256"
+      - name: Report hosted workload counters after uploads
+        if: always() && steps.resource_start.outcome == 'success'
+        timeout-minutes: 1
+        shell: bash
+        run: /usr/bin/python3 -I -B scripts/qualification_resources.py finish
 
   known-truth-batches:
     needs: en07-contracts
@@ -896,6 +936,13 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - name: Start hosted workload counters before setup
+        id: resource_start
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          /usr/bin/python3 -I -B scripts/qualification_resources.py sample </dev/null >/dev/null 2>&1 &
+          /usr/bin/python3 -I -B scripts/qualification_resources.py ready
       - name: Run one fixed disjoint native batch
         id: native-batch
         timeout-minutes: 40
@@ -1220,6 +1267,11 @@ jobs:
             ${{ steps.upload-batch.outcome != 'success' && steps.pack-batch.outputs.payload_path || '' }}
           if-no-files-found: error
           retention-days: 14
+      - name: Report hosted workload counters after uploads
+        if: always() && steps.resource_start.outcome == 'success'
+        timeout-minutes: 1
+        shell: bash
+        run: /usr/bin/python3 -I -B scripts/qualification_resources.py finish
 
   known-truth-receiving:
     if: always() && github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964) || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
@@ -1246,6 +1298,13 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - name: Start hosted workload counters before setup
+        id: resource_start
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          /usr/bin/python3 -I -B scripts/qualification_resources.py sample </dev/null >/dev/null 2>&1 &
+          /usr/bin/python3 -I -B scripts/qualification_resources.py ready
       - name: Receive only this run and attempt's bounded batch receipts
         id: download-receipts
         timeout-minutes: 2
@@ -1783,6 +1842,31 @@ jobs:
           if not complete:
               raise SystemExit("EN07 receiving incomplete; all attempts and planned outcomes are retained")
           PY
+      - name: Verify lossless XZ copies before retaining the complete EN07 tables
+        id: packed_tables
+        if: success() && steps.receiving-summary.outcome == 'success'
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          if (( $(date +%s) > EN07_RECEIVING_EVAL_DEADLINE )); then
+            echo 'Preserve the original evidence and the full upload window.'
+            exit 1
+          fi
+          unset XZ_DEFAULTS XZ_OPT
+          xz --version
+          tables=(
+            artifacts/en07-derived/truth-genes.tsv
+            artifacts/en07-derived/rust-known-truth-native-request.tsv
+            artifacts/en07-bounds/comparisons.tsv
+          )
+          for table in "${tables[@]}"; do
+            test -f "$table" && test ! -L "$table" || exit 1
+            test ! -e "$table.xz" && test ! -L "$table.xz" || exit 1
+            xz --threads=1 -6 --check=crc64 --keep -- "$table"
+            xz --threads=1 --decompress --stdout -- "$table.xz" | cmp - "$table"
+            sha256sum -- "$table" "$table.xz"
+          done
       - name: Retain bounded assembled and failed receiving evidence
         if: always()
         timeout-minutes: 3
@@ -1804,5 +1888,13 @@ jobs:
             artifacts/en07-legacy-replay.json
             ${{ steps.receiving-summary.outputs.bounds_path }}
             ${{ steps.receiving-summary.outputs.derived_path }}
+            ${{ steps.packed_tables.outcome == 'success' && '!artifacts/en07-derived/truth-genes.tsv' || '!artifacts/en07-derived/truth-genes.tsv.xz' }}
+            ${{ steps.packed_tables.outcome == 'success' && '!artifacts/en07-derived/rust-known-truth-native-request.tsv' || '!artifacts/en07-derived/rust-known-truth-native-request.tsv.xz' }}
+            ${{ steps.packed_tables.outcome == 'success' && '!artifacts/en07-bounds/comparisons.tsv' || '!artifacts/en07-bounds/comparisons.tsv.xz' }}
           if-no-files-found: error
           retention-days: 14
+      - name: Report hosted workload counters after uploads
+        if: always() && steps.resource_start.outcome == 'success'
+        timeout-minutes: 1
+        shell: bash
+        run: /usr/bin/python3 -I -B scripts/qualification_resources.py finish

@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Report parent and serial child resources with the correct units. Preserve timeout, producer and profiling failures independently. Keep diagnostic accounting separate from the performance gate. Reconcile the hosted clocks and retain the original failed comparison families. Compare all frozen technical stage aggregates and remove redundant arithmetic for equal finite values. Preserve every input check, error counter and original timing claim.",
+  "objective": "Measure aggregate resources across the nine current hosted job definitions before extending the workload. Restore the EN07 receiving archive to its existing storage budget with three verified lossless copies. Preserve the method comparisons, full synthetic families, original file identities, ceilings and failure history.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,8 +10,8 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "fix/measure-waited-child-resources-20261227",
-  "pull_request": 540,
+  "branch": "feat/record-hosted-qualification-usage-20261228",
+  "pull_request": null,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
@@ -45,7 +45,8 @@
     "Reproduce the fixed synthetic integration checks on both PR 524 archives, verify 44 selected files, retain the seven held family entries and distinguish all five run-dependent files from the 30 identical ones.",
     "Check every changed path once against the current T07 and T08 reservations. When the only trigger is the T07 record, check its explicit active receiver too. Retain all applicable global conflict reports. Reject every missing or overlapping assignment.",
     "Match the 36 stage-file identities and all 180 field summaries on the two original technical profiles. Verify every one of 80 invented outputs, all 92,772 diagnostic states and the eight separate annotation replays. Receive the full original family on the candidate and main before accepting the new receiver. Retain the four unstable workloads and zero performance decisions.",
-    "Verify the first attempt on 28 December against the six block archives and the cohort receipt. Preserve all eight earlier scheduled days, the 20 December anchor and the diagnostic push. Keep the final assessment separate from the observation."
+    "Verify the first attempt on 28 December against the six block archives and the cohort receipt. Preserve all eight earlier scheduled days, the 20 December anchor and the diagnostic push. Keep the final assessment separate from the observation.",
+    "Collect one aggregate observation per original job on PR and main. Bind runner, matrix, run, attempt, checkout and script identity. Keep sequential calls and waited-child counters distinct from whole-runner work. Preserve all 19 jobs, every gap, failure and hold. Require separate receiving of the artifact and timing budgets. Verify all 48 files after unpacking. The earlier EN07 receiving ZIPs exceeded 12 MiB. Keep raw fallback evidence on failure."
   ],
   "context": [
     "AGENTS.md",
@@ -63,7 +64,10 @@
     "research/qualification/resource-counter-scope-2026-12-27/qualification.json",
     "research/qualification/resource-counter-scope-2026-12-27/receiver.md",
     "research/qualification/resource-counter-scope-2026-12-27/receiver-protocol.json",
-    "scripts/qualify_technical_arrays.py"
+    "scripts/qualify_technical_arrays.py",
+    "research/qualification/t07-hosted-job-usage-2026-12-28/protocol.md",
+    "scripts/qualification_resources.py",
+    "scripts/tests/test_qualification_resources.py"
   ],
   "writers": [
     {
@@ -132,7 +136,15 @@
         "scripts/qualify_technical_arrays.py",
         "scripts/tests/test_qualify_technical_arrays.py",
         "scripts/kabuki_input_ownership.py",
-        "scripts/tests/test_kabuki_input_ownership.py"
+        "scripts/tests/test_kabuki_input_ownership.py",
+        ".github/workflows/rare-disease-foundations.yml",
+        "scripts/qualification_resources.py",
+        "scripts/tests/test_qualification_resources.py",
+        "research/qualification/t07-hosted-job-usage-2026-12-28/protocol.md",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "conductor/work-packages/WP-BIOMED-EMBEDDINGS-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
       ]
     },
     {
@@ -399,7 +411,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t07-backend-qualification/plan.md",
-      "sha256": "e5f0910f047e5623bda95805c1e9e3ef2f91403f53a54f3e5b6c4ff2141a3335"
+      "sha256": "3d97f8dc123d290666daf340a230fc79600b7601175e08f5c7a964f121f0bad9"
     },
     {
       "kind": "execution",
@@ -475,6 +487,41 @@
       "kind": "acceptance",
       "path": "scripts/tests/test_kabuki_input_ownership.py",
       "sha256": "b327ef15d965ac78c24ff159178ec84bce922dbc29d22676e628d5064b450b30"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/rare-disease-foundations.yml",
+      "sha256": "577a665a42544cb3794dca765d71f36e5244375957986f5ce3995f59d78250fd"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/native-methylaid-qc.yml",
+      "sha256": "88d655bb6e30540e5d4ef2f8063622c41877dd9d6a7ad1493465b114a25c2d38"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/performance-rust-qualification.yml",
+      "sha256": "691355a92a41bdeef0e3e0001d895ebc7e34fc3ec199a8eb419baafb45209e3f"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/qualification_resources.py",
+      "sha256": "d750fe9177dcdbbcc693c699cf8a79a9b2102b674afb4a13a11525985a3642bd"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_qualification_resources.py",
+      "sha256": "f5edb154a0bb8e8c249f665d7ac6e4b4d01c9a153d948688f1a1be2131721268"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-hosted-job-usage-2026-12-28/protocol.md",
+      "sha256": "74ea844395139541aa54701824c05d73cfa2db14ba27d34d172d237f10a4bd98"
+    },
+    {
+      "kind": "acceptance",
+      "path": "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
+      "sha256": "e7179486000fe84ff240c24cc9b6a76c273768b06afd440ece7a6e0612b8fe27"
     }
   ],
   "exclusions": [
@@ -547,6 +594,9 @@
     "The projected retrieval handoff reproduced an ownership failure on 19 changed paths. Check the explicit receiver of the T07 record when all route files are unchanged. Preserve both original contexts and both global conflict checks. No changes to the private execution route or its permissions.",
     "Transfer this package record, the T08 record and the Assurance record to the biomedical retrieval package for an isolated comparison of public citations and concepts. Preserve T07 source controls, profile accounting, private inputs and all scientific holds. Return the T09 record to T08.",
     "Received PR 540 at e2fc0e2e2cb3463f63ad60640ef7339d361c3a92 on tree 758bac0edba41ebccb65eac0637f0d58fea35a86. The installed hook and both hosted Strict runs 52329019233 and 52338431507 passed. All 35 paths matched on main. R04 and R06 independently reviewed counter scope, retained failures, receipt identities and the public handoff. Both synthetic checks ran the 17 tests and agreed on the seven files and all 35 changed paths. No private input ran.",
-    "Runs 52329019189 and 52338431359 reproduced 36 EPIC and EPICv2 outputs and 180 aggregate field summaries across 162381870 numeric comparisons apiece. Runs 52329019039 and 52338431344 each covered 3072 synthetic cases and 33792 results. Preserve the inconclusive numeric cases, spread failures, fixed observation window and all production, timing and scientific holds. Standard push publisher 52338431483 verified all 67 registered releases."
+    "Runs 52329019189 and 52338431359 reproduced 36 EPIC and EPICv2 outputs and 180 aggregate field summaries across 162381870 numeric comparisons apiece. Runs 52329019039 and 52338431344 each covered 3072 synthetic cases and 33792 results. Preserve the inconclusive numeric cases, spread failures, fixed observation window and all production, timing and scientific holds. Standard push publisher 52338431483 verified all 67 registered releases.",
+    "After checkout the observer covers setup, processing and original uploads. It cannot establish exact simultaneous peaks, initial checkout cost or cache temperature. No participant values, clinical use, model selection, increased workload, benchmark pass or default decision follows.",
+    "T07 takes the four package records and foundations workflow for the resource review. T09 retains its evidence and all source decisions. No publication route, archive selection or restricted execution changes.",
+    "PR 544 transferred the T08 catalogue records at 334684206e9fecdc63eea895571790a09bdfe6e5. Protected runs 52376115427 and 52379588858 checked the same eight paths. T08 retains its catalogue decisions. The resource observer changes no collection or selection."
   ]
 }
