@@ -14,6 +14,8 @@ on:
       - scripts/tests/meth_enrichment_known_truth.R
       - scripts/tests/meth_enrichment_known_truth_batches.py
       - scripts/tests/test_meth_enrichment_known_truth_batches.py
+      - scripts/tests/meth_enrichment_known_truth_bounds.py
+      - scripts/tests/test_meth_enrichment_known_truth_bounds.py
       - scripts/tests/qualify_reference.R
       - research/contracts/sesame-hm450-raw-q-v1.json
       - research/contracts/reactome-v98.json
@@ -34,6 +36,8 @@ on:
       - scripts/tests/meth_enrichment_known_truth.R
       - scripts/tests/meth_enrichment_known_truth_batches.py
       - scripts/tests/test_meth_enrichment_known_truth_batches.py
+      - scripts/tests/meth_enrichment_known_truth_bounds.py
+      - scripts/tests/test_meth_enrichment_known_truth_bounds.py
       - scripts/tests/qualify_reference.R
       - research/contracts/sesame-hm450-raw-q-v1.json
       - research/contracts/reactome-v98.json
@@ -85,6 +89,7 @@ jobs:
           cargo "+$QUALIFICATION_RUST" test --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace > "$output/default-tests.log" 2>&1
           cargo "+$QUALIFICATION_RUST" test --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace --all-features > "$output/all-features-tests.log" 2>&1
           cargo "+$QUALIFICATION_RUST" test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-qc --features idat --example array_fixture > "$output/detection-transport-tests.log" 2>&1
+          cargo "+$QUALIFICATION_RUST" test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-enrichment --example qualify_enrichment > "$output/enrichment-receiver-tests.log" 2>&1
           cargo "+$QUALIFICATION_RUST" test --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace --no-default-features > "$output/no-default-tests.log" 2>&1
           cargo "+$QUALIFICATION_RUST" clippy --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace --all-features --all-targets -- -D warnings > "$output/clippy.log" 2>&1
           cargo "+$QUALIFICATION_RUST" doc --locked --manifest-path tools/sesame-rs/Cargo.toml --workspace --all-features --no-deps > "$output/rustdoc.log" 2>&1
@@ -110,6 +115,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+          fetch-depth: 2
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
@@ -131,20 +137,110 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             ruff check scripts/tests/meth_enrichment_known_truth_batches.py \
             scripts/tests/test_meth_enrichment_known_truth_batches.py \
+            scripts/tests/meth_enrichment_known_truth_bounds.py \
+            scripts/tests/test_meth_enrichment_known_truth_bounds.py \
             > artifacts/en07-contracts/ruff.log 2>&1 || status=1
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             ruff format --check scripts/tests/meth_enrichment_known_truth_batches.py \
             scripts/tests/test_meth_enrichment_known_truth_batches.py \
+            scripts/tests/meth_enrichment_known_truth_bounds.py \
+            scripts/tests/test_meth_enrichment_known_truth_bounds.py \
             > artifacts/en07-contracts/format.log 2>&1 || status=1
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             pyright scripts/tests/meth_enrichment_known_truth_batches.py \
             scripts/tests/test_meth_enrichment_known_truth_batches.py \
+            scripts/tests/meth_enrichment_known_truth_bounds.py \
+            scripts/tests/test_meth_enrichment_known_truth_bounds.py \
             > artifacts/en07-contracts/pyright.log 2>&1 || status=1
           uv run --project tools/hf-release --frozen --python 3.15.2 \
             python -m unittest discover -s scripts/tests \
             -p test_meth_enrichment_known_truth_batches.py -v \
             > artifacts/en07-contracts/controls.log 2>&1 || status=1
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python -m unittest discover -s scripts/tests \
+            -p test_meth_enrichment_known_truth_bounds.py -v \
+            > artifacts/en07-contracts/bounds-controls.log 2>&1 || status=1
           exit "$status"
+      - name: Capture actual Conductor path observations for integrator review
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 5
+        env:
+          CONTEXT_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          CONTEXT_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^1)" = "$CONTEXT_BASE_SHA"
+          timeout --kill-after=5s 180s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python scripts/repo_context.py bootstrap \
+            > artifacts/en07-contracts/context-bootstrap.log 2>&1
+          status=0
+          timeout --kill-after=5s 45s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python scripts/repo_context.py conflicts WP-T07-PERFORMANCE-RUST-01 \
+            --changed-from "$CONTEXT_BASE_SHA" \
+            > artifacts/en07-contracts/context.stdout \
+            2> artifacts/en07-contracts/context.stderr || status=$?
+          # Capture the original nonzero observation; this is no ownership clearance.
+          CONTEXT_EXIT_STATUS="$status" python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          output = Path("artifacts/en07-contracts")
+          status = int(os.environ["CONTEXT_EXIT_STATUS"])
+          prefix = "Context resolution failed: Work-package conflicts failed: "
+          stdout = (output / "context.stdout").read_text(encoding="utf-8")
+          stderr = (output / "context.stderr").read_text(encoding="utf-8")
+          (output / "context-exit-status.txt").write_text(str(status) + "\n")
+          if status == 0:
+              report = json.loads(stdout)
+          elif status == 1 and stderr.startswith(prefix):
+              report = json.loads(stderr.removeprefix(prefix))
+          else:
+              raise SystemExit("Conductor observation unavailable; original diagnostics retained")
+          authority_keys = {
+              "write_authorized", "scientific_acceptance",
+              "remote_state_verified", "status_mutation",
+          }
+          if not isinstance(report, dict) or set(report) != {"errors", "authority"}:
+              raise SystemExit("Conductor did not complete the actual changed-path check")
+          authority = report["authority"]
+          if (
+              not isinstance(authority, dict)
+              or set(authority) != authority_keys
+              or any(value is not False for value in authority.values())
+          ):
+              raise SystemExit("Conductor authority shape differs from the pinned engine")
+          errors = report["errors"]
+          if not isinstance(errors, list) or any(not isinstance(x, str) for x in errors):
+              raise SystemExit("Conductor observation malformed; original diagnostics retained")
+          if any(not error.startswith("unowned changed path: ") for error in errors):
+              raise SystemExit("Unexpected Conductor diagnostic; original evidence retained")
+          if bool(errors) != (status != 0):
+              raise SystemExit("Conductor exit status and diagnostics disagree")
+          receipt = {
+              "schema_version": 1,
+              "source_revision": os.environ["GITHUB_SHA"],
+              "event_head_sha": os.environ["CONTEXT_HEAD_SHA"],
+              "base_revision": os.environ["CONTEXT_BASE_SHA"],
+              "run_id": int(os.environ["GITHUB_RUN_ID"]),
+              "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+              "context_engine_lock_sha256": hashlib.sha256(
+                  Path("conductor/context-engine.json").read_bytes()
+              ).hexdigest(),
+              "command_exit_status": status,
+              "errors": errors,
+              "engine_authority": authority,
+              "path_conflict_free": status == 0,
+              "open_pr_snapshot": "not_supplied; integrator inspects live PRs separately",
+              "ownership_clearance": False,
+          }
+          text = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+          (output / "context-observation.json").write_text(text, encoding="utf-8")
+          print(text)
+          PY
       - name: Retain the frozen formatter's read-only diagnostic patch
         if: always() && steps.python-environment.outcome == 'success'
         timeout-minutes: 2
@@ -155,6 +251,8 @@ jobs:
             uv run --project tools/hf-release --frozen --python 3.15.2 \
             ruff format --diff scripts/tests/meth_enrichment_known_truth_batches.py \
             scripts/tests/test_meth_enrichment_known_truth_batches.py \
+            scripts/tests/meth_enrichment_known_truth_bounds.py \
+            scripts/tests/test_meth_enrichment_known_truth_bounds.py \
             > artifacts/en07-contracts/python-format.patch \
             2> artifacts/en07-contracts/python-format.log || status=$?
           printf 'exit_status=%s\nsource_mutated=false\n' "$status" \
@@ -1134,6 +1232,15 @@ jobs:
       EN07_EVENT_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
     steps:
+      - name: Reserve time to retain receiving evidence
+        timeout-minutes: 1
+        run: |
+          python3 - <<'PY'
+          import os
+          import time
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              stream.write(f"EN07_RECEIVING_EVAL_DEADLINE={int(time.time()) + 890}\n")
+          PY
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         id: checkout
         with:
@@ -1445,6 +1552,72 @@ jobs:
           EN07_RECEIVER
           printf 'combined_exit_status=%s\n' "$status" >> artifacts/en07-execution.txt
           exit "$status"
+      - name: Qualify interval controls on the actual receiving interpreter
+        id: interval-runtime-controls
+        if: steps.known-truth-receiver.outcome == 'success'
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          control_budget=$(python3 -c 'import os, time; print(min(90, int(os.environ["EN07_RECEIVING_EVAL_DEADLINE"]) - int(time.time())))')
+          printf 'interval_controls_budget_seconds=%s\n' "$control_budget" >> artifacts/en07-execution.txt
+          if [ "$control_budget" -le 0 ]; then
+            printf 'interval_controls_exit_status=not_started_cleanup_reserve\n' >> artifacts/en07-execution.txt
+            exit 1
+          fi
+          timeout --signal=TERM --kill-after=10s "${control_budget}s" \
+            env PYTHONPATH=scripts/tests python3 -m unittest -v \
+            test_meth_enrichment_contract test_meth_enrichment_known_truth_bounds \
+            > artifacts/en07-interval-runtime-controls.log 2>&1
+      - name: Independently bound every fixed native and Rust request
+        id: known-truth-bounds
+        if: steps.known-truth-receiver.outcome == 'success' && steps.interval-runtime-controls.outcome == 'success'
+        timeout-minutes: 10
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+
+          receipt = Path("research/qualification/t07-evaluator-rollback-2026-12-27/qualification.json")
+          expected = json.loads(receipt.read_text())["en07_receiving"]["identical_tables"]
+          if len(expected) != 23:
+              raise ValueError("changed historical EN07 output inventory")
+          observed = {}
+          for name, digest in expected.items():
+              if Path(name).name != name:
+                  raise ValueError("invalid historical output name")
+              path = Path("artifacts/en07-derived") / name
+              if not path.is_file() or path.is_symlink() or path.stat().st_size > 128 * 1024**2:
+                  raise ValueError("historical output missing or outside bounds")
+              with path.open("rb") as stream:
+                  actual = hashlib.file_digest(stream, "sha256").hexdigest()
+              observed[name] = {"expected_sha256": digest, "actual_sha256": actual,
+                                "unchanged": actual == digest}
+          report = {"schema": "en07-legacy-output-replay-v1",
+                    "historical_receipt_sha256": hashlib.sha256(receipt.read_bytes()).hexdigest(),
+                    "tables": observed,
+                    "all_original_tables_unchanged": all(row["unchanged"] for row in observed.values())}
+          Path("artifacts/en07-legacy-replay.json").write_text(
+              json.dumps(report, indent=2, sort_keys=True) + "\n")
+          print("Original EN07 output tables:", len(observed),
+                "unchanged:", report["all_original_tables_unchanged"])
+          if not report["all_original_tables_unchanged"]:
+              raise SystemExit("original fixed EN07 result changed; independent comparison held")
+          PY
+          interval_budget=$(python3 -c 'import os, time; print(min(540, int(os.environ["EN07_RECEIVING_EVAL_DEADLINE"]) - int(time.time())))')
+          printf 'interval_budget_seconds=%s\n' "$interval_budget" >> artifacts/en07-execution.txt
+          if [ "$interval_budget" -le 0 ]; then
+            printf 'interval_exit_status=not_started_cleanup_reserve\n' >> artifacts/en07-execution.txt
+            exit 1
+          fi
+          status=0
+          timeout --signal=TERM --kill-after=10s "${interval_budget}s" \
+            python3 scripts/tests/meth_enrichment_known_truth_bounds.py \
+            artifacts/en07-derived artifacts/en07-bounds \
+            > artifacts/en07-bounds.log 2>&1 || status=$?
+          printf 'interval_exit_status=%s\n' "$status" >> artifacts/en07-execution.txt
+          exit "$status"
       - name: Expose source-bound receiving and scientific summaries
         id: receiving-summary
         if: always()
@@ -1456,6 +1629,8 @@ jobs:
           DOWNLOAD_RESULT: ${{ steps.download-payloads.outcome }}
           EXTRACTION_RESULT: ${{ steps.extract-payloads.outcome }}
           RECEIVER_RESULT: ${{ steps.known-truth-receiver.outcome }}
+          BOUNDS_RESULT: ${{ steps.known-truth-bounds.outcome }}
+          INTERVAL_CONTROLS_RESULT: ${{ steps.interval-runtime-controls.outcome }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -1480,6 +1655,8 @@ jobs:
               "payload_download_result": os.environ["DOWNLOAD_RESULT"],
               "payload_extraction_result": os.environ["EXTRACTION_RESULT"],
               "receiver_result": os.environ["RECEIVER_RESULT"],
+              "independent_bounds_result": os.environ["BOUNDS_RESULT"],
+              "interval_runtime_controls_result": os.environ["INTERVAL_CONTROLS_RESULT"],
               "actual_observation_counts_inferred": False,
               "scientific_admission": False, "sample_admission": False,
               "performance_acceptance": False, "production_default_changed": False,
@@ -1517,9 +1694,69 @@ jobs:
               }
               print(name, json.dumps(receipt["summaries"][name], sort_keys=True))
               print(raw.decode("utf-8"))
-          complete = valid and all(os.environ[key] == "success" for key in (
+          bounds_directory = root / "en07-bounds"
+          bounds_summary = bounds_directory / "summary.json"
+          bounds_valid = False
+          retained_bounds = {}
+          if bounds_directory.is_dir() and not bounds_directory.is_symlink():
+              files = list(bounds_directory.iterdir())
+              limits = {"summary.json": 32768, "summary.json.tmp": 32768,
+                        "comparisons.tsv": 64 * 1024**2}
+              bounded = bool(files) and all(
+                  path.name in limits and path.is_file() and not path.is_symlink()
+                  and path.stat().st_size <= limits[path.name] for path in files
+              )
+              if bounded:
+                  for path in files:
+                      with path.open("rb") as stream:
+                          digest = hashlib.file_digest(stream, "sha256").hexdigest()
+                      retained_bounds[path.name] = {
+                          "bytes": path.stat().st_size, "sha256": digest,
+                      }
+                      if path.name == "comparisons.tsv":
+                          with path.open("rb") as stream:
+                              retained_bounds[path.name]["rows"] = sum(1 for _ in stream) - 1
+                  with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as stream:
+                      stream.write("bounds_path=" + str(bounds_directory) + "\n")
+              receipt["independent_bounds_within_retention_limits"] = bounded
+          receipt["independent_bounds_files"] = retained_bounds
+          if "summary.json" in retained_bounds:
+              raw = bounds_summary.read_bytes()
+              try:
+                  summary = json.loads(raw)
+                  if not isinstance(summary, dict):
+                      raise ValueError("numerical summary is not an object")
+                  bounds_valid = (
+                      summary.get("schema") == "meth-enrichment-known-truth-bounds-v1"
+                      and summary.get("status") == "complete"
+                      and summary.get("fixture_mathematical_comparison_passed") is True
+                      and summary.get("planned_cases") == 3072
+                      and summary.get("planned_set_outcomes") == 33792
+                      and summary.get("compared_cases") == 3072
+                      and summary.get("compared_set_outcomes") == 33792
+                      and summary.get("source_revision") == os.environ["GITHUB_SHA"]
+                      and "comparisons.tsv" in retained_bounds
+                      and isinstance(summary.get("comparison_file"), dict)
+                      and all(summary["comparison_file"].get(key) == value
+                              for key, value in retained_bounds["comparisons.tsv"].items())
+                      and retained_bounds["comparisons.tsv"]["rows"] == 33792
+                  )
+                  receipt["independent_bounds_summary"] = {
+                      **retained_bounds["summary.json"], "complete_fixed_family": bounds_valid,
+                  }
+                  print("independent numerical attribution")
+                  print(raw.decode("utf-8"))
+              except (ValueError, UnicodeError) as error:
+                  bounds_valid = False
+                  receipt["independent_bounds_summary"] = {
+                      **retained_bounds["summary.json"], "status": "invalid",
+                      "error": str(error)[:1024],
+                  }
+          else:
+              receipt["independent_bounds_summary"] = {"status": "missing_or_outside_bound"}
+          complete = valid and bounds_valid and all(os.environ[key] == "success" for key in (
               "ORIGINAL_RESULT", "BATCHES_RESULT", "COLLECTION_RESULT", "DOWNLOAD_RESULT",
-              "EXTRACTION_RESULT", "RECEIVER_RESULT",
+              "EXTRACTION_RESULT", "RECEIVER_RESULT", "INTERVAL_CONTROLS_RESULT", "BOUNDS_RESULT",
           ))
           receipt["execution_status"] = (
               "completed_receiving" if complete else "incomplete_or_failed_no_support"
@@ -1564,6 +1801,8 @@ jobs:
             artifacts/en07-compiler.txt
             artifacts/en07-binary-sha256.txt
             artifacts/en07-python-version.txt
+            artifacts/en07-legacy-replay.json
+            ${{ steps.receiving-summary.outputs.bounds_path }}
             ${{ steps.receiving-summary.outputs.derived_path }}
           if-no-files-found: error
           retention-days: 14

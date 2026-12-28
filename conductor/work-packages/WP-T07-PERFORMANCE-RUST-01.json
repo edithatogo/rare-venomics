@@ -10,8 +10,8 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "feat/qualify-evaluator-rollback-20261227",
-  "pull_request": 524,
+  "branch": "feat/t07-en07-bounds-20261228",
+  "pull_request": 529,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
@@ -45,7 +45,9 @@
     "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
     "research/performance-engineering.md",
     "research/rust-migration-programme.md",
-    "research/sesame-parity-repair-plan.md"
+    "research/sesame-parity-repair-plan.md",
+    "research/qualification/t07-supported-domain-2026-12-28/protocol.md",
+    "research/qualification/t07-supported-domain-2026-12-28/consumer-decision.md"
   ],
   "writers": [
     {
@@ -85,7 +87,8 @@
         "scripts/tests/test_performance_profile.py",
         "scripts/tests/test_qualify_mapping_comparators.py",
         "tools/hf-release/performance_evidence.py",
-        "tools/hf-release/tests/test_performance_evidence.py"
+        "tools/hf-release/tests/test_performance_evidence.py",
+        "research/qualification/t07-supported-domain-2026-12-28/"
       ]
     },
     {
@@ -119,6 +122,13 @@
         "scripts/tests/meth_enrichment_known_truth.R",
         "scripts/tests/meth_enrichment_known_truth_batches.py",
         "scripts/tests/test_meth_enrichment_known_truth_batches.py"
+      ]
+    },
+    {
+      "owner": "qualification_scope",
+      "paths": [
+        "scripts/tests/meth_enrichment_known_truth_bounds.py",
+        "scripts/tests/test_meth_enrichment_known_truth_bounds.py"
       ]
     }
   ],
