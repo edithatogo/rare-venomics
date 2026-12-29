@@ -1,6 +1,6 @@
 //! Synthetic checks for independently stage-fed D/P/B repairs.
-//! The optional R gate consumes actual pinned-source outputs, never a Rust
-//! generated expectation. It is deliberately ignored unless explicitly run.
+//! Every platform checks the output of the pinned R driver. The hosted R
+//! job also regenerates it from source and checks for byte-level drift.
 
 use super::*;
 use crate::{PrepStage, PreprocessedProbe};
@@ -506,16 +506,37 @@ fn assert_stage_reference(rows: &[Row], output: &str, expected_errors: &[&str]) 
     }
 }
 
+const FROZEN_R_OUTPUT: &str = include_str!("../../tests/fixtures/dpb-stage-reference.tsv");
+
+fn check_full_stage_reference(output: &str) {
+    let rows = fixture();
+    assert_eq!(rows.len(), 1_018);
+    assert_eq!(
+        rows.iter().map(|r| &r.case).collect::<BTreeSet<_>>().len(),
+        18
+    );
+    assert_stage_reference(
+        &rows,
+        output,
+        &["d_singular", "b_constant_bg", "b_constant_ib"],
+    );
+}
+
+#[test]
+fn stage_fed_frozen_r_reference() {
+    check_full_stage_reference(FROZEN_R_OUTPUT);
+}
+
 #[test]
 #[ignore = "requires unchanged pinned R source output from hosted qualification"]
 fn stage_fed_pinned_r_oracle() {
     let output = std::env::var("SESAME_STAGE_REFERENCE_OUTPUT")
         .expect("set SESAME_STAGE_REFERENCE_OUTPUT to actual pinned R output");
     let output = std::fs::read_to_string(output).expect("read pinned R stage output");
-    assert_stage_reference(
-        &fixture(),
-        &output,
-        &["d_singular", "b_constant_bg", "b_constant_ib"],
+    check_full_stage_reference(&output);
+    assert!(
+        output == FROZEN_R_OUTPUT,
+        "fresh R output differs from the frozen synthetic reference"
     );
 }
 

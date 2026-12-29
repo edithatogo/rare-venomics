@@ -5,12 +5,20 @@ on:
     paths:
       - scripts/native_named_consumer.R
       - scripts/tests/test_native_named_scale.R
+      - research/qualification/t07-measurement-2026-12-29/rank-protocol.json
+      - research/patches/native/adjacent-rank.patch
+      - scripts/tests/record_native_fit.R
+      - scripts/tests/test_native_rank_reuse.R
       - .github/workflows/native-named-scale.yml
   push:
     branches: [main]
     paths:
       - scripts/native_named_consumer.R
       - scripts/tests/test_native_named_scale.R
+      - research/qualification/t07-measurement-2026-12-29/rank-protocol.json
+      - research/patches/native/adjacent-rank.patch
+      - scripts/tests/record_native_fit.R
+      - scripts/tests/test_native_rank_reuse.R
       - .github/workflows/native-named-scale.yml
   workflow_dispatch:
 
@@ -39,12 +47,27 @@ jobs:
           persist-credentials: false
           submodules: false
       - name: Qualify only the selected invented-data named exchange
+        timeout-minutes: 40
         shell: bash
         run: |
           set -euo pipefail
+          deadline=$((SECONDS + 38 * 60))
           output="$GITHUB_WORKSPACE/artifacts/native-named-scale"
           mkdir -p "$output"
           printf '%s\n' "$GITHUB_SHA" > "$output/source-revision.txt"
+          candidate="$RUNNER_TEMP/rank-candidate.R"
+          echo 'f743cb1b79ba6b2db8442950d73c72f994445064417c4fc4db4c8b720a74a6b8  research/qualification/t07-measurement-2026-12-29/rank-protocol.json' | sha256sum --check -
+          patch --batch --fuzz=0 --output="$candidate" scripts/native_named_consumer.R < research/patches/native/adjacent-rank.patch
+          sha256sum scripts/native_named_consumer.R scripts/tests/test_native_named_scale.R \
+            scripts/tests/test_native_rank_reuse.R scripts/tests/record_native_fit.R \
+            research/qualification/t07-measurement-2026-12-29/rank-protocol.json \
+            research/patches/native/adjacent-rank.patch > "$output/rank-sources.sha256"
+          {
+            printf 'run=%s\nattempt=%s\nsamples=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$SCALE_N"
+            printf 'image=%s\nimage_version=%s\n' "$ImageOS" "$ImageVersion"
+            printf 'arch=%s\nkernel=%s\n' "$(uname -m)" "$(uname -r)"
+            awk -F ': ' '/^model name/ { print "cpu=" $2; exit }' /proc/cpuinfo
+          } > "$output/rank-runner.txt"
           docker pull "$REFERENCE_IMAGE"
           docker image inspect "$REFERENCE_IMAGE" --format '{{.Id}} {{json .RepoDigests}}' > "$output/container.txt"
           available_kib=$(awk '/MemAvailable:/ { print $2 }' /proc/meminfo)
@@ -53,17 +76,31 @@ jobs:
           printf 'memory_limit_mib=%s\nhost_available_kib=%s\n' "$memory_mib" "$available_kib" > "$output/resource-limit.txt"
           df -B1 "$RUNNER_TEMP" > "$output/host-disk.txt"
           name=atlas-native-named-scale
-          trap 'docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+          trap 'timeout 15s docker rm -f "$name" >/dev/null 2>&1 || true' EXIT
+          scale_script=$(cat <<'SCALE_SCRIPT'
+          Rscript --vanilla -e "if (!requireNamespace(\"limma\",quietly=TRUE) || as.character(packageVersion(\"limma\"))!=\"3.66.0\") BiocManager::install(\"limma\",version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)"
+          Rscript --vanilla /scale.R /consumer.R /output "$SCALE_N"
+          Rscript --vanilla /paired.R /scale.R /consumer.R /candidate.R /record.R /output "$SCALE_N"
+          SCALE_SCRIPT
+          )
           status=0
-          docker run --name "$name" --cpus=2 --memory="$memory_mib"m \
+          remaining=$((deadline - SECONDS))
+          test "$remaining" -gt 0
+          timeout --kill-after=20s "${remaining}s" docker run --name "$name" --cpus=2 --memory="$memory_mib"m \
             -e SCALE_N -e MAKEFLAGS=-j2 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 \
             -v "$GITHUB_WORKSPACE/scripts/native_named_consumer.R:/consumer.R:ro" \
             -v "$GITHUB_WORKSPACE/scripts/tests/test_native_named_scale.R:/scale.R:ro" \
-            -v "$output:/output" "$REFERENCE_IMAGE" bash -euc '
-              Rscript --vanilla -e "if (!requireNamespace(\"limma\",quietly=TRUE) || as.character(packageVersion(\"limma\"))!=\"3.66.0\") BiocManager::install(\"limma\",version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)"
-              Rscript --vanilla /scale.R /consumer.R /output "$SCALE_N"
-            ' || status=$?
-          docker inspect "$name" --format '{{json .State}}' > "$output/container-state.json"
+            -v "$candidate:/candidate.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/test_native_rank_reuse.R:/paired.R:ro" \
+            -v "$GITHUB_WORKSPACE/scripts/tests/record_native_fit.R:/record.R:ro" \
+            -v "$output:/output" "$REFERENCE_IMAGE" bash -euc "$scale_script" || status=$?
+          printf '%s\n' "$status" > "$output/rank-command-status.txt"
+          if (( status != 0 )); then
+            timeout 25s docker stop -t 10 "$name" >/dev/null || true
+          fi
+          docker inspect "$name" --format '{{json .State}}' > "$output/container-state.json" || {
+            if (( status == 0 )); then exit 1; fi
+          }
           exit "$status"
       - name: Preserve aggregate synthetic qualification evidence
         if: always()

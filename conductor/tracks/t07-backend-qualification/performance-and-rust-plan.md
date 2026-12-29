@@ -3141,3 +3141,108 @@ an explicit assertion. Both runs passed their unmodified checks before
 and after the trial. The exercise covers these 46 changes only.
 
 [exchange-base]: https://github.com/edithatogo/rare-venomics/commit/12705f6f90811916c98ac93f67dbf1ff45e8b736
+
+### Compare validation of adjacent missing-value masks
+
+The two local CPU profiles used R 4.5.0, limma 3.66.0 and a requested
+10 ms sampling interval. They ran the unmodified synthetic scale test
+from `90c48010`. On the 22-column fixture, 1,501 of 4,624 samples inside
+the native call included the rank check. On the 36-column fixture, it
+was 1,459 of 4,410. These counts describe sampled stacks. Waiting and
+child CPU time fall outside the profiles.
+
+The [trial patch][adjacent-patch] changes a disposable copy in the
+[scale workflow][timed-scale-job]. With a fixed design, identical
+finite-value masks select identical design rows. Reuse only the last
+successful validation within the same call. Recheck every changed mask,
+even if the two rows contain the same number of missing values. Each
+arm still fits every row of the full family. The original consumer
+remains the default.
+
+The [protocol][adjacent-plan] fixes the question, input identities,
+order and limits. Arm A uses the reference. Arm B uses the temporary
+copy. The [paired test][adjacent-test] counts direct rank checks on
+30 invented rows and exercises rank and residual degrees of freedom
+failures. Each arm then runs a fresh R process per invocation.
+
+The first pair compares [digests of complete results][adjacent-digest]
+for all ten columns of both families. Exclude that pair from timings.
+The four measured pairs run in AB, BA, BA, AB order without result
+hashing or CPU sampling. They retain the same diagnostic boundaries.
+The parent reports elapsed seconds around each child. The stored
+intervals cover the separate fit and external checks. Compare all
+inputs, family counts, aggregate errors and holds. Check interval
+order, continuity and containment against child and parent clocks.
+A zero exit status for each child cannot establish completion. The
+comparison needs the completion receipt written after the final source
+checks, the job result and separate receiving verification.
+
+The container uses what remains of a 38-minute budget after setup.
+The step can run for 40 minutes including the image pull. The job
+limit is 45 minutes to leave time for uploading partial results.
+A timeout or missing evidence remains a failure.
+
+Use the median whole command time on 36 columns as the primary
+outcome. Report the smaller fixture separately. Flag a within-arm
+range above one fifth of its median or a peak RSS increase above
+five percent. Keep outliers and failed runs. Each job contributes
+at most one block. Repeats on the same runner cannot supply the
+independent blocks needed for a decision.
+
+This experiment neither changes the reference pin nor accepts a
+performance or scientific claim. It tests how a change in validation
+affects the cost of the whole command. Factorisation reuse inside
+limma remains a separate owner decision.
+
+[adjacent-patch]: ../../../research/patches/native/adjacent-rank.patch
+[adjacent-plan]: ../../../research/qualification/t07-measurement-2026-12-29/rank-protocol.json
+[adjacent-test]: ../../../scripts/tests/test_native_rank_reuse.R
+[adjacent-digest]: ../../../scripts/tests/record_native_fit.R
+
+### Compare the synthetic R reference on both Linux architectures
+
+The compiler jobs can check all 1,018 [invented rows][dpb-input]
+against one [frozen R output][dpb-output]. The new test uses the
+[existing comparison][dpb-compare] in the default, all-feature and
+no-default-feature builds. The separate x86-64 job still runs the
+[pinned R driver][dpb-driver]. It compares the Rust result with that
+fresh output before requiring an exact byte match between the two
+R tables. A change in formatting alone can fail the latter check.
+
+The reference jobs on PRs 545, 546, 547, 548, 551 and 553 and their
+main runs all recorded the same input and output hashes. The
+[main run for PR 553][dpb-receive] supplies the latest of these
+12 records. On 29 December a clean
+installation of all 111 [locked packages][dpb-lock] reproduced them
+twice using R 4.5.2, serial preprocessCore 1.72.0 and the eleven
+[verified sources][dpb-sources]. MASS and dplyr reported builds under
+R 4.5.3. The lock and the driver were unchanged. The output is
+103,333 bytes with SHA-256
+`596f66379bbefb0c29bafee89fc51850de21036e38916628caa16bd94809591b`.
+
+The 18 cases contain 180 nonlinear dye rows, eight linear dye rows,
+214 detection rows and 616 background rows. The three expected
+errors cover 206 rows. Check their original signals, masks and views
+too. Require exact keys, order, masks, missingness and error status.
+Finite values retain the absolute or relative tolerance of 1e-12.
+
+On local x86-64 both Rust 1.95.0 and 1.100.1 accepted the unchanged
+output. Each rejected 216 single-field changes, 42 numerical cases
+and seven structural changes before the byte check. Four changes
+passed those checks and failed byte equality. They altered line
+endings, a final newline, decimal formatting or one value inside
+tolerance. These are the same 269 changes on each compiler.
+
+Check each hosted compiler log for `stage_fed_frozen_r_reference`
+and the separate fresh comparison before recording hosted parity.
+The frozen fixture supports a comparison against the same R values
+on each runner. It provides no Arm64 R execution, bitwise identity
+between Rust builds, full-array validation or scientific admission.
+
+[dpb-input]: ../../../tools/sesame-rs/crates/meth-preprocess/tests/fixtures/dpb-stage-inputs.tsv
+[dpb-output]: ../../../tools/sesame-rs/crates/meth-preprocess/tests/fixtures/dpb-stage-reference.tsv
+[dpb-compare]: ../../../tools/sesame-rs/crates/meth-preprocess/src/dpb/parity_regressions.rs
+[dpb-driver]: ../../../scripts/tests/sesame_stage_reference.R
+[dpb-receive]: https://github.com/edithatogo/rare-venomics/actions/runs/52535801188/job/162540653799
+[dpb-lock]: ../../../research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-runtime-explicit.txt
+[dpb-sources]: ../../../research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-source-intake.json
