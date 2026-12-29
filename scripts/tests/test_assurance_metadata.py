@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -285,6 +286,130 @@ class MetadataProjectionTests(unittest.TestCase):
         result["releases"][1]["private_note"] = "private invented note"
         self.assertEqual(module.croissant(result), document)
         self.assertIn("/" + "b" * 40 + "/LICENSES.md", document["license"])
+
+    def run_cli(self, option, destination):
+        receipt = self.root / "receipt.json"
+        receipt.write_text(json.dumps(self.receipt))
+        argv = [
+            "script",
+            "--root",
+            str(self.root),
+            "--receipt",
+            str(receipt),
+            option,
+            str(destination),
+        ]
+        with patch.object(sys, "argv", argv):
+            module.main()
+
+    def test_check_replays_the_exact_receipt_without_writing(self):
+        output = self.root / "metadata"
+        with self.assertRaises(module.pub.ReleaseError):
+            self.run_cli("--check", output)
+        self.assertFalse(output.exists())
+        self.run_cli("--out", output)
+        files = {p: p.read_bytes() for p in output.iterdir()}
+        argv = [
+            str(module.__file__),
+            "--root",
+            str(self.root),
+            "--receipt",
+            str(self.root / "receipt.json"),
+            "--check",
+            str(output),
+        ]
+        with (
+            patch.object(sys, "argv", argv),
+            patch.object(Path, "write_bytes", side_effect=AssertionError),
+            patch.object(Path, "write_text", side_effect=AssertionError),
+        ):
+            runpy.run_path(str(module.__file__), run_name="__main__")
+        self.receipt["operator_note"] = "invented annotation"
+        with self.assertRaisesRegex(module.pub.ReleaseError, "release-inventory.json"):
+            self.run_cli("--check", output)
+        self.receipt["status"] = "failed"
+        with self.assertRaisesRegex(module.pub.ReleaseError, "complete matching"):
+            self.run_cli("--check", output)
+        self.assertEqual(files, {p: p.read_bytes() for p in output.iterdir()})
+
+    def test_check_rejects_schema_valid_changes_to_either_or_both_files(self):
+        folder = self.root / "pair"
+        self.run_cli("--out", folder)
+        inventory = folder / "release-inventory.json"
+        document = folder / "croissant.json"
+        original = inventory.read_bytes()
+        published = document.read_bytes()
+        for index, row in enumerate(self.project()["releases"]):
+            for key, value in row.items():
+                other = value + 1 if isinstance(value, int) else "x" + value[1:]
+                self.assertNotEqual(other, value)
+                a = json.loads(original)
+                b = json.loads(published)
+                a["releases"][index][key] = other
+                b["recordSet"][0]["data"][index]["releases/" + key] = other
+                for first, second in ((True, False), (False, True), (True, True)):
+                    with self.subTest(index=index, key=key, inventory=first, document=second):
+                        inventory.write_bytes(
+                            (json.dumps(a, indent=2) + "\n").encode() if first else original
+                        )
+                        document.write_bytes(
+                            (json.dumps(b, indent=2) + "\n").encode() if second else published
+                        )
+                        with self.assertRaises(module.pub.ReleaseError):
+                            self.run_cli("--check", folder)
+        inventory.write_bytes(original)
+        document.write_bytes(published)
+        self.run_cli("--check", folder)
+
+    def test_check_requires_just_the_two_regular_files(self):
+        folder = self.root / "pair"
+        self.run_cli("--out", folder)
+        document = folder / "croissant.json"
+        notes = folder / "unreviewed.txt"
+        notes.write_text("invented")
+        with self.assertRaises(module.pub.ReleaseError):
+            self.run_cli("--check", folder)
+        notes.unlink()
+        original = document.read_bytes()
+        document.write_bytes(original + b" ")
+        with self.assertRaises(module.pub.ReleaseError):
+            self.run_cli("--check", folder)
+        document.unlink()
+        with self.assertRaises(module.pub.ReleaseError):
+            self.run_cli("--check", folder)
+        document.mkdir()
+        with self.assertRaises(module.pub.ReleaseError):
+            self.run_cli("--check", folder)
+
+    @unittest.skipIf(
+        sys.platform == "win32", "Creating symlinks on Windows can require additional rights"
+    )
+    def test_check_rejects_links_even_to_identical_content(self):
+        folder = self.root / "pair"
+        self.run_cli("--out", folder)
+        alias = self.root / "alias"
+        alias.symlink_to(folder, target_is_directory=True)
+        with self.assertRaises(module.pub.ReleaseError):
+            self.run_cli("--check", alias)
+        path = folder / "croissant.json"
+        copy_path = path.rename(self.root / "copy")
+        path.symlink_to(copy_path)
+        with self.assertRaises(module.pub.ReleaseError):
+            self.run_cli("--check", folder)
+
+    def test_export_checks_the_written_contents(self):
+        target = self.root / "pair"
+        write = Path.write_bytes
+
+        def truncate(path, data):
+            return write(path, data[:-1] if path.name == "croissant.json" else data)
+
+        with (
+            patch.object(Path, "write_bytes", truncate),
+            self.assertRaisesRegex(module.pub.ReleaseError, "croissant.json"),
+        ):
+            self.run_cli("--out", target)
+        self.assertTrue((target / "release-inventory.json").is_file())
 
     def test_cli_preserves_existing_outputs(self):
         receipt = self.root / "receipt.json"

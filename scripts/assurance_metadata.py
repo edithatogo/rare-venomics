@@ -182,19 +182,48 @@ def croissant(value: Record) -> Record:
     }
 
 
+def check_export(directory: Path, expected: dict[str, bytes]) -> None:
+    """Require the exact two-file export before using it as received evidence."""
+    if (
+        directory.is_symlink()
+        or not directory.is_dir()
+        or {p.name for p in directory.iterdir()} != expected.keys()
+    ):
+        raise pub.ReleaseError("expected only the release inventory and Croissant document")
+    for name, data in expected.items():
+        path = directory / name
+        if (
+            path.is_symlink()
+            or not path.is_file()
+            or path.stat().st_size != len(data)
+            or path.read_bytes() != data
+        ):
+            raise pub.ReleaseError(f"{name} differs from the verified receipt")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--out", type=Path, help="Write and check a new metadata directory")
+    mode.add_argument("--check", type=Path, help="Compare an existing export without writing")
     args = parser.parse_args()
     value = inventory(args.root, pipeline.load_json(args.receipt.read_bytes()))
+    files = {
+        name: (json.dumps(document, indent=2) + "\n").encode()
+        for name, document in (
+            ("release-inventory.json", value),
+            ("croissant.json", croissant(value)),
+        )
+    }
+    if args.check is not None:
+        check_export(args.check, files)
+        return
     args.out.mkdir(parents=True, exist_ok=False)
-    for name, document in (
-        ("release-inventory.json", value),
-        ("croissant.json", croissant(value)),
-    ):
-        (args.out / name).write_text(json.dumps(document, indent=2) + "\n")
+    for name, data in files.items():
+        (args.out / name).write_bytes(data)
+    check_export(args.out, files)
 
 
 if __name__ == "__main__":

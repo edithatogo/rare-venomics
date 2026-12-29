@@ -777,3 +777,73 @@ candidate and its PR. Reconcile historical pilot status here; do not create a
 receipt-only successor PR or another scheduler.
 
 [routing-evaluation]: ../../../research/qualification/repository-routing-2026-12-17/evaluation-protocol.md
+
+## 28 December — A08 readback of exported release metadata
+
+The [independent Croissant replay][croissant-reader] loaded the historical
+34 releases, the expanded 67 releases and the three public GSE299394 table
+identities. All 817 changed values passed the structural reader and failed
+the source comparison. The exporter's new read-only mode checks an existing
+pair of files against the verified inputs. The mixed inventories retain
+seven strict BioCroissant gaps each. The historical publications, release
+terms and milestone status stay unchanged.
+
+[croissant-reader]: ../../../research/qualification/release-metadata-readback-2026-12-27/external-validation-2026-12-28.md
+
+## FAIR software assessment on protected changes
+
+The four hosted assessments used the same README, licence, citation
+and CodeMeta file hashes. There was no local howfairis configuration.
+Each PR job checked out the PR head. Each main job used the receiving
+commit. The matched trees and five source paths were checked separately.
+
+| PR | Event | Run | Assessment | Build |
+| --- | --- | --- | --- | --- |
+| 545 | PR | [52385234538][fair-545-pr] | 18087352835 | 18088555670 |
+| 545 | Main | [52393851481][fair-545-main] | 18091830577 | 18090133057 |
+| 546 | PR | [52402794217][fair-546-pr] | 18095740480 | 18094861793 |
+| 546 | Main | [52409918491][fair-546-main] | 18098177328 | 18096324788 |
+
+The last two columns give the artifact IDs. All four runs used the
+pinned howfairis 0.14.2+rv.1 wheel. Both package hashes, three module
+identities and ten builder, parser and native tests matched in each
+build. Replaying each assessment against its output and HTTP record
+gave four of five recommendations. The repository, licence, citation
+and checklist checks passed. No registry indicator matched.
+
+Each run recorded seven successful responses and four optional
+metadata lookups with HTTP 404. The repository and licence requests
+succeeded. The CLI exited with code 1 because the README lacked the
+FAIR badge. The observation establishes neither certification nor
+external registry acceptance. It changes no badge, release or setting.
+
+[fair-545-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52385234538/job/162035668549
+[fair-545-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52393851481/job/162064921121
+[fair-546-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52402794217/job/162095218183
+[fair-546-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52409918491/job/162119123593
+
+## Check all five public reference files before use
+
+Both [native reference jobs][aux-native] and [performance checks][aux-perf]
+used the same five pinned objects. A request for the third object failed
+on [PR 547 main][aux-fail]. Preserve the earlier incomplete attempt and
+the results of the full rerun separately. The [reader][aux-inputs] now
+serves both workflows. It verifies the two contracts, retries only
+HTTP 503 at open, then checks all five stored files before exposing
+the input directory. A late or incorrect body fails the job. The
+[transfer protocol][aux-transfer] defines the limits.
+
+The [workflow tests][aux-tests] compare both sets of filters for the
+reader, tests, direct dependencies and contracts. Each caller checks
+the inputs before mounting them read-only. An isolated shell replay
+with a stand-in reader returning exit code 17 left no source marker.
+Exit zero recorded the requested revision. The container, stage order,
+technical scope and all scientific and release decisions stay unchanged.
+Check the original identities and stage results on the PR and main.
+
+[aux-native]: ../../../.github/workflows/native-reference.yml
+[aux-perf]: ../../../.github/workflows/performance-rust-qualification.yml
+[aux-inputs]: ../../../scripts/qualify_reference_inputs.py
+[aux-fail]: https://github.com/edithatogo/rare-venomics/actions/runs/52425172198/job/162170991354
+[aux-tests]: ../../../scripts/tests/test_native_reference_workflow.py
+[aux-transfer]: ../../../research/qualification/t07-enrichment-stages-2026-12-28/protocol.md#recover-the-five-public-reference-inputs

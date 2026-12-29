@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Check the complete release inventory against its registered manifests and verified remote observations before projecting FAIR metadata. Keep provider, core, biomedical extension and publication decisions separate.",
+  "objective": "Verify the sources and stored files for release inventories and unrelated technical reference checks. Preserve the reviewed manifests, original contracts and existing rights and qualification decisions.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "fix/verify-release-metadata-inventory-20261227",
-  "pull_request": 537,
+  "branch": "feat/check-received-release-metadata-20261228",
+  "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -75,7 +75,9 @@
     "Reconcile dated acquisition, Silver, Gold and offline BioCroissant evidence with the milestone scopes. Preserve every milestone status and dependency and verify the generated track list stays identical.",
     "Reproduce the checked-in discovery report from the registered plan. Verify the earlier scheduled PR against its originating artifact. Account separately for all 67 selections, any transfer receipts and the 18 unresolved source decisions.",
     "Verify both GitHub artifacts for the two pushes and one scheduled publisher run through PR #535. Reproduce each Bronze reconciliation, preserve every failed outcome and reject incomplete inventories without exporting metadata.",
-    "Match the completed push after PR #536 with the separate archive-only run at its own immutable revision. Retain both first-attempt cancellations. Verify all 304 observations in the shared selection, the offline 67-release projection and all seven strict gaps. Keep the two provider inventories separate and retain the eight unscanned objects. Keep the 18-source and private custody decisions open."
+    "Match the completed push after PR #536 with the separate archive-only run at its own immutable revision. Retain both first-attempt cancellations. Verify all 304 observations in the shared selection, the offline 67-release projection and all seven strict gaps. Keep the two provider inventories separate and retain the eight unscanned objects. Keep the 18-source and private custody decisions open.",
+    "Use the reviewed common reader for all five public inputs of the separate native reference. Keep both triggers and the original consumer stages. A failed reader must stop before the source marker. Recheck all five original hashes and existing stage results on the PR and main.",
+    "Check the two exported files against the complete verified inventory before use. Require a read-only repeat check and reject changed pairs even when each file passes the external reader. Preserve the withheld inventories, reader warnings, strict gaps, private-data restrictions and earlier releases."
   ],
   "context": [
     "AGENTS.md",
@@ -385,7 +387,13 @@
         "research/qualification/release-metadata-readback-2026-12-27/discovery-intake-2026-12-28.json",
         "research/qualification/release-metadata-readback-2026-12-27/registered-transfers-2026-12-28.json",
         "scripts/advisory_triage.py",
-        "scripts/tests/test_advisory_triage.py"
+        "scripts/tests/test_advisory_triage.py",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "research/qualification/release-metadata-readback-2026-12-27/external-validation-2026-12-28.json",
+        "research/qualification/release-metadata-readback-2026-12-27/external-validation-2026-12-28.md",
+        "scripts/tests/test_native_reference_workflow.py"
       ]
     },
     {
@@ -957,6 +965,41 @@
       "path": "research/qualification/release-metadata-readback-2026-12-27/registered-transfers-2026-12-28.json",
       "kind": "execution",
       "sha256": "f04358133e7906c784c9b2995a4d3bcce83f4c53c85b2b777385f41c5c33e5ce"
+    },
+    {
+      "path": ".github/workflows/native-reference.yml",
+      "kind": "implementation",
+      "sha256": "a2e5d71a3682e9a28d01103f99516744bcc9a69474d237ae5d577d4f197ee252"
+    },
+    {
+      "path": "scripts/tests/test_native_reference_workflow.py",
+      "kind": "acceptance",
+      "sha256": "6f28fa20d0b8427ba21ba4cea91b228e449a1cf8d641c015e12bd5289b67d6aa"
+    },
+    {
+      "path": "scripts/assurance_metadata.py",
+      "kind": "implementation",
+      "sha256": "b7bb2687bf9f676ef8cb3df3ab1da7fe540f7dd6de64464fbdf6bc9bb3cbade7"
+    },
+    {
+      "path": "scripts/tests/test_assurance_metadata.py",
+      "kind": "acceptance",
+      "sha256": "ac7ac763995c4f11d7431f947489ad729b2d1a8bbb6c2c36545ec9507dbdf730"
+    },
+    {
+      "path": "research/qualification/release-metadata-readback-2026-12-27/external-validation-2026-12-28.md",
+      "kind": "acceptance",
+      "sha256": "c08a1f0dc2ea154c52a671b881a0566bd17b84b56d87cf038be7ce60de19710d"
+    },
+    {
+      "path": "research/qualification/release-metadata-readback-2026-12-27/external-validation-2026-12-28.json",
+      "kind": "execution",
+      "sha256": "0502637ef533f13a6dd09394de7f17dd34c782003a0b4c1f9052196873e9fd25"
+    },
+    {
+      "path": "conductor/tracks/t00-assurance/plan.md",
+      "kind": "acceptance",
+      "sha256": "e531ad8c3237f2edde92391182337864f139aae82599bb7fd6977c1c489a1040"
     }
   ],
   "exclusions": [

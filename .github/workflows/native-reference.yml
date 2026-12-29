@@ -4,6 +4,13 @@ on:
   pull_request:
     paths:
       - scripts/tests/qualify_reference.R
+      - scripts/qualify_reference_inputs.py
+      - scripts/tests/test_qualify_reference_inputs.py
+      - scripts/qualify_preprocessing.py
+      - scripts/qualify_limma.py
+      - scripts/acquisition_batch.py
+      - research/contracts/sesame-hm450-raw-q-v1.json
+      - scripts/tests/test_native_reference_workflow.py
       - scripts/cohort_native_qc.py
       - scripts/native_cohort_qc.R
       - scripts/tests/test_cohort_native_qc.py
@@ -23,6 +30,13 @@ on:
     branches: [main]
     paths:
       - scripts/tests/qualify_reference.R
+      - scripts/qualify_reference_inputs.py
+      - scripts/tests/test_qualify_reference_inputs.py
+      - scripts/qualify_preprocessing.py
+      - scripts/qualify_limma.py
+      - scripts/acquisition_batch.py
+      - research/contracts/sesame-hm450-raw-q-v1.json
+      - scripts/tests/test_native_reference_workflow.py
       - scripts/cohort_native_qc.py
       - scripts/native_cohort_qc.R
       - scripts/tests/test_cohort_native_qc.py
@@ -57,35 +71,8 @@ jobs:
       - name: Verify unrelated technical fixture against existing input pins
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/atlas-reference-input" artifacts/reference-qualification
-          python3 - "$RUNNER_TEMP/atlas-reference-input" <<'PY'
-          import hashlib
-          import json
-          import sys
-          import urllib.request
-          from pathlib import Path
-          dest = Path(sys.argv[1])
-          pins = json.loads(Path("research/contracts/sesame-hm450-raw-q-v1.json").read_text())["inputs"]
-          pins["NCBI2Reactome_All_Levels.txt"] = json.loads(Path("research/contracts/reactome-v98.json").read_text())["input"]
-          keys = (
-              "idats/HM450/3999492009_R01C01_Grn.idat",
-              "idats/HM450/3999492009_R01C01_Red.idat",
-              "assets/HM450/HM450.ordering.tsv.gz",
-              "assets/HM450/HM450.hg38.coord.tsv.gz",
-              "NCBI2Reactome_All_Levels.txt",
-          )
-          for name in keys:
-              pin = pins[name]
-              with urllib.request.urlopen(pin["url"], timeout=120) as response:
-                  payload = response.read()
-              assert len(payload) == pin["bytes"]
-              assert hashlib.sha256(payload).hexdigest() == pin["sha256"]
-              (dest / Path(name).name).write_bytes(payload)
-              print(name, len(payload), pin["sha256"])
-          Path("artifacts/reference-qualification/reactome-source.json").write_text(
-              Path("research/contracts/reactome-v98.json").read_text()
-          )
-          PY
+          mkdir -p artifacts/reference-qualification
+          python3 scripts/qualify_reference_inputs.py "$RUNNER_TEMP/atlas-reference-input"
           printf '%s\n' "$GITHUB_SHA" > artifacts/reference-qualification/source-revision.txt
       - name: Execute installed reference package route on unrelated technical and synthetic inputs
         run: |
