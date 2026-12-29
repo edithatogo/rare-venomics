@@ -133,6 +133,31 @@ fn selected_event(values: Option<&[f64]>, set: Option<usize>) -> Option<bool> {
     })
 }
 
+// P(X >= minimum) for X ~ Binomial(n, p). Reflect the count when p
+// exceeds one half so the odds never exceed one. Relative to the first
+// term, the weights sum to at most 2^n for the two supported sizes.
+// Normalising them avoids raising a tiny probability to the power n.
+fn binomial_upper_tail(n: usize, minimum: usize, p: f64) -> f64 {
+    let reflect = p > 0.5;
+    let odds = if reflect {
+        (1.0 - p) / p
+    } else {
+        p / (1.0 - p)
+    };
+    let mut weight = 1.0;
+    let mut total = 0.0;
+    let mut tail = 0.0;
+    for j in 0..=n {
+        let successes = if reflect { n - j } else { j };
+        total += weight;
+        if successes >= minimum {
+            tail += weight;
+        }
+        weight *= odds * (n - j) as f64 / (j + 1) as f64;
+    }
+    tail / total
+}
+
 fn checked_interval(
     kind: &str,
     n: usize,
@@ -169,6 +194,13 @@ fn checked_interval(
             "wrong analytic all-event interval",
         )?;
     }
+    // Invert the two Clopper-Pearson definitions at the supplied limits.
+    // The upper limit uses the complementary count of failures.
+    ensure(
+        (k == 0 || near(binomial_upper_tail(n, k, lower), tail))
+            && (k == n || near(binomial_upper_tail(n, n - k, 1.0 - upper), tail)),
+        "incorrect binomial tail at a reported interval limit",
+    )?;
     Ok(Interval { lower, upper })
 }
 
@@ -454,6 +486,39 @@ fn receive_case(case: &Case, layout: &Layout, sets: &[GeneSet]) -> Result<Receiv
         derived_requests: family.requests().cloned().collect(),
         native_request: diagnose_native_requests(&case.native),
     })
+}
+
+// A caller owns one fresh scratch exchange. The receipt is moved last, so
+// interruptions during the seven renames cannot certify an incomplete set.
+const REPORT_NAMES: [&str; 7] = [
+    "rust-known-truth-results.tsv",
+    "rust-known-truth-native-request.tsv",
+    "known-truth-risks.tsv",
+    "known-truth-primary.tsv",
+    "known-truth-paired.tsv",
+    "known-truth-summary.tsv",
+    "rust-known-truth-receipt.tsv",
+];
+
+fn start_reports(directory: &Path) -> Result<[PathBuf; 7]> {
+    // Keep pending diagnostics flat for the existing bounded upload step.
+    let pending = REPORT_NAMES.map(|name| directory.join(format!("{name}.pending")));
+    let outputs = REPORT_NAMES.map(|name| directory.join(name));
+    for path in outputs.iter().chain(&pending) {
+        match path.symlink_metadata() {
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Err(error) => return Err(error.into()),
+            Ok(_) => return Err(failure("known-truth output already exists")),
+        }
+    }
+    Ok(pending)
+}
+
+fn finish_reports(directory: &Path, pending: &[PathBuf; 7]) -> Result<()> {
+    for (file, name) in pending.iter().zip(REPORT_NAMES) {
+        fs::rename(file, directory.join(name))?;
+    }
+    Ok(())
 }
 
 pub(super) fn run(directory: &Path) -> Result<()> {
@@ -916,13 +981,22 @@ pub(super) fn run(directory: &Path) -> Result<()> {
     let mut recurrence_mismatches = 0_usize;
     let mut recurrence_failures = 0_usize;
     let mut receiver_completed = 0_usize;
-    let mut result_file = File::create(directory.join("rust-known-truth-results.tsv"))?;
+    let pending = start_reports(directory)?;
+    let [
+        results,
+        requests,
+        risks,
+        primary,
+        paired,
+        summary_path,
+        receipt_path,
+    ] = &pending;
+    let mut result_file = File::create_new(results)?;
     writeln!(
         result_file,
         "case_id\tset_id\tnative_receiver_fdr\tdiagnostic_p\tdiagnostic_fdr\treceiver_status\tdiagnostic_status"
     )?;
-    let mut native_request_file =
-        File::create(directory.join("rust-known-truth-native-request.tsv"))?;
+    let mut native_request_file = File::create_new(requests)?;
     writeln!(native_request_file, "{NATIVE_REQUEST_HEADER}")?;
     for (id, case) in &cases {
         let native: Option<Vec<f64>> = case.native.iter().map(|row| row.adjusted).collect();
@@ -1031,12 +1105,12 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         )? == native_computed,
         "native status count mismatch",
     )?;
-    let mut risk_file = File::create(directory.join("known-truth-risks.tsv"))?;
+    let mut risk_file = File::create_new(risks)?;
     writeln!(
         risk_file,
         "method\tscenario\tendpoint\tplanned\tobserved\tevents\tmissing\tlower\tupper\tcoverage"
     )?;
-    let mut primary_file = File::create(directory.join("known-truth-primary.tsv"))?;
+    let mut primary_file = File::create_new(primary)?;
     writeln!(
         primary_file,
         "scenario\tendpoint\tplanned\tobserved\tevents\tmissing\tlower\tupper\tpractical_limit"
@@ -1123,7 +1197,7 @@ pub(super) fn run(directory: &Path) -> Result<()> {
             }
         }
     }
-    let mut paired_file = File::create(directory.join("known-truth-paired.tsv"))?;
+    let mut paired_file = File::create_new(paired)?;
     writeln!(
         paired_file,
         "contrast\tset_id\tplanned\tobserved\tfirst_only\tsecond_only\tdifference\tlower\tupper\tcoverage"
@@ -1180,7 +1254,7 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         "primary endpoint census",
     )?;
     let status = primary_status(&null_primary, &power_primary, native_computed == 3072);
-    let mut summary = File::create(directory.join("known-truth-summary.tsv"))?;
+    let mut summary = File::create_new(summary_path)?;
     writeln!(summary, "key\tvalue")?;
     for (key, value) in [
         (
@@ -1231,7 +1305,7 @@ pub(super) fn run(directory: &Path) -> Result<()> {
         "native input manifest changed during Rust receiving",
     )?;
     verify_named_hashes(directory, &required_files)?;
-    let mut receipt = File::create(directory.join("rust-known-truth-receipt.tsv"))?;
+    let mut receipt = File::create_new(receipt_path)?;
     writeln!(receipt, "key\tvalue")?;
     for (key, value) in [
         ("schema", "meth-enrichment-known-truth-rust-v1".to_owned()),
@@ -1275,6 +1349,16 @@ pub(super) fn run(directory: &Path) -> Result<()> {
     ] {
         writeln!(receipt, "{key}\t{value}")?;
     }
+    drop((
+        result_file,
+        native_request_file,
+        risk_file,
+        primary_file,
+        paired_file,
+        summary,
+        receipt,
+    ));
+    finish_reports(directory, &pending)?;
     println!(
         "known_truth_primary={status} native_computed={native_computed}/3072 \
          receiver_failures={receiver_failures} recurrence_mismatches={recurrence_mismatches} \
@@ -1289,6 +1373,34 @@ pub(super) fn run(directory: &Path) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn known_truth_outputs_are_single_use_and_receipt_moves_last() {
+        let root = std::env::temp_dir().join(format!("en07-reports-{}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        let pending = start_reports(&root).unwrap();
+        for path in REPORT_NAMES
+            .map(|name| root.join(name))
+            .iter()
+            .chain(&pending)
+        {
+            fs::write(path, b"prior").unwrap();
+            assert!(start_reports(&root).is_err());
+            assert_eq!(fs::read(path).unwrap(), b"prior");
+            fs::remove_file(path).unwrap();
+        }
+        for (path, name) in pending.iter().zip(REPORT_NAMES) {
+            if name != "known-truth-summary.tsv" {
+                fs::write(path, name).unwrap();
+            }
+        }
+        assert!(finish_reports(&root, &pending).is_err());
+        let receipt = "rust-known-truth-receipt.tsv";
+        assert!(!root.join(receipt).exists());
+        assert!(root.join(format!("{receipt}.pending")).is_file());
+        assert!(start_reports(&root).is_err());
+        fs::remove_dir_all(root).unwrap();
+    }
 
     #[test]
     fn native_request_export_preserves_binary64_arguments_and_receiver_failures() {
@@ -1452,6 +1564,53 @@ mod tests {
         assert!(checked_interval("primary", 512, 0, tail, 0.0, 0.0).is_err());
         assert!(checked_interval("primary", 512, 0, tail, 0.001, upper).is_err());
         assert!(checked_interval("joint_methods", 512, 0, tail, 0.0, upper).is_err());
+    }
+
+    #[test]
+    fn verify_both_tails_of_the_frozen_interior_intervals() {
+        // From the complete R qbeta lookup. The changed values at 99/128
+        // still bracket the estimate and lie between the adjacent rows.
+        let tail = 0.05 / 14.0;
+        let lower = 0.660_033_877_495_748_4;
+        let upper = 0.864_114_204_384_268_9;
+        assert!(checked_interval("primary", 128, 99, tail, lower, upper).is_ok());
+        assert!(checked_interval("primary", 128, 99, tail, lower + 0.001, upper).is_err());
+        assert!(checked_interval("primary", 128, 99, tail, lower, upper - 0.001).is_err());
+
+        for (kind, alpha, count, low, high) in [
+            (
+                "primary",
+                tail,
+                2,
+                0.000_170_059_662_096_650_5,
+                0.018_781_813_972_575_28,
+            ),
+            (
+                "pointwise",
+                0.025,
+                256,
+                0.455_821_674_119_619_94,
+                0.544_178_325_880_380_1,
+            ),
+            (
+                "paired",
+                0.0125,
+                1,
+                2.456_763_220_855_466e-5,
+                0.012_397_457_103_173_082,
+            ),
+            (
+                "paired",
+                0.0125,
+                511,
+                0.987_602_542_896_826_9,
+                0.999_975_432_367_791_4,
+            ),
+        ] {
+            assert!(checked_interval(kind, 512, count, alpha, low, high).is_ok());
+            assert!(checked_interval(kind, 512, count, alpha, 0.0, high).is_err());
+            assert!(checked_interval(kind, 512, count, alpha, low, 1.0).is_err());
+        }
     }
 
     #[test]

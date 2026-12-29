@@ -1235,14 +1235,20 @@ No automatic producer/default-method switch follows.
   original stage. Each run matched all 36 file identities and 180 field
   summaries. Retain earlier failures and unstable timing blocks. The
   instrumented comparison cannot establish whole-job performance.
-- [ ] Rank whole-workload costs and compare avoided copies/work, bounded
-  cache/layout/batching changes and thread budgets before new dependencies.
+- [x] Rank [the nine hosted definitions][cost-rank] on six events.
+  Compare the existing layout, thread limits, setup costs, repeated
+  output and combined batch sizes. Keep separate batches, fresh installs
+  and the present thread settings.
+- [ ] Rank the other workload families before changing their layout,
+  dependency set or concurrency.
 - [ ] At the limma owner, examine factorisation reuse for identical effective
   designs only if profiling supports it; retain full-family EB/BH and rank.
 - [ ] Run one coherent optimisation experiment, complete oracle comparisons,
   then uninstrumented kernel and end-to-end receiving.
-- [ ] Reject ineffective complexity; record negative results. SIMD, PGO,
-  allocators and parallel reductions need separate measured qualification.
+- [x] Record the negative batching result. Every [two-batch pairing][cost-rank]
+  exceeded the existing artifact budget with the full output contract.
+- [ ] Qualify any SIMD, PGO, allocator or parallel reduction change
+  separately. Reject ineffective complexity and retain negative results.
 
 Exit: useful measured improvement with uncertainty and preserved semantics,
 or a documented decision to retain the simpler implementation.
@@ -1251,12 +1257,17 @@ or a documented decision to retain the simpler implementation.
 
 ### P07 — Implement P1 numerical QC
 
-- [ ] Execute QC-01/QC-02: source/licence disposition, actual caller profile,
-  pinned MethylAid method and intermediate independent reference exports.
+- [x] Complete QC-01 and QC-02 for the [singleton HM450 screen][qc-read].
+  Verify the caller, licences, pinned MethylAid method, 13 measurements
+  and complete intermediate reference comparison on the PR and main.
 - [x] Execute QC-03 to QC-05: five metric calculations, complete-locus
   detection, exact equality flags and current serializer contract.
-- [ ] Execute QC-06: the technical corpus and independently supported platform
-  scope. Carry QC-07/QC-08 performance, shadow and maturity work into P09-P12.
+- [x] Replay the [declared QC-06 HM450 corpus][qc-read] in full. Keep
+  one original input, its two positions and permutations distinct from
+  the ten invented assays. EPIC and EPICv2 remain unsupported here.
+- [ ] Require an independent reference before adding another platform
+  or extending the corpus. Carry QC-07 and QC-08 performance, shadow and
+  maturity work into P09-P12.
 
 Exit: the named QC implementation passes M0-M2 for its declared scope.
 P09-P12 complete its later maturity gates. A pOOBAH replacement cannot stand
@@ -1266,10 +1277,19 @@ in for MethylAid detection.
 
 - [ ] Execute EN-01/EN-02: method/licence contracts and complete independent
   intermediate fixtures for actual gometh/gsameth consumers.
-- [ ] Execute EN-03 to EN-06: named mapping, probe/multi-gene correction,
-  bias/PWF, qualified tails and full-family receiving/BH.
-- [ ] Execute EN-07: prespecified statistical falsification. Carry EN-08
-  performance, downstream shadow and operational qualification into P09-P12.
+- [x] Check EN-03 mapping and EN-04 probe weights and odds on the
+  [synthetic HM450 exchange][mapping-review]. Retain the flattened
+  native annotation, feature and platform limits.
+- [x] Check the EN-05 mathematical bounds for all 15,995 supplied
+  requests and EN-06 raw and received adjustment for the complete
+  GO and Reactome families.
+- [ ] Resolve the 120 finest native discrepancies before any proposed
+  replacement. Qualify additional domains, platforms and custom sets
+  separately. Keep the native tails and the original failure record.
+- [x] Execute the prespecified EN-07 simulation and frozen comparisons.
+  The [single experiment][en-limit] remains inconclusive. Retain the
+  native reference and carry EN-08 performance, downstream shadow and
+  operational qualification into P09-P12.
 
 Exit: the selected enrichment implementation passes M0-M2 and its initial
 statistical falsification. P09-P12 complete later maturity gates. Retain raw
@@ -1286,8 +1306,12 @@ blanket clipping or alternative method disguised as compatibility.
   differential tests, shrunk fuzz cases, targeted mutation and resource limits.
 - [x] Reuse current format/Clippy/coverage/dependency/docs gates; test supported
   feature combinations, MSRV/current compiler and no-default-features.
-- [ ] Qualify actual supported architectures and thread budgets, error/state
-  atomicity, reproducible outputs and documented unsupported cases.
+- [x] Verify [the Linux compiler and feature matrix][rust-six] on
+  x86-64 and Arm64, including the three QC recovery tests. Account
+  for the separate x86-64 reference and test thread settings.
+- [ ] Verify observed resource use, reproducible numerical output and
+  error handling for each supported consumer. Document the limits of
+  the comparison on each architecture.
 - [ ] Review names, APIs, source licences, feature closure, public examples,
   scientific-contract versions, release metadata and dependency provenance.
 
@@ -2452,3 +2476,164 @@ separate. Preserve the [accounting limits][resource-scope]. These
 observations support no throughput estimate, whole-job peak or speedup.
 
 [technical-processes]: #process-accounting-for-the-three-public-technical-pairs
+
+### Separate clocks for the existing enrichment reference
+
+The [EN-01 protocol][en-clock] records exactly which callers and outputs
+are in scope. Four hosted profiles already cover the original workload.
+The sampled tables omit separate PWF and BH measurements. Add ten
+diagnostic clocks only after both original processes pass. Compare both
+complete families with their independent EN-02 exchange. Keep all
+original and received values and failed attempts. Await both hosted
+receipts before crediting these measurements. No performance or method
+decision follows from one instrumented execution.
+
+[en-clock]: ../../../research/qualification/t07-enrichment-stages-2026-12-28/protocol.md
+
+### Verify the prespecified confidence limits
+
+The [same protocol][en-clock] records the EN-07 receiving defect, two
+full executable counterexamples and the independent interval and outcome
+checks. The [receipt][en-limit] binds the original and revised receiver
+hashes to the exact archives. The fixed simulation ran to completion.
+Its result remains inconclusive. Treat repeated receipts as one fixed
+experiment and retain the original native method and all residuals.
+
+Use a fresh directory for each EN-07 exchange. The prior receiver
+could truncate two outputs on interruption while leaving an earlier
+receipt in place. The [interruption test][en-retry] covers the new
+single-writer rule. Keep command status and full output checks separate.
+
+[en-retry]: ../../../research/qualification/t07-enrichment-stages-2026-12-28/protocol.md#interruptions-and-existing-reports
+[en-limit]: ../../../research/qualification/t07-enrichment-stages-2026-12-28/known-truth.json
+
+### Recover an unavailable technical input
+
+The [first attempt and transfer checks][en-source] show why the
+reference job stopped before the R calculation. Retry only a refused
+HTTP 503 open through the existing helper. Retain the exact reference
+contracts and all five original content pins. An incomplete attempt
+gets no reference credit.
+
+[en-source]: ../../../research/qualification/t07-enrichment-stages-2026-12-28/protocol.md#recover-the-five-public-reference-inputs
+
+### Receive the singleton screen and technical corpus
+
+The [PR run][qc-clock-pr] and [main run][qc-clock-main] for PR 547
+returned the same 92 comparison rows, nine invocation outcomes, 41 hash
+records and full runtime versions. Both used R 4.5.2, Bioconductor 3.22,
+MethylAid 1.44.0 and minfi 1.56.0. The recorded executable length and
+digest matched. These are the identities recorded by the two jobs.
+The separate [caller and licence review][screen-array] remains in force.
+
+Each invocation of the comparator used the single approved original pair
+in two named positions. The original and permuted runs each compared
+971,024 detection values with exact passing and missing flags. They also
+compared both raw signal channels, all five summary values and flags in
+each position, 28 intermediate values and all control assignments. The
+denominator is 485,512 loci per position. The ten invented assays added
+30,120 detection positions in each order. All 92 checks passed and every
+reported maximum error was zero. The singleton replay also checked all
+five rows and exact serialization against the unmodified caller.
+
+| Inclusive wall time in seconds | PR | Main |
+| --- | ---: | ---: |
+| `original` | 3.776 | 3.26 |
+| `read.metharray.exp` | 1.373 | 1.341 |
+| `replaceZero` | 0.046999999999997 | 0.0380000000000003 |
+| `detectionP` | 1.022 | 0.854000000000003 |
+| `summarizeControls` | 0.18 | 0.156000000000002 |
+| `summarizeMUvalues` | 1.067 | 0.829999999999998 |
+| `summarizeWholeBunch` | 3.691 | 3.22 |
+| `prepareData` | 0.00100000000000477 | 0.000999999999997669 |
+| `updateObject` | 0 | 0 |
+| `.arrayType` | 0 | 0 |
+| `as.background` | 0.00200000000000244 | 0.00100000000000122 |
+| `instrumented` | 3.697 | 3.225 |
+| `serialize` | 0 | 0 |
+
+Keep zero readings below clock resolution. The [nested timings][screen-timing]
+include their children. Do not sum the rows. Both archives passed the
+auxiliary checks against earlier fixtures. The independent reader rejected
+416 altered qualification records and 158 malformed timing tables per run.
+R04 and R06 reviewed the bounded results. Reuse of the same technical pair
+does not provide biological replication. These MethylAid checks confer no
+EPIC or EPICv2 qualification, sample decision, speedup or production change.
+
+[qc-read]: #receive-the-singleton-screen-and-technical-corpus
+[qc-clock-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52418007591/job/162146464174
+[qc-clock-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52425172182/job/162170765342
+
+### Receiving the cost ranking
+
+The [ranked observations][cost-rank] cover 112 successful jobs in the
+nine hosted definitions over three PR and main pairs. Preserve both
+failed transfers. Exclude the first main attempt of the PR 547
+performance workflow from the pairs, including its eight batches.
+All 168 two-batch combinations exceed the existing per-job upload
+limit. Keep the current layout. The setup cost alone provides no
+evidence for caching executable content.
+
+[cost-rank]: ../../../research/qualification/t07-enrichment-stages-2026-12-28/protocol.md#time-spent-on-the-eight-known-truth-batches
+
+### Reconcile compiler tests with the separate R reference
+
+Each event ran four jobs on Ubuntu 24.04. Both x86-64 and Arm64
+used Rust 1.95.0 and 1.100.1. Cargo build jobs and test threads were
+each set to two. These are settings. Actual simultaneous CPU use and
+numerical reproducibility between architectures remain open.
+
+| PR | Event | Rust matrix | Separate x86-64 reference |
+| ---: | --- | --- | --- |
+| 545 | PR | [52385234303][p09-matrix-545-pr] | [52385234613][p09-ref-545-pr] |
+| 545 | Main | [52393851600][p09-matrix-545-main] | [52393851486][p09-ref-545-main] |
+| 546 | PR | [52402793967][p09-matrix-546-pr] | [52402793886][p09-ref-546-pr] |
+| 546 | Main | [52409918332][p09-matrix-546-main] | [52409918293][p09-ref-546-main] |
+| 547 | PR | [52418007518][p09-matrix-547-pr] | [52418007558][p09-ref-547-pr] |
+| 547 | Main | [52425172198][p09-matrix-547-main] | [52425172126][p09-ref-547-main] |
+
+Each matrix job passed 132 workspace tests with default features,
+the same 132 without defaults and 137 with all features. The
+enrichment example repeated 11 tests. The array example passed
+three additional tests in PRs 545 and 546 and six in PR 547. Its
+new cases check a late failure and retry, output naming and refusal
+to overwrite existing paths. Distinct passing names per job rose
+from 140 to 143. The 9,984 passes include repeats across commands,
+compilers, architectures and events.
+
+Each workspace invocation ignored the same test requiring R. Count
+none of those 72 skips as passes. The six separate reference jobs
+reported identical input and output hashes for the 1,018-row test.
+The first download on the PR 545 reference run failed. Only the
+second attempt qualified. There is no Arm64 reference result.
+
+The main performance run for PR 547 used [attempt two][matrix-retry].
+The earlier four compiler jobs passed, but the reference input
+failed before enrichment. Keep all 15 jobs from attempt one outside
+these figures.
+
+[matrix-retry]: https://github.com/edithatogo/rare-venomics/actions/runs/52425172198/attempts/2
+
+The five local crates still disable publication. Cargo reports
+Apache-2.0 for types, I/O and preprocessing, GPL-2.0-or-later for
+QC and GPL-2.0-only for enrichment. QC adds the optional I/O and
+types dependencies only with the IDAT feature. The same six
+external packages and checksums appear in the lock throughout.
+This check covers the declared dependency and licence information.
+It grants no distribution rights or performance qualification.
+
+[rust-six]: #reconcile-compiler-tests-with-the-separate-r-reference
+[p09-matrix-545-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52385234303
+[p09-ref-545-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52385234613
+[p09-matrix-545-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52393851600
+[p09-ref-545-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52393851486
+[p09-matrix-546-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52402793967
+[p09-ref-546-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52402793886
+[p09-matrix-546-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52409918332
+[p09-ref-546-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52409918293
+[p09-matrix-547-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52418007518
+[p09-ref-547-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52418007558
+[p09-matrix-547-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52425172198
+[p09-ref-547-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52425172126
+
+[mapping-review]: ../../../research/qualification/t07-enrichment-stages-2026-12-28/protocol.md#verify-mapping-bias-and-adjustment-in-the-reference-exchange

@@ -1,0 +1,331 @@
+{
+  "format_version": 1,
+  "scope": "Fixed synthetic EN-07 test and interval validation only",
+  "distinct_experiments": 1,
+  "archive_checks": [
+    {
+      "pr": 545,
+      "event": "pull_request",
+      "checkout": "a3ee63639c210ec8685a5558570c8010cdbcda63",
+      "tree": "d3b675ecd596d8dedebdbbad0beb7aa8e7b993c3",
+      "run": 52385234303,
+      "job": 162062051938,
+      "attempt": 1,
+      "artifact": 18089814741,
+      "archive_bytes": 11580740,
+      "archive_sha256": "8275d59da25b09fafecdd1759c0e99cd88dcc33120ff6499bfb393bd22ce0209",
+      "input_manifest_sha256": "bb4caff79f14b62b57e96091d29c8412efbf5ebe83dd5bec94c7c735ac3be230"
+    },
+    {
+      "pr": 545,
+      "event": "push",
+      "checkout": "e6126fa911759a4f5007f4b313301ca869478b8b",
+      "tree": "d3b675ecd596d8dedebdbbad0beb7aa8e7b993c3",
+      "run": 52393851600,
+      "job": 162087354507,
+      "attempt": 1,
+      "artifact": 18094555714,
+      "archive_bytes": 11580569,
+      "archive_sha256": "ab42883e899f7a6d14209015527668d3b97170e0f74d27214e62683f3788ee9b",
+      "input_manifest_sha256": "7e8258c103193fd29fd7b0954cd9eac579c0523833a9ceb2ddcbac2827a4951c"
+    },
+    {
+      "pr": 546,
+      "event": "pull_request",
+      "checkout": "66b25ee034471051095202d097339cff912328fc",
+      "tree": "1e43d4309e11e7e7280a6ea5ef689bffcd8fcf8d",
+      "run": 52402793967,
+      "job": 162117233403,
+      "attempt": 1,
+      "artifact": 18098295665,
+      "archive_bytes": 11580738,
+      "archive_sha256": "02a2d253fd8318128f89221dc8d5ed745c0eec4bb259fc5313d59d7bf4e728b4",
+      "input_manifest_sha256": "52c6025be03e532bd97c006e3a31460dcbef12fc51078355028816e9a2211620"
+    },
+    {
+      "pr": 546,
+      "event": "push",
+      "checkout": "638ec77aff89df3fd943ccf6877abed382fc191f",
+      "tree": "1e43d4309e11e7e7280a6ea5ef689bffcd8fcf8d",
+      "run": 52409918332,
+      "job": 162142273023,
+      "attempt": 1,
+      "artifact": 18101670568,
+      "archive_bytes": 11580569,
+      "archive_sha256": "e8450adaad369893a227d2fc0ac8fcfa70f84a6bf5a96d56fdf2770a255d6e04",
+      "input_manifest_sha256": "8f7afbda6562fc1fca41891a4aa38da82336693ec53c6f852798242e94631a17"
+    }
+  ],
+  "case_source": 52402793967,
+  "archive_agreement": {
+    "inputs": 23,
+    "identical_inputs": 21,
+    "variable_inputs": [
+      "known-truth-assembly.json",
+      "metadata.tsv"
+    ],
+    "identical_derived": 7,
+    "derived_sha256": {
+      "known-truth-paired.tsv": "c07d254a4d5fa80a9e1913b7c88192049ef53c9f400c7e16ac95a425b5e14074",
+      "known-truth-primary.tsv": "721d3589f301139a96734a4c8941209e93945a40c1aeb51acf0a246bd070f1e0",
+      "known-truth-risks.tsv": "56e5055c0d81eef285eee0b16461aacfe6d3557a41f739abaad1be1ac8850808",
+      "known-truth-summary.tsv": "2b4ee106ebb96d1950a541f6f5ed670b560e4753b4be4aa294c324525a16ad70",
+      "rust-known-truth-native-request.tsv": "6f3053e612a64e533418a48ec41f55b75de75506d1152c117b1a80e8f76e0ab3",
+      "rust-known-truth-receipt.tsv": "99f08b03f108a4af779b57fdc74eebcbee1a96e20ae7ffe9f360ba47bfc0944c",
+      "rust-known-truth-results.tsv": "2e729427c55d5d281429db0f72c6d5e6442c12eee319b423140c120ba04ca56c"
+    }
+  },
+  "case_review": {
+    "above_one_zero_count": 59,
+    "changed_to_one": 161,
+    "decision": "inconclusive",
+    "diagnostic_departures": {
+      "adjusted_decisions": 0,
+      "all_terms": 14522,
+      "p": 10968,
+      "p_and_q": 5571,
+      "q": 9125
+    },
+    "largest_adjusted_error": 2.220446049250313e-16,
+    "max_abs_departure": {
+      "p": 2.574431778867847e-10,
+      "q": 1.7670060969976475e-09
+    },
+    "native_residuals": 14522,
+    "outcomes": 33792,
+    "paired": 10,
+    "pointwise_and_primary": 522,
+    "primary": [
+      {
+        "cell": "balanced-null-threshold",
+        "count": 2,
+        "criterion": "met",
+        "limit": 0.075,
+        "lower": 0.0001700596620966505,
+        "trials": 512,
+        "upper": 0.01878181397257528
+      },
+      {
+        "cell": "density-null-threshold",
+        "count": 6,
+        "criterion": "met",
+        "limit": 0.075,
+        "lower": 0.002806967769644366,
+        "trials": 512,
+        "upper": 0.03127908075416308
+      },
+      {
+        "cell": "shared-null-threshold",
+        "count": 1,
+        "criterion": "met",
+        "limit": 0.075,
+        "lower": 6.987907904543715e-06,
+        "trials": 512,
+        "upper": 0.015154336225121856
+      },
+      {
+        "cell": "combined-null-threshold",
+        "count": 2,
+        "criterion": "met",
+        "limit": 0.075,
+        "lower": 0.0001700596620966505,
+        "trials": 512,
+        "upper": 0.01878181397257528
+      },
+      {
+        "cell": "combined-null-top",
+        "count": 2,
+        "criterion": "met",
+        "limit": 0.075,
+        "lower": 0.0001700596620966505,
+        "trials": 512,
+        "upper": 0.01878181397257528
+      },
+      {
+        "cell": "combined-strong-threshold",
+        "count": 99,
+        "criterion": "inconclusive",
+        "limit": 0.8,
+        "lower": 0.6600338774957484,
+        "trials": 128,
+        "upper": 0.8641142043842689
+      },
+      {
+        "cell": "combined-strong-top",
+        "count": 126,
+        "criterion": "met",
+        "limit": 0.8,
+        "lower": 0.9265431362173009,
+        "trials": 128,
+        "upper": 0.9993179302846209
+      }
+    ],
+    "reported_zero": 552,
+    "scenarios": 9,
+    "secondary_rows": 515,
+    "targets": [
+      {
+        "block_01": 36,
+        "overlap": 2,
+        "scenario": "combined-weak-threshold",
+        "trials": 128
+      },
+      {
+        "block_01": 99,
+        "overlap": 3,
+        "scenario": "combined-strong-threshold",
+        "trials": 128
+      },
+      {
+        "block_01": 62,
+        "overlap": 2,
+        "scenario": "combined-weak-top",
+        "trials": 128
+      },
+      {
+        "block_01": 126,
+        "overlap": 5,
+        "scenario": "combined-strong-top",
+        "trials": 128
+      }
+    ],
+    "trials": 3072,
+    "validated_BH_values": 101376
+  },
+  "intervals": {
+    "lookup_sha256": "1d5c3de6e1a2a9759b256815f6fe4bb8b4da4df8915b884bca8636cc2351f078",
+    "rows": 1926,
+    "nontrivial_limits": 3840,
+    "exact_endpoints": 12,
+    "tail_tolerance": 1e-12,
+    "tail_denominators": {
+      "primary": 280,
+      "pointwise": 40,
+      "paired": 80
+    },
+    "exact_mass_errors": {
+      "paired": {
+        "evaluations": 1280,
+        "max_absolute_residual": 1.9965755678280037e-14
+      },
+      "pointwise": {
+        "evaluations": 1280,
+        "max_absolute_residual": 2.6644006648916424e-14
+      },
+      "primary": {
+        "evaluations": 1280,
+        "max_absolute_residual": 3.3008930213892923e-15
+      }
+    }
+  },
+  "receiver": {
+    "path": "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment/known_truth.rs",
+    "previous_sha256": "c4ad4ea2c8174ba60f606d2099a39723ad662c02f7d58ed6ae48f0a853a7a7d6",
+    "revised_sha256": "9defac58983e2196bc57f1b332d5f214ac55af44957e73907db9a4d07402ef9e",
+    "parent_sha256": "d8e4860287c34b28e73bf880701acd0a4594f5b271fade1ac7ab23e4c5be32c5",
+    "mutation_target": {
+      "kind": "primary",
+      "events": 99,
+      "trials": 128
+    },
+    "full_executable": {
+      "unaltered_outputs_matching": 7,
+      "recomputed_manifests": true,
+      "inputs_unchanged": true,
+      "mutations": [
+        {
+          "limit": "lower",
+          "delta": 0.001,
+          "changed_lookup_sha256": "220109ccdc4bad52a003659f33aa4fa80ffbd8dcea1555752064c04ff32d08b1",
+          "before_exit": 0,
+          "before_changed_outputs": [
+            "known-truth-primary.tsv",
+            "known-truth-risks.tsv"
+          ],
+          "repaired_exit": 1,
+          "repaired_outputs": 0
+        },
+        {
+          "limit": "upper",
+          "delta": -0.001,
+          "changed_lookup_sha256": "60500779fb879ca15fafab3237b88e018be200d69e8f8381815547728e3379a1",
+          "before_exit": 0,
+          "before_changed_outputs": [
+            "known-truth-primary.tsv",
+            "known-truth-risks.tsv"
+          ],
+          "repaired_exit": 1,
+          "repaired_outputs": 0
+        }
+      ]
+    },
+    "isolated_kernel": [
+      {
+        "entries": 1926,
+        "max_error": 2.663841369709985e-14,
+        "min_shift": 4.076793854801419e-05,
+        "rejected": 3840,
+        "rustc": "1.95.0"
+      },
+      {
+        "entries": 1926,
+        "max_error": 2.663841369709985e-14,
+        "min_shift": 4.076793854801419e-05,
+        "rejected": 3840,
+        "rustc": "1.97.1"
+      },
+      {
+        "entries": 1926,
+        "max_error": 2.663841369709985e-14,
+        "min_shift": 4.076793854801419e-05,
+        "rejected": 3840,
+        "rustc": "1.100.1"
+      }
+    ]
+  },
+  "disposition": {
+    "native_reference_retained": true,
+    "standalone_qualification": false,
+    "production_change": false,
+    "participant_release": false,
+    "scientific_admission": false,
+    "performance_acceptance": false
+  },
+  "output_handling": {
+    "scope": "Single Linux writer using synthetic scratch copies",
+    "byte_limit": 2048,
+    "signal": "SIGXFSZ",
+    "previous": {
+      "truncated_bytes_left": {
+        "rust-known-truth-native-request.tsv": 2048,
+        "rust-known-truth-results.tsv": 737
+      },
+      "retained_previous_receipt": true
+    },
+    "revised": {
+      "conflicts_preserved": 28,
+      "fragment_bytes": {
+        "rust-known-truth-native-request.tsv.pending": 2048,
+        "rust-known-truth-results.tsv.pending": 737
+      },
+      "receipt_after_interrupted_write": false,
+      "refused_reuse_of_partial": true,
+      "refused_reuse_of_complete": true,
+      "fresh_replay_digests_matching": 7
+    },
+    "provider_archive_sha256": "02a2d253fd8318128f89221dc8d5ed745c0eec4bb259fc5313d59d7bf4e728b4",
+    "input_manifest_sha256": "52c6025be03e532bd97c006e3a31460dcbef12fc51078355028816e9a2211620",
+    "local_inventory_including_manifest_sha256": "3f98bac18921e9a5c6d9dfce190f6bf16d48238344de4e0141295732b2584ffa",
+    "upload_selector": {
+      "source_sha256": "bb39f08445466fb1ac4a2b8d98028ff109f4630ee8195d3a061f4bf5dee9f358",
+      "local_only": true,
+      "normal": 1,
+      "failed_writes_selected": 1,
+      "interrupted_move_states_selected": 7,
+      "outside_bound_rejected": 3
+    },
+    "atomic_group_move": false,
+    "concurrent_writers": false,
+    "power_loss": false
+  }
+}
