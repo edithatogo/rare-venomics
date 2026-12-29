@@ -3,6 +3,11 @@ name: Reusable GraphRAG Build
 on:
   workflow_call:
     inputs:
+      qualify_probe_identifiers:
+        description: Verify the public GSE299394 probe map against the pinned EPIC reference
+        type: boolean
+        required: false
+        default: false
       qualify_gene_identifiers:
         description: Rebuild the public identifier index for the two reviewed feature maps
         type: boolean
@@ -104,6 +109,49 @@ jobs:
           timeout --signal=TERM --kill-after=10s 360s \
             uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 --with duckdb==2.0.1 \
             python "$directory/verify_public_keys.py" | tee artifacts/medallion/silver-key-check.json
+      - name: Check public cell-line probe coverage against the complete EPIC reference
+        id: probes
+        if: >-
+          inputs.qualify_probe_identifiers == true &&
+          github.event_name == 'workflow_dispatch' &&
+          github.repository == 'edithatogo/rare-venomics' &&
+          github.repository_id == '1467227964' &&
+          github.ref == 'refs/heads/main'
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          umask 077
+          receipt="$RUNNER_TEMP/public-probe-coverage.json"
+          test ! -e "$receipt"
+          graph=artifacts/medallion/graphrag-snapshot.json
+          digest="$(sha256sum "$graph" | cut -d ' ' -f 1)"
+          scratch="$(mktemp -d "$RUNNER_TEMP/probe-check.XXXXXXXX")"
+          trap 'rm -rf -- "$scratch"' EXIT
+          export TMPDIR="$scratch"
+          timeout --signal=TERM --kill-after=5s 210s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 --with pyarrow==26.0.1 \
+            python scripts/silver_probe_identifiers.py --snapshot "$graph" |
+            jq -ces --arg source "$GITHUB_SHA" --argjson run "$GITHUB_RUN_ID" \
+              --argjson attempt "$GITHUB_RUN_ATTEMPT" --arg graph "$digest" '
+              select(length == 1) | .[0] |
+              select(.verified == true and .dataset_id == "GSE299394" and
+                     .participant_measurements == false and .subject_linkage == false and
+                     .reference_redistribution == false and .scientific_admission == false and
+                     .silver_changed == false) |
+              {source_revision:$source, workflow_run_id:$run, attempt:$attempt,
+               graph_sha256:$graph, snapshot_id, input_graph_rev, index_sha256,
+               comparison, dataset_id, verified, subject_linkage, participant_measurements,
+               reference_redistribution, scientific_admission, silver_changed}
+              ' > "$receipt"
+          sha256sum "$receipt"
+      - name: Retain only the public probe coverage receipt
+        if: steps.probes.outcome == 'success'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: public-probe-coverage-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/public-probe-coverage.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Reconstruct the two public gene identifier projections
         id: identifiers
         if: >-

@@ -98,6 +98,10 @@ def edges(root: Path, plan: Record) -> list[Record]:
     return links
 
 
+class PublicReadError(ValueError):
+    """A network error occurred before the immutable input could be verified."""
+
+
 def _download(url: str, size: int, sha256: str) -> bytes:
     """Only immutable registry inputs, in memory, before parsing any content."""
     request = urllib.request.Request(url, headers={"Accept-Encoding": "identity"})
@@ -115,7 +119,7 @@ def _download(url: str, size: int, sha256: str) -> bytes:
         if isinstance(error, urllib.error.HTTPError):
             with suppress(HTTPException, OSError):
                 error.close()
-        raise ValueError("public identifier read failed") from None
+        raise PublicReadError("public identifier read failed") from None
     require(
         len(data) == size and hashlib.sha256(data).hexdigest() == sha256, "identifier input differs"
     )
@@ -257,6 +261,13 @@ def check_relation(bindings: list[Binding], expected: Record) -> set[str]:
     return codes
 
 
+def feature_map_bytes(spec: Record) -> bytes:
+    """Read a pinned public feature map from a verified Silver receipt."""
+    item = spec["object"]
+    url = expression.hub_resolve_url(spec["hub_revision"], item["path_in_repo"])
+    return _download(url, item["size_bytes"], item["sha256"])
+
+
 def _map_rows(spec: Record) -> list[Record]:
     try:
         pa: Any = importlib.import_module("pyarrow")
@@ -264,9 +275,7 @@ def _map_rows(spec: Record) -> list[Record]:
     except ImportError:
         raise ValueError("identifier reading requires PyArrow 26.0.1") from None
     require(pa.__version__ == "26.0.1", "unqualified identifier reader")
-    item = spec["object"]
-    url = expression.hub_resolve_url(spec["hub_revision"], item["path_in_repo"])
-    blob = _download(url, item["size_bytes"], item["sha256"])
+    blob = feature_map_bytes(spec)
     return cast(list[Record], pq.ParquetFile(pa.BufferReader(blob)).read().to_pylist())
 
 
