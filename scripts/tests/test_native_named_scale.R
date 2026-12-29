@@ -8,11 +8,39 @@ output <- args[2L]
 n <- as.integer(args[3L])
 p <- 408966L
 stopifnot(dir.exists(output),!file.exists(file.path(output,"receipt.tsv")),
+    !file.exists(file.path(output,"stage-times.tsv")),
     getRversion()>="4.5.0",getRversion()<"4.6.0",
     as.character(packageVersion("limma"))=="3.66.0")
 
+# Disjoint R-process intervals. The elapsed clock includes waiting for children.
+# Neither self CPU clock includes child processes. Allow ties at clock resolution.
+scale_times <- function(ticks) {
+    stages <- c("start","construct","write_inputs","read_study","verify_study",
+        "release_input","select_families","verify_families",
+        "primary_fit","primary_check","primary_summary_gc",
+        "sensitivity_fit","sensitivity_check","sensitivity_summary_gc","export_and_recheck")
+    stopifnot(identical(names(ticks),stages))
+    times <- t(vapply(ticks,function(tick) {
+        stopifnot(inherits(tick,"proc_time"))
+        tick[c("elapsed","user.self","sys.self")]
+    },numeric(3)))
+    spans <- diff(times)
+    stopifnot(all(is.finite(times)),all(times>=0),all(spans>=0),sum(spans[,1L])>0)
+    data.frame(process_id=Sys.getpid(),stage=stages[-1L],
+        start_seconds=times[-nrow(times),1L]-times[1L,1L],
+        elapsed_seconds=spans[,1L],user_self_seconds=spans[,2L],
+        system_self_seconds=spans[,3L],row.names=NULL)
+}
+
 run_scale <- function() {
-    started <- proc.time()[["elapsed"]]
+    ticks <- list()
+    mark <- function(stage) {
+        now <- proc.time()
+        stopifnot(is.null(ticks[[stage]]))
+        ticks[[stage]] <<- now
+        now[["elapsed"]]
+    }
+    started <- mark("start")
     root <- tempfile("atlas-scale-")
     stopifnot(dir.create(root))
     on.exit(unlink(root,recursive=TRUE),add=TRUE)
@@ -46,6 +74,7 @@ run_scale <- function() {
     M[kind==1L,case==0L] <- NA_real_
     M[kind %in% c(2L,3L),1L] <- NA_real_
     M[kind==3L,2L] <- NA_real_
+    mark("construct")
     # Reverse actual matrix axes and design rows; the named manifests are authoritative.
     write_tsv(features,file.path(root,"features.tsv"))
     write_tsv(sample_table,file.path(root,"samples.tsv"))
@@ -59,30 +88,34 @@ run_scale <- function() {
     write_tsv(data.frame(key=c("scope","scale",files),
         value=c("synthetic_only","M_log2_ratio",unname(pins))),manifest)
     pin <- atlas_sha256(manifest)
-    generation_seconds <- proc.time()[["elapsed"]]-started
-    read_start <- proc.time()[["elapsed"]]
+    read_start <- mark("write_inputs")
+    generation_seconds <- read_start-started
     study <- atlas_read_study(root,pin)
+    mark("read_study")
     stopifnot(identical(study$M,M),identical(study$design,X),
         identical(study$features$probe,probes),
         identical(study$samples$sample,samples),
         identical(study$samples$case,case))
-    read_seconds <- proc.time()[["elapsed"]]-read_start
+    read_seconds <- mark("verify_study")-read_start
     rm(M)
     invisible(gc(full=TRUE))
-    family_start <- proc.time()[["elapsed"]]
+    family_start <- mark("release_input")
     families <- atlas_feature_families(study)
+    mark("select_families")
     primary <- which(kind>=5L)
     sensitivity <- which(kind>=5L|kind %in% c(2L,3L))
     stopifnot(identical(families$primary,probes[primary]),
         identical(families$sensitivity,probes[sensitivity]))
-    family_seconds <- proc.time()[["elapsed"]]-family_start
     # Never split the native moderation or BH family; group only the OLS oracle.
     rows <- list(primary=primary,sensitivity=sensitivity)
     summaries <- list()
+    fit_start <- mark("verify_families")
+    family_seconds <- fit_start-family_start
     for (family in names(rows)) {
-        fit_start <- proc.time()[["elapsed"]]
+        # Include selection, matrix slicing and the complete native call in fit.
         selected <- rows[[family]]
         fit <- atlas_fit_family(study$M[selected,,drop=FALSE],study$design)
+        mark(paste0(family,"_fit"))
         stopifnot(identical(fit$id,probes[selected]))
         errors <- c(effect=0,ordinary_se=0,df=0)
         for (pattern in c("complete","one_missing","two_missing")) {
@@ -113,12 +146,14 @@ run_scale <- function() {
             abs(fit$ci_upper-(fit$effect+half)))
         stopifnot(errors["effect"]<=1e-10,errors["ordinary_se"]<=1e-10,
             errors["df"]==0,p_error<=1e-10,bh_error<=1e-12,ci_error<=1e-10)
+        checked <- mark(paste0(family,"_check"))
         summaries[[family]] <- data.frame(family=family,features=length(selected),
             effect_error=unname(errors["effect"]),ordinary_se_error=unname(errors["ordinary_se"]),
             df_error=unname(errors["df"]),p_error=p_error,bh_error=bh_error,ci_error=ci_error,
-            elapsed_seconds=proc.time()[["elapsed"]]-fit_start)
+            elapsed_seconds=checked-fit_start)
         rm(fit,half)
         invisible(gc(full=TRUE))
+        fit_start <- mark(paste0(family,"_summary_gc"))
     }
     write_tsv(do.call(rbind,summaries),file.path(output,"fit-summary.tsv"))
     stopifnot(atlas_sha256(manifest)==pin,
@@ -126,6 +161,8 @@ run_scale <- function() {
     write_tsv(data.frame(file=files,bytes=file.info(file.path(root,files))$size,
         sha256=unname(pins)),file.path(output,"input-hashes.tsv"))
     capture.output(sessionInfo(),file=file.path(output,"session-info.txt"))
+    mark("export_and_recheck")
+    write_tsv(scale_times(ticks),file.path(output,"stage-times.tsv"))
     source_path <- sub("^--file=","",grep("^--file=",commandArgs(),value=TRUE))
     stopifnot(length(source_path)==1L)
     # Linux process high-water RSS, not a container-wide peak.

@@ -744,3 +744,56 @@ fn bh_matches_threshold_counts_on_complete_ordered_families() {
     let expected = [12., 6., 48., 12., 256., 12.].map(|v| v / 256.);
     assert_eq!(adjust_bh(&raw).unwrap(), expected);
 }
+
+#[test]
+fn equal_probabilities_do_not_hide_an_incomplete_or_mislabelled_exchange() {
+    let family = prepare_family(&mapping(), &sets()).unwrap();
+    // Every nonempty subset has the same BH values. Only the request and
+    // length checks can distinguish the malformed exchanges below.
+    let native: Vec<_> = family
+        .requests()
+        .map(|request| NativeTail {
+            request: request.clone(),
+            raw_p: 1.0,
+            raw_fdr: 1.0,
+        })
+        .collect();
+    assert_eq!(native.len(), 3);
+    assert!(receive_native_tails(&family, &native).is_ok());
+
+    let reject = |rows: &[NativeTail]| {
+        assert_eq!(
+            receive_native_tails(&family, rows),
+            Err(EnrichmentError::ExchangeMismatch)
+        );
+    };
+    reject(&native[..2]);
+    let mut extra = native.clone();
+    extra.push(native[2].clone());
+    reject(&extra);
+
+    // Change just one field. In particular 1.25 still truncates to 1.
+    let reject_change = |change: fn(&mut TailRequest)| {
+        let mut changed = native.clone();
+        change(&mut changed[0].request);
+        reject(&changed);
+    };
+    reject_change(|row| row.set_id.push_str("-other"));
+    reject_change(|row| row.red += 1);
+    reject_change(|row| row.white += 1);
+    reject_change(|row| row.fractional_de = 1.25);
+}
+
+#[test]
+fn the_reported_count_truncates_fractional_overlap_before_the_urn_tail() {
+    // A draw of two from three red and three white has probability
+    // 1 - choose(3, 2) / choose(6, 2) = 4/5 of including at least one red.
+    let mut urn = request(3, 3, 2, 1.0, 1);
+    urn.fractional_de = 1.75;
+    assert!(diagnostic_wallenius_tail(&urn, 3).is_ok_and(|p| (p - 0.8).abs() < 1e-12));
+    urn.reported_de = 2;
+    assert_eq!(
+        diagnostic_wallenius_tail(&urn, 3),
+        Err(EnrichmentError::InvalidNumeric)
+    );
+}

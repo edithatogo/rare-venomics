@@ -1500,3 +1500,23 @@ confidence limits before accepting any derived reports. Keep the
 [inconclusive result][preserve-en] and all production and scientific holds.
 
 [preserve-en]: performance-and-rust-plan.md#verify-the-prespecified-confidence-limits
+
+### 29 December 2026 — Tenth scheduled limma check
+
+The [tenth run][limma-dec29-run] succeeded. Its six blocks split into
+three groups of two across CPU and kernel configurations. The frozen
+comparison requires six comparable blocks on one date.
+
+The [observation][limma-dec29-observation] links to the ninth receipt.
+The replay preserved the four failed dates and six dates with split
+runtimes. It verified 58 scheduled blocks and six blocks from the
+separate push. All 4,096 invocations belong to those 64 blocks.
+The push contributes no eligible date.
+
+No date has qualified. Four dates remain, so the ten-day minimum is
+unreachable in this window. Keep the remaining observations and the
+assessment on 3 January 2027 at 13:17 in Brisbane. This update neither
+extends the window nor authorises a method change.
+
+[limma-dec29-run]: https://github.com/edithatogo/limma-rust/actions/runs/52505828476
+[limma-dec29-observation]: ../../../research/qualification/t07-measurement-2026-12-29/limma-window-update.json
