@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "scope": "Local Linux release executable with invented detection rows and the existing three-probe array test. Single writer and fresh destination.",
+  "baseline": {
+    "commit": "e2fc0e2e2cb3463f63ad60640ef7339d361c3a92",
+    "source_sha256": "90c67cbdd3094b27edaf352c3a329d7f7b0ef12fd115c8ad11e2ef039956e3a3",
+    "binary_sha256": "9cd9e5d94c5d327132b0b637c646a70b529df212c2553f1f8b232f28d3671b46"
+  },
+  "candidate": {
+    "source_sha256": "1c4d43022d7a8bb38c6c658c76fc1ae437256ecd0268404b5ffc20ae144c26b1",
+    "binary_sha256": "ea7f9027f7a23fc89260b37883b0d92723ef8d8a5f7f52985b92876b86ad9869"
+  },
+  "source": "tools/sesame-rs/crates/meth-qc/examples/array_fixture.rs",
+  "compile": {
+    "package": "meth-qc",
+    "example": "array_fixture",
+    "features": [
+      "idat"
+    ],
+    "locked": true,
+    "rust": "1.95.0",
+    "target": "x86_64-unknown-linux-gnu"
+  },
+  "tests": {
+    "1.95.0": {
+      "passed": 27,
+      "ignored": 0,
+      "clippy_warnings": 0
+    },
+    "1.97.1": {
+      "passed": 27,
+      "ignored": 0,
+      "clippy_warnings": 0
+    },
+    "1.100.1": {
+      "passed": 27,
+      "ignored": 0,
+      "clippy_warnings": 0
+    }
+  },
+  "fixture": {
+    "path": "tools/sesame-rs/crates/meth-qc/tests/array.rs",
+    "sha256": "3650ebd63ef7e586e59267c544a588a1368cfc2d5277c7575b178592987a6a47",
+    "cases": [
+      "One invented assay with repeating green, red and missing type II signals",
+      "The probes, controls, rows and byte fixture from the array tests"
+    ]
+  },
+  "controls": {
+    "fault": "Limit file size for the child process and ignore SIGXFSZ to return the write error. Repeat with the default signal action for the interruption test.",
+    "detection": [
+      {
+        "rows": 3,
+        "per_file_bytes": 0,
+        "original_maximum_bytes": 0,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "rows": 3,
+        "per_file_bytes": 50,
+        "original_maximum_bytes": 50,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "rows": 3,
+        "per_file_bytes": 95,
+        "original_maximum_bytes": 95,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "rows": 1200,
+        "per_file_bytes": 0,
+        "original_maximum_bytes": 0,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "rows": 1200,
+        "per_file_bytes": 50,
+        "original_maximum_bytes": 50,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "rows": 1200,
+        "per_file_bytes": 95,
+        "original_maximum_bytes": 95,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "rows": 1200,
+        "per_file_bytes": 8192,
+        "original_maximum_bytes": 8192,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "rows": 1200,
+        "per_file_bytes": 8193,
+        "original_maximum_bytes": 8193,
+        "original_partial": true,
+        "repair_partial": false
+      }
+    ],
+    "array": [
+      {
+        "limit": 0,
+        "complete_at_failed_exit": 0,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "limit": 1,
+        "complete_at_failed_exit": 0,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "limit": 209,
+        "complete_at_failed_exit": 1,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "limit": 210,
+        "complete_at_failed_exit": 2,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "limit": 248,
+        "complete_at_failed_exit": 2,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "limit": 249,
+        "complete_at_failed_exit": 3,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "limit": 445,
+        "complete_at_failed_exit": 3,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "limit": 446,
+        "complete_at_failed_exit": 4,
+        "original_partial": true,
+        "repair_partial": false
+      },
+      {
+        "limit": 641,
+        "complete_at_failed_exit": 4,
+        "original_partial": true,
+        "repair_partial": false
+      }
+    ],
+    "interruptions": {
+      "array": {
+        "limit": 641,
+        "original": {
+          "interrupted_by": "SIGXFSZ",
+          "observed_at_final_path": true,
+          "prior_partial_preserved": true,
+          "successful_retry": false,
+          "identical_retry_files": 0
+        },
+        "candidate": {
+          "interrupted_by": "SIGXFSZ",
+          "observed_at_final_path": false,
+          "prior_partial_preserved": true,
+          "successful_retry": true,
+          "identical_retry_files": 5
+        }
+      },
+      "detection": {
+        "limit": 158,
+        "original": {
+          "interrupted_by": "SIGXFSZ",
+          "observed_at_final_path": true,
+          "prior_partial_preserved": true,
+          "successful_retry": false,
+          "limit": 158,
+          "identical_retry_files": 0
+        },
+        "candidate": {
+          "interrupted_by": "SIGXFSZ",
+          "observed_at_final_path": false,
+          "prior_partial_preserved": true,
+          "successful_retry": true,
+          "limit": 158,
+          "identical_retry_files": 2
+        }
+      }
+    },
+    "preserved": [
+      "file",
+      "directory",
+      "populated",
+      "dangling link"
+    ],
+    "max_name": {
+      "output_bytes": 255,
+      "initial_repair": "File name too long",
+      "final_repair": "matched both original files"
+    }
+  },
+  "detection": [
+    {
+      "rows": 3,
+      "matching_files": {
+        "background.tsv": {
+          "bytes": 170,
+          "sha256": "00e5a02e5e658910a9821944ec88ec750dfa5289f414bfedee7a4e33dc8c7e26"
+        },
+        "detection.tsv": {
+          "bytes": 159,
+          "sha256": "3b3f13fb8d13bb08f915f55bc6e5d679506ac1ccc9ea05a449034864b8450bc9"
+        }
+      }
+    },
+    {
+      "rows": 1200,
+      "matching_files": {
+        "background.tsv": {
+          "bytes": 170,
+          "sha256": "00e5a02e5e658910a9821944ec88ec750dfa5289f414bfedee7a4e33dc8c7e26"
+        },
+        "detection.tsv": {
+          "bytes": 51726,
+          "sha256": "0f5417dc1dcef3ecc78d7275189527ec157da55dede34f4a6c4bb5904c1f7e2f"
+        }
+      }
+    }
+  ],
+  "array": {
+    "background.tsv": {
+      "bytes": 172,
+      "sha256": "aad8be10468bca703f2532adcfa18b4f1a3ea10ba73c31e27eae58da46d3da74"
+    },
+    "detection.tsv": {
+      "bytes": 210,
+      "sha256": "1c29cee30baaecd92a98cf83f116249999d0bca0e66b37e2f1763510bd0dc964"
+    },
+    "intermediates.tsv": {
+      "bytes": 642,
+      "sha256": "2e20f65f5c932356525d8db58093850cb1793e3124e2e430bb7263abebe8b96c"
+    },
+    "signals.tsv": {
+      "bytes": 249,
+      "sha256": "8c8b30bde66d7b1f24362989601c05934db7f515fdf955259d0a840ad2a3603f"
+    },
+    "summary.tsv": {
+      "bytes": 446,
+      "sha256": "a84ae96f64b0ce168e1a9080bff1f6e33f2caca1a3dbefbe27a27a792aac4f56"
+    }
+  },
+  "evidence_sha256": {
+    "original-with-limits.json": "0680f726bba1655d21373824e880ca0ab9569bc189c3e16bb8f538ddde9fa4f4",
+    "bounded-with-limits.json": "304151bde5356f8e21e4214d33b4ea42bfe726c0cfcc0778130467cd258af312",
+    "bounded-array-io.json": "796ba9e84ed93abdc18585a04610f64b085ba7c2e6ff33dda55753054812ee33",
+    "bounded-interruption.json": "edb1ea5bc23aa918ec6f46dea7f3b7142e9b109d0e90fe0a79426790367dac57",
+    "bounded-detect-interruption.json": "fdd95282adbf61c4b10bc1fc77479ab68362ed2ab2cf00b5ed79d866e3489713"
+  },
+  "participant_data": false,
+  "scientific_admission": false,
+  "production_admission": false,
+  "performance_acceptance": false,
+  "power_loss_tested": false
+}

@@ -9,6 +9,7 @@ candidate <- args[[2L]]
 output <- args[[3L]]
 stopifnot(file.exists(candidate),dir.exists(output))
 source("scripts/native_cohort_qc.R")
+source("tools/sesame-rs/crates/meth-qc/tests/profile_screen.R")
 expected_versions <- c(MethylAid="1.44.0",minfi="1.56.0",matrixStats="1.6.0",
     IlluminaHumanMethylation450kmanifest="0.4.0")
 comparisons <- list()
@@ -505,6 +506,13 @@ real_oracle <- function(scratch) {
         c("array",manifest,control,pairs,destination))
     negative <- minfi::getControlAddress(raw,controlType="NEGATIVE")
     expected <- native_summary(raw,p)
+    # Reuse one original, never count the two transport positions as people.
+    reference <- expected$summary[expected$summary$assay_id==ids[1L],,drop=FALSE]
+    timings <- profile_screen(atlas_qc_methylaid,prefix,reference,scratch)
+    check("singleton_screen","complete_checked_replay",
+        nrow(timings)==13L && !anyDuplicated(timings$stage) &&
+        all(is.finite(as.matrix(timings[,3:5]))) && all(timings[,3:5]>=0))
+    atlas_qc_emit(timings,file.path(output,"singleton-profile.tsv"))
     compare_array("original_HM450_two_position_axis",destination,raw,p,negative,expected)
     for (path in c(manifest,control,pairs)) remember("original_HM450_two_position_axis",path)
 
@@ -541,12 +549,13 @@ real_oracle <- function(scratch) {
 verify_original_sources <- function(scratch) {
     # Immutable source identities are frozen before candidate execution.
     pins <- c(
+        "R/summarization.R"="1da0129a85ec519fa795be336a8a567a9d0fd7cb986bef2dd463773fb6f707d0",
         "R/util.R"="b827cb54b4206406976252c590e47f5dbdb7bc373c4c57df60a2bb74dedcaeca",
         "R/replaceZeros.R"="ca9a06f253165d82a01c2be50823fd5658b6320c4f45dc7ea3819638837a41fd",
         "R/summarizeControls.R"="9c2ff4a4c0b59d13558ffd4be0c29c0aa20b49bb9c3837c9395cb8d778e006d7",
         "R/summarizedData.R"="2d464228b877a18d832985f5687f394bdf3dbd0998a8cff1b9745000c481790a",
         "R/filterControlPlots.R"="8410f9809ba469c3afddc8d826ea645974377fd1207b8e6875debc8b12806df3")
-    ordinary <- c("detectionP","prepareData","replaceZero","summarizeControls",
+    ordinary <- c("summarizeWholeBunch","detectionP","prepareData","replaceZero","summarizeControls",
         "summarizeMUvalues","rotateData")
     methods <- c("as.background","updateObject")
     verified <- character()
@@ -631,9 +640,14 @@ main <- function() {
     }
     for (path in c(candidate,
         "tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R",
+        "tools/sesame-rs/crates/meth-qc/tests/profile_screen.R",
+        "tools/sesame-rs/crates/meth-qc/tests/test_profile_screen.R",
+        "scripts/native_cohort_qc.R",
         "research/contracts/meth-qc-array-v1.json")) {
         remember("qualification_input",path)
     }
+    # Keep the invented control namespace separate from the installed caller.
+    source("tools/sesame-rs/crates/meth-qc/tests/test_profile_screen.R",local=new.env(parent=globalenv()))
     qualify_control_annotation_inventory()
     invented_oracle(scratch)
     real_oracle(scratch)

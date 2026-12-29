@@ -237,7 +237,9 @@ adapter only if a later caller demonstrates a need.
 
 **Limits retained.** The numerical Rust API returns a complete batch or an
 error, but that is not atomic filesystem publication. The fixture streams
-its files after calculation and can leave partial files on late I/O failure.
+its files after calculation. The reviewed version could leave partial
+files after a late write failure. The P09 repair below addresses that
+fixture separately.
 The native wrapper writes JSON to an exclusively created file; it does not
 establish crash/power-loss atomicity. Its interruption receipt contains
 attempted assays; unattempted assays are derived from the full selection.
@@ -1093,8 +1095,9 @@ their current prerequisites.
 The [receiving ledger][received-t07] bounds each completed item below.
 The first three increments support P02, the P04 retained fixture repairs,
 P07 arithmetic for the specified HM450 transport, the P09 compiler matrix
-and the two P10 consumers. P05 still requires separately scoped HM450
-method evidence. P07 retains wider corpus and caller profile work. P08
+and the two P10 consumers. The [technical receipt][p05-received]
+covers P05 on the three public pairs with a shared R background.
+P07 retains wider corpus and caller profile work. P08
 retains statistical falsification and all original native residuals.
 P10's two consumers establish execution only. The observed schedule cannot
 establish six comparable runners. P12 distinguishes an evaluator rehearsal
@@ -1146,8 +1149,12 @@ Exit: reviewed frozen workload and resource protocol; no benchmark claim.
 - [x] Verify [diagnostic resource accounting][resource-scope] for the
   Python process and serial command runner. Retain the waited-child
   boundary and check the original failure and output identities.
+- [x] Verify the [technical replay measurements][technical-processes]
+  on PR 546 and main. Retain the observed schema, background selection,
+  PID scope, missing profiler coverage and rejected records.
 - [ ] Qualify input validation, units, process scope, parent/child identity,
-  provenance and rejected stale/partial/malformed evidence.
+  provenance and rejected stale/partial/malformed evidence for the other
+  workloads before accepting their measurements.
 - [x] Keep common code in repository-standards; retain local method workloads.
   Reference its exact reviewed revision and receiving evidence before adoption.
 
@@ -1199,13 +1206,17 @@ A partial dye correction, tolerance change or discarded mismatch is not done.
 
 - [x] Execute SR-07 on the six retained stages, both complete EPIC platforms
   and all three implementation pairs without dropping any field or probe.
-- [ ] Complete SR-07 for separately scoped HM450 method qualification.
+- [x] Complete SR-07 for the separate [HM450 pair][p05-received].
+  Retain all 486,427 probe rows, three comparisons and six stages.
 - [x] Require exact masks, missingness, IDs/channels and threshold decisions;
   apply original continuous tolerances and retain all residuals.
-- [ ] Execute SR-08: independent review, current-base installed-hook and full
-  hosted checks; verify actual receiving-main source and artifacts.
+- [x] Complete SR-08 for these [three technical pairs][p05-received].
+  Verify independent review, the installed hook, all protected checks
+  and the source and outputs on main. Keep the R background shared.
 - [x] Record supported options/platforms explicitly. Update only accepted
   optional Rust scope; native qualification and cohort admission stay distinct.
+
+[p05-received]: #receiving-the-three-public-technical-pairs
 
 Exit: complete bounded method acceptance or an enumerated remaining hold.
 No automatic producer/default-method switch follows.
@@ -1266,6 +1277,10 @@ upstream probabilities and the narrowly qualified zero-count receiver; no
 blanket clipping or alternative method disguised as compatibility.
 
 ### P09 — Qualify robustness, packaging and portability
+
+- [x] Exercise interrupted and failed writes for both Rust QC fixture
+  modes with [invented inputs][qc-output-receipt]. Check every output
+  byte, destination visibility and recovery on a fresh invocation.
 
 - [ ] Apply the migration plan's fault-oriented matrix: properties,
   differential tests, shrunk fuzz cases, targeted mutation and resource limits.
@@ -2277,3 +2292,163 @@ decisions remain separate.
 
 [usage-receipts]: ../../../research/qualification/t07-hm450-stages-2026-12-28/README.md#hosted-baseline-before-the-hm450-check
 [epic-receipts]: ../../../research/qualification/t07-hm450-stages-2026-12-28/README.md#epic-baseline-from-pr-540
+
+### QC fixture output after an interrupted write
+
+The earlier E1 review found that a late write failure could leave partial
+files at the requested path. Both modes of the existing fixture now write
+to a fresh sibling directory and rename it only after every file closes.
+The [output checks][qc-output-receipt] used invented inputs. They exercised
+the release executable on Linux without reading any research arrays.
+
+The original left partial output in all eight detection and nine array
+write failures. At a 641-byte file limit four of the five array files
+matched the complete result. The last file was one byte short. With the
+repair all 17 failures left the destination absent. A separate SIGXFSZ test
+interrupted each mode one byte before the affected file finished. Both
+retries matched all original files, two for detection and five for array.
+Each retry left the interrupted attempt untouched.
+
+A first repair appended a suffix to the requested name. That failed for
+a valid 255-byte name. A short sibling name now passes the same check.
+Rust 1.95.0, 1.97.1 and 1.100.1 each passed 27 tests with the IDAT
+feature and Clippy on Linux x86-64. Hosted CI uses 1.95.0 and 1.100.1.
+The general portability and performance decisions remain open. This
+fixture still has one writer in a trusted scratch directory. Concurrent
+changes to the directory, deferred errors reported only on close and
+crash durability are outside this check.
+
+The independent methods review distinguished the initial five-file
+interruption check from the two-file case. A second run then exercised
+the missing detection interruption. The assurance review distinguished
+the two installed compilers from the hosted matrix. The extra 1.100.1
+run supplied local evidence for the remaining compiler.
+
+[qc-output-receipt]: ../../../research/qualification/t07-qc-output-2026-12-28/receipt.json
+
+### Measure the singleton screen in the existing QC comparator
+
+The direct call to `atlas_qc_methylaid` is in `atlas_qc_run` in
+`scripts/native_cohort_qc.R`. The Python cohort launcher starts that
+driver. The driver writes the five-row screen through `atlas_qc_emit`
+before the separate SeSAMe path. The unrelated technical comparator
+constructed its own summary without timing that caller. Searching the
+tracked R sources found no other direct call. The new diagnostic passes
+the same function to a local timer. It never runs the cohort launcher.
+
+Use the [summary contract][screen-summary] and the
+[array contract][screen-array] for the licences, R and package versions,
+input pair, feature counts, controls, channels, detection denominator and
+thresholds. Keep MethylAid 1.44.0 in the separate GPL-2.0-or-later
+reference runtime. The Rust package keeps its existing licence and
+implementation. This work imports no upstream code. The comparator now
+also verifies the frozen source of `summarizeWholeBunch` and compares
+its formals and body to the installed function. It preserves the
+independent raw signal, control membership, transform, background and
+detection checks.
+
+An R 4.5.0 rehearsal with invented values measured all 13 spans. A
+missing expected value column initially escaped the numeric comparison.
+The driver now checks the reference shape first. Both standalone and
+embedded rehearsals rejected ten invalid cases, including repeated,
+missing and changed operations. These are implementation checks only.
+The [timing field definitions][screen-timing] distinguish each inclusive
+parent from its children. The real measurements require the existing
+pinned R 4.5.2 hosted comparator on the PR and main. Keep QC-01,
+QC-02 and QC-06 open pending their respective evidence. No participant
+run, speedup, default change or additional platform is approved.
+
+[screen-summary]: ../../../research/contracts/meth-qc-summary-v1.json
+[screen-array]: ../../../research/contracts/meth-qc-array-v1.json
+[screen-timing]: ../../../tools/sesame-rs/crates/meth-qc/README.md#native-screen-diagnostics
+
+### Receiving the three public technical pairs
+
+[PR 546][hm-run-pr] and [receiving main][hm-run-main] checked the same
+tree. The pull request used `66b25ee034471051095202d097339cff912328fc`.
+Protected main received `638ec77aff89df3fd943ccf6877abed382fc191f`.
+The tree was `1e43d4309e11e7e7280a6ea5ef689bffcd8fcf8d`.
+The installed hook passed on the same tree. Both [PR Strict][hm-ci-pr]
+and [main Strict][hm-ci-main] passed all 44 checks. All 13 changed
+files matched. The separate [advisory failure][hm-advisory-fail] kept
+its request and lexical report. The [retry][hm-advisory-pass] used
+the identical request and lexical bytes after an HTTP error.
+
+Each comparison job checked the same eleven pinned R inputs totalling
+234,599 bytes. The table records the full job clock, transfer attempts
+and provider archive ID. The job limit stayed at 2,100 seconds.
+
+| Event | Run | Seconds | Attempts | Archive |
+| --- | --- | --- | --- | --- |
+| PR | 52402793886 | 754 | 11 | 18093589460 |
+| Main | 52409918293 | 755 | 11 | 18099386508 |
+
+The PR archive has SHA-256
+`bf8fbb3bae441b361e38544c664dc0f4a14cdad8f35122e8ec5b8e156be6380a`.
+The main archive has SHA-256
+`53b4e0275495207e44bb92c9d347db2b8a6ddd5dda75257ed79be18d089df888`.
+Both HM450 projections have SHA-256
+`71deceed0fc39c5df4d4bfab264daec02f2699d74d6f2b3645eaed61b747ed04`.
+To reproduce this digest, read the HM450 receipt in each archive.
+Keep the outer HM450 key in the platforms object. For that key keep
+only `masks`, `input_sha256`, `background`, `stages`, `r_stage_summary`,
+`r_pool_lineage`, `c_stage_status`, `full_families_validated`,
+`all_primary_parity_passed`, `r_vs_rust_parity_passed` and
+`scientific_admission`. Hash the compact, sorted JSON bytes from
+Python with ASCII escapes and no trailing newline.
+
+Across the three platforms, each event returned 54 matching output
+identities and 270 numeric summaries. The HM450 fixture accounted for
+18 outputs, 90 summaries and 486,427 ordered probes. The three pairs
+were C with R, C with Rust and R with Rust. The six stages accounted
+for 37,195,956 finite numeric pairs, 6,582,474 jointly missing values
+and 17,511,372 channel and mask comparisons on HM450. Both mask hashes
+matched the independent reference. Missing beta counts were 2 at raw,
+29,506 after Q and 79,947 at QCDPB.
+
+The raw, Q and QC stages matched exactly. Each platform had 14 later
+signal summaries with a maximum absolute error above 1e-12. The
+maximum relative errors in all 42 summaries stayed below 1e-12.
+The HM450 maxima were 3.6380e-12 absolute and 3.5259e-14 relative.
+No position failed the frozen absolute-or-relative rule. All IDs,
+channels, masks and missingness agreed. Preserve the [original failed
+comparisons][hm-history] and the [source retry][hm-baseline].
+
+The independent methods and assurance reviews cover the named fixtures
+and protected receipts. Rust used the R-selected background, including
+20,342 exclusions and 613 negative-control identifiers for HM450.
+Agreement is conditional on that selection. SR-07 and SR-08 cover only
+this bounded six-stage comparison. Keep the original automatic parity
+flag false. No independent selection, production replacement, private
+cohort, scientific result, new platform or speed claim follows.
+
+[hm-run-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52402793886/job/162095218631
+[hm-run-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52409918293/job/162119123443
+[hm-ci-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52402793908
+[hm-ci-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52409918292
+[hm-advisory-fail]: https://github.com/edithatogo/rare-venomics/actions/runs/52402793973/job/162095218396
+[hm-advisory-pass]: https://github.com/edithatogo/rare-venomics/actions/runs/52402793973/job/162096009803
+[hm-history]: ../../../research/qualification/t07-sesame-parity-audit-2026-12-15/README.md
+[hm-baseline]: ../../../research/qualification/t07-hm450-stages-2026-12-28/README.md#pinned-r-source-recovery
+
+### Process accounting for the three public technical pairs
+
+The [PR job][hm-run-pr] and [main job][hm-run-main] each launched
+one process for both EPIC fixtures and another for HM450. Each job
+reported 12 serial commands and 18 stage comparisons. Check the source,
+run, attempt, profile hash, command order, executable, parent, child and
+exit status together. Bind the log digests and stage order to the same
+receipt. All 1,294 single edits in the independent readback failed.
+These checks covered stale identities, missing records, reordered
+commands, counter types, scope labels and incorrect success claims.
+
+The EPIC process spent 480.80 of 631.25 seconds in comparisons on the PR
+and 459.19 of 623.47 on main. Its instrumented Python profile retained
+256 of 748 functions per run. R sampling covered the two EPIC reference
+commands per run. HM450 had direct command and comparison timings only.
+The Linux parent and waited-child RSS fields are lifetime maxima in KiB.
+Storage bytes include waited-for children. Keep filesystem operations
+separate. Preserve the [accounting limits][resource-scope]. These
+observations support no throughput estimate, whole-job peak or speedup.
+
+[technical-processes]: #process-accounting-for-the-three-public-technical-pairs

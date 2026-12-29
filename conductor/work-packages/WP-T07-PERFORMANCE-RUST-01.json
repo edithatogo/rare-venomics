@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Check all six HM450 technical stages with the existing C, R and Rust adapters against the frozen public pair, independent mask hashes and earlier reference counts. Preserve both EPIC qualifications and all restrictions on production use.",
+  "objective": "Measure the unchanged singleton native caller in the existing technical comparison. Expose a complete Rust QC fixture directory only after every file flushes. Preserve both calculation paths, all serializer bytes, the frozen compiler gates and the held production decision.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,7 +10,7 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "feat/qualify-hm450-technical-stages-20261228",
+  "branch": "fix/finish-qc-outputs-before-receiving-20261228",
   "pull_request": null,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
@@ -47,7 +47,9 @@
     "Match the 36 stage-file identities and all 180 field summaries on the two original technical profiles. Verify every one of 80 invented outputs, all 92,772 diagnostic states and the eight separate annotation replays. Receive the full original family on the candidate and main before accepting the new receiver. Retain the four unstable workloads and zero performance decisions.",
     "Verify the first attempt on 28 December against the six block archives and the cohort receipt. Preserve all eight earlier scheduled days, the 20 December anchor and the diagnostic push. Keep the final assessment separate from the observation.",
     "Collect one aggregate observation per original job on PR and main. Bind runner, matrix, run, attempt, checkout and script identity. Keep sequential calls and waited-child counters distinct from whole-runner work. Preserve all 19 jobs, every gap, failure and hold. Require separate receiving of the artifact and timing budgets. Verify all 48 files after unpacking. The earlier EN07 receiving ZIPs exceeded 12 MiB. Keep raw fallback evidence on failure.",
-    "Check the complete unrelated HM450 pair in a separate invocation of the existing standard hosted job. Require all 486427 rows at each of six stages, three pairs and five numeric fields. Preserve both frozen EPIC families and the existing tolerances. Require independent reconstruction of both mask tables and the earlier missingness checks. Keep any failed or held comparison visible. Require all eleven original software inputs at their frozen byte counts and hashes. Keep failed transfer attempts, respect provider holds and require source checks after execution. Technical parity carries no sample, clinical, rollout or speed acceptance."
+    "Check the complete unrelated HM450 pair in a separate invocation of the existing standard hosted job. Require all 486427 rows at each of six stages, three pairs and five numeric fields. Preserve both frozen EPIC families and the existing tolerances. Require independent reconstruction of both mask tables and the earlier missingness checks. Keep any failed or held comparison visible. Require all eleven original software inputs at their frozen byte counts and hashes. Keep failed transfer attempts, respect provider holds and require source checks after execution. Technical parity carries no sample, clinical, rollout or speed acceptance.",
+    "Run only the pinned public singleton in the existing hosted comparator. Match both runs exactly and compare all five rows with the independent reference. Collect 13 aggregate timings. Keep all temporary screens in the isolated scratch directory.",
+    "Both fixture modes preserve existing paths and output bytes. Failures in either mode leave no partial destination. Both signal interruption trials permit an abandoned staging directory. Retries verify two detection and five array outputs. Keep the single-writer and scratch-directory limits."
   ],
   "context": [
     "AGENTS.md",
@@ -72,7 +74,11 @@
     "research/contracts/sesame-hm450-raw-q-v1.json",
     "research/contracts/sesame-hm450-stages-v1.json",
     "research/qualification/t07-reference-2026-11-23/reference-evidence.json",
-    "research/qualification/t07-hm450-stages-2026-12-28/README.md"
+    "research/qualification/t07-hm450-stages-2026-12-28/README.md",
+    "tools/sesame-rs/crates/meth-qc/README.md",
+    "research/qualification/t07-qc-output-2026-12-28/receipt.json",
+    "tools/sesame-rs/crates/meth-qc/tests/profile_screen.R",
+    "tools/sesame-rs/crates/meth-qc/tests/test_profile_screen.R"
   ],
   "writers": [
     {
@@ -154,15 +160,20 @@
         "research/qualification/t07-hm450-stages-2026-12-28/README.md",
         "scripts/tests/technical_array_reference.R",
         "scripts/tests/technical_array_reference.c",
-        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs"
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs",
+        "tools/sesame-rs/crates/meth-qc/examples/array_fixture.rs",
+        "tools/sesame-rs/crates/meth-qc/README.md",
+        "research/qualification/t07-qc-output-2026-12-28/receipt.json",
+        "tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R",
+        "tools/sesame-rs/crates/meth-qc/tests/profile_screen.R",
+        "tools/sesame-rs/crates/meth-qc/tests/test_profile_screen.R"
       ]
     },
     {
       "owner": "lifecycle_gate",
       "paths": [
         "scripts/cohort_native_qc.py",
-        "scripts/tests/test_cohort_native_qc.py",
-        "tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R"
+        "scripts/tests/test_cohort_native_qc.py"
       ]
     },
     {
@@ -421,7 +432,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t07-backend-qualification/plan.md",
-      "sha256": "89cb997b5a6dcad928c60bd83ce1a7f59045ffbb2a7ecc73b843850940f64288"
+      "sha256": "f6d0b401f360b2b9e5306ede03c09c2337b3807d0348d6766acc285b63bd322b"
     },
     {
       "kind": "execution",
@@ -531,7 +542,7 @@
     {
       "kind": "acceptance",
       "path": "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
-      "sha256": "7f5f0b6a14364cc510b58c15567b4a6a58e55af2580db0b33060c5f74e7b5473"
+      "sha256": "b995b8410315eeb557bbf7e504c97f06c9f80e2e66ac0bc0df4a987b471f9c37"
     },
     {
       "kind": "implementation",
@@ -557,6 +568,36 @@
       "kind": "acceptance",
       "path": "research/qualification/t07-hm450-stages-2026-12-28/README.md",
       "sha256": "e8cb8440e42a25fee8f1f4cd212bf3687c780ee4e2897320f373358da0b2c633"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-qc/examples/array_fixture.rs",
+      "sha256": "1c4d43022d7a8bb38c6c658c76fc1ae437256ecd0268404b5ffc20ae144c26b1",
+      "kind": "implementation"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-qc/README.md",
+      "sha256": "1fd984881a1c0e6ac712bbcca6de8eda1c8cfb52c24daa74e02b328bb542def0",
+      "kind": "acceptance"
+    },
+    {
+      "path": "research/qualification/t07-qc-output-2026-12-28/receipt.json",
+      "sha256": "a956e7e71494959c0714e8f334e31cff3c3d664599d5af94223d58361bf880ce",
+      "kind": "acceptance"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R",
+      "sha256": "046d8d38f27426e997cb7bbde812b4b051a88b82ce1a2087c23c8e24a8b2ab81",
+      "kind": "implementation"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-qc/tests/profile_screen.R",
+      "sha256": "7a1fe5d6871d4d622fad815c83d8f47331e011ac4118db84f3e1c35e3243a78a",
+      "kind": "implementation"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-qc/tests/test_profile_screen.R",
+      "sha256": "39a14f99daa87708b191521ad04ba31e6c30d6fbc7f3b7f1a586bf1cb21209e1",
+      "kind": "implementation"
     }
   ],
   "exclusions": [
@@ -634,6 +675,11 @@
     "T07 takes the four package records and foundations workflow for the resource review. T09 retains its evidence and all source decisions. No publication route, archive selection or restricted execution changes.",
     "PR 544 transferred the T08 catalogue records at 334684206e9fecdc63eea895571790a09bdfe6e5. Protected runs 52376115427 and 52379588858 checked the same eight paths. T08 retains its catalogue decisions. The resource observer changes no collection or selection.",
     "T07 keeps the existing reservations for the hosted technical job and affected package records after PR 545. Refresh only the changed workflow evidence in T09. Keep its source decisions and the T07 budget and timing limits. No extra route, private execution, scientific admission or default change.",
-    "PR 545 supplied 38 successful job observations and 76 uploads across the PR and main checks. Keep the earlier HTTP 503 and its separate upload. Both EPIC jobs met the original diagnostic limits. Recheck every ceiling and retain any gaps on the changed HM450 run. No broader resource qualification follows."
+    "PR 545 supplied 38 successful job observations and 76 uploads across the PR and main checks. Keep the earlier HTTP 503 and its separate upload. Both EPIC jobs met the original diagnostic limits. Recheck every ceiling and retain any gaps on the changed HM450 run. No broader resource qualification follows.",
+    "The local base R check uses invented values and ten negative cases. Preserve the source, licence and feature boundaries of both QC contracts. No participant input, production change, timing threshold, inferred speedup or new platform follows.",
+    "The fixture repair covers ordinary errors and process interruption in trusted scratch space. It makes no change to participant handling, scientific admission, production callers, method contracts, timing acceptance or supported platforms. A stopped writer can leave a pending sibling. Power-loss durability and concurrent path mutation remain outside scope.",
+    "The receiving base 638ec77aff89df3fd943ccf6877abed382fc191f passed all 44 checks. PR 546 and main matched the complete technical array families in runs 52402793886 and 52409918293. R04 and R06 checked only those public pairs. The R-selected background, automatic parity flag, production default and scientific holds stand.",
+    "The paired resource records cover 36 jobs and 70 uploads between PR 546 and main. They meet the original diagnostic bounds. Keep earlier observations and every failed attempt visible. The QC diagnostic needs separate hosted verification.",
+    "The integrator takes the existing R comparator from the lifecycle contributor for this review. The Python consumer and its tests retain their existing writer and remain unchanged."
   ]
 }

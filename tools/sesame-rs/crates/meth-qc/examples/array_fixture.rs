@@ -104,10 +104,41 @@ fn truth(value: bool) -> &'static str {
     if value { "TRUE" } else { "FALSE" }
 }
 
-fn output_file(directory: &str, name: &str) -> Result<BufWriter<File>> {
-    Ok(BufWriter::new(File::create_new(
-        Path::new(directory).join(name),
-    )?))
+fn staging_path(target: &Path) -> std::path::PathBuf {
+    // A valid destination may already use the filesystem's full name limit.
+    let mut path = target.with_file_name(format!(".meth-qc-{}.partial", std::process::id()));
+    if path == target {
+        path.set_extension("stage");
+    }
+    path
+}
+
+// One writer per destination in the caller's scratch directory. Readers only
+// see the final name after every writer has flushed and closed its file.
+fn publish_outputs(output: &str, write: impl FnOnce(&Path) -> Result<()>) -> Result<()> {
+    let target = Path::new(output);
+    let check_new = || match target.symlink_metadata() {
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(error),
+        Ok(_) => Err(std::io::ErrorKind::AlreadyExists.into()),
+    };
+    check_new()?;
+    let pending = staging_path(target);
+    fs::create_dir(&pending)?;
+    let result = write(&pending).and_then(|()| {
+        check_new()?;
+        fs::rename(&pending, target)?;
+        Ok(())
+    });
+    if result.is_err() {
+        // Preserve the original failure, even if cleanup also fails.
+        let _ = fs::remove_dir_all(&pending);
+    }
+    result
+}
+
+fn output_file(directory: &Path, name: &str) -> Result<BufWriter<File>> {
+    Ok(BufWriter::new(File::create_new(directory.join(name))?))
 }
 
 fn write_detection(
@@ -151,8 +182,7 @@ fn write_detection(
     Ok(())
 }
 
-fn detection_outputs(directory: &str) -> Result<(BufWriter<File>, BufWriter<File>)> {
-    fs::create_dir(directory)?;
+fn detection_outputs(directory: &Path) -> Result<(BufWriter<File>, BufWriter<File>)> {
     let mut detection = output_file(directory, "detection.tsv")?;
     let mut background = output_file(directory, "background.tsv")?;
     writeln!(detection, "assay_id\tprobe_id\tp\tpassing\tmissing")?;
@@ -249,72 +279,74 @@ fn array_mode(
         .map(|(green, red)| (green, red))
         .collect();
     let batch = receive_hm450_batch(&layout, &ids, &references)?;
-    let (mut detection, mut background) = detection_outputs(output)?;
-    let mut signals = output_file(output, "signals.tsv")?;
-    let mut summary = output_file(output, "summary.tsv")?;
-    let mut intermediate = output_file(output, "intermediates.tsv")?;
-    writeln!(signals, "assay_id\tprobe_id\tmethylated\tunmethylated")?;
-    writeln!(
-        summary,
-        "assay_id\tmetric\tvalue\treference_threshold\tflagged\tdetection_total\tdetection_passing\tdetection_missing"
-    )?;
-    writeln!(intermediate, "assay_id\tfield\tvalue")?;
-    for (assay, result) in batch.assay_ids().iter().zip(batch.assays()) {
-        write_detection(
-            &mut detection,
-            &mut background,
-            assay,
-            batch.probe_ids(),
-            result.detection(),
+    publish_outputs(output, |output| {
+        let (mut detection, mut background) = detection_outputs(output)?;
+        let mut signals = output_file(output, "signals.tsv")?;
+        let mut summary = output_file(output, "summary.tsv")?;
+        let mut intermediate = output_file(output, "intermediates.tsv")?;
+        writeln!(signals, "assay_id\tprobe_id\tmethylated\tunmethylated")?;
+        writeln!(
+            summary,
+            "assay_id\tmetric\tvalue\treference_threshold\tflagged\tdetection_total\tdetection_passing\tdetection_missing"
         )?;
-        for (probe, raw) in batch.probe_ids().iter().zip(result.signals()) {
-            writeln!(
-                signals,
-                "{assay}\t{probe}\t{}\t{}",
-                number(raw.methylated.filter(|&v| v != 0).map(f64::from)),
-                number(raw.unmethylated.filter(|&v| v != 0).map(f64::from))
+        writeln!(intermediate, "assay_id\tfield\tvalue")?;
+        for (assay, result) in batch.assay_ids().iter().zip(batch.assays()) {
+            write_detection(
+                &mut detection,
+                &mut background,
+                assay,
+                batch.probe_ids(),
+                result.detection(),
             )?;
+            for (probe, raw) in batch.probe_ids().iter().zip(result.signals()) {
+                writeln!(
+                    signals,
+                    "{assay}\t{probe}\t{}\t{}",
+                    number(raw.methylated.filter(|&v| v != 0).map(f64::from)),
+                    number(raw.unmethylated.filter(|&v| v != 0).map(f64::from))
+                )?;
+            }
+            let diagnostic = result.summary();
+            for (i, metric) in METRIC_NAMES.iter().enumerate() {
+                writeln!(
+                    summary,
+                    "{assay}\t{metric}\t{}\t{}\t{}\t{}\t{}\t{}",
+                    number(Some(diagnostic.values()[i])),
+                    number(Some(HM450_THRESHOLDS[i])),
+                    truth(diagnostic.flagged()[i]),
+                    diagnostic.detection().total,
+                    diagnostic.detection().passing,
+                    diagnostic.detection().missing
+                )?;
+            }
+            let controls = result.controls();
+            let fields = [
+                ("methylated_median", result.mu_medians()[0]),
+                ("unmethylated_median", result.mu_medians()[1]),
+                ("np_c_green", controls.np_green_c_g[0]),
+                ("np_g_green", controls.np_green_c_g[1]),
+                ("np_a_red", controls.np_red_a_t[0]),
+                ("np_t_red", controls.np_red_a_t[1]),
+                ("bs_c1_green", controls.bisulfite_green_c1_c2_c3[0]),
+                ("bs_c2_green", controls.bisulfite_green_c1_c2_c3[1]),
+                ("bs_c3_green", controls.bisulfite_green_c1_c2_c3[2]),
+                ("bs_c4_red", controls.bisulfite_red_c4_c5_c6[0]),
+                ("bs_c5_red", controls.bisulfite_red_c4_c5_c6[1]),
+                ("bs_c6_red", controls.bisulfite_red_c4_c5_c6[2]),
+                ("hyb_high_green", controls.hybridization_green_high_low[0]),
+                ("hyb_low_green", controls.hybridization_green_high_low[1]),
+            ];
+            for (field, value) in fields {
+                writeln!(intermediate, "{assay}\t{field}\t{}", number(Some(value)))?;
+            }
         }
-        let diagnostic = result.summary();
-        for (i, metric) in METRIC_NAMES.iter().enumerate() {
-            writeln!(
-                summary,
-                "{assay}\t{metric}\t{}\t{}\t{}\t{}\t{}\t{}",
-                number(Some(diagnostic.values()[i])),
-                number(Some(HM450_THRESHOLDS[i])),
-                truth(diagnostic.flagged()[i]),
-                diagnostic.detection().total,
-                diagnostic.detection().passing,
-                diagnostic.detection().missing
-            )?;
-        }
-        let controls = result.controls();
-        let fields = [
-            ("methylated_median", result.mu_medians()[0]),
-            ("unmethylated_median", result.mu_medians()[1]),
-            ("np_c_green", controls.np_green_c_g[0]),
-            ("np_g_green", controls.np_green_c_g[1]),
-            ("np_a_red", controls.np_red_a_t[0]),
-            ("np_t_red", controls.np_red_a_t[1]),
-            ("bs_c1_green", controls.bisulfite_green_c1_c2_c3[0]),
-            ("bs_c2_green", controls.bisulfite_green_c1_c2_c3[1]),
-            ("bs_c3_green", controls.bisulfite_green_c1_c2_c3[2]),
-            ("bs_c4_red", controls.bisulfite_red_c4_c5_c6[0]),
-            ("bs_c5_red", controls.bisulfite_red_c4_c5_c6[1]),
-            ("bs_c6_red", controls.bisulfite_red_c4_c5_c6[2]),
-            ("hyb_high_green", controls.hybridization_green_high_low[0]),
-            ("hyb_low_green", controls.hybridization_green_high_low[1]),
-        ];
-        for (field, value) in fields {
-            writeln!(intermediate, "{assay}\t{field}\t{}", number(Some(value)))?;
-        }
-    }
-    detection.flush()?;
-    background.flush()?;
-    signals.flush()?;
-    summary.flush()?;
-    intermediate.flush()?;
-    Ok(())
+        detection.flush()?;
+        background.flush()?;
+        signals.flush()?;
+        summary.flush()?;
+        intermediate.flush()?;
+        Ok(())
+    })
 }
 
 #[derive(Default)]
@@ -415,19 +447,21 @@ fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()
         .iter()
         .map(|assay| detect_native(&assay.signals, &assay.green, &assay.red))
         .collect::<std::result::Result<Vec<_>, _>>()?;
-    let (mut detection, mut background) = detection_outputs(output)?;
-    for (assay, result) in assays.iter().zip(&results) {
-        write_detection(
-            &mut detection,
-            &mut background,
-            assay.id,
-            &assay.probe_ids,
-            result,
-        )?;
-    }
-    detection.flush()?;
-    background.flush()?;
-    Ok(())
+    publish_outputs(output, |output| {
+        let (mut detection, mut background) = detection_outputs(output)?;
+        for (assay, result) in assays.iter().zip(&results) {
+            write_detection(
+                &mut detection,
+                &mut background,
+                assay.id,
+                &assay.probe_ids,
+                result,
+            )?;
+        }
+        detection.flush()?;
+        background.flush()?;
+        Ok(())
+    })
 }
 
 fn main() -> Result<()> {
@@ -486,6 +520,72 @@ mod tests {
         fn drop(&mut self) {
             let _ = fs::remove_dir_all(&self.0);
         }
+    }
+
+    #[test]
+    fn late_failure_keeps_partial_outputs_out_of_view_and_allows_retry() {
+        let directory = FixtureDirectory::new();
+        let output = directory.output();
+        let path = Path::new(&output);
+        let error = publish_outputs(&output, |pending| {
+            let (mut detection, mut background) = detection_outputs(pending)?;
+            detection.flush()?;
+            background.flush()?;
+            assert!(!path.exists());
+            Err("failed after writing both headers".into())
+        })
+        .unwrap_err();
+        assert_eq!(error.to_string(), "failed after writing both headers");
+        assert_eq!(fs::read_dir(&directory.0).unwrap().count(), 0);
+
+        publish_outputs(&output, |pending| {
+            fs::write(pending.join("complete"), b"ok")?;
+            assert!(!path.exists());
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(fs::read(path.join("complete")).unwrap(), b"ok");
+        assert_eq!(fs::read_dir(&directory.0).unwrap().count(), 1);
+    }
+
+    #[test]
+    fn staging_does_not_extend_the_output_name_or_use_it_as_scratch() {
+        let directory = FixtureDirectory::new();
+        let long = directory.0.join("a".repeat(255));
+        let pending = staging_path(&long);
+        assert_eq!(pending.parent(), long.parent());
+        assert!(pending.file_name().unwrap().len() < 255);
+        assert_ne!(pending, staging_path(&pending));
+        publish_outputs(pending.to_str().unwrap(), |temp| {
+            assert!(!pending.exists());
+            fs::write(temp.join("complete"), b"ok")?;
+            Ok(())
+        })
+        .unwrap();
+        assert_eq!(fs::read(pending.join("complete")).unwrap(), b"ok");
+    }
+
+    #[test]
+    fn an_occupied_destination_or_staging_directory_is_never_cleaned_up() {
+        let directory = FixtureDirectory::new();
+        let output = directory.output();
+        let path = Path::new(&output);
+        let pending = staging_path(path);
+        fs::create_dir(&pending).unwrap();
+        fs::write(pending.join("previous"), b"keep").unwrap();
+        assert!(publish_outputs(&output, |_| panic!("staging is occupied")).is_err());
+        assert_eq!(fs::read(pending.join("previous")).unwrap(), b"keep");
+        fs::remove_dir_all(&pending).unwrap();
+
+        let result = publish_outputs(&output, |temp| {
+            fs::write(temp.join("attempt"), b"unpublished")?;
+            fs::create_dir(path)?;
+            Ok(())
+        });
+        assert!(result.is_err());
+        assert!(!pending.exists());
+        assert_eq!(fs::read_dir(path).unwrap().count(), 0);
+        assert!(publish_outputs(&output, |_| panic!("target is occupied")).is_err());
     }
 
     #[test]
