@@ -259,12 +259,59 @@ def download_r(contract: Record, destination: Path) -> dict[str, str]:
     return hashes
 
 
-def run(command: list[str], output: Path, *, stderr: Path | None = None) -> None:
+VIEW_STAGES = (
+    "source.axes",
+    "source.view",
+    "source.audit",
+    "mapping.plan",
+    "output.header",
+    *(
+        f"{method}.{part}"
+        for method in ("first_finite", "first_source_row", "mean_observed")
+        for part in ("apply", "view", "rows")
+    ),
+    "output.flush",
+)
+
+
+def view_intervals(path: Path, command_ns: int) -> dict[str, int]:
+    """Convert cumulative Rust clocks into disjoint intervals inside the Cargo invocation."""
+    require(type(command_ns) is int and command_ns > 0, "invalid command clock")
+    require(
+        not path.is_symlink() and path.is_file() and path.stat().st_size <= 2048,
+        "missing or oversized view clocks",
+    )
+    header, *rows = path.read_bytes().decode("ascii").split("\n")
+    require(
+        header == "stage\telapsed_ns" and len(rows) == len(VIEW_STAGES) + 1 and rows[-1] == "",
+        "incomplete view clocks",
+    )
+    previous = 0
+    intervals: dict[str, int] = {}
+    for expected, row in zip(VIEW_STAGES, rows[:-1], strict=True):
+        label, _, raw = row.partition("\t")
+        require(
+            label == expected and raw.isdecimal() and len(raw) <= 19 and str(int(raw)) == raw,
+            "invalid view stage or time",
+        )
+        elapsed = int(raw)
+        require(previous <= elapsed <= command_ns, "view clocks outside the command")
+        intervals[label] = elapsed - previous
+        previous = elapsed
+    require(previous > 0, "view clock did not advance")
+    return intervals
+
+
+def run(command: list[str], output: Path, *, stderr: Path | None = None) -> int:
     with (
         output.open("x") as stdout,
         (stderr or output.with_suffix(".stderr.log")).open("x") as errors,
     ):
+        start = time.monotonic_ns()
         subprocess.run(command, cwd=ROOT, stdout=stdout, stderr=errors, check=True, timeout=300)
+        elapsed = time.monotonic_ns() - start
+    require(elapsed > 0, "command clock did not advance")
+    return elapsed
 
 
 def execute(native: Path, rscript: Path, output: Path, contract: Record, fixture: Record) -> Record:
@@ -302,9 +349,9 @@ def execute(native: Path, rscript: Path, output: Path, contract: Record, fixture
             "-o",
             str(binary),
         ]
-        run(compile_command, output / "c-build.log")
+        c_compile_ns = run(compile_command, output / "c-build.log")
         binary_hash = digest(binary)
-        run(
+        c_ns = run(
             [
                 str(binary),
                 str(output / "input/source.ordering.tsv"),
@@ -314,7 +361,7 @@ def execute(native: Path, rscript: Path, output: Path, contract: Record, fixture
             ],
             output / "c.log",
         )
-        run(
+        r_ns = run(
             [
                 str(rscript),
                 "--vanilla",
@@ -325,7 +372,7 @@ def execute(native: Path, rscript: Path, output: Path, contract: Record, fixture
             ],
             output / "r-session.log",
         )
-    run(
+    cargo_run_ns = run(
         [
             "cargo",
             f"+{RUST}",
@@ -341,10 +388,13 @@ def execute(native: Path, rscript: Path, output: Path, contract: Record, fixture
             "--",
             "--input-audit",
             str(output / "rust-input.tsv"),
+            "--stage-times",
+            str(output / "view-stages.tsv"),
         ],
         output / "rust.tsv",
         stderr=output / "rust.log",
     )
+    intervals = view_intervals(output / "view-stages.tsv", cargo_run_ns)
     result = compare(
         fixture, output / "c.tsv", output / "r.tsv", output / "rust.tsv", output / "rust-input.tsv"
     )
@@ -358,6 +408,13 @@ def execute(native: Path, rscript: Path, output: Path, contract: Record, fixture
     )
     result.update(
         {
+            "command_elapsed_ns": {
+                "c_compile": c_compile_ns,
+                "c": c_ns,
+                "r": r_ns,
+                "cargo_run": cargo_run_ns,
+            },
+            "rust_intervals_ns": intervals,
             "source_sha256": sources,
             "r_source_sha256": r_pins,
             "c_adapter_binary_sha256": binary_hash,

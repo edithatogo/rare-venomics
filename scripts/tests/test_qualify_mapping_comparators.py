@@ -333,8 +333,84 @@ class MappingReceivingTests(unittest.TestCase):
                     response.read.assert_not_called()
                 response.__exit__.assert_called_once()
 
+    def test_view_stages_preserve_boundaries_and_reject_incomplete_clocks(self):
+        path = self.root / "view-stages.tsv"
+        names = [
+            "source.axes",
+            "source.view",
+            "source.audit",
+            "mapping.plan",
+            "output.header",
+            "first_finite.apply",
+            "first_finite.view",
+            "first_finite.rows",
+            "first_source_row.apply",
+            "first_source_row.view",
+            "first_source_row.rows",
+            "mean_observed.apply",
+            "mean_observed.view",
+            "mean_observed.rows",
+            "output.flush",
+        ]
+        # Equal adjacent clock readings are allowed for this small fixture.
+        ticks = [0, 1, 1, *range(3, 15)]
+        body = "stage\telapsed_ns\n" + "".join(
+            f"{name}\t{tick}\n" for name, tick in zip(names, ticks, strict=True)
+        )
+        path.write_bytes(body.encode())
+        intervals = q.view_intervals(path, 14)
+        self.assertEqual(list(intervals), names)
+        self.assertEqual(list(intervals.values()), [0, 1, 0, 2] + [1] * 11)
+        for bound in (13, -1, True, 14.0, float("inf")):
+            with self.subTest(bound=bound), self.assertRaises(ValueError):
+                q.view_intervals(path, bound)
+        for change in (
+            body.replace("elapsed_ns", "elapsed_ms"),
+            body.replace("source.axes", "source.audit"),
+            body.replace("source.view", "source.axes"),
+            body.replace("mapping.plan", "mapping.plan\textra"),
+            body.replace("source.audit\t1", "source.audit\t0"),
+            body.replace("source.axes\t0", "source.axes\t-1"),
+            body.replace("source.axes\t0", "source.axes\t00"),
+            body.replace("source.axes\t0", "source.axes\t+0"),
+            body.replace("source.axes\t0", "source.axes\t1.0"),
+            body.replace("source.axes\t0", "source.axes\t" + str(10**30)),
+            body.replace("source.axes\t0", "source.axes"),
+            body.replace("source.axes\t0\n", ""),
+            body.replace("\n", "\r\n"),
+            body.rstrip(),
+            body + "\n",
+            "x" * 2049,
+        ):
+            with self.subTest(change=change[:64]), self.assertRaises(ValueError):
+                path.write_bytes(change.encode())
+                q.view_intervals(path, 14)
+        path.unlink()
+        with self.assertRaises(ValueError):
+            q.view_intervals(path, 14)
+
+    def test_empty_clock_observations_do_not_qualify(self):
+        path = self.root / "stalled.tsv"
+        path.write_text("stage\telapsed_ns\n" + "".join(f"{s}\t0\n" for s in q.VIEW_STAGES))
+        for bound in (0, 1):
+            with self.subTest(bound=bound), self.assertRaises(ValueError):
+                q.view_intervals(path, bound)
+        with (
+            patch.object(q.time, "monotonic_ns", side_effect=[1, 1]),
+            self.assertRaises(ValueError),
+        ):
+            q.run([sys.executable, "-c", "pass"], self.root / "stalled.log")
+
     def test_process_failures_are_not_success_receipts(self):
-        q.run([sys.executable, "-c", "print('adapter-output')"], self.root / "success.log")
+        elapsed = q.run(
+            [sys.executable, "-c", "print('adapter-output')"], self.root / "success.log"
+        )
+        self.assertGreater(elapsed, 0)
+        with (
+            patch.object(q.time, "monotonic_ns", side_effect=[2, 1]),
+            self.assertRaises(ValueError),
+        ):
+            q.run([sys.executable, "-c", "pass"], self.root / "backward.log")
         self.assertEqual((self.root / "success.log").read_text(), "adapter-output\n")
         with self.assertRaises(subprocess.CalledProcessError):
             q.run([sys.executable, "-c", "raise SystemExit(7)"], self.root / "failed.log")
@@ -393,6 +469,16 @@ class MappingReceivingTests(unittest.TestCase):
                 else:
                     shutil.copyfile(self.rust, output / "rust.tsv")
                     shutil.copyfile(self.audit, output / "rust-input.tsv")
+                    self.assertEqual(
+                        command[-2:], ["--stage-times", str(output / "view-stages.tsv")]
+                    )
+                    Path(command[-1]).write_bytes(
+                        (
+                            "stage\telapsed_ns\n"
+                            + "".join(f"{label}\t3\n" for label in q.VIEW_STAGES)
+                        ).encode()
+                    )
+                return 7
 
             with (
                 patch.dict(os.environ, RARE_C_SANITIZERS="1" if enabled else "0"),
@@ -407,6 +493,13 @@ class MappingReceivingTests(unittest.TestCase):
                 )
             self.assertEqual("-fsanitize=address,undefined" in result["c_compile_command"], enabled)
             self.assertEqual(result["reference_result_cells_each"], 22)
+            self.assertEqual(
+                result["command_elapsed_ns"], {"c_compile": 7, "c": 7, "r": 7, "cargo_run": 7}
+            )
+            self.assertEqual(sum(result["rust_intervals_ns"].values()), 3)
+            self.assertEqual(
+                result["artifacts"]["view-stages.tsv"], q.digest(output / "view-stages.tsv")
+            )
             self.assertFalse(result["scientific_admission"])
         with (
             patch.dict(os.environ, RARE_C_SANITIZERS="1"),

@@ -1171,6 +1171,12 @@ Do not copy the shared engine into a second independent implementation.
   PR #524. Each run supplied all 16 timing records, including four warmups.
   The two checks also verified 43 workload files and 36 output comparisons
   per run. Neither run establishes a speedup or earns an observation day.
+- [x] Record the [named view intervals][view-receiver] in the synthetic
+  mapping comparison. Check the three policies separately and keep
+  the expected difference for a missing first measurement.
+- [x] Separate the [whole-family fit][timed-scale] and external checks
+  for each invented study. Preserve the complete primary and sensitivity
+  families and distinguish R process CPU time from elapsed time.
 - [ ] Add stage spans for parse, join, Q/C/D/P/B, views, QC, fit and export.
   Profile native subprocesses directly and record collection coverage.
 - [ ] Run separate diagnostic profiles and uninstrumented paired repetitions.
@@ -3010,3 +3016,128 @@ consumer resource observations and scientific qualification remain open.
 [urn-work-limit]: ../../../tools/sesame-rs/crates/meth-enrichment/src/statistics.rs
 [urn-reference]: ../../../scripts/tests/test_meth_enrichment_contract.py
 [urn-axis]: ../../../tools/sesame-rs/crates/meth-types/tests/observed_values.rs
+
+### Time the checked views on the fixed mapping fixture
+
+The [mapping comparison][view-receiver] records four separate elapsed
+times for the C build, C run, R run and Cargo invocation. Each spans
+the Python call to start and wait for the command, including process
+setup. Cargo may compile. The C and R calls perform different work
+from the Rust call. Keep these observations separate.
+
+The [Rust example][view-rust] accepts `--stage-times NEW_PATH` after
+`--input-audit NEW_PATH`. The optional clock starts just before axis
+validation. It records 15 cumulative offsets in nanoseconds and writes
+them after the standard output flush. The first five cover axes,
+the source view, the audit file through close, the mapping plan and
+the output header. Each of three policies adds its projection, checked
+view and row output through cleanup. The last covers the output flush.
+Individual spans can round to zero. Both the command and the sequence
+must take positive time.
+
+The receiver checks order, completeness, units and containment, then
+subtracts consecutive offsets. A missing or invalid clock stops the
+receipt. It cannot replace a comparison. Check all 16 input cells,
+36 Rust outputs and 22 results per native reference. Retain the one
+missing-first difference. The input values are invented. A checked
+view validates the buffers that the example exports. No additional
+assay or independent performance observation is implied.
+
+Eight local timed runs reproduced the original audit and output files
+byte for byte. A review found that stalled clocks could pass. Three
+regressions now reject them. Cleanup initially fell in the next interval.
+It now finishes before the export mark. The local reader also rejected 135 altered
+timing tables.
+
+A separate local diagnostic used the release build with Rust 1.95.0.
+It kept the input audit on for every invocation. It compared the previous
+example with the candidate with clocks off, then compared clocks off
+and on using the same candidate executable. Each cycle used all six
+orders. Keep one cycle for warmup and use five for measurement. Each
+mode had 30 measured child processes on the same runner.
+
+The preliminary medians were 1,014,213 ns for the prior command,
+979,261 ns with clocks off and 981,429 ns with clocks on. Each series
+failed the declared stability screen. The difference between sorted
+observations 27 and 4 exceeded one fifth of the median. All 108 calls
+preserved the invented inputs and outputs. The central F04 evaluator
+returned inconclusive for both comparisons. The plan digest is
+`d8e3cc2319930309b2bc076cc0ba4bc968f71812a6942f63c4e6926d6698b726`.
+The preliminary summary digest is
+`d3d5f37f0404ac76c8470327e55b9449fa077756e81456ea400f0158ec873f28`.
+
+Leave protected PR and main checks, independent matched runner blocks
+and timings inside the native fit open.
+
+[view-receiver]: ../../../scripts/qualify_mapping_comparators.py
+[view-rust]: ../../../tools/sesame-rs/crates/meth-preprocess/examples/qualify_mapping.rs
+
+### Measure the whole-family native call on invented data
+
+The [named-scale test][timed-scale] keeps the existing receipt and
+fit summary. Each summary time covers both the native call and its
+external checks. The separate `stage-times.tsv` gives 14 consecutive
+intervals in the same R process. To identify each measurement, retain
+the Actions run, job and attempt alongside the source revision and
+sample count in the [runner archive][timed-scale-job]. A process ID
+can recur in containers.
+
+The first seven intervals cover generation, file and manifest output,
+named study input, identity checks, release of the original matrix,
+family selection and verification. The primary and sensitivity families
+each have three intervals. The fit includes row selection, matrix
+slicing and the entire unchanged [consumer][timed-scale-consumer].
+The check includes feature order, the independent ordinary regression
+calculation and the probability, adjustment and interval checks. The
+third interval builds the summary and collects garbage. The final
+interval writes summaries and hashes, rechecks inputs and captures
+the R session. Timing table output and final receipt work fall outside
+the 14 intervals. Check that the total elapsed reading in the receipt
+covers all 14 intervals when receiving each run.
+
+Elapsed time includes child waits. User and system CPU seconds come
+from the R process alone. Offsets are relative to the initial
+`proc.time()`. Adjacent times can tie at clock resolution. Missing,
+duplicate or out-of-order stage labels fail, as do decreasing clocks
+and an elapsed clock that never advances. The optional Linux `VmHWM`
+reading is the R process peak up to the sample taken before the final
+receipt and temporary file cleanup. It has no stage attribution.
+
+The test keeps 408,966 invented rows, 22 or 36 sample columns and
+the two full families of 388,717 and 396,817 rows. The fit interval
+does not separate moderation from model fitting or multiple testing.
+The ordinary regression check supplies no independent empirical Bayes
+reference. These readings establish no performance, scientific or
+owner-device acceptance. Independent matched runner blocks and
+separate timings inside the consumer remain open.
+
+[timed-scale]: ../../../scripts/tests/test_native_named_scale.R
+[timed-scale-job]: ../../../.github/workflows/native-named-scale.yml
+[timed-scale-consumer]: ../../../scripts/native_named_consumer.R
+
+### Test the incoming family independently of the probability check
+
+A missing term can change adjusted probabilities. The earlier test changed
+both family length and the adjustment, so a failure alone could not show
+which guard worked. The new [exchange test][tie-en] uses three rows with
+all probabilities and adjustments equal to one. Removing the last row or
+adding one duplicate must fail on length alone. Four other cases change
+only a set identifier, red count, white count or fractional overlap.
+
+The separate two-draw case uses three balls of each colour and equal
+odds. The overlap 1.75 requires the reported count one. Its inclusive
+tail is 4/5. Reporting two for the same overlap must fail.
+
+On Linux x86-64, an offline Rust 1.95.0 comparison started from
+[the merged code][exchange-base]. Each trial changed one expression in
+a fresh copy and rebuilt the affected integration tests with one build
+job and one test thread. The panel comprised 30 changes in the urn,
+adjustment or receipt logic and 16 in the named views or status flags.
+The first run used 30 tests across three suites. Thirty-nine changes
+caused a failure and seven went undetected. With the two additional
+tests, 36 changes failed an explicit assertion and ten stopped at an
+unexpected result during unwrapping. All seven earlier misses failed
+an explicit assertion. Both runs passed their unmodified checks before
+and after the trial. The exercise covers these 46 changes only.
+
+[exchange-base]: https://github.com/edithatogo/rare-venomics/commit/12705f6f90811916c98ac93f67dbf1ff45e8b736

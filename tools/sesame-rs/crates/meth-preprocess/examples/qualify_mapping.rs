@@ -1,6 +1,7 @@
 //! Fixed synthetic full-ID mapping fixture; no genomic or cohort claims.
 //! Usage: cargo run -p meth-preprocess --example qualify_mapping
-//! Optional arguments: --input-audit NEW_PATH (refuses an existing file).
+//! Optional arguments: --input-audit NEW_PATH [--stage-times NEW_PATH].
+//! Both files require new destinations. The optional clocks use nanoseconds.
 //! TSV stdout retains all six targets for each of three explicit policies.
 //! A separate receiving driver must run and bind any external C/R comparison.
 
@@ -42,10 +43,13 @@ fn write_input_audit(writer: &mut impl Write, observed: &ObservedValuesRef<'_>) 
 
 fn write_projection<Rule>(
     writer: &mut impl Write,
-    method: &str,
-    mapped: &MappedValues<Rule>,
+    method: &'static str,
+    mapped: MappedValues<Rule>,
+    mark: &mut impl FnMut(&'static str, &'static str),
 ) -> io::Result<()> {
+    mark(method, "apply");
     mapped.observed_view().map_err(invalid)?;
+    mark(method, "view");
     for (row, target) in mapped.target_ids.iter().enumerate() {
         let source_indices = mapped.target_sources[row]
             .iter()
@@ -67,6 +71,9 @@ fn write_projection<Rule>(
             )?;
         }
     }
+    // Include the projection cleanup with its own row export.
+    drop(mapped);
+    mark(method, "rows");
     Ok(())
 }
 
@@ -81,9 +88,15 @@ fn main() -> io::Result<()> {
         ),
         Some(_) => return Err(invalid("expected optional --input-audit NEW_PATH")),
     };
-    if args.next().is_some() {
-        return Err(invalid("expected optional --input-audit NEW_PATH"));
-    }
+    let timing_path = match (args.next(), args.next(), args.next()) {
+        (None, None, None) => None,
+        (Some(flag), Some(path), None) if flag == "--stage-times" => Some(path),
+        _ => {
+            return Err(invalid(
+                "expected --input-audit NEW_PATH [--stage-times NEW_PATH]",
+            ));
+        }
+    };
     let sources = ids(&[
         "cg00000001_TC21",
         "cg00000001_TC22",
@@ -139,7 +152,15 @@ fn main() -> io::Result<()> {
             disposition: MappingDisposition::Matched,
         })
         .collect::<Vec<_>>();
+    let mut clocks = Vec::with_capacity(if timing_path.is_some() { 15 } else { 0 });
+    let start = timing_path.as_ref().map(|_| std::time::Instant::now());
+    let mut mark = |scope: &'static str, stage: &'static str| {
+        if let Some(origin) = start {
+            clocks.push((scope, stage, origin.elapsed().as_nanos()));
+        }
+    };
     let axes = AxesRef::try_new(&sources, &assays).map_err(invalid)?;
+    mark("source", "axes");
     let observed = ObservedValuesRef::try_new(
         DenseRef::try_new(&values, axes).map_err(invalid)?,
         DenseRef::try_new(&flags, axes).map_err(invalid)?,
@@ -147,37 +168,51 @@ fn main() -> io::Result<()> {
         ValueOrigin::ObservedCorrected,
     )
     .map_err(invalid)?;
+    mark("source", "view");
     if let Some(path) = input_audit {
         let mut audit = BufWriter::new(File::create_new(path)?);
         write_input_audit(&mut audit, &observed)?;
         audit.flush()?;
     }
+    mark("source", "audit");
     let plan = MappingPlan::try_new(&sources, &targets, &rows).map_err(invalid)?;
+    mark("mapping", "plan");
     let mut writer = BufWriter::new(io::stdout().lock());
     writeln!(
         writer,
         "method\ttarget_id\tassay_id\tvalue\tflags\tcontributing_count\tsource_indices"
     )?;
+    mark("output", "header");
     write_projection(
         &mut writer,
         "first_finite",
-        &plan
-            .apply(&observed, ReplicateCollapseRule::FirstSource)
+        plan.apply(&observed, ReplicateCollapseRule::FirstSource)
             .map_err(invalid)?,
+        &mut mark,
     )?;
     write_projection(
         &mut writer,
         "first_source_row",
-        &plan
-            .apply_first_source_row_including_missing(&observed)
+        plan.apply_first_source_row_including_missing(&observed)
             .map_err(invalid)?,
+        &mut mark,
     )?;
     write_projection(
         &mut writer,
         "mean_observed",
-        &plan
-            .apply(&observed, ReplicateCollapseRule::MeanObserved)
+        plan.apply(&observed, ReplicateCollapseRule::MeanObserved)
             .map_err(invalid)?,
+        &mut mark,
     )?;
-    writer.flush()
+    writer.flush()?;
+    mark("output", "flush");
+    if let Some(path) = timing_path {
+        let mut timing = BufWriter::new(File::create_new(path)?);
+        writeln!(timing, "stage\telapsed_ns")?;
+        for (scope, stage, elapsed) in clocks {
+            writeln!(timing, "{scope}.{stage}\t{elapsed}")?;
+        }
+        timing.flush()?;
+    }
+    Ok(())
 }
