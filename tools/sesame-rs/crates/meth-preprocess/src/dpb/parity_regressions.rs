@@ -520,11 +520,23 @@ fn check_full_stage_reference(output: &str) {
         output,
         &["d_singular", "b_constant_bg", "b_constant_ib"],
     );
+    assert!(
+        output == FROZEN_R_OUTPUT,
+        "fresh R output differs from the frozen synthetic reference"
+    );
 }
 
 #[test]
 fn stage_fed_frozen_r_reference() {
     check_full_stage_reference(FROZEN_R_OUTPUT);
+}
+
+#[test]
+#[should_panic(expected = "fresh R output differs from the frozen synthetic reference")]
+fn stage_fed_rejects_byte_drift_after_numeric_parity() {
+    // The TSV reader accepts both line endings. The frozen handoff requires identical bytes.
+    let changed = FROZEN_R_OUTPUT.replace('\n', "\r\n");
+    check_full_stage_reference(&changed);
 }
 
 #[test]
@@ -534,10 +546,6 @@ fn stage_fed_pinned_r_oracle() {
         .expect("set SESAME_STAGE_REFERENCE_OUTPUT to actual pinned R output");
     let output = std::fs::read_to_string(output).expect("read pinned R stage output");
     check_full_stage_reference(&output);
-    assert!(
-        output == FROZEN_R_OUTPUT,
-        "fresh R output differs from the frozen synthetic reference"
-    );
 }
 
 fn synthetic_parser_fixture() -> (Vec<Row>, String) {
