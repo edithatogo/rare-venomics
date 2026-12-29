@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Receive the exact Searchright producer in the existing T08 discovery consumer. Retain the fixed subscription and each failed or partial source. Require the main catalogue receipt and immutable readback before accepting the change.",
+  "objective": "Verify exact probe coverage for the public GSE299394 feature map using the pinned EPIC B5 reference. Keep all ambiguous sites and retain only aggregate evidence in a separate protected main readback.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -11,7 +11,7 @@
     "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "fix/receive-reviewed-catalogue-producer-20261228",
+  "branch": "feat/check-cell-line-probe-coverage-20261228",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -43,7 +43,7 @@
     "Use the existing hosted read-only Silver workflow for source qualification and bounded typed conversion. Verify complete source bytes before promotion, retain source units, explicit missingness and mapping holds, and test Parquet contents with actual DuckDB joins. Retain only aggregate technical receipts for participant sources.",
     "Publish only a separately reviewed non-participant projection through the existing trusted OIDC writer. Require current-main Strict, runtime verification, exact source and derivation identities, no replacement, complete immutable byte verification and actual remote queries. Distinguish the working plan from received tables and scientific admission.",
     "Carry the independently protected PR 481 Nextflow receipt and release its reservation. Leave production, scientific and other stream decisions with their existing owners.",
-    "Require a successful exact six-job replay of the PR 484 technical qualification on the merged revision, with byte-identical projections and a separate disclosure check. The only numerical source eligible for the existing protected publisher is GSE299394. Require unchanged derivation code, a fixed normalization profile, a successful dry comparison, complete immutable readback and an actual remote DuckDB join. Expose received addresses only after delivery.",
+    "Require a successful exact six-job replay of the PR 484 technical qualification on the merged revision, with byte-identical projections and a separate disclosure check. The only numerical source eligible for the existing protected publisher is GSE299394. Require unchanged derivation code, a fixed normalization profile, a successful dry comparison, complete immutable readback and an actual remote DuckDB join. Expose received addresses only after delivery. For the separate EPIC coverage check, require all 818992 exact probe identifiers in original Silver order and all 866553 B5 reference rows. Count shared starts across the full reference. Keep the independent relation digest and seven ambiguous identifiers. Require separate hosted readback before claiming protected verification. Preserve the unmapped source, reference terms and all linkage and publication holds.",
     "Require both deterministic graph indexes to match their input nodes. Bind historical aggregate readback to the exact release, reject stale success, incomplete result families or mismatched provider archives, and retain failed attempts. No scientific or participant publication is granted.",
     "Compare exact identifier, lexical, vector and hybrid retrieval on sealed metadata. Suppress held relationships and support only directed citations tied to the exact public evidence. Human relevance, numerical admission and publication remain separate.",
     "Use the existing Silver receiver and the exact verified-matrices.json record for the 24 original source matrices and 72 output identities. Exclude elapsed time, transfer retries and resource observations from the comparison. Preserve failed and held outcomes and all original publication conditions.",
@@ -123,7 +123,11 @@
     "scripts/silver_gene_identifiers.py",
     "research/registries/hgnc-gene-references.json",
     "research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.md",
-    "research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.json"
+    "research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.json",
+    "research/contracts/epic-platform-reference-v1.json",
+    "scripts/epic_reference.py",
+    "research/qualification/public-epic-coverage-2026-12-28/README.md",
+    "research/qualification/public-epic-coverage-2026-12-28/index.json"
   ],
   "writers": [
     {
@@ -303,7 +307,13 @@
         "scripts/silver_gene_identifiers.py",
         "scripts/tests/test_silver_gene_identifiers.py",
         "research/qualification/public-feature-identifiers-2026-12-28/",
-        "research/registries/searchright-catalogue-profile.json"
+        "research/registries/searchright-catalogue-profile.json",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "research/qualification/public-epic-coverage-2026-12-28/README.md",
+        "research/qualification/public-epic-coverage-2026-12-28/index.json",
+        "scripts/silver_probe_identifiers.py",
+        "scripts/tests/test_silver_probe_identifiers.py"
       ]
     },
     {
@@ -422,12 +432,12 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
-      "sha256": "28b6a0e2aaaf0a98f2bbe64b7d1e166b153306134146b9673b11ce7c16904912"
+      "sha256": "ad0110ef20bfab14188150ac26b8770c6dc20986c227a6e822f66ae2ba35b182"
     },
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-graphrag-build.yml",
-      "sha256": "7812a4085e8ba0ca5d68e31395f6c54084c6e20a46f3296724ade56e86f5a84a"
+      "sha256": "fd5dedd6031f61e8f22ba3e84e9dadea88489c594b7853aa90e94e3228d852b1"
     },
     {
       "kind": "implementation",
@@ -683,7 +693,7 @@
     {
       "kind": "implementation",
       "path": "conductor/tracks/t08-graphrag-factorial/plan.md",
-      "sha256": "d5ceaec5abd8731ef20d770bd6646b4caa469eb687e74b714872dba7d812be0a"
+      "sha256": "78a33b0bedde684ccc830fee8a3f8142a77c4fa6b69af1f027e42601c57bcbdf"
     },
     {
       "kind": "implementation",
@@ -1185,7 +1195,7 @@
     {
       "kind": "implementation",
       "path": "scripts/silver_gene_identifiers.py",
-      "sha256": "102322818c09053d518afef8c30fb19da8894a31e751101ab79bc5e7416168fe"
+      "sha256": "4ec852110f287d994e8004ef11fae3571dbb34ebbd5935fb55062635f0e520e2"
     },
     {
       "kind": "implementation",
@@ -1206,6 +1216,26 @@
       "kind": "acceptance",
       "path": "research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.json",
       "sha256": "6ed4b8e2895e7224adfafe98cb3c0ba951a495cf665362d08230b65c8b218a4b"
+    },
+    {
+      "path": "scripts/silver_probe_identifiers.py",
+      "kind": "implementation",
+      "sha256": "692a5646648bf6093fb5641d66379137422e4d8e9f361c808f3fd447ffadff15"
+    },
+    {
+      "path": "scripts/tests/test_silver_probe_identifiers.py",
+      "kind": "acceptance",
+      "sha256": "e41f2137a08dbe70b39fedde72b465cdd80bc172e601b82b697722a591284414"
+    },
+    {
+      "path": "research/qualification/public-epic-coverage-2026-12-28/README.md",
+      "kind": "acceptance",
+      "sha256": "7d608eb28643b9945e4e0d5cd96fa1a3979e81c1548b12da6dc43cc65accd8b4"
+    },
+    {
+      "path": "research/qualification/public-epic-coverage-2026-12-28/index.json",
+      "kind": "acceptance",
+      "sha256": "c5c534dc437d3aec44642b69e614089efb7bb590430e7fd09023ee6328a9c9c0"
     }
   ],
   "exclusions": [
@@ -1331,7 +1361,8 @@
     "T09 receives both package records and the publisher file inventory for the technical receiving change. Only the historical reader digest changes in that inventory. Keep the three decisions and all graph and publication holds.",
     "T08 receives its own record and the T09 record after historical recovery qualification. T08 maintains the earlier Searchright package record and the producer pin. Keep the previous source and failed attempt evidence. No new requests, filtering changes, payload selection, diagnosis, subject data, publisher privilege or automatic admission.",
     "PR 543 transferred the T08 and T09 package records on d8cd328537119e04446505baf6238d2926590b2c. PR run 52363582644 and main run 52370086843 checked the same 25-file change. The historical reader verifies 12 transfers totalling 1,900,055,265 data bytes and gives the 1,330-byte companion no source credit. The fixed inventory remains open. No payload, release selection or scientific approval changes here.",
-    "T08 received the producer change in PR 544 at 334684206e9fecdc63eea895571790a09bdfe6e5. Strict runs 52376115427 and 52379588858 verified the same tree. The PR job in 52376115237 verified three fixture requests without calling the Hub. GitHub Actions retained the receipt and export checksum. Runs 52376115237 and 52379588978 each catalogued all 35 fixed accessions on their final attempt. Main publisher 52379588868 verified nine metadata objects at Hub revision 4c645b4f9a2446ddbd8c67e32514f1e8b256ca17. Its separate live search completed 10 of 18 requests, with 0 partial and 8 failed. It returned 676 observations across 674 source accessions. Preserve all prior holds. This accepts the bounded handoff only. No automatic approval, source payload or scientific admission follows."
+    "T08 received the producer change in PR 544 at 334684206e9fecdc63eea895571790a09bdfe6e5. Strict runs 52376115427 and 52379588858 verified the same tree. The PR job in 52376115237 verified three fixture requests without calling the Hub. GitHub Actions retained the receipt and export checksum. Runs 52376115237 and 52379588978 each catalogued all 35 fixed accessions on their final attempt. Main publisher 52379588868 verified nine metadata objects at Hub revision 4c645b4f9a2446ddbd8c67e32514f1e8b256ca17. Its separate live search completed 10 of 18 requests, with 0 partial and 8 failed. It returned 676 observations across 674 source accessions. Preserve all prior holds. This accepts the bounded handoff only. No automatic approval, source payload or scientific admission follows.",
+    "The optional protected diagnostic writes no Silver or Gold data and adds no graph edge. The shared reader and workflow change future software identities. Existing results keep their original identity and holds. Retain no reference rows or participant measurements. The WP-T08-MEDALLION-CONTRACTS-01 integrator receives its own record and the Assurance record for this change and keeps the prior catalogue disposition."
   ],
-  "pull_request": 544
+  "pull_request": null
 }

@@ -222,12 +222,12 @@ publisher and scientific/privacy lanes separate and completing
 - [ ] Connect qualified stream consumers and existing source, QC,
   independence, design and frozen-protocol gates. Bind cache identities to
   immutable feature inputs, accepted method/software versions and parameters.
-- [ ] Read and verify the immutable Gold results index, execute every planned
-  eligible shard, and reconcile complete, held, failed and null result families
-  before reuse or promotion. The current continuation replaces the former
-  two-tranche, shard-zero
-  examples with a sealed complete matrix and exact plan reconciliation;
-  actual hosted acceptance is recorded separately.
+- [x] Verify the public [Gold metadata index][ids-gold], run the
+  [eight eligible metadata shards][ids-original] and reconcile every
+  metadata decision. Check [reuse on main][ids-warm] for the same key.
+- [ ] Verify the scientific results index and run every eligible
+  scientific shard after its prerequisites pass. Reconcile complete,
+  held, failed and null families before reuse or promotion.
 - [x] Merge metadata-only Gold edge records into a new JSON snapshot while
   retaining explicit false scientific-admission flags.
 - [ ] Receive actual exploratory and confirmatory scientific summaries with
@@ -377,3 +377,58 @@ the immutable publication revision before accepting the handoff.
 No study selection, molecular admission or automatic approval follows.
 
 [catalogue-pin-20261228]: ../../../research/qualification/searchright-catalogue-2026-12-18/producer-review-20261228.md
+
+### Protected readback for the public feature lookup
+
+After PR 542 merged at `09bd5e0b`, the [first build][ids-original] ran
+the optional identifier check and all eight metadata shards. The
+expression map had 25,132 rows with 24,469 exact matches. The CPIC
+map had 16 rows with 15 exact matches. Fourteen HGNC identifiers were
+present in both sources. Do not join participants or studies on these
+identifiers.
+
+The [Gold publisher][ids-release] verified all eight objects at the
+[immutable revision][ids-gold]. An independent check of 16 Silver tables
+found five Silver publications and seven Bronze source manifests. The
+table files totalled 171,416,865 bytes. Every table had its source list.
+The [second build][ids-warm] kept the optional check off and reused all
+41 eligible metadata decisions with the same key. It ran zero new
+shards. Both builds preserved 302 held and 107 inapplicable metadata
+decisions. All 450 scientific cells remained held.
+
+The [graph publisher][ids-index] verified [nine objects][ids-graph] on
+the same source tree. Its 173 source identities supported 726 nodes,
+685 edges and 726 vectors of dimension 384. The graph parent is the
+Gold revision above. These checks establish transport and reconstruction.
+They confer no retrieval quality, methodological or clinical approval.
+
+### Catalogue publication on the reviewed producer
+
+After PR 544 merged at `33468420`, [run 52379588868][ids-search]
+verified [nine catalogue objects][ids-catalogue]. The 18 requests
+returned ten complete results and eight failures. The 676 observations
+represented 674 distinct source accessions. Keep 19 candidates, 33 holds
+and 624 exclusions separate. All 42 additional observations from the
+DataCite Niemann–Pick request were exclusions. No automatic approval
+or acquisition follows from this publication.
+
+[ids-original]: https://github.com/edithatogo/rare-venomics/actions/runs/52362907252
+[ids-release]: https://github.com/edithatogo/rare-venomics/actions/runs/52367298580
+[ids-gold]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/5c847a117df40964656f70f474f51e0e0347367a
+[ids-warm]: https://github.com/edithatogo/rare-venomics/actions/runs/52367878495
+[ids-index]: https://github.com/edithatogo/rare-venomics/actions/runs/52368988169
+[ids-graph]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/4af9a9016815169eac345c658892bc226aa13afd
+[ids-search]: https://github.com/edithatogo/rare-venomics/actions/runs/52379588868
+[ids-catalogue]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/4c645b4f9a2446ddbd8c67e32514f1e8b256ca17
+
+### 28 December — Public methylation probe coverage
+
+The [technical comparison][probe-coverage] matched all 818,992 literal
+GSE299394 IDs to the pinned EPIC B5 reference. Seven IDs share a position
+with another reference identifier. Keep all seven distinct. The counts
+and digests describe the public engineered cell line only. Require the
+separate protected receipt for hosted verification. The existing Silver
+tables retain their unmapped status. No reference redistribution, gene,
+sample, biological link or analysis approval follows.
+
+[probe-coverage]: ../../../research/qualification/public-epic-coverage-2026-12-28/README.md

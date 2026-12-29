@@ -3,6 +3,11 @@ name: Medallion GraphRAG Orchestrator
 on:
   workflow_dispatch:
     inputs:
+      qualify_probe_identifiers:
+        description: Verify the public GSE299394 probe map against the pinned EPIC reference
+        type: boolean
+        required: false
+        default: false
       qualify_gene_identifiers:
         description: Verify both public gene identifier maps against the pinned HGNC edition
         type: boolean
@@ -29,6 +34,9 @@ on:
       - 'scripts/dataset_backup_inventory.py'
       - 'scripts/silver_feature_lake.py'
       - 'scripts/expression_silver.py'
+      - 'scripts/silver_probe_identifiers.py'
+      - 'scripts/tests/test_silver_probe_identifiers.py'
+      - 'research/qualification/public-epic-coverage-2026-12-28/**'
       - 'scripts/silver_gene_identifiers.py'
       - 'scripts/tests/test_silver_gene_identifiers.py'
       - 'research/qualification/public-feature-identifiers-2026-12-28/**'
@@ -186,6 +194,7 @@ jobs:
       contents: read
     uses: $/.github/workflows/reusable-graphrag-build.yml
     with:
+      qualify_probe_identifiers: ${{ github.event_name == 'workflow_dispatch' && inputs.qualify_probe_identifiers == true }}
       qualify_gene_identifiers: ${{ github.event_name == 'workflow_dispatch' && inputs.qualify_gene_identifiers == true }}
 
   analysis-tranche:
