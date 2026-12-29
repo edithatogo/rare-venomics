@@ -1490,3 +1490,13 @@ See the [three technical pairs](performance-and-rust-plan.md#receiving-the-three
 for the earlier six-stage decision and the shared R background.
 Preserve all earlier timing failures and the independent hosted checks.
 The participant route, selected methods and private execution holds stand.
+
+### 28 December 2026 — Measuring the synthetic reference
+
+The [separate stage measurements](performance-and-rust-plan.md#separate-clocks-for-the-existing-enrichment-reference)
+add missing PWF and BH clocks to the current reference job. The first
+two processes retain their own results. Validate the supplied EN-07
+confidence limits before accepting any derived reports. Keep the
+[inconclusive result][preserve-en] and all production and scientific holds.
+
+[preserve-en]: performance-and-rust-plan.md#verify-the-prespecified-confidence-limits
