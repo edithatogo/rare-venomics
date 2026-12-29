@@ -9,6 +9,7 @@ import json
 import re
 import subprocess
 import sys
+from collections import Counter
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, NoReturn, cast
@@ -231,6 +232,8 @@ def _canonical_context(
         or not set(selected) <= ids
     ):
         raise ObservationError("Inconsistent canonical milestone identities")
+    if any(not set(row["prerequisites"]) <= ids for row in milestones):
+        raise ObservationError("Unknown prerequisite")
     packages: list[dict[str, Any]] = []
     for row in _rows(manifest.get("packages"), 10000):
         milestone_ids: object = row.get("milestones")
@@ -253,6 +256,7 @@ def _canonical_context(
     return {
         "readiness_authority": repo_context.DAG_PATH,
         "dependency_ready_only": sorted(selected),
+        "recorded_status_counts": dict(Counter(row["recorded_status"] for row in milestones)),
         "milestones": sorted(milestones, key=lambda row: row["id"]),
         "packages": sorted(packages, key=lambda row: row["id"]),
         "active_package_ids": sorted(
@@ -335,6 +339,7 @@ def _issues(
     return {
         "input_count": len(rows),
         "excluded_closed_count": closed,
+        "open_counts": dict(Counter(row["item_type"] for row in observations)),
         "collection_status": "incomplete" if len(rows) == MAX_ITEMS else "reported_page_complete",
         "items": sorted(observations, key=lambda row: row["number"]),
     }
@@ -358,7 +363,9 @@ def _runs(value: object, revision: str) -> dict[str, Any]:
         repo = cast(dict[str, Any], repository) if isinstance(repository, dict) else {}
         reason = (
             "foreign_repository"
-            if repo.get("id") != REPOSITORY_ID or repo.get("full_name") != REPOSITORY
+            if type(repo.get("id")) is not int
+            or repo["id"] != REPOSITORY_ID
+            or repo.get("full_name") != REPOSITORY
             else "different_revision"
             if row.get("head_sha") != revision
             else "other_branch"
@@ -376,12 +383,15 @@ def _runs(value: object, revision: str) -> dict[str, Any]:
             raise ObservationError("Invalid workflow-run state")
         known = status in RUN_STATUSES and (conclusion is None or conclusion in RUN_CONCLUSIONS)
         consistent = (status == "completed") == (conclusion is not None)
+        attempt = _positive(row.get("run_attempt"))
+        url = f"{WEB_REPOSITORY}/actions/runs/{identity}"
         observations.append(
             {
                 "id": identity,
                 "workflow_id": _positive(row.get("workflow_id")),
-                "run_attempt": _positive(row.get("run_attempt")),
-                "url": f"{WEB_REPOSITORY}/actions/runs/{identity}",
+                "run_attempt": attempt,
+                "url": url,
+                "attempt_url": f"{url}/attempts/{attempt}",
                 "head_sha": revision,
                 "head_branch": "main",
                 "event": "push",
@@ -404,6 +414,7 @@ def _runs(value: object, revision: str) -> dict[str, Any]:
         "input_count": len(rows),
         "collection_status": "incomplete" if total > len(rows) else "reported_page_complete",
         "excluded_counts": excluded,
+        "outcome_counts": dict(Counter(row["observed_outcome"] for row in observations)),
         "runs": sorted(observations, key=lambda row: row["id"]),
         "acceptance_evaluated": False,
     }
@@ -450,8 +461,20 @@ def observe(root: Path, issues: Path, runs: Path, source_revision: str) -> dict[
     }
 
 
+def _count(number: int, noun: str) -> str:
+    return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
+
+
+def _breakdown(counts: dict[str, int]) -> str:
+    return ", ".join(f"{count} `{label}`" for label, count in sorted(counts.items()))
+
+
 def render_markdown(report: dict[str, Any]) -> str:
     """Render only the controlled projection produced by observe()."""
+    items = report["issues"]["open_counts"]
+    runs = report["workflow_runs"]
+    context = report["conductor"]
+    statuses = {row["id"]: row["recorded_status"] for row in context["milestones"]}
     lines = [
         "# Repository triage observation",
         "",
@@ -468,6 +491,9 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Issues and pull requests",
         "",
+        f"The page contains {_count(items.get('issue', 0), 'open issue')} and "
+        f"{_count(items.get('pull_request', 0), 'open pull request')}.",
+        "",
         "| Item | Type | Proposed labels | Account origin | Package matches |",
         "| --- | --- | --- | --- | --- |",
     ]
@@ -483,16 +509,23 @@ def render_markdown(report: dict[str, Any]) -> str:
         "",
         "## Exact-source main push runs",
         "",
+        f"{_count(len(runs['runs']), 'matching run')}, {sum(runs['excluded_counts'].values())} excluded, "
+        f"{runs['reported_total_count'] - runs['input_count']} missing from the page.",
+        "",
+        _breakdown(runs["outcome_counts"]) or "No matching runs observed.",
+        "",
         "| Run | Attempt | Status | Conclusion | Observed outcome | Consistency |",
         "| --- | --- | --- | --- | --- | --- |",
     ]
-    for row in report["workflow_runs"]["runs"]:
+    for row in runs["runs"]:
         lines.append(
-            f"| [{row['id']}]({row['url']}) | {row['run_attempt']} | {row['status']} | {row['conclusion'] or 'not reported'} | {row['observed_outcome']} | {row['state_consistency']} |"
+            f"| [{row['id']}]({row['attempt_url']}) | {row['run_attempt']} | {row['status']} | {row['conclusion'] or 'not reported'} | {row['observed_outcome']} | {row['state_consistency']} |"
         )
     lines += [
         "",
         "## Canonical Conductor state",
+        "",
+        _breakdown(context["recorded_status_counts"]) or "No milestones recorded.",
         "",
         "Dependency-ready means prerequisite state only; it grants no scientific or execution authority.",
         "",
@@ -503,8 +536,10 @@ def render_markdown(report: dict[str, Any]) -> str:
         "| Milestone | Recorded status | Prerequisites | Dependency-ready only |",
         "| --- | --- | --- | --- |",
     ]
-    for row in report["conductor"]["milestones"]:
-        prerequisites = ", ".join(row["prerequisites"]) or "none"
+    for row in context["milestones"]:
+        prerequisites = (
+            ", ".join(f"{key} ({statuses[key]})" for key in row["prerequisites"]) or "none"
+        )
         lines.append(
             f"| {row['id']} | {row['recorded_status']} | {prerequisites} | {row['dependency_ready_only']} |"
         )

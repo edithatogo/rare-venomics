@@ -228,6 +228,24 @@ class TriageObserverTests(unittest.TestCase):
         self.assertEqual(report["conductor"]["dependency_ready_only"], [])
         self.assertFalse(report["conductor"]["milestones"][1]["dependency_ready_only"])
 
+    def test_direct_prerequisites_show_their_recorded_status_even_when_listed_later(self):
+        self.dag["milestones"][1]["requires"].append("V01.annotation")
+        self.write(self.root / observer.repo_context.DAG_PATH, self.dag)
+        self.ready["dependency_ready"] = []
+        report = self.observe()
+        self.assertEqual(
+            report["conductor"]["recorded_status_counts"],
+            {"complete": 1, "pending": 1, "blocked_external": 1},
+        )
+        self.assertIn(
+            "T00.context (complete), V01.annotation (blocked_external) | False",
+            observer.render_markdown(report),
+        )
+        self.dag["milestones"][1]["requires"].append("missing")
+        self.write(self.root / observer.repo_context.DAG_PATH, self.dag)
+        with self.assertRaisesRegex(observer.ObservationError, "Unknown prerequisite"):
+            self.observe()
+
     def test_dirty_context_is_disclosed_and_hashes_change(self):
         original = self.observe()
         self.dag["milestones"][1]["status"] = "in_progress"
@@ -312,6 +330,9 @@ class TriageObserverTests(unittest.TestCase):
         )
         self.assertEqual(items[2]["classification"], "unclassified")
         self.assertEqual(items[2]["explicit_tracks"], [])
+        self.assertIn(
+            "2 open issues and 1 open pull request", observer.render_markdown(self.observe())
+        )
 
     def test_bot_origin_depends_on_login_and_type_not_title_claims(self):
         accounts = [
@@ -350,6 +371,11 @@ class TriageObserverTests(unittest.TestCase):
         self.assertEqual(len(report["issues"]["items"]), 99)
         self.assertEqual(report["workflow_runs"]["collection_status"], "incomplete")
         self.assertEqual(report["workflow_runs"]["runs"], [])
+        self.assertEqual(report["workflow_runs"]["outcome_counts"], {})
+        markdown = observer.render_markdown(report)
+        self.assertIn("99 open issues and 0 open pull requests", markdown)
+        self.assertIn("0 matching runs, 0 excluded, 4 missing from the page", markdown)
+        self.assertIn("No matching runs observed", markdown)
         self.assertFalse(report["workflow_runs"]["acceptance_evaluated"])
         self.write(self.issues_path, [])
         self.write(self.runs_path, {"total_count": 0, "workflow_runs": []})
@@ -368,7 +394,16 @@ class TriageObserverTests(unittest.TestCase):
             self.make_run(101, status="new_provider_state", conclusion="new_provider_conclusion"),
         ]
         self.write(self.runs_path, {"total_count": len(rows), "workflow_runs": rows})
-        result = self.observe()["workflow_runs"]["runs"]
+        report = self.observe()
+        result = report["workflow_runs"]["runs"]
+        self.assertEqual(
+            report["workflow_runs"]["outcome_counts"],
+            dict.fromkeys(conclusions + ["in_progress", "unknown"], 1),
+        )
+        url = f"{observer.WEB_REPOSITORY}/actions/runs/1"
+        self.assertEqual(result[0]["url"], url)
+        self.assertEqual(result[0]["attempt_url"], f"{url}/attempts/3")
+        self.assertIn(f"[1]({url}/attempts/3)", observer.render_markdown(report))
         self.assertEqual([row["conclusion"] for row in result[:-2]], conclusions)
         self.assertTrue(all(row["run_attempt"] == 3 for row in result[:-2]))
         self.assertEqual((result[-2]["status"], result[-2]["conclusion"]), ("in_progress", None))
@@ -381,7 +416,9 @@ class TriageObserverTests(unittest.TestCase):
             self.make_run(2, status="in_progress", conclusion="success"),
         ]
         self.write(self.runs_path, {"total_count": 2, "workflow_runs": rows})
-        result = self.observe()["workflow_runs"]["runs"]
+        report = self.observe()
+        result = report["workflow_runs"]["runs"]
+        self.assertEqual(report["workflow_runs"]["outcome_counts"], {"unknown": 2})
         self.assertEqual([row["state_consistency"] for row in result], ["inconsistent"] * 2)
         self.assertEqual([row["observed_outcome"] for row in result], ["unknown"] * 2)
         self.assertEqual(result[1]["conclusion"], "success")
@@ -394,13 +431,22 @@ class TriageObserverTests(unittest.TestCase):
             self.make_run(4, event="pull_request"),
             self.make_run(5, repository=None),
             self.make_run(6),
+            self.make_run(
+                7,
+                repository={"id": float(observer.REPOSITORY_ID), "full_name": observer.REPOSITORY},
+            ),
         ]
-        self.write(self.runs_path, {"total_count": 6, "workflow_runs": rows})
-        result = self.observe()["workflow_runs"]
+        self.write(self.runs_path, {"total_count": 10, "workflow_runs": rows})
+        report = self.observe()
+        result = report["workflow_runs"]
+        self.assertEqual(result["outcome_counts"], {"success": 1})
+        self.assertIn(
+            "1 matching run, 6 excluded, 3 missing from the page", observer.render_markdown(report)
+        )
         self.assertEqual(
             result["excluded_counts"],
             {
-                "foreign_repository": 2,
+                "foreign_repository": 3,
                 "different_revision": 1,
                 "other_branch": 1,
                 "other_event": 1,

@@ -688,6 +688,48 @@ class TestTriageSnapshot(unittest.TestCase):
         path.write_bytes(raw)
         return path, hashlib.sha256(raw).hexdigest()
 
+    def test_snapshot_distinguishes_success_from_other_green_conclusions(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            workflows = [
+                {
+                    "path": f".github/workflows/{i}.yml",
+                    "name": "Check",
+                    "last_run_id": i,
+                    "status": "completed",
+                    "conclusion": conclusion,
+                    "created_at": "2026-12-16T11:00:00Z",
+                }
+                for i, conclusion in enumerate(("neutral", "skipped", "skipped"), 1)
+            ]
+            snapshot = {"reference_utc": "2026-12-16T12:00:00Z", "workflows": workflows}
+            path, digest = self._write_snap(root, snapshot)
+            receipt = mon.run_triage_snapshot(path, digest, root / "out")
+            self.assertEqual(receipt["counts"]["green"], 3)
+            self.assertEqual(receipt["conclusion_counts"], {"neutral": 1, "skipped": 2})
+            workflows[1]["last_run_id"] = 1
+            path, digest = self._write_snap(root, snapshot)
+            with self.assertRaisesRegex(ValueError, "Duplicate workflow run"):
+                mon.run_triage_snapshot(path, digest, root / "invalid")
+
+    def test_stale_cutoff_uses_unrounded_age(self) -> None:
+        ref = mon.parse_iso_utc("2026-12-16T12:00:00Z", "reference_utc")
+        entry = {
+            "path": ".github/workflows/check.yml",
+            "name": "Check",
+            "last_run_id": 1,
+            "status": "completed",
+            "conclusion": "failure",
+            "created_at": "2026-12-14T12:00:00Z",
+        }
+        self.assertEqual(
+            mon._classify_workflow_entry(entry, 0, ref, 2)["classification"], "active_failure"
+        )
+        entry["created_at"] = "2026-12-14T11:59:59.999Z"
+        self.assertEqual(
+            mon._classify_workflow_entry(entry, 0, ref, 2)["classification"], "stale_failure"
+        )
+
     def test_classify_all_five_states_and_fail_on_active_failure(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -766,6 +808,9 @@ class TestTriageSnapshot(unittest.TestCase):
                 },
             )
             self.assertEqual(receipt["fleet_health_rate"], 0.2)
+            self.assertEqual(
+                receipt["conclusion_counts"], {"success": 1, "failure": 1, "timed_out": 1}
+            )
             self.assertEqual(receipt["observed_health_rate"], 0.25)
             self.assertTrue(receipt["all_checks_passed"])
             self.assertFalse(receipt["promotes_a07"])

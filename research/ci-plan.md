@@ -74,12 +74,33 @@ profile exists. Its required checks cover:
   rejects shallow history and includes reachable merge changes with external
   diff/text conversion disabled.
 
-The [harness runner](../scripts/run_harness_tests.py) keeps shared unittest
-discovery and runs the frozen `test_t06_toxicology_reference_audit` and
-`test_v02_molecular_reference` modules in separate processes. All three groups
-append coverage sequentially and run even after another group fails. Their
-combined exit status remains the single `harness-tests` gate; stdout, stderr,
-discovery failures and `PYTHONWARNINGS=error` are preserved. Isolation prevents
+The [harness runner](../scripts/run_harness_tests.py) partitions flat unittest
+discovery by file name before import. The four ranges start at the first
+file, `test_f`, `test_m` and `test_r`. When a range is empty or a package
+can supply a discovery hook, one process discovers the shared suite.
+The frozen `test_t06_toxicology_reference_audit` and
+`test_v02_molecular_reference` modules always run in separate processes.
+
+The separate `publisher-tests` check uses the same runner with
+`--publisher`. A single large module accounts for much of its runtime,
+so four workers divide the ordered unittest cases by position. Each
+worker discovers the suite independently. The parent rejects different
+case lists. Imports and class fixtures may run once per worker. The
+offline tests require no publication service.
+
+Each check uses at most four workers. Each writes a private coverage file and
+separate output streams. The parent collects every result in group order
+and merges coverage before the next suite appends its results. Workers
+share a 1,170-second deadline within the existing 1,200-second check.
+A timeout, missing coverage, discovery error or failed worker fails
+the corresponding check. Each worker records completion only after
+unittest reports success and accounts for every assigned case. An
+early exit with code zero fails without this record.
+All groups are submitted. A group still
+queued at the deadline fails even if it had no time to run. The timeout
+stops the direct worker. It does not guarantee cleanup of processes
+started by a test. The runner preserves stdout, stderr and
+`PYTHONWARNINGS=error`. Isolation prevents
 legacy finalizers from contaminating another module's captured stderr. It does
 not repair frozen response cleanup or suppress its remaining resource warnings.
 Publisher checks, release pins and privacy assertions remain unchanged.

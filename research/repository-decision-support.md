@@ -87,6 +87,23 @@ receipts bind the enumerated machine-readable inputs and observer bytes; their
 committed tree does not bind every modified context document. Clean hosted
 checkout identity supplies the full source binding for hosted observations.
 
+The A07 summary counts open issues and pull requests on the supplied page.
+It shows each direct prerequisite's recorded status beside its identifier.
+Only the central engine supplies the readiness column. A missing prerequisite
+identifier stops the report.
+
+The run table links to the observed attempt so a later retry cannot change
+the destination. The JSON retains the run URL and adds `attempt_url`.
+Outcome counts cover matching main pushes only. The report separates runs
+excluded by the filters from records missing from the supplied page.
+Contradictory states count as unknown.
+
+In the separate manual `triage-snapshot` report, `conclusion_counts` breaks
+down completed runs. The existing green health rates include neutral and
+skipped conclusions. Use the success count for successful runs alone.
+Repeated run IDs are invalid. The active failure window includes its exact
+cutoff and uses the elapsed time before rounding the displayed age.
+
 Public output contains only controlled identifiers and categories, canonical
 statuses, counts and hashes. Raw issue titles, bodies, comments and logs must
 not enter public artifacts or console output. Metadata is input data, not new

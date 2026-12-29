@@ -251,22 +251,7 @@ def main() -> int:
         "harness-tests",
         [python, "scripts/run_harness_tests.py"],
     )
-    check(
-        "publisher-tests",
-        [
-            python,
-            "-m",
-            "coverage",
-            "run",
-            "--append",
-            "-m",
-            "unittest",
-            "discover",
-            "-s",
-            "tools/hf-release/tests",
-            "-v",
-        ],
-    )
+    check("publisher-tests", [python, "scripts/run_harness_tests.py", "--publisher"])
     check(
         "limma-consumer-contract",
         [

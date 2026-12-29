@@ -147,6 +147,7 @@ class SnapshotTriageReceipt(TypedDict):
     stale_days: int
     total_workflows: int
     counts: dict[str, int]
+    conclusion_counts: dict[str, int]
     fleet_health_rate: float | None
     observed_health_rate: float | None
     workflows: list[TriagedWorkflow]
@@ -1114,7 +1115,7 @@ def _classify_workflow_entry(
     if conclusion_norm in GREEN_CONCLUSIONS:
         classification: TriageClass = "green"
     elif conclusion_norm in FAILURE_CONCLUSIONS:
-        classification = "stale_failure" if age_days > float(stale_days) else "active_failure"
+        classification = "stale_failure" if age_seconds > stale_days * 86400 else "active_failure"
     else:
         raise ValueError(f"workflows[{idx}].conclusion unsupported: {conclusion!r}")
 
@@ -1170,11 +1171,17 @@ def run_triage_snapshot(
 
     triaged: list[TriagedWorkflow] = []
     seen_paths: set[str] = set()
+    seen_runs: set[int] = set()
     for idx, entry in enumerate(cast(list[object], workflows_raw)):
         record = _classify_workflow_entry(entry, idx, reference_dt, stale_days)
         if record["path"] in seen_paths:
             raise ValueError(f"Duplicate workflow path in snapshot: {record['path']}")
         seen_paths.add(record["path"])
+        run_id = record["last_run_id"]
+        if run_id is not None:
+            if run_id in seen_runs:
+                raise ValueError(f"Duplicate workflow run in snapshot: {run_id}")
+            seen_runs.add(run_id)
         triaged.append(record)
 
     triaged.sort(key=lambda item: item["path"])
@@ -1205,6 +1212,9 @@ def run_triage_snapshot(
         stale_days=stale_days,
         total_workflows=total,
         counts=counts,
+        conclusion_counts=dict(
+            Counter(item["conclusion"] for item in triaged if item["conclusion"] is not None)
+        ),
         fleet_health_rate=fleet_health_rate,
         observed_health_rate=observed_health_rate,
         workflows=triaged,
