@@ -19,6 +19,89 @@ import layered_hybrid_graphrag as lhg  # noqa: E402
 
 
 class TestLayeredHybridGraphRAG(unittest.TestCase):
+    def test_public_probe_reference_is_provenance_only(self):
+        snap = lhg.build_layered_graphrag(ROOT)
+        layer = snap["layers"]["layer_0_provenance"]
+        name = "public_probe_coverage"
+        (node,) = [n for n in layer["nodes"] if name in n]
+        evidence = node[name]
+        ref = node["received_silver"]
+        self.assertEqual(node["id"], "release:" + ref["source_release_id"])
+        self.assertEqual(evidence["source_release_id"], ref["source_release_id"])
+        self.assertEqual(evidence["index_sha256"], lhg.sfl.PROBE_INDEX_SHA256)
+        self.assertEqual(evidence["comparison"]["probes"], 818992)
+        self.assertEqual(evidence["comparison"]["multiple_identifiers_at_coordinate"], 7)
+        self.assertEqual(evidence["reference"]["genome_build"], "hg38")
+        self.assertIs(evidence["gene_assignment"], False)
+        for key in (
+            "scientific_admission",
+            "participant_measurements",
+            "subject_linkage",
+            "silver_changed",
+            "reference_redistribution",
+        ):
+            self.assertIs(evidence[key], False)
+        self.assertEqual(evidence["receipt_sha256"], ref["receipt_sha256"])
+        self.assertIn(evidence["object"], ref["objects"])
+        self.assertNotIn("hg38", node["summary"])
+        (hit,) = lhg.hybrid_query(snap, node["id"], mode="identifier")
+        self.assertEqual(hit[name], evidence)
+        hit[name]["comparison"]["probes"] = 0
+        self.assertEqual(evidence["comparison"]["probes"], 818992)
+        other = next(n for n in layer["nodes"] if n["kind"] == "silver_dataset")
+        (hit,) = lhg.hybrid_query(snap, other["id"], mode="identifier")
+        self.assertNotIn(name, hit)
+
+    def test_reseal_cannot_move_or_change_probe_evidence(self):
+        snap = lhg.build_layered_graphrag(ROOT)
+        layers = snap["layers"]
+        l0, l1, l2, l3 = layers.values()
+        name = "public_probe_coverage"
+        (node,) = [n for n in l0["nodes"] if name in n]
+        evidence = node[name]
+        original = snap["snapshot_id"]
+
+        def reject():
+            snap["snapshot_id"] = lhg._canonical_sha256(
+                {k: snap[k] for k in ("schema_version", "hub_repository", "layers")}
+            )
+            self.assertFalse(lhg.verify_graph_gate(snap)[0])
+            with self.assertRaises(ValueError):
+                lhg.hybrid_query(snap, node["id"], mode="identifier")
+
+        del node[name]
+        reject()
+        node[name] = evidence
+        other = next(n for n in l0["nodes"] if n["kind"] == "silver_dataset")
+        for target in (
+            other,
+            l0["edges"][0],
+            l1["nodes"][0],
+            l2["nodes"][0],
+            l2["edges"][0],
+            l2["evidence"][0],
+            l3,
+            layers,
+            snap,
+        ):
+            with self.subTest(target=target.get("id")):
+                target[name] = evidence
+                reject()
+                del target[name]
+        for replacement in (
+            {"subject_linkage": 0},
+            {"gene_assignment": True},
+            {"receipt_sha256": "0" * 64},
+            {"comparison": {"probes": 818991}},
+            {"object": {"path_in_repo": "other"}},
+            {"participant_id": "sample"},
+        ):
+            node[name] = evidence | replacement
+            reject()
+        node[name] = evidence
+        snap["snapshot_id"] = original
+        self.assertTrue(lhg.verify_graph_gate(snap)[0])
+
     def test_build_verify_query_and_merge_gold(self) -> None:
         snap = lhg.build_layered_graphrag(ROOT)
         ok, errs = lhg.verify_graph_gate(snap)

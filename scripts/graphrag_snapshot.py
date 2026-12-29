@@ -58,6 +58,7 @@ CODE = (
     "scripts/dataset_backup_inventory.py",
     "scripts/silver_feature_lake.py",
     *graph.genes.SOURCES,
+    *graph.sfl.PROBE_SOURCES,
     "scripts/study_graph_sources.py",
     "scripts/experiment_pipeline.py",
     "scripts/named_artifact_receiving.py",

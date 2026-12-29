@@ -432,3 +432,36 @@ tables retain their unmapped status. No reference redistribution, gene,
 sample, biological link or analysis approval follows.
 
 [probe-coverage]: ../../../research/qualification/public-epic-coverage-2026-12-28/README.md
+
+### Protected readback of the public probe comparison
+
+On main at `ff71f7bf`, the [first build][cell-check] checked the
+gene maps and all 818,992 GSE299394 identifiers. The comparison matched
+the reviewed index, including seven identifiers at shared positions.
+This build ran eight metadata shards. The [Gold publisher][cell-gold-run]
+verified eight objects at the [new revision][cell-gold]. The
+[second build][cell-cache] left both optional checks off. It reused the
+same 41 metadata decisions and ran zero new shards.
+
+The [graph publisher][cell-graph-run] verified [nine files][cell-graph]
+with 173 source inputs, 726 nodes, 685 edges and 726 vectors of length
+384. These files precede the addition of probe coverage to the release
+node. They carry no new biological or participant links. All 450
+scientific decisions remain held.
+
+[cell-check]: https://github.com/edithatogo/rare-venomics/actions/runs/52482587481
+[cell-gold-run]: https://github.com/edithatogo/rare-venomics/actions/runs/52484476673
+[cell-gold]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/14f813aed8a3cadb2a3c890999e5bd0a720756b1
+[cell-cache]: https://github.com/edithatogo/rare-venomics/actions/runs/52484999959
+[cell-graph-run]: https://github.com/edithatogo/rare-venomics/actions/runs/52486339075
+[cell-graph]: https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/220b51982fdfa08aed1476e08aba858b7ced92c5
+
+### 29 December — Probe coverage in release provenance
+
+Keep the [public comparison][probe-coverage] on the original release
+node in Layer 0. Show it when that node is returned. A local replay
+matched the top eight results for 26 queries in each of three search
+modes. It retained all 685 edges and kept all 300 pairs on hold.
+All 450 cell IDs and the plan’s metadata cache key change. Recheck
+Gold and graph inputs on protected main before recording a hosted
+result. Keep earlier receipts with the versions that produced them.

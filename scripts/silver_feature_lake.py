@@ -38,6 +38,11 @@ METHYLATION_RECEIPT = (
 )
 METHYLATION_RECEIPT_SHA256 = "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d"
 
+PROBE_INDEX = "research/qualification/public-epic-coverage-2026-12-28/index.json"
+PROBE_INDEX_SHA256 = "c5c534dc437d3aec44642b69e614089efb7bb590430e7fd09023ee6328a9c9c0"
+PROBE_REFERENCE = "research/contracts/epic-platform-reference-v1.json"
+PROBE_SOURCES = (PROBE_INDEX, PROBE_REFERENCE)
+
 MULTIMODAL_RECEIPT = (
     "research/qualification/silver-multimodality-2026-12-26/publication-receiving-2026-12-26.json"
 )
@@ -423,7 +428,7 @@ def _infer_dataset_modalities(dataset: dict[str, Any]) -> list[str]:
 
 
 def _retained_receipt(
-    root: Path, receipt_path: str, digest: str, label: str
+    root: Path, receipt_path: str, digest: str, label: str, *, limit: int | None = None
 ) -> dict[str, Any] | None:
     path = root / receipt_path
     if any((root / parent).is_symlink() for parent in Path(receipt_path).parents):
@@ -432,7 +437,13 @@ def _retained_receipt(
         return None
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"Invalid retained {label} receipt identity")
-    raw = path.read_bytes()
+    if limit is None:
+        raw = path.read_bytes()
+    else:
+        with path.open("rb") as source:
+            raw = source.read(limit + 1)
+        if len(raw) > limit:
+            raise ValueError(f"Oversized retained {label} receipt")
     if hashlib.sha256(raw).hexdigest() != digest:
         raise ValueError(f"Changed retained {label} receipt identity")
     return json.loads(raw)
@@ -520,6 +531,49 @@ def received_methylation(root: Path = ROOT) -> dict[str, Any] | None:
         "receipt_sha256": METHYLATION_RECEIPT_SHA256,
         "fresh_execution": False,
     }
+
+
+def reviewed_probe_index(root: Path) -> dict[str, Any]:
+    """Read only the aggregate comparison and its pinned reference contract."""
+    index = _retained_receipt(root, PROBE_INDEX, PROBE_INDEX_SHA256, "probe", limit=16384)
+    if (
+        index is None
+        or _retained_receipt(
+            root,
+            PROBE_REFERENCE,
+            index["reference"]["contract_sha256"],
+            "EPIC",
+            limit=16384,
+        )
+        is None
+    ):
+        raise ValueError("Missing public probe evidence")
+    return index
+
+
+def probe_coverage(root: Path, publication: dict[str, Any]) -> dict[str, Any]:
+    """Bind literal identifier counts to the reviewed cell-line release only."""
+    index = reviewed_probe_index(root)
+    if (
+        json.dumps(publication, sort_keys=True, allow_nan=False)
+        != json.dumps(received_methylation(root), sort_keys=True, allow_nan=False)
+        or publication["participant_measurements"] is not False
+        or publication["scientific_admission"] is not False
+        or publication["publication_verified"] is not True
+        or publication["remote_read_verified"] is not True
+        or any(
+            publication[k] != index[k]
+            for k in ("receipt_sha256", "normalization_id", "hub_revision")
+        )
+        or publication["objects"].count(index["object"]) != 1
+    ):
+        raise ValueError("Expected the reviewed public methylation receipt")
+    return dict(
+        index,
+        index_sha256=PROBE_INDEX_SHA256,
+        source_release_id=publication["source_release_id"],
+        gene_assignment=False,
+    )
 
 
 def _multimodal_publications(root: Path) -> dict[str, dict[str, Any] | None]:

@@ -19,25 +19,17 @@ import epic_reference as epic
 import layered_hybrid_graphrag as graph
 import silver_feature_lake as silver
 import silver_gene_identifiers as genes
-from expression_silver import require, sha256_file
+from expression_silver import require
 from graphrag_snapshot import canonical, read_record
 
 ROOT = Path(__file__).resolve().parents[1]
-INDEX = "research/qualification/public-epic-coverage-2026-12-28/index.json"
-INDEX_SHA256 = "c5c534dc437d3aec44642b69e614089efb7bb590430e7fd09023ee6328a9c9c0"
-REFERENCE = "research/contracts/epic-platform-reference-v1.json"
+INDEX = silver.PROBE_INDEX
+INDEX_SHA256 = silver.PROBE_INDEX_SHA256
+REFERENCE = silver.PROBE_REFERENCE
+reviewed_index = silver.reviewed_probe_index
 Record = dict[str, Any]
 Position = tuple[str, int]
 Anchor = tuple[str, int, str, int]
-
-
-def reviewed_index(root: Path) -> Record:
-    require(sha256_file(root / INDEX) == INDEX_SHA256, "probe inventory differs")
-    index = read_record(root / INDEX, 16384)
-    require(
-        sha256_file(root / REFERENCE) == index["reference"]["contract_sha256"], "reference differs"
-    )
-    return index
 
 
 def read_map(index: Record) -> bytes:
@@ -158,27 +150,18 @@ def check_reference(folder: Path, keys: list[str]) -> Record:
 def verify(snapshot: Record) -> Record:
     accepted, _ = graph.verify_graph_gate(snapshot)
     require(accepted and snapshot.get("hub_repository") == graph.HUB_REPOSITORY, "unverified graph")
-    index = reviewed_index(ROOT)
-    published = silver.received_methylation(ROOT)
-    if published is None:
-        raise ValueError("missing reviewed publication")
     sources = [
-        v["received_silver"]
-        for v in snapshot["layers"]["layer_0_provenance"]["nodes"]
-        if "received_silver" in v and v["received_silver"].get("modality") == "methylation"
+        node
+        for node in snapshot["layers"]["layer_0_provenance"]["nodes"]
+        if node.get("received_silver", {}).get("modality") == "methylation"
     ]
+    require(len(sources) == 1, "expected the single reviewed public methylation receipt")
+    expected = silver.probe_coverage(ROOT, sources[0]["received_silver"])
     require(
-        canonical(sources) == canonical([published])
-        and published["participant_measurements"] is False
-        and published["scientific_admission"] is False
-        and published["publication_verified"] is True
-        and published["remote_read_verified"] is True
-        and all(
-            published[k] == index[k] for k in ("receipt_sha256", "normalization_id", "hub_revision")
-        )
-        and published["objects"].count(index["object"]) == 1,
-        "expected the single reviewed public methylation receipt",
+        canonical(sources[0].get("public_probe_coverage")) == canonical(expected),
+        "missing or changed probe context",
     )
+    index = reviewed_index(ROOT)
     with tempfile.TemporaryDirectory() as td:
         folder = Path(td)
         keys = read_axis(index)

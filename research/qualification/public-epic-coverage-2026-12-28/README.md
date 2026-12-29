@@ -162,3 +162,27 @@ specimen identity or scientific finding.
 [reader]: ../../../scripts/epic_reference.py
 [notice]: ../methylation-silver-2026-12-26/NOTICE.md
 [workflow]: ../../../.github/workflows/medallion-graphrag-orchestrator.yml
+
+## Where the counts appear in the graph
+
+The [graph builder][builder] adds `public_probe_coverage` to the Layer 0
+node for `2026-12-10-rare-disease-array-chromatin-originals`. The counts
+refer only to the GSE299394 cell line within that release. A query that
+returns the node gets a copy of the comparison. The counts do not enter
+the search text or the score. No new relationship follows from a match.
+
+The [Silver reader][lake] checks the index and reference contract against
+their expected digests. It checks the full public receipt, including
+the exact feature object, normalization and immutable revision. The
+graph verifier reconstructs the release before accepting the counts.
+A changed index, missing contract or copy on another node fails the check.
+
+The graph, Gold and factorial plans include the two comparison inputs.
+Rebuild them together. Check all 450 metadata decisions against the
+new plan. Compare the graph payload with the reviewed index at readback,
+including the four shared positions and all seven ambiguous IDs. Keep
+the unmapped Silver values and all admission holds. To replay an earlier
+snapshot, use its original source revision, receipts and model.
+
+[builder]: ../../../scripts/layered_hybrid_graphrag.py
+[lake]: ../../../scripts/silver_feature_lake.py
