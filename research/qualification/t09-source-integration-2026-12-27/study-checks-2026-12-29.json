@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_public_study_checks",
+  "source_revision": "a0386a60ea56a28d469c29263b9bea039fe27a46",
+  "source_tree": "680ae0c7ff123b8295469a04f7cd5d0257dc7fcd",
+  "workflow": ".github/workflows/reusable-discovery-intake.yml",
+  "workflow_id": 459815394,
+  "source_files_sha256": {
+    ".github/workflows/reusable-discovery-intake.yml": "1ea2a587cab2e20606d97a8db955e70254ef431247a6a5be67c247595944eda6",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json": "c2d1d28d4b384180f4db452756b9b3eb35f8b18c5f789d5a6632dd8608411ee5",
+    "research/qualification/pmc-remaining-article-files-2026-12-27/contract.json": "a3d79b1a7a5aa9be841a9495db61dfeca3b730e665127295a26efd06fcb3caa6",
+    "research/releases/2026-12-18-envenomation-omics-intake/sources.json": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+    "scripts/acquisition_batch.py": "d66706c121f2c824a106d854063bf14f68f1c55c0006f27bd0d6d5c0f5d9f85b",
+    "scripts/bronze_study_check.py": "2c1a8efd91bd9e81b9a7a5628730906acc84fe6eb2d33f6bcf76993e4db59bb0",
+    "scripts/pmc_supplement_members.py": "ae960529057c97163aaa3d96e39d1b0c69da708f4ccb119bd7b43dcd774975c6",
+    "scripts/tests/test_bronze_study_check.py": "b8bfb346f428bc39d5a752a1d590365dc4705aae484e12279d8de0ce4e7a1e77",
+    "scripts/tests/test_pmc_remaining_article_files.py": "14541dc1f59c4ac8fd60af947fd46ee761f7edf71bd4d7cdce6c19b045ce2432",
+    "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+    "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.json": "5ef5613eb84bf029331ae60c9827cfca4952db9ec3e2625278a7d8f1be83958a",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.json": "0a587f1e0402bd2c0ec151152f5367a36d68c52a7e55bbdd81fc83ecb7fc2e8e",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json": "d7670cf1f691d90099cfb10accaa3b2b2c2f00c33f3ff477a12ba0bd6a2f49d6",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json": "eb3db0ffa1e87673f0f8f918b42ad0b66370d83da52ecd5797889530f4919464",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json": "75e12dc3882154e129143c7814dbaa9610d86f71ee444515566a561be72ea761",
+    "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json": "25a13ffd5012495cb265d6ad13dc93b69693ac69bdd94ca0309ec1480e06df3e",
+    "research/qualification/metabolights-investigation-diagnostics-2026-12-27/contract.json": "9e343df3ab7a0b5681adeb0d7f185e73c42521cafef4326de994c145791a4aca",
+    "research/releases/2026-12-26-bronze-inventory/study-files.json": "2044cfb4e72a484877213ef334355a829fb3391f03fe4729eaa36f71124e8b01",
+    "scripts/tests/test_metabolights_investigation_diagnostics.py": "7234f25980db5ae2b7556cc7e02acdd2f50d9a77fe0449ca11dd05834c5d79e7",
+    "research/qualification/pride-publication-preparation-2026-12-27/pxd016503-pxd021561-public-original-scope-2026-12-27.json": "38687cbf1b055fee87c51382f2fc4918733f7e40e135036d26ea4317aee18fe1",
+    "research/qualification/pxd021561-publisher-supplements-2026-12-27/contract.json": "b285bbc6b252d87e23d685cb4e9796fa064de0e360aae68695e0f94f2ab732ca",
+    "research/qualification/pxd021561-publisher-supplements-2026-12-27/source-metadata.json": "bc2814b8bf9c8c7911cb3c4b8c9eaeec668174b3cf08abd57658e465b4f5ef23",
+    "scripts/tests/test_pxd021561_publisher_supplements.py": "0ca12b24b6801a1195fb76836960fd666e0eac99fa9f9ff19f85a59731c42e24",
+    "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json": "01f4c08f3e2256ca5e190b24a33f6b4ac8d70b77a389f6fdbf46193b5b112ca0",
+    "research/qualification/mtbls9306-raw-remaining-2026-12-27/file-release-review.json": "6de18c202eb88ca157d3db02673c46a9b288362413b51529c0b8eb41a18f604c",
+    "research/qualification/mtbls9306-zip-members-2026-12-27/contract.json": "5d6fe4d030282211d5ac2ee586002648afa71d85d2ab11387dbd27b5f2bb042f"
+  },
+  "runs": [
+    {
+      "run_id": 52603246657,
+      "started_utc": "2026-12-29T20:06:12Z",
+      "finished_utc": "2026-12-29T20:07:17Z",
+      "attempt": 1,
+      "conclusion": "success",
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52603246657/attempts/1",
+      "selector": {
+        "qualify_remaining_article_files": "all"
+      },
+      "contract": "research/qualification/pmc-remaining-article-files-2026-12-27/contract.json",
+      "contract_sha256": "a3d79b1a7a5aa9be841a9495db61dfeca3b730e665127295a26efd06fcb3caa6",
+      "source_paths": [
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/article-listings-2026-12-25.json",
+        "research/qualification/pmc-remaining-article-files-2026-12-27/contract.json",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "scripts/acquisition_batch.py",
+        "scripts/bronze_study_check.py",
+        "scripts/pmc_supplement_members.py",
+        "scripts/tests/test_bronze_study_check.py",
+        "scripts/tests/test_pmc_remaining_article_files.py",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock"
+      ],
+      "reports": [
+        {
+          "batch": "a0",
+          "job": 162774470070,
+          "conclusion": "success",
+          "artifact": 18178488080,
+          "zip_sha256": "ac61f8fb86ca313a7069d1476c2baf185d34e47bd53f5378ebfc98cec2133725",
+          "cleanup_reported": true,
+          "status": "verified",
+          "transferred_bytes": 4861567,
+          "checked": 13,
+          "checksums": 13,
+          "verified_bytes": 4861567
+        },
+        {
+          "batch": "a1",
+          "job": 162774470113,
+          "conclusion": "success",
+          "artifact": 18179027729,
+          "zip_sha256": "135a6a804a7a5d13ee01cb699c8049a5a1d7d1caf34c2e0a325e26617f48ddc7",
+          "cleanup_reported": true,
+          "status": "verified",
+          "transferred_bytes": 2446463,
+          "checked": 14,
+          "checksums": 14,
+          "verified_bytes": 2446463
+        },
+        {
+          "batch": "a2",
+          "job": 162774470188,
+          "conclusion": "success",
+          "artifact": 18177934568,
+          "zip_sha256": "67260445a597c17125468687f7e86235047b0498e02a5bd8ebf111fcd5ec56d1",
+          "cleanup_reported": true,
+          "status": "verified",
+          "transferred_bytes": 3281638,
+          "checked": 4,
+          "checksums": 4,
+          "verified_bytes": 3281638
+        },
+        {
+          "batch": "a3",
+          "job": 162774470099,
+          "conclusion": "success",
+          "artifact": 18178144415,
+          "zip_sha256": "2f25f27d3324c91124a78c179e35ef80d13a51e147379a7f290b99f96e6e873f",
+          "cleanup_reported": true,
+          "status": "verified",
+          "transferred_bytes": 1448094,
+          "checked": 3,
+          "checksums": 3,
+          "verified_bytes": 1448094
+        }
+      ],
+      "all_reports_present": true,
+      "all_groups_succeeded": true,
+      "totals": {
+        "expected": 34,
+        "declared_bytes": 12037762,
+        "metadata_bytes": 32386,
+        "transferred_bytes": 12037762,
+        "verified_bytes": 12037762,
+        "checksums": 34,
+        "checked": 34,
+        "failed": 0,
+        "unattempted": 0,
+        "unobserved": 0,
+        "attempts": 34
+      },
+      "files_with_indicators": {
+        "parts_with_home_markers": 2,
+        "external_web_links": 6,
+        "media_not_reviewed": 7
+      }
+    },
+    {
+      "run_id": 52603552380,
+      "started_utc": "2026-12-29T20:07:56Z",
+      "finished_utc": "2026-12-29T20:08:33Z",
+      "attempt": 1,
+      "conclusion": "success",
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52603552380/attempts/1",
+      "selector": {
+        "inspect_investigation_contacts": "all"
+      },
+      "contract": "research/qualification/metabolights-investigation-diagnostics-2026-12-27/contract.json",
+      "contract_sha256": "9e343df3ab7a0b5681adeb0d7f185e73c42521cafef4326de994c145791a4aca",
+      "source_paths": [
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/contact-review-receiving-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/study-attempt-2026-12-26.json",
+        "research/qualification/metabolights-investigation-diagnostics-2026-12-27/contract.json",
+        "research/releases/2026-12-26-bronze-inventory/study-files.json",
+        "scripts/acquisition_batch.py",
+        "scripts/bronze_study_check.py",
+        "scripts/pmc_supplement_members.py",
+        "scripts/tests/test_bronze_study_check.py",
+        "scripts/tests/test_metabolights_investigation_diagnostics.py",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock"
+      ],
+      "reports": [
+        {
+          "batch": "r36",
+          "job": 162775554747,
+          "conclusion": "success",
+          "artifact": 18178389061,
+          "zip_sha256": "d2ecf79831f1fb802b2569b44207d501af6d081e0345832e2fcc6c0f4f5c686f",
+          "cleanup_reported": true,
+          "status": "diagnostic_received",
+          "transferred_bytes": 14967,
+          "checked": 1,
+          "checksums": 1,
+          "attempt_bytes": [
+            0,
+            14967
+          ],
+          "bytes_before_cleanup": 14967,
+          "elapsed_milliseconds": 2358,
+          "reason": "isa_label_without_value_cell",
+          "rows_seen": 23,
+          "scan_reached_eof": false,
+          "strict_screen_complete": false
+        },
+        {
+          "batch": "r153",
+          "job": 162775554646,
+          "conclusion": "success",
+          "artifact": 18177459833,
+          "zip_sha256": "18b3c64a221a952c437e41bf085d68b306aa6f198b1234403ee60229f0bd9d8a",
+          "cleanup_reported": true,
+          "status": "diagnostic_received",
+          "transferred_bytes": 18996,
+          "checked": 1,
+          "checksums": 1,
+          "attempt_bytes": [
+            0,
+            18996
+          ],
+          "bytes_before_cleanup": 18996,
+          "elapsed_milliseconds": 1634,
+          "reason": "isa_label_without_value_cell",
+          "rows_seen": 23,
+          "scan_reached_eof": false,
+          "strict_screen_complete": false
+        }
+      ],
+      "all_reports_present": true,
+      "all_groups_succeeded": true,
+      "totals": {
+        "metadata_bytes": 0,
+        "transferred_bytes": 33963,
+        "checksums": 2,
+        "checked": 2,
+        "unobserved": 0,
+        "complete_screens": 0,
+        "incomplete_screens": 2
+      }
+    },
+    {
+      "run_id": 52603743522,
+      "started_utc": "2026-12-29T20:09:03Z",
+      "finished_utc": "2026-12-29T20:09:41Z",
+      "attempt": 1,
+      "conclusion": "failure",
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52603743522/attempts/1",
+      "selector": {
+        "qualify_pxd021561_supplements": "true"
+      },
+      "contract": "research/qualification/pxd021561-publisher-supplements-2026-12-27/contract.json",
+      "contract_sha256": "b285bbc6b252d87e23d685cb4e9796fa064de0e360aae68695e0f94f2ab732ca",
+      "source_paths": [
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/pride-publication-preparation-2026-12-27/pxd016503-pxd021561-public-original-scope-2026-12-27.json",
+        "research/qualification/pxd021561-publisher-supplements-2026-12-27/contract.json",
+        "research/qualification/pxd021561-publisher-supplements-2026-12-27/source-metadata.json",
+        "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "scripts/acquisition_batch.py",
+        "scripts/bronze_study_check.py",
+        "scripts/pmc_supplement_members.py",
+        "scripts/tests/test_bronze_study_check.py",
+        "scripts/tests/test_pxd021561_publisher_supplements.py",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock"
+      ],
+      "reports": [
+        {
+          "batch": "acs021561",
+          "job": 162776230775,
+          "conclusion": "failure",
+          "artifact": 18179204561,
+          "zip_sha256": "4a5d18c381f29da9f685ebc4a5b1a527820abe951fbbc67d84bcfb365a97f34a",
+          "cleanup_reported": true,
+          "status": "incomplete",
+          "transferred_bytes": 0,
+          "checked": 0,
+          "checksums": 0,
+          "redirects_held": 2,
+          "failed": 2,
+          "redirects_followed": false,
+          "original_attempts": [
+            {
+              "final_http_status": 302,
+              "attempt_bytes": [
+                0,
+                0
+              ]
+            },
+            {
+              "final_http_status": 302,
+              "attempt_bytes": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ],
+      "all_reports_present": true,
+      "all_groups_succeeded": false,
+      "totals": {
+        "metadata_bytes": 14334,
+        "transferred_bytes": 0,
+        "checksums": 0,
+        "checked": 0,
+        "unobserved": 0
+      }
+    },
+    {
+      "run_id": 52603951953,
+      "started_utc": "2026-12-29T20:10:15Z",
+      "finished_utc": "2026-12-29T20:18:49Z",
+      "attempt": 1,
+      "conclusion": "failure",
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52603951953/attempts/1",
+      "selector": {
+        "review_mtbls9306_zip_members": "all"
+      },
+      "contract": "research/qualification/mtbls9306-zip-members-2026-12-27/contract.json",
+      "contract_sha256": "5d6fe4d030282211d5ac2ee586002648afa71d85d2ab11387dbd27b5f2bb042f",
+      "source_paths": [
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json",
+        "research/qualification/mtbls9306-raw-remaining-2026-12-27/file-release-review.json",
+        "research/qualification/mtbls9306-zip-members-2026-12-27/contract.json",
+        "research/releases/2026-12-26-bronze-inventory/study-files.json",
+        "scripts/acquisition_batch.py",
+        "scripts/bronze_study_check.py",
+        "scripts/pmc_supplement_members.py",
+        "scripts/tests/test_bronze_study_check.py",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock"
+      ],
+      "reports": [
+        {
+          "batch": "z0",
+          "job": 162776925855,
+          "conclusion": "failure",
+          "artifact": 18179063676,
+          "zip_sha256": "f0525956470c2bad017f94a40bea54abf5cdc0b31283233f195124569d9d80b7",
+          "cleanup_reported": true,
+          "status": "incomplete",
+          "transferred_bytes": 199229440,
+          "checked": 0,
+          "checksums": 0,
+          "failure_type": "ValueError",
+          "attempt_bytes": [
+            0,
+            199229440
+          ],
+          "bytes_before_cleanup": 198180864,
+          "elapsed_milliseconds": 483126,
+          "archive_bytes_verified": false,
+          "processed": 0
+        },
+        {
+          "batch": "z1",
+          "job": 162776926147,
+          "conclusion": "failure",
+          "artifact": 18181410083,
+          "zip_sha256": "13009218e39101c87598e514619ce59ad33ca323b58370d64e2685bb04669fc7",
+          "cleanup_reported": true,
+          "status": "incomplete",
+          "transferred_bytes": 159383552,
+          "checked": 0,
+          "checksums": 0,
+          "failure_type": "ValueError",
+          "attempt_bytes": [
+            159383552
+          ],
+          "bytes_before_cleanup": 158334976,
+          "elapsed_milliseconds": 481708,
+          "archive_bytes_verified": false,
+          "processed": 0
+        }
+      ],
+      "all_reports_present": true,
+      "all_groups_succeeded": false,
+      "totals": {
+        "metadata_bytes": 0,
+        "transferred_bytes": 358612992,
+        "checksums": 0,
+        "checked": 0,
+        "unobserved": 0,
+        "regular": 0,
+        "directories": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "processed": 0
+      }
+    },
+    {
+      "run_id": 52607367735,
+      "started_utc": "2026-12-29T20:29:21Z",
+      "finished_utc": "2026-12-29T20:38:01Z",
+      "attempt": 1,
+      "conclusion": "failure",
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52607367735/attempts/1",
+      "selector": {
+        "review_mtbls9306_zip_members": "0"
+      },
+      "contract": "research/qualification/mtbls9306-zip-members-2026-12-27/contract.json",
+      "contract_sha256": "5d6fe4d030282211d5ac2ee586002648afa71d85d2ab11387dbd27b5f2bb042f",
+      "source_paths": [
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json",
+        "research/qualification/mtbls9306-raw-remaining-2026-12-27/file-release-review.json",
+        "research/qualification/mtbls9306-zip-members-2026-12-27/contract.json",
+        "research/releases/2026-12-26-bronze-inventory/study-files.json",
+        "scripts/acquisition_batch.py",
+        "scripts/bronze_study_check.py",
+        "scripts/pmc_supplement_members.py",
+        "scripts/tests/test_bronze_study_check.py",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock"
+      ],
+      "reports": [
+        {
+          "batch": "z0",
+          "job": 162788690869,
+          "conclusion": "failure",
+          "artifact": 18181996357,
+          "zip_sha256": "441700646f91c29e3921f009feaf0323c4a77b2e0efc181efd2bc99a2271a1b1",
+          "cleanup_reported": true,
+          "status": "incomplete",
+          "transferred_bytes": 248512512,
+          "checked": 0,
+          "checksums": 0,
+          "failure_type": "ValueError",
+          "attempt_bytes": [
+            248512512
+          ],
+          "bytes_before_cleanup": 247463936,
+          "elapsed_milliseconds": 480794,
+          "archive_bytes_verified": false,
+          "processed": 0
+        }
+      ],
+      "all_reports_present": true,
+      "all_groups_succeeded": false,
+      "totals": {
+        "metadata_bytes": 0,
+        "transferred_bytes": 248512512,
+        "checksums": 0,
+        "checked": 0,
+        "unobserved": 0,
+        "regular": 0,
+        "directories": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "processed": 0
+      }
+    },
+    {
+      "run_id": 52608988706,
+      "started_utc": "2026-12-29T20:38:29Z",
+      "finished_utc": "2026-12-29T20:47:04Z",
+      "attempt": 1,
+      "conclusion": "failure",
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52608988706/attempts/1",
+      "selector": {
+        "review_mtbls9306_zip_members": "1"
+      },
+      "contract": "research/qualification/mtbls9306-zip-members-2026-12-27/contract.json",
+      "contract_sha256": "5d6fe4d030282211d5ac2ee586002648afa71d85d2ab11387dbd27b5f2bb042f",
+      "source_paths": [
+        ".github/workflows/reusable-discovery-intake.yml",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/metabolights-current-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/mouse-supplement-review-2026-12-26.json",
+        "research/qualification/bronze-backup-reconciliation-2026-12-19/source-file-measurements-2026-12-26.json",
+        "research/qualification/mtbls9306-raw-preservation-2026-12-27/file-release-review.json",
+        "research/qualification/mtbls9306-raw-remaining-2026-12-27/file-release-review.json",
+        "research/qualification/mtbls9306-zip-members-2026-12-27/contract.json",
+        "research/releases/2026-12-26-bronze-inventory/study-files.json",
+        "scripts/acquisition_batch.py",
+        "scripts/bronze_study_check.py",
+        "scripts/pmc_supplement_members.py",
+        "scripts/tests/test_bronze_study_check.py",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock"
+      ],
+      "reports": [
+        {
+          "batch": "z1",
+          "job": 162794168431,
+          "conclusion": "failure",
+          "artifact": 18182182411,
+          "zip_sha256": "57a6c9f974ab18d5fe7ea0590bdcfecf3804d4ad59699b4ad60ed7cb1194cefa",
+          "cleanup_reported": true,
+          "status": "incomplete",
+          "transferred_bytes": 296747008,
+          "checked": 0,
+          "checksums": 0,
+          "failure_type": "ValueError",
+          "attempt_bytes": [
+            0,
+            296747008
+          ],
+          "bytes_before_cleanup": 295698432,
+          "elapsed_milliseconds": 482794,
+          "archive_bytes_verified": false,
+          "processed": 0
+        }
+      ],
+      "all_reports_present": true,
+      "all_groups_succeeded": false,
+      "totals": {
+        "metadata_bytes": 0,
+        "transferred_bytes": 296747008,
+        "checksums": 0,
+        "checked": 0,
+        "unobserved": 0,
+        "regular": 0,
+        "directories": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "processed": 0
+      }
+    }
+  ],
+  "original_payloads_retained": false,
+  "participant_values": false,
+  "disclosure_approved": false,
+  "releases_registered": 0,
+  "scientific_admission": false,
+  "full_archive_complete": false
+}

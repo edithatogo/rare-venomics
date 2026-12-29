@@ -953,14 +953,15 @@ class StudyZipMemberTests(unittest.TestCase):
         self.assertNotIn(self.marker, json.dumps(result))
         return matched, result
 
-    def run_zip(self, *, batch_name="z0", payload=None, source=None, guard=None):
+    def run_zip(self, *, batch_name="z0", payload=None, source=None, guard=None, transfer=None):
         payload = self.payload if payload is None else payload
         sources = self.sources if source is None else [source, self.sources[1]]
 
-        def download(selected, path, batch, *, observations):
+        def download(selected, path, batch, *, observations, trace_transfer):
             self.assertEqual(batch.batch_id, "public-study-check")
             self.assertEqual(batch.adapter, "fixed-version")
-            self.assertEqual(batch.limits, study.LIMITS)
+            self.assertTrue(trace_transfer)
+            self.assertEqual(batch.limits, {"timeout_seconds": 1500, "retries": 2})
             observations.append({"number": 1, "received_bytes": len(payload)})
             path.write_bytes(payload)
             return selected.url
@@ -970,7 +971,7 @@ class StudyZipMemberTests(unittest.TestCase):
             patch.object(study.pmc, "require_source", side_effect=guard) as checked,
             patch.object(study.subprocess, "run"),
             patch.object(study.subprocess, "check_output", return_value="b" * 40),
-            patch.object(study.acq, "download", side_effect=download) as get,
+            patch.object(study.acq, "download", side_effect=transfer or download) as get,
         ):
             code = study.main(
                 [
@@ -1000,6 +1001,184 @@ class StudyZipMemberTests(unittest.TestCase):
         self.assertTrue(all(source.expected_sha256 == source.previous_sha256 for source in sources))
         self.assertFalse(contract["interpretation"]["publication"])
         self.assertFalse(contract["interpretation"]["original_contents_reviewed"])
+
+    def test_recovery_only_changes_zip_clocks_and_pins_receipts(self):
+        self.assertEqual(study.ZIP_LIMITS["timeout_seconds"], 480)
+        self.assertEqual(study.ZIP_LIMITS["total_wall_seconds"], 900)
+        self.assertEqual(study.LIMITS, {"timeout_seconds": 480, "retries": 2})
+        self.assertEqual(
+            study.ZIP_RECOVERY_LIMITS,
+            {**study.ZIP_LIMITS, "timeout_seconds": 1500, "total_wall_seconds": 1800},
+        )
+        for name in ("ZIP_RECOVERY_SHA256", "ZIP_EVIDENCE_SHA256"):
+            with (
+                self.subTest(name=name),
+                patch.object(study, name, "0" * 64),
+                patch.object(study.acq, "download") as get,
+            ):
+                with self.assertRaises(ValueError):
+                    study.zip_member_contract()
+                get.assert_not_called()
+        with patch.dict(study.ZIP_RECOVERY_LIMITS, {"retries": 3}), self.assertRaises(ValueError):
+            study.zip_member_contract()
+
+    def test_zip_transfer_identifies_budget_without_retry_or_retaining_bytes(self):
+        for reason, chunk in (("time_budget", b"y"), ("byte_budget", self.payload)):
+            with (
+                self.subTest(reason=reason),
+                patch.object(study.acq, "time") as clock,
+                patch.object(study.acq.urllib.request, "build_opener") as opener,
+            ):
+                clock.monotonic.side_effect = [0, 0, 1499, 1501]
+                request = opener.return_value.open
+                response = request.return_value.__enter__.return_value
+                response.geturl.return_value = self.sources[0].url
+                response.getcode.return_value = 200
+                response.read.side_effect = [b"x", chunk, b""]
+                code, report, _, _ = self.run_zip(transfer=study.acq.download)
+                self.assertEqual(code, 1)
+                self.assertEqual(report["failure_type"], "ExactTransferError")
+                self.assertEqual(report["recovery_policy_sha256"], study.ZIP_RECOVERY_SHA256)
+                self.assertEqual(report["effective_limits"], study.ZIP_RECOVERY_LIMITS)
+                self.assertEqual(
+                    report["source_bindings"][study.ZIP_EVIDENCE], study.ZIP_EVIDENCE_SHA256
+                )
+                self.assertEqual(
+                    report["source_bindings"][study.ZIP_RECOVERY], study.ZIP_RECOVERY_SHA256
+                )
+                self.assertEqual(report["budget_reason"], reason)
+                self.assertEqual(report["transfer_attempts"][0]["outcome"], reason)
+                self.assertEqual(report["file_bytes_at_cleanup"], 1)
+                self.assertEqual(report["transferred_bytes"], 1 + len(chunk))
+                self.assertFalse(report["archive_bytes_verified"])
+                self.assertIsNone(report["member_observation"])
+                self.assertTrue(report["temporary_originals_cleanup_complete"])
+                self.assertFalse(report["raw_retained"])
+                request.assert_called_once_with(self.sources[0].url, timeout=120)
+                self.output.unlink()
+
+    def test_zip_receipt_distinguishes_a_resumed_prefix_from_a_full_restart(self):
+        size = len(self.payload)
+        for status, start in ((206, 7), (200, 0)):
+            with (
+                self.subTest(status=status),
+                patch.object(study.acq.urllib.request, "build_opener") as opener,
+            ):
+                request = opener.return_value.open
+                response = request.return_value.__enter__.return_value
+                response.geturl.return_value = self.sources[0].url
+                response.getcode.side_effect = [200, status, status]
+                response.getheader.return_value = f"bytes 7-{size - 1}/{size}"
+                response.read.side_effect = [self.payload[:7], b"", self.payload[start:], b""]
+                code, report, _, _ = self.run_zip(transfer=study.acq.download)
+                self.assertEqual(code, 0)
+                self.assertEqual(request.call_count, 2)
+                self.assertEqual(request.call_args.args[0].get_header("Range"), "bytes=7-")
+                self.assertEqual(
+                    [
+                        (a["requested_offset"], a["write_offset"], a["received_bytes"])
+                        for a in report["transfer_attempts"]
+                    ],
+                    [(0, 0, 7), (7, start, size - start)],
+                )
+                self.assertEqual(report["transferred_bytes"], 7 + size - start)
+                self.assertEqual(report["file_bytes_at_cleanup"], size)
+                self.assertTrue(report["archive_bytes_verified"])
+                self.assertEqual(report["status"], "members_matched")
+                self.assertTrue(report["temporary_originals_cleanup_complete"])
+                self.output.unlink()
+
+    def test_zip_retry_shares_clock_and_rejects_a_wrong_range_before_writing(self):
+        for valid_range in (True, False):
+            with (
+                self.subTest(valid_range=valid_range),
+                patch.object(study.acq, "time") as clock,
+                patch.object(study.acq.urllib.request, "build_opener") as opener,
+            ):
+                size = len(self.payload)
+                clock.monotonic.side_effect = [0, 0, 1498, 1499, 1499, 1501]
+                request = opener.return_value.open
+                response = request.return_value.__enter__.return_value
+                response.geturl.return_value = self.sources[0].url
+                response.getcode.side_effect = [200, 206, 206]
+                start = 7 if valid_range else 8
+                response.getheader.return_value = f"bytes {start}-{size - 1}/{size}"
+                response.read.side_effect = [self.payload[:7], b"", self.payload[7:], b""]
+                code, report, _, _ = self.run_zip(transfer=study.acq.download)
+                self.assertEqual((code, request.call_count), (1, 2))
+                last = report["transfer_attempts"][-1]
+                self.assertEqual(last["requested_offset"], 7)
+                self.assertEqual(last["write_offset"], 7 if valid_range else None)
+                self.assertEqual(
+                    report.get("budget_reason"), "time_budget" if valid_range else None
+                )
+                self.assertEqual(report["file_bytes_at_cleanup"], 7)
+                self.assertEqual(report["transferred_bytes"], size if valid_range else 7)
+                self.assertFalse(report["archive_bytes_verified"])
+                self.assertIsNone(report["member_observation"])
+                self.assertTrue(report["temporary_originals_cleanup_complete"])
+                self.output.unlink()
+
+    def test_zip_late_eof_or_transport_error_prevents_verification(self):
+        for end in ("in_time", "eof", "error"):
+            with (
+                self.subTest(end=end),
+                patch.object(study.acq, "time") as clock,
+                patch.object(study.acq.urllib.request, "build_opener") as opener,
+            ):
+                clock.monotonic.return_value = 0
+                request = opener.return_value.open
+                response = request.return_value.__enter__.return_value
+                response.geturl.return_value = self.sources[0].url
+                response.getcode.return_value = 200
+
+                def read(_limit, finish=end):
+                    if clock.monotonic.return_value == 0:
+                        clock.monotonic.return_value = 1499
+                        return self.payload
+                    if finish != "in_time":
+                        clock.monotonic.return_value = 1510
+                    if finish == "error":
+                        raise TimeoutError("synthetic stall")
+                    return b""
+
+                response.read.side_effect = read
+                code, report, _, _ = self.run_zip(transfer=study.acq.download)
+                self.output.unlink()
+                self.assertEqual((code, request.call_count), (int(end != "in_time"), 1))
+                self.assertEqual(
+                    report.get("budget_reason"), None if end == "in_time" else "time_budget"
+                )
+                self.assertEqual(report["transferred_bytes"], len(self.payload))
+                self.assertEqual(report["file_bytes_at_cleanup"], len(self.payload))
+                self.assertEqual(report["archive_bytes_verified"], end == "in_time")
+                self.assertEqual(report["member_observation"] is None, end != "in_time")
+                self.assertTrue(report["temporary_originals_cleanup_complete"])
+
+    def test_zip_expired_backoff_does_not_start_or_count_another_request(self):
+        with (
+            patch.object(study.acq, "time") as clock,
+            patch.object(study.acq.urllib.request, "build_opener") as opener,
+        ):
+            clock.monotonic.return_value = 0
+
+            def delayed(_seconds):
+                clock.monotonic.return_value = 1510
+
+            clock.sleep.side_effect = delayed
+            request = opener.return_value.open
+            request.side_effect = study.acq.urllib.error.HTTPError(
+                self.sources[0].url, 503, "synthetic", {}, None
+            )
+            code, report, _, _ = self.run_zip(transfer=study.acq.download)
+            self.assertEqual(code, 1)
+            self.assertEqual(request.call_count, 1)
+            self.assertEqual(len(report["transfer_attempts"]), 1)
+            self.assertEqual(report["budget_reason"], "time_budget")
+            self.assertEqual(report["transferred_bytes"], 0)
+            self.assertEqual(report["file_bytes_at_cleanup"], 0)
+            self.assertTrue(report["temporary_originals_cleanup_complete"])
+            self.assertFalse(report["archive_bytes_verified"])
 
     def test_all_regular_members_match_without_extraction_or_decoding(self):
         matched, result = self.inspect()
@@ -1151,7 +1330,7 @@ class StudyZipMemberTests(unittest.TestCase):
             return SlowMember(original_open(archive, *args, **kwargs))
 
         with (
-            patch.dict(study.ZIP_LIMITS, {"total_wall_seconds": 0.05}),
+            patch.dict(study.ZIP_RECOVERY_LIMITS, {"total_wall_seconds": 0.05}),
             patch.object(zipfile.ZipFile, "open", slow_open),
         ):
             code, report, _, _ = self.run_zip()

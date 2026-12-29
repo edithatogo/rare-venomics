@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-29",
+  "scope": "Six administrative study checks, count-only investigation diagnostics and ZIP-only clock recovery.",
+  "reviews": [
+    {
+      "role": "R04",
+      "actual": true,
+      "independent": true,
+      "disposition": "cleared after repair",
+      "checks": [
+        "Matched 27 historical file pins, six scopes and eleven report identities. Preserved five failures.",
+        "Compared 2,000 synthetic diagnostic and ordinary outputs and 1,000 independent counts.",
+        "Rejected impossible duplicate full attempts in the serial receipt verifier. Valid restarts and resumes passed."
+      ],
+      "findings": [
+        "The active acquisition pin was stale. Rebound only the active digest and verified the ledger retained its historical identity.",
+        "A late end of stream could pass. Rechecked success at 1,499 seconds and rejection at 1,500 and 1,501 seconds, on late close and after delayed retry."
+      ]
+    },
+    {
+      "role": "R06",
+      "actual": true,
+      "independent": true,
+      "disposition": "cleared after repair",
+      "checks": [
+        "Confirmed the historical reports include five failures with cleanup and no archive credit.",
+        "Tested missing, blank, populated and malformed investigation rows with no emitted values.",
+        "Confirmed each revised serial replay rejects 30 altered records without changing the provider evidence."
+      ],
+      "findings": [
+        "An offline partial-transfer check accepted a negative cleanup size. Rechecked integer bounds against both the archive size and the bytes received.",
+        "A delayed retry could start after the shared deadline. Verified no extra request, rejection of late EOF, close and transport errors, and unchanged untraced behavior."
+      ]
+    }
+  ],
+  "verification": {
+    "python": "3.15.2",
+    "suites": 9,
+    "tests": 247,
+    "changed_executable_lines": 57,
+    "missed_changed_lines": 0,
+    "missed_changed_branches": 0,
+    "synthetic": true
+  },
+  "holds": [
+    "Hosted recovery and member verification under the new policy require receiving-main evidence.",
+    "No rights, notice, disclosure, publication, complete-backup or scientific approval follows from this review."
+  ],
+  "remaining_review_blockers": [],
+  "participant_values": false,
+  "source_revision": "a0386a60ea56a28d469c29263b9bea039fe27a46",
+  "reviewed_sha256": {
+    "research/qualification/metabolights-investigation-diagnostics-2026-12-27/README.md": "0394686ad4fdd40c0fe7d46a7f41d88696b9715d8ab58c4927648f453859b6c8",
+    "research/qualification/mtbls9306-zip-members-2026-12-27/README.md": "3e24900d635165f1e93ca31859736c8fa4b68df8155335d2f209f8bdcadd23ea",
+    "research/qualification/mtbls9306-zip-members-2026-12-27/recovery-policy-2026-12-29.json": "2bdc0ddbd1d229ed8c73d7f4513e54c913b2e0bd5121ace0853676ac42462772",
+    "research/qualification/t09-source-integration-2026-12-27/study-checks-2026-12-29.json": "1af5e2f972ddca769e3a9d514c2806200e247542a723570a97ad834e74506250",
+    "research/qualification/t09-source-integration-2026-12-27/study-checks-2026-12-29.md": "d9363a3637cb142e06c6df38e5c60714affef1141634c82b194a8686ad2fa4a0",
+    "scripts/acquisition_batch.py": "7344dfb440cc173d2f717d27e69e07b5a6f9c581edb8cbadfe3ad87e02e95940",
+    "scripts/bronze_study_check.py": "f518f28aa68a483b28aa78006ad1ade790a7a3165d69fefc7f9927704f3ede7d",
+    "scripts/pmc_supplement_members.py": "04b57a86bc4de644945d93ccba4e3587f674ed45e82a2d870eb930cfecde8172",
+    "scripts/tests/test_bronze_study_check.py": "d441819233436606727b4630d53e0b11e7c65f83c4b5ddf8d996ead8ffcba1ab",
+    "scripts/tests/test_metabolights_investigation_diagnostics.py": "e42c9d3f9cde7f53433266724363bb6f60029bfe10a8e8b7319bd2d86a0c09d4"
+  }
+}

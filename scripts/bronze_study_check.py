@@ -61,6 +61,13 @@ ZIP_LIMITS = {
     "reserve_bytes": 2_000_000_000,
     "max_release_bytes": 4_000_000_000,
 }
+ZIP_RECOVERY_LIMITS = {**ZIP_LIMITS, "timeout_seconds": 1500, "total_wall_seconds": 1800}
+ZIP_RECOVERY = ZIP_DIRECTORY + "/recovery-policy-2026-12-29.json"
+ZIP_RECOVERY_SHA256 = "2bdc0ddbd1d229ed8c73d7f4513e54c913b2e0bd5121ace0853676ac42462772"
+ZIP_EVIDENCE = (
+    "research/qualification/t09-source-integration-2026-12-27/study-checks-2026-12-29.json"
+)
+ZIP_EVIDENCE_SHA256 = "1af5e2f972ddca769e3a9d514c2806200e247542a723570a97ad834e74506250"
 
 
 ARTICLE_DIRECTORY = "research/qualification/pmc-remaining-article-files-2026-12-27"
@@ -440,6 +447,50 @@ def directory_indicators(path: Path) -> Record:
     }
 
 
+CONTACT_FIELD = (
+    r"(?:e-?mail|first\s+name|last\s+name|mid\s+initials|phone|fax|address|affiliation|orcid)"
+)
+ISA_PERSON = re.compile(rf"(?:study|investigation)\s+person\s+{CONTACT_FIELD}", re.IGNORECASE)
+
+
+def isa_value_counts(path: Path) -> Record:
+    """Count first-column ISA person rows independently of the strict contact screen."""
+    pmc.require(
+        0 < path.stat().st_size <= CONTACT_LIMITS["maximum_object_bytes"],
+        "investigation size outside diagnostic limits",
+    )
+    rows = missing = blank = populated = 0
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            for row in csv.reader(handle, delimiter="\t", strict=True):
+                rows += 1
+                if any("\0" in field for field in row):
+                    reason = "nul_character"
+                    break
+                if not row or not ISA_PERSON.fullmatch(row[0].strip()):
+                    continue
+                if len(row) == 1:
+                    missing += 1
+                elif any(field.strip() for field in row[1:]):
+                    populated += 1
+                else:
+                    blank += 1
+            else:
+                reason = "eof"
+    except csv.Error:
+        reason = "csv_parse_error"
+    except UnicodeDecodeError:
+        reason = "unicode_decode_error"
+    return {
+        "rows_seen": rows,
+        "missing_cell_rows": missing,
+        "blank_value_rows": blank,
+        "populated_rows": populated,
+        "scan_reached_eof": reason == "eof",
+        "reason": reason,
+    }
+
+
 def document_review(path: Path, kind: str, *, diagnostics: bool = False) -> Record:
     """Additional counts after digest and ordinary document checks. Never emit values."""
     if diagnostics and kind != ".txt":
@@ -486,12 +537,10 @@ def document_review(path: Path, kind: str, *, diagnostics: bool = False) -> Reco
                 }
             return value
 
-        field_name = r"(?:e-?mail|first\s+name|last\s+name|mid\s+initials|phone|fax|address|affiliation|orcid)"
-        isa = re.compile(rf"(?:study|investigation)\s+person\s+{field_name}", re.IGNORECASE)
         role = re.compile(
             r"(?:comment\[\s*)?(?:performer|operator|contact(?:\s+name)?|"
             r"(?:(?:study|investigation)\s+)?coordinator(?:\s+name)?|"
-            rf"{isa.pattern}|(?:(?:person|contact)\s+)?{field_name})\s*\]?",
+            rf"{ISA_PERSON.pattern}|(?:(?:person|contact)\s+)?{CONTACT_FIELD})\s*\]?",
             re.IGNORECASE,
         )
         try:
@@ -514,7 +563,7 @@ def document_review(path: Path, kind: str, *, diagnostics: bool = False) -> Reco
                     if any("\0" in v for v in row):
                         return finish({"contact_review_incomplete": 1}, "nul_character")
                     fields = {i for i, field in enumerate(row) if role.fullmatch(field.strip())}
-                    if isa.fullmatch(row[0].strip()):
+                    if ISA_PERSON.fullmatch(row[0].strip()):
                         if len(row) < 2:
                             return finish(
                                 {"contact_review_incomplete": 1}, "isa_label_without_value_cell"
@@ -610,10 +659,13 @@ def measure(
     path: Path,
     *,
     observations: list[Record] | None = None,
+    trace_transfer: bool = False,
 ) -> Record:
     if shutil.disk_usage(path.parent).free < (source.expected_bytes or 0) + RESERVE:
         raise ValueError("insufficient temporary space")
-    if observations is None:
+    if trace_transfer:
+        acq.download(source, path, batch, observations=observations, trace_transfer=True)
+    elif observations is None:
         acq.download(source, path, batch)
     else:
         acq.download(source, path, batch, observations=observations)
@@ -692,6 +744,20 @@ def zip_member_contract() -> tuple[Record, list[StudyFile]]:
         and contract["limits"] == ZIP_LIMITS,
         "fixed ZIP comparison contract differs",
     )
+    recovery = acq.record(ROOT / ZIP_RECOVERY, expected_digest=ZIP_RECOVERY_SHA256)
+    pmc.require(
+        recovery
+        == {
+            "schema_version": 1,
+            "archive_indices": [0, 1],
+            "source_contract_sha256": ZIP_CONTRACT_SHA256,
+            "study_checks_sha256": ZIP_EVIDENCE_SHA256,
+            "limits": ZIP_RECOVERY_LIMITS,
+            "default_enabled": False,
+        },
+        "fixed ZIP recovery policy differs",
+    )
+    acq.record(ROOT / ZIP_EVIDENCE, expected_digest=ZIP_EVIDENCE_SHA256)
     documents: dict[str, Record] = {
         binding["path"]: acq.record(ROOT / binding["path"], expected_digest=binding["sha256"])
         for binding in contract["upstream_bindings"]
@@ -896,6 +962,8 @@ def zip_member_main(args: argparse.Namespace) -> int:
         "batch": args.batch,
         "archive_index": archive_index,
         "contract_sha256": ZIP_CONTRACT_SHA256,
+        "recovery_policy_sha256": ZIP_RECOVERY_SHA256,
+        "effective_limits": ZIP_RECOVERY_LIMITS,
         "source_before_validated": False,
         "source_after_validated": False,
         "source_bindings": {},
@@ -933,6 +1001,8 @@ def zip_member_main(args: argparse.Namespace) -> int:
                 "tools/hf-release/uv.lock",
                 pmc.WORKFLOW_PATH,
                 ZIP_CONTRACT,
+                ZIP_RECOVERY,
+                ZIP_EVIDENCE,
                 ARTICLE,
                 *(row["path"] for row in contract["upstream_bindings"]),
             }
@@ -962,7 +1032,7 @@ def zip_member_main(args: argparse.Namespace) -> int:
         work = Path(tempfile.mkdtemp(prefix="mtbls9306-zip-", dir=output.parent))
         target = work / "temporary-object"
         previous_handler = signal.signal(signal.SIGALRM, zip_member_timeout)
-        signal.setitimer(signal.ITIMER_REAL, ZIP_LIMITS["total_wall_seconds"])
+        signal.setitimer(signal.ITIMER_REAL, ZIP_RECOVERY_LIMITS["total_wall_seconds"])
         batch = acq.Batch(
             "public-study-check",
             "fixed-version",
@@ -970,10 +1040,10 @@ def zip_member_main(args: argparse.Namespace) -> int:
             INDEX_DIGEST,
             ARTICLE_DIGEST,
             (source,),
-            {"timeout_seconds": ZIP_LIMITS["timeout_seconds"], "retries": ZIP_LIMITS["retries"]},
+            {key: ZIP_RECOVERY_LIMITS[key] for key in ("timeout_seconds", "retries")},
         )
         report["archive_observation"] = measure(
-            source, batch, target, observations=report["transfer_attempts"]
+            source, batch, target, observations=report["transfer_attempts"], trace_transfer=True
         )
         report["archive_bytes_verified"] = True
         members: Record = {}
@@ -981,6 +1051,8 @@ def zip_member_main(args: argparse.Namespace) -> int:
         matched = inspect_zip_member_identity(target, contract, pin, members)
     except Exception as error:
         report["failure_type"] = type(error).__name__
+        if isinstance(error, acq.ExactTransferError):
+            report["budget_reason"] = error.error_code
     finally:
         if previous_handler is not None:
             signal.setitimer(signal.ITIMER_REAL, 0)
@@ -1813,6 +1885,15 @@ def investigation_contact_main(args: argparse.Namespace) -> int:
         report["diagnostics"] = review.pop("contact_diagnostics")
         report["administrative"] = review
         report["contact_structure_complete"] = "contact_review_incomplete" not in review
+        if report["diagnostics"]["reason"] == "isa_label_without_value_cell":
+            counts = isa_value_counts(target)
+            report["isa_value_counts"] = counts
+            pmc.require(
+                counts["scan_reached_eof"]
+                and counts["missing_cell_rows"] > 0
+                and counts["rows_seen"] >= report["diagnostics"]["rows_seen"],
+                "incomplete or inconsistent investigation count",
+            )
         report["diagnostic_received"] = True
     except Exception as error:
         report["failure_type"] = type(error).__name__

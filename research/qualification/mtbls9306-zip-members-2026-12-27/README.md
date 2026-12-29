@@ -84,3 +84,22 @@ The two ZIPs add 794,561,024 bytes before attribution material, not twelve new
 independent study objects. The contact-text hold still prevents complete
 deposit preservation. Root owns serial integration, Conductor reservations and
 receiving. Historical RAW reviews, manifests and measurements remain unchanged.
+
+## Time limits after the 29 December checks
+
+The [receipts](../t09-source-integration-2026-12-27/study-checks-2026-12-29.md)
+retain all four failures under the original 480-second transfer budget and
+900-second alarm. The [recovery policy](recovery-policy-2026-12-29.json)
+pins that contract and the received evidence. For these two ZIP selectors
+alone, it allows 1,500 seconds across the initial transfer and at most two
+retries. The 1,800-second wall alarm still covers transfer, verification and
+member processing inside the existing 55-minute job.
+
+The receipt binds both documents and records the effective limits. The
+requested offset and accepted write offset distinguish a resumed prefix
+from a complete replacement. A null write offset means that the client
+did not select a write position for the response. A byte
+or time overrun has a fixed reason, with the rejected chunk counted as
+received before the write. No URL, redirect, archive size, expansion,
+checksum, cleanup or release rule changes. Keep the selectors disabled by
+default. Check one original at a time from a clean workspace on protected main.

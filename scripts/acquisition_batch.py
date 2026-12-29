@@ -343,6 +343,7 @@ def download(
     *,
     observations: list[Record] | None = None,
     exact_size_restart: bool = False,
+    trace_transfer: bool = False,
 ) -> str:
     """Bound URL, bytes, elapsed time and retries; do not emit source contents."""
     fixed_subset = LISTED_PRIDE_RESTARTS.get(batch.batch_id)
@@ -401,7 +402,12 @@ def download(
     resumable = study or (batch.adapter == "geo-series" and source.expected_sha256 is not None)
     offset = 0
     for attempt in range(batch.limits["retries"] + 1):
+        if trace_transfer and time.monotonic() >= deadline:
+            # A delayed backoff must not start or count a new request.
+            raise ExactTransferError("time_budget")
         observation: Record = {"number": attempt + 1, "received_bytes": 0}
+        if trace_transfer:
+            observation.update(requested_offset=offset, write_offset=None)
         attempt_started = time.monotonic() if exact_size_restart else 0.0
         if exact_size_restart:
             observation.update(
@@ -460,6 +466,8 @@ def download(
                     observation["outcome"] = "declared_length_mismatch"
                     raise IncompleteRead(b"", maximum)
                 size = offset
+                if trace_transfer:
+                    observation["write_offset"] = offset
                 with target.open("ab" if offset else "xb") as output:
                     while chunk := response.read(
                         min(CHUNK, maximum - size + 1) if exact_size_restart else CHUNK
@@ -467,7 +475,7 @@ def download(
                         observation["received_bytes"] += len(chunk)
                         size += len(chunk)
                         if size > maximum or time.monotonic() > deadline:
-                            if exact_size_restart:
+                            if exact_size_restart or trace_transfer:
                                 raise ExactTransferError(
                                     "byte_budget" if size > maximum else "time_budget"
                                 )
@@ -477,6 +485,9 @@ def download(
                     raise IncompleteRead(b"", maximum - size)
                 if resumable and size < maximum and attempt < batch.limits["retries"]:
                     raise IncompleteRead(b"", maximum - size)
+            if trace_transfer and time.monotonic() >= deadline:
+                # EOF and response close can block after the last nonempty chunk.
+                raise ExactTransferError("time_budget")
             if exact_size_restart:
                 observation["outcome"] = "complete"
             return effective_url
@@ -499,9 +510,12 @@ def download(
                     observation["response_status"] = exc.code
             if isinstance(exc, urllib.error.HTTPError):
                 exc.close()
+            if trace_transfer and time.monotonic() >= deadline:
+                observation["outcome"] = "time_budget"
+                raise ExactTransferError("time_budget") from None
             if (
                 attempt == batch.limits["retries"]
-                or time.monotonic() >= deadline
+                or (not trace_transfer and time.monotonic() >= deadline)
                 or (isinstance(exc, IncompleteRead) and not (resumable or exact_size_restart))
             ):
                 raise
