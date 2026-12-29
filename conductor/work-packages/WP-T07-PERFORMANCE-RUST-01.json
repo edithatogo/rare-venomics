@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Measure the original HM450 mapping, PWF, native tails and full family adjustments in the existing synthetic GO and Reactome reference job. Validate the frozen EN-07 interval lookup and preserve the native calls, independent exchange and predeclared decisions.",
+  "objective": "Measure the existing Rust adapter on the two profiled public technical arrays. Separate input handling, pairing, assay preparation, transformations and exports while retaining the established parity decisions and the separate HM450 control. Check the exact decision boundaries in preprocessing and enrichment and verify the internal Rust package interfaces.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,8 +10,8 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "feat/measure-reference-enrichment-stages-20261228",
-  "pull_request": 548,
+  "branch": "feat/observe-technical-stage-times-20261229",
+  "pull_request": null,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
@@ -52,7 +52,11 @@
     "Both fixture modes preserve existing paths and output bytes. Failures in either mode leave no partial destination. Both signal interruption trials permit an abandoned staging directory. Retries verify two detection and five array outputs. Keep the single-writer and scratch-directory limits.",
     "Recover transient HTTP 503 opens through the shared reference helper. Preserve the five original pins and verify stored inputs and rejection behavior before running either reference.",
     "Use the existing R reference runtime and both original success gates. Preserve all 24,992 set dispositions. Verify the original and received probabilities and decisions for 15,995 tested terms. Measure ten stages with the exact probe list and ten independent exchange tables in both PR and main runs.",
-    "Check the supplied binomial limits for each supported count and tail family. Reject both ordered interior edits to the 99 of 128 interval. Reject reused outputs and move the receipt last. Reproduce all seven intact reports exactly, count the simulation once and retain the inconclusive result."
+    "Check the supplied binomial limits for each supported count and tail family. Reject both ordered interior edits to the 99 of 128 interval. Reject reused outputs and move the receipt last. Reproduce all seven intact reports exactly, count the simulation once and retain the inconclusive result.",
+    "Require all 22 ordered stage offsets on both profiled platforms. Reconstruct adjacent intervals, verify the exact output bytes, digest and enclosing process time, and reject malformed or missing clocks. Repeat the same numerical comparisons through the final stage.",
+    "Receive the original untimed HM450 command alongside both instrumented arrays on the PR and main. Preserve all stage comparisons, mask identities and existing admissions. Retain failed runs separately.",
+    "Review the five internal packages and their public interfaces, examples, contract versions, licences and release metadata. Verify the dependency sources and locked feature resolution. Keep distribution, numerical portability and performance acceptance separate.",
+    "Use the existing synthetic integration tests for the FDR and pOOBAH boundaries. Preserve all 18 selected changes and six single-comparison checks, including the original misses. Require ordinary test failures and a clean restoration."
   ],
   "context": [
     "AGENTS.md",
@@ -88,7 +92,13 @@
     "research/qualification/t07-enrichment-stages-2026-12-28/known-truth.json",
     "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment/known_truth.rs",
     "scripts/qualify_reference_inputs.py",
-    "scripts/tests/test_qualify_reference_inputs.py"
+    "scripts/tests/test_qualify_reference_inputs.py",
+    "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs",
+    "scripts/tests/replay_technical_array_repair.py",
+    "scripts/tests/test_replay_technical_array_repair.py",
+    "scripts/tests/test_qualify_technical_arrays.py",
+    "tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs",
+    "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs"
   ],
   "writers": [
     {
@@ -181,7 +191,12 @@
         "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment/known_truth.rs",
         "research/qualification/t07-enrichment-stages-2026-12-28/known-truth.json",
         "scripts/qualify_reference_inputs.py",
-        "scripts/tests/test_qualify_reference_inputs.py"
+        "scripts/tests/test_qualify_reference_inputs.py",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs"
       ]
     },
     {
@@ -196,8 +211,7 @@
       "paths": [
         "scripts/tests/test_meth_enrichment_contract.py",
         "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
-        "tools/sesame-rs/crates/meth-enrichment/README.md",
-        "tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs"
+        "tools/sesame-rs/crates/meth-enrichment/README.md"
       ]
     },
     {
@@ -381,7 +395,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/replay_technical_array_repair.py",
-      "sha256": "67fc477cc252911722480c3dd5a2ab9e557ba620b6a70e9e293e681d544d1a67"
+      "sha256": "9539135488fb1ffc92efe13195c9dcad9d7dff072f7761f0051e2338ebec23cc"
     },
     {
       "kind": "implementation",
@@ -391,7 +405,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_replay_technical_array_repair.py",
-      "sha256": "14b045a96303a4b4bbc59122864ec4b1a2f9901a575839f67c202e9e7c0d4ebc"
+      "sha256": "72c5947ff61df515eea6ecf8d6b6a5bfd9e65b00347a872865807bfbecd1bb40"
     },
     {
       "kind": "implementation",
@@ -496,7 +510,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_qualify_technical_arrays.py",
-      "sha256": "307f494833b6a1eb3230b250f28c5595b95d8607bbd313fd08d45512d0be12ad"
+      "sha256": "b6f8f5cb9b5210c04ac0677885dad6885dbe75d64e0f77e26eff92668576e2c7"
     },
     {
       "kind": "execution",
@@ -556,7 +570,7 @@
     {
       "kind": "acceptance",
       "path": "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
-      "sha256": "5da6fd13b694357a5f95dbefc21c408aa2ca51712f2aee1e306bf37eef16b68c"
+      "sha256": "d6f533117d94729755a7595a1e339245645d3be8f0eb216c4dd00d26219b2f6f"
     },
     {
       "kind": "implementation",
@@ -571,7 +585,7 @@
     {
       "kind": "implementation",
       "path": "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs",
-      "sha256": "cd52fbe4769bb9bc34aa1b7be2db237708564aa1d5e3377d816ee19064cf7f6b"
+      "sha256": "f1f97aa05e7f1b60dedb59e890375dedd68596ae4c3ebeafcdf002183f6d6e70"
     },
     {
       "kind": "implementation",
@@ -646,6 +660,16 @@
     {
       "path": "scripts/tests/test_qualify_reference_inputs.py",
       "sha256": "ff6111e4b4011392734510009d932b65296ee0000f9152bbbf547a9e9ed28c77",
+      "kind": "implementation"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs",
+      "sha256": "468c94bbe9bebff27c89140829c8d60f619520e588efb6cd359f6fd534e3898e",
+      "kind": "implementation"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs",
+      "sha256": "6a4e83329ce1d5568a708b3ae6ab4f5a3e88b6ef2d2238cfc07fc30757e1de96",
       "kind": "implementation"
     }
   ],
@@ -735,6 +759,9 @@
     "PR 547 on 687e8c6bf5d97e540b1dd0a46ddbcbdfb647bb3c retains QC-01, QC-02 and the named QC-06 HM450 technical replay only. Its original pair and two transport positions are one technical input. Preserve all negative results, the native reference, production, extension and sample holds.",
     "The nine hosted definitions in the prior three PR and main pairs yielded 112 successful jobs. All 168 candidate two-batch combinations exceeded the existing upload budget under the unchanged evidence contract. Keep the eight batches, clean installs and thread limits. No timing qualification follows.",
     "PRs 545 through 547 supply 24 Linux jobs across four compiler and architecture combinations and six separate x86-64 references. Their test results leave cross-architecture numerical, scientific, performance and release acceptance open.",
-    "For the original HM450 exchange, retain both complete 154-member profiles and compare 36 stable tables. Mathematical agreement covers 15,995 fixed requests. Keep the 120 native discrepancies and all unsupported platforms and scientific uses on hold."
+    "For the original HM450 exchange, retain both complete 154-member profiles and compare 36 stable tables. Mathematical agreement covers 15,995 fixed requests. Keep the 120 native discrepancies and all unsupported platforms and scientific uses on hold.",
+    "These elapsed times include instrumentation and cover only the selected technical inputs. They confer no speedup, participant, method or production acceptance. Keep the private route, runner limits, CI requirements and public outputs unchanged.",
+    "After receiving PR 550 at ff71f7bf9bbc72959680ba6166f94aab640b4008, root takes the three package records for this T07 handoff. Keep the reviewed implementation paths of PR 549 and PR 550 with their existing owners. Preserve the qualification limits and the prior PR 548 receipts.",
+    "Root receives the enrichment test from tail_gate and owns the preprocessing test after WP-T07-DPB-ATOMIC-01 was received. Keep the original source rules, backends and thresholds. These two tests qualify only the named numerical decisions."
   ]
 }

@@ -1275,17 +1275,19 @@ in for MethylAid detection.
 
 ### P08 — Implement P1 probe-aware enrichment
 
-- [ ] Execute EN-01/EN-02: method/licence contracts and complete independent
-  intermediate fixtures for actual gometh/gsameth consumers.
+- [x] Verify the pinned EN-01 methods, licences and clocks and the
+  EN-02 independent intermediates for the [two existing callers][clock-receiving]
+  on the synthetic HM450 GO and Reactome exchange.
 - [x] Check EN-03 mapping and EN-04 probe weights and odds on the
   [synthetic HM450 exchange][mapping-review]. Retain the flattened
   native annotation, feature and platform limits.
 - [x] Check the EN-05 mathematical bounds for all 15,995 supplied
   requests and EN-06 raw and received adjustment for the complete
   GO and Reactome families.
-- [ ] Resolve the 120 finest native discrepancies before any proposed
-  replacement. Qualify additional domains, platforms and custom sets
-  separately. Keep the native tails and the original failure record.
+- [x] [Explain the 120 finest native discrepancies](#why-120-native-probabilities-missed-tolerance)
+  on the fixed fixture. Keep the original tails and failure record.
+  Retain the native method. Any proposed replacement still needs
+  separate qualification, as do other domains, platforms and custom sets.
 - [x] Execute the prespecified EN-07 simulation and frozen comparisons.
   The [single experiment][en-limit] remains inconclusive. Retain the
   native reference and carry EN-08 performance, downstream shadow and
@@ -1302,6 +1304,9 @@ blanket clipping or alternative method disguised as compatibility.
   modes with [invented inputs][qc-output-receipt]. Check every output
   byte, destination visibility and recovery on a fresh invocation.
 
+- [x] Exercise [24 selected numerical changes](#test-numerical-decisions-at-their-exact-boundaries)
+  across the five Rust packages. Preserve the original misses and verify
+  the new cutoff tests against each affected comparison separately.
 - [ ] Apply the migration plan's fault-oriented matrix: properties,
   differential tests, shrunk fuzz cases, targeted mutation and resource limits.
 - [x] Reuse current format/Clippy/coverage/dependency/docs gates; test supported
@@ -1312,8 +1317,10 @@ blanket clipping or alternative method disguised as compatibility.
 - [ ] Verify observed resource use, reproducible numerical output and
   error handling for each supported consumer. Document the limits of
   the comparison on each architecture.
-- [ ] Review names, APIs, source licences, feature closure, public examples,
-  scientific-contract versions, release metadata and dependency provenance.
+- [x] Review names, APIs, licences, features, examples, scientific
+  contracts, release metadata and dependency provenance for
+  [the five internal Rust packages](#review-the-five-internal-rust-packages).
+  Keep distribution and fault testing separate.
 
 Exit: independently reviewed supported-method/feature/platform matrix.
 No unsafe/FFI, new crate, runtime or dependency without an actual need.
@@ -2637,3 +2644,319 @@ It grants no distribution rights or performance qualification.
 [p09-ref-547-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52425172126
 
 [mapping-review]: ../../../research/qualification/t07-enrichment-stages-2026-12-28/protocol.md#verify-mapping-bias-and-adjustment-in-the-reference-exchange
+
+### EN-01 and EN-02 on the pinned GO and Reactome calls
+
+[PR #548][en548-pr] and [its receiving run][en548-main] executed the
+[two existing callers][en-clock] on the synthetic HM450 exchange.
+The [method contract][en548-contract] and [licence record][en548-licence]
+continue to apply. Both jobs ran the original methods and the independent
+exporter before collecting these R process times in seconds.
+
+| Stage | Items | PR | Main |
+| --- | ---: | ---: | ---: |
+| `annotation_subset` | 4,000 | 0.042 | 0.061 |
+| `flatten` | 4,000 | 2.382 | 3.019 |
+| `mapping_inclusive` | 4,000 | 0.697 | 1.056 |
+| `pwf` | 2,906 | 0.014 | 0.014 |
+| `GO_tail` | 13,817 | 0.322 | 0.435 |
+| `GO_raw_BH` | 13,817 | 0.001 | 0.002 |
+| `GO_received_BH` | 13,817 | 0.001 | 0.001 |
+| `Reactome_tail` | 2,178 | 0.048 | 0.096 |
+| `Reactome_raw_BH` | 2,178 | 0.000 | 0.001 |
+| `Reactome_received_BH` | 2,178 | 0.001 | 0.000 |
+
+The entries show elapsed time to three decimal places. Retain zero
+readings at the observed resolution. The inclusive mapping repeats
+work from the earlier calls. Do not sum the rows. The original
+provider uploads are 18111457027 and 18117417056. Each contained
+155 members including the timing table. Its rows matched the exchange
+and the exact profiler source. We checked the five download lines in
+each job log against 121,086,183 bytes of pinned inputs. The archive
+omits the separate Reactome contract. The five lines alone do not
+show whether any open required a retry.
+
+All 36 numerical reference tables matched the earlier receipts.
+The 15,995 tests still include every zero-hit term. All adjusted
+values were one. The 120 finest native disagreements remain. Across
+the four pairs of PR and main runs the same seven derived EN-07
+files matched byte for byte. The 99/128 outcome remains inconclusive. Continue
+with the original native method.
+
+After #547 and #548 merged, only the second performance run attempt
+on protected main qualified for each commit. The first main attempt
+after #547 encountered HTTP 503 at the third reference input. The
+[first main attempt after #548][en548-stop] reached the five-minute
+limit while installing the pinned diagnostic tool.
+The 24 files in its partial reference archive precede
+the comparison. Exclude all 15 jobs and 31 uploads from this attempt,
+including its eight completed batches. The final receiver rejected the
+incomplete evidence. Keep each attempt and its original result separate.
+
+The compiler matrix now covers 32 jobs across those eight
+events, with 13,392 successful invocations and
+96 ignored invocations. Repeated test names represent
+configuration coverage. The 145 distinct names and the separate
+reference jobs confer no new platform, timing or scientific acceptance.
+
+[clock-receiving]: #en-01-and-en-02-on-the-pinned-go-and-reactome-calls
+[en548-stop]: https://github.com/edithatogo/rare-venomics/actions/runs/52446434522/job/162242112797
+[en548-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52439733216/job/162219724832
+[en548-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52446434522/job/162262242555
+[en548-contract]: ../../../research/contracts/meth-enrichment-reference-v1.json
+[en548-licence]: ../../../tools/sesame-rs/crates/meth-enrichment/NOTICE.md
+
+### Why 120 native probabilities missed tolerance
+
+The [PR archive][en548-pr] and the [second main attempt][en548-main]
+supply the same 15,995 tested requests, original probabilities and
+independent interval bounds in the same order. Use the tested rows in
+`performance-profiles/decimal-tail-family-bounds.json`. These two checks
+repeat one synthetic experiment. The following diagnostic ran separately
+on Linux x86-64 with R 4.5.0 and GNU C++ 14.2.0.
+
+The reference is [BiasedUrn 2.0.12][tail-lib] by Agner Fog, GPL-3.0-only.
+Build its original C++ sources as a shared library with R headers,
+GNU C++17, optimisation level 2, `R_BUILD=1` and `MAXCOLORS=32`. Use
+the original univariate R wrapper in a fresh process for each run.
+The experiment used temporary copies, without linking to Rust or changing
+the installed package. The original `src/wnchyppr.cpp` has SHA-256
+`bf0217a4af89c8cd61c661f897eb5977918c2e2f5927e7f49680cc1261589734`.
+
+1. For every request use the recorded binary64 odds, two counts, draw
+   count and integer threshold. Evaluate the direct upper tail at that
+   threshold minus one with requested precision 1e-16. The original
+   library reproduced every hosted value exactly.
+2. In a temporary build, record the [univariate log coefficient][tail-site]
+   and return its original value. Retain the request ordinal, red and white
+   counts, draws, current red hits, both operands and their difference.
+   The original and traced output vectors matched byte for byte.
+3. Replay the same calls. For red count *r*, white count *w*, draws *d*
+   and current red hits *x*, form the exact integer product
+   `choose(r, x) * choose(w, d - x)`. Take its natural logarithm using
+   Python Decimal at 80 significant digits. Require both adjacent Decimal
+   numbers to round to the same binary64 value. Substitute that number
+   at this one return point. Leave the rest of the method unchanged.
+
+All 54,603 calls matched in order, arguments and original operands.
+An independent sum of log factorials at 170 digits reproduced all the
+new coefficients across 21,901 distinct argument tuples. Exact rational
+comparison showed that each subtraction already equalled the difference
+of its two stored operands. Earlier rounding in the combined coefficient
+is sufficient to explain these misses. The test cannot apportion that
+error among the earlier operations.
+
+Use the larger distance to either endpoint of the archived interval.
+For probabilities in the unit interval the frozen absolute allowance
+already covers the relative allowance. Compare at 1e-12 before rounding.
+
+Original and Replay count misses. Smaller and Larger count terms whose
+error decreased or increased. The maximum is the largest replay error.
+
+| Family | Tested | Original | Replay | Smaller | Larger | Maximum |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GO | 13,817 | 117 | 0 | 620 | 22 | 2.046e-13 |
+| Reactome | 2,178 | 3 | 0 | 26 | 1 | 6.723e-14 |
+
+The last column rounds up. All 23 increases stayed within tolerance.
+No direct probability crossed 0.05. This exploratory diagnosis leaves
+the native outputs, including all 120 misses, in place. It supplies no
+new evidence for default or summed tails, nontrivial adjusted values,
+method replacement, scientific admission or another population.
+
+[tail-lib]: https://github.com/cran/BiasedUrn/tree/b660e2133f612cd5583a4797abfd87c83a8367a4
+[tail-site]: https://github.com/cran/BiasedUrn/blob/b660e2133f612cd5583a4797abfd87c83a8367a4/src/wnchyppr.cpp#L518-L540
+
+### Rust stage times on EPIC and EPICv2
+
+The PR #547 command receipts measured the entire Rust child. The
+[PR run][stage-before-pr] recorded 3.925045 s on EPIC and 4.371751 s
+on EPICv2. The [main run][stage-before-main] recorded 5.661584 s and
+6.421724 s. Neither recorded Rust intervals. These four readings come from
+two events on the same tree and imply no improvement or regression.
+
+The [existing job][stage-replay] now asks the [Rust adapter][stage-rust]
+for cumulative monotonic times on EPIC and EPICv2. The separate HM450 call
+keeps its original argument list and empty Rust standard output. No new
+source, replicate, runner or job is needed. Keep the existing R sampling,
+Python profile, waited-child counters, memory limits, timeouts and output
+budgets. Only the two public technical fixtures enter the timed route.
+
+| Interval group | Number | Included work |
+| --- | ---: | --- |
+| Inputs and pairing | 8 | Ordering, masks, manifest, channels and pair checks |
+| Raw assay | 2 | Join ordered signals and configure the assay and background |
+| Metadata | 1 | Create the directory and flush the metadata file |
+| Transformations | 5 | Q, C, D, P and B in the original order |
+| Stage exports | 6 | Raw and each cumulative stage through QCDPB |
+
+The first interval starts just before reading the ordering file. The final
+one ends after the last stage writer flushes. The spans include clock
+overhead. Process setup, writing the timing table and teardown fall outside
+the measured sequence. The outer clock covers opening the logs,
+spawning the child and waiting for completion. The caller also records
+Linux resource use. Its RSS value is a lifetime
+high-water mark across waited children.
+
+Each clock row includes the platform, frozen manifest row count, stage
+and cumulative wall nanoseconds. Derive each duration by subtracting
+the preceding offset, starting at zero. Retain equal readings. The last
+offset must be positive and within the enclosing clock, allowing one
+microsecond for rounding. This unit does not establish clock accuracy.
+
+To check an upload, read the two platform entries in
+`technical-arrays/receipt.json`. Regenerate the tab-separated lines from
+`rust_profile.stages` using the ordered names in the [reader][stage-replay].
+Check the byte count and SHA-256 against the Rust command's standard
+output. Require exactly 22 lines after the header, one final newline
+and at most 2,048 bytes. The timing table contains no probe identifiers or assay
+measurements. The original stage files stay in runner scratch.
+
+A clock failure stops that platform and fails the combined replay.
+The loop can still collect the next platform. The separate HM450
+step requires the combined replay to succeed. An intact clock leaves
+all numerical checks mandatory, including the final stage. Verify both
+complete families and the separate HM450 control on the PR and main
+before accepting these diagnostics. Keep P03 open for views, fit and
+independent uninstrumented repetitions. Preserve the current method
+and all admission decisions.
+
+[stage-before-pr]: https://github.com/edithatogo/rare-venomics/actions/runs/52418007558
+[stage-before-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52425172126
+[stage-replay]: ../../../scripts/tests/replay_technical_array_repair.py
+[stage-rust]: ../../../tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs
+
+### Review the five internal Rust packages
+
+The [received workspace][scope-workspace] and the technical timing
+candidate use five unpublished packages at version 0.1.0. Each declares
+Rust 1.95 and edition 2024. The six registry archives matched the
+[lockfile][scope-lock]. All 159 regular files in the archives matched
+the locally installed copies, including 14 licence files. Only
+`crc32fast` had a build script. Its request for the default feature
+of `cfg-if` resolves to no named feature.
+
+| Local configuration | Items | Inherent functions | Modules | Examples |
+| --- | ---: | ---: | ---: | ---: |
+| Default | 111 | 114 | 8 | 5 |
+| No default features | 111 | 114 | 8 | 5 |
+| Default plus `meth-qc/idat` | 122 | 126 | 9 | 6 |
+
+On x86-64 Linux, use Cargo 1.95.0 offline and locked with a separate
+target directory per configuration. Compare `cargo metadata` in format
+1 and `cargo tree` with normal, build and feature edges for x86-64
+and Arm64 Linux. The resolved trees agreed for each configuration.
+The default resolution also matched 32 hosted compiler jobs across
+[PRs 545 to 547][rust-six], [PR 548][scope-pr548] and its
+[receiving run][scope-main548]. The second target's tree is
+a dependency check. Keep hosted execution separate.
+
+Generate the workspace documentation without dependencies. Join
+each rustdoc item list to its module sidebars and count the 30
+redirects separately. Compare normalized item declarations and
+inherent function headings. Exclude trait implementations. Enabling
+`idat` adds only the QC array module and its eleven items. Check
+the examples with `cargo check --workspace --examples`. Only
+`array_fixture` requires that feature. The timing option changes
+the technical example. Only two integration test files also changed. All
+compared library signatures match.
+This checks the documented API and compilation only.
+
+The workspace licence covers types, IO and preprocessing. Preserve
+the [SeSAMe adaptation terms][scope-sesame]. The
+[QC notice][scope-qc] records GPL-2.0-or-later for the core and the
+GPLv3-or-later election with IDAT. The [enrichment notice][scope-en]
+records GPL-2.0-only and a separate BiasedUrn process. Enrichment
+has no Rust dependencies.
+
+The ten file checks cover the named exchange, EPIC platform,
+HM450 raw/Q and stages, both HM450 QC versions, the two MethylAid
+contracts, enrichment and performance workloads. Preserve the two QC
+versions and the first failure. The native bindings retain MethylAid
+and missMethyl 1.44.0 on their own pinned sources. None of these
+contracts or the workspace lock changed.
+
+`cargo package --list` on the received workspace reported 65 tracked
+files plus 15 generated paths. All five manifests lack documentation,
+homepage and repository URLs. The three Apache-2.0 file lists omit the
+workspace licence text. Preserve the repository licence with the source
+and review links, bundled licences and package contents before any
+distribution. No package release, scientific admission, architecture
+extension or timing acceptance follows.
+
+[scope-workspace]: https://github.com/edithatogo/rare-venomics/tree/dfcf613371461abc61b9f6b21af5f50b39299308/tools/sesame-rs
+[scope-lock]: ../../../tools/sesame-rs/Cargo.lock
+[scope-sesame]: ../../../tools/sesame-rs/crates/meth-preprocess/NOTICE
+[scope-qc]: ../../../tools/sesame-rs/crates/meth-qc/NOTICE.md
+[scope-en]: ../../../tools/sesame-rs/crates/meth-enrichment/NOTICE.md
+[scope-pr548]: https://github.com/edithatogo/rare-venomics/actions/runs/52439733216
+[scope-main548]: https://github.com/edithatogo/rare-venomics/actions/runs/52446434522/attempts/2
+
+### Test numerical decisions at their exact boundaries
+
+The [original test suites][tie-base] detected 15 of 18 selected changes
+to numerical rules. They missed two changes to the false discovery rate
+(FDR) comparison and one change to pOOBAH masking. All three original
+rules were correct. Two new tests use the existing invented inputs.
+
+- [Enrichment][tie-en] uses three tested terms. For the first rank,
+  a raw probability of 0.05 divided by three gives an adjusted value
+  of 0.05. Moving that probability up by one representable value moves
+  the result just above the cutoff. Compare each result with the reported
+  value at 0.05 and its two neighbours. Three pairs agree on the decision
+  and retain the original FDR. The other three must fail even though
+  they are within numerical tolerance.
+- [Preprocessing][tie-p] uses the background probe of the four-probe
+  fixture. The larger channel maximum is 130. With the two 1–1,000
+  priors the smaller upper tail is 0.87. Only the threshold immediately
+  below that probability masks the probe. Equality and the next higher
+  threshold both leave the probe available.
+
+#### Repeat the fault checks
+
+Use the workspace at the linked commit with the two added tests. In an
+isolated copy, build the following integration test targets with Rust
+1.95.0 and the command below.
+
+```sh
+cargo test --locked --offline --all-features \
+  -p "$PACKAGE" --test "$TARGET" --no-run
+```
+
+Run each test binary with one test thread. For each
+change below, run the unmodified tests, apply just that change, rebuild
+and run again, then restore and repeat. A compilation error, a timeout
+or an unrelated test crash is insufficient. Check the named test results
+and the restored executable hash in the same build directory.
+
+- `meth-types` (`named_views`, `observed_values`) checked four changes.
+  Compare shapes alone, switch matrix order, exclude zero or exclude one.
+- `meth-io` (`raw_signals`) checked the effect of holding equal bead
+  counts in both channels.
+- `meth-preprocess` (`dpb_stages`) checked three changes. Expose masked
+  beta or M values, or mask at equality.
+- `meth-qc` (`summary`, `detection`) reversed equality for detection,
+  control flags and zero scale in three separate builds.
+- `meth-enrichment` (`qualification`) checked seven changes. Accept a
+  mismatched build, add a term to the BH denominator, use the opposite
+  tail, use strict less-than for reported FDR, compare against
+  0.0500000000001, replace the raw probability with the received one
+  or drop the running minimum.
+
+All 18 changes now fail numerical tests. The bead check and both FDR
+changes each altered two comparisons together. An additional six runs
+changed those comparisons one at a time. The original suites detected
+both bead changes and missed all four FDR changes. The updated suites
+detected all six. Each of the 48 comparisons across both test versions
+restored the passing tests and executable hash. One altered BH formula
+produced a compiler warning and failed two tests.
+
+This was a local Linux x86-64 diagnostic. Each test invocation had a
+30-second CPU limit, 60-second elapsed limit and 1 GiB address-space
+limit. The limits exclude the build. The exercise establishes coverage
+of these decisions only. Resource exhaustion, broader robustness,
+scientific use and production replacement remain separate.
+
+[tie-base]: https://github.com/edithatogo/rare-venomics/tree/5ede4a25f061db04105c60d42e717ff671805738/tools/sesame-rs
+[tie-en]: ../../../tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs
+[tie-p]: ../../../tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs

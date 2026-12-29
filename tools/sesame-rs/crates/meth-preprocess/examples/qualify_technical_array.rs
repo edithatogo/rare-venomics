@@ -1,5 +1,6 @@
 //! Diagnostic stage exports through the existing IDAT and preprocessing APIs.
-//! Usage: qualify_technical_array PLATFORM ORDERING Q BACKGROUND GREEN RED BARCODE NEW_DIR
+//! Usage: qualify_technical_array PLATFORM ORDERING Q BACKGROUND GREEN RED BARCODE NEW_DIR [--stage-times]
+//! Optional aggregate stage clocks go to stdout only after all exports have finished.
 //! PLATFORM is EPIC, EPICv2 or HM450. IDATs and ordering may be plain or gzip encoded.
 //! Q is a complete ordered TSV with header `Probe_ID\tQ` and literal 0/1 bits.
 //! Outputs contain technical-array observations and must remain private.
@@ -209,13 +210,32 @@ fn export_stage(directory: &Path, stage: &str, assay: &PreprocessedAssay) -> io:
     writer.flush()
 }
 
+fn stage_times(args: &[std::ffi::OsString]) -> io::Result<bool> {
+    match args.len() {
+        8 => Ok(false),
+        9 if args[8] == "--stage-times" => Ok(true),
+        _ => Err(invalid(
+            "expected PLATFORM ORDERING Q BACKGROUND GREEN RED EXPECTED_BARCODE NEW_OUTPUT_DIR [--stage-times]",
+        )),
+    }
+}
+
+fn write_times(
+    writer: &mut impl Write,
+    platform: &str,
+    rows: usize,
+    samples: &[(&str, u128)],
+) -> io::Result<()> {
+    writeln!(writer, "platform\trows\tstage\telapsed_ns")?;
+    for (name, ns) in samples {
+        writeln!(writer, "{platform}\t{rows}\t{name}\t{ns}")?;
+    }
+    writer.flush()
+}
+
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    if args.len() != 8 {
-        return Err(invalid(
-            "expected PLATFORM ORDERING Q BACKGROUND GREEN RED EXPECTED_BARCODE NEW_OUTPUT_DIR",
-        ));
-    }
+    let profile = stage_times(&args)?;
     let platform = args[0]
         .to_str()
         .ok_or_else(|| invalid("invalid platform"))?;
@@ -231,26 +251,44 @@ fn main() -> io::Result<()> {
         max_entries: 1_500_000,
         ..Limits::default()
     };
+    // Record cumulative offsets. Formatting stays outside every measured interval.
+    let mut samples = Vec::new();
+    let start = profile.then(std::time::Instant::now);
+    let mut mark = |name| {
+        if let Some(origin) = start {
+            samples.push((name, origin.elapsed().as_nanos()));
+        }
+    };
     let ordering_source = read_bounded(Path::new(&args[1]), MAX_BYTES)?;
+    mark("read_ordering");
     let ordering = decode_input(&ordering_source, limits).map_err(invalid)?;
     let manifest = parse_manifest(&ordering, expected_rows)?;
+    mark("parse_manifest");
     let q_bytes = read_bounded(Path::new(&args[2]), MAX_BYTES)?;
     let quality_mask = parse_quality_mask(&q_bytes, &manifest)?;
+    mark("read_quality_mask");
     let background_bytes = read_bounded(Path::new(&args[3]), MAX_BYTES)?;
     let (excluded, negative) = parse_background(&background_bytes, &manifest)?;
+    mark("read_background");
     let green_source = read_bounded(Path::new(&args[4]), MAX_BYTES)?;
     let red_source = read_bounded(Path::new(&args[5]), MAX_BYTES)?;
+    mark("read_channels");
     let green_bytes = decode_input(&green_source, limits).map_err(invalid)?;
     let red_bytes = decode_input(&red_source, limits).map_err(invalid)?;
+    mark("decode_channels");
     let green = Idat::parse(&green_bytes, limits).map_err(invalid)?;
     let red = Idat::parse(&red_bytes, limits).map_err(invalid)?;
+    mark("parse_idats");
     validate_pair(&green, &red, barcode)?;
+    mark("validate_pair");
     let raw = extract_raw_signals(&green, &red, &manifest, 0).map_err(invalid)?;
+    mark("extract_signals");
     let mut assay = PreprocessedAssay::from_raw(&raw);
     assay
         .configure_background(manifest.probe_ids(), &excluded, &negative)
         .map_err(invalid)?;
     let options = QcdpbOptions::default();
+    mark("prepare_assay");
     let output = PathBuf::from(&args[7]);
     fs::create_dir(&output)?;
     let mut metadata = BufWriter::new(File::create_new(output.join("metadata.tsv"))?);
@@ -288,24 +326,40 @@ fn main() -> io::Result<()> {
     )?;
     writeln!(metadata, "parity_accepted\tfalse")?;
     metadata.flush()?;
+    mark("metadata");
 
     // Public stage calls preserve intermediate values. The adapter supplies
     // metadata selections, with no numerical algorithm or fitted parameters.
     export_stage(&output, "raw", &assay)?;
+    mark("export_raw");
     assay.apply_quality_mask(&quality_mask).map_err(invalid)?;
+    mark("quality_mask");
     export_stage(&output, "Q", &assay)?;
+    mark("export_Q");
     assay.infer_infinium_i_channel(ChannelInferenceOptions::default());
+    mark("infer_channel");
     export_stage(&output, "QC", &assay)?;
+    mark("export_QC");
     assay.dye_bias_corr_nonlinear().map_err(invalid)?;
+    mark("dye_bias");
     export_stage(&output, "QCD", &assay)?;
+    mark("export_QCD");
     assay
         .detection_poobah(options.pval_threshold)
         .map_err(invalid)?;
+    mark("detection");
     export_stage(&output, "QCDP", &assay)?;
+    mark("export_QCDP");
     assay
         .background_noob(options.noob_offset)
         .map_err(invalid)?;
-    export_stage(&output, "QCDPB", &assay)
+    mark("background");
+    export_stage(&output, "QCDPB", &assay)?;
+    mark("export_QCDPB");
+    if profile {
+        write_times(&mut io::stdout().lock(), platform, expected_rows, &samples)?;
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -344,6 +398,42 @@ mod tests {
             output.extend(bytes);
         }
         output
+    }
+
+    #[test]
+    fn stage_option_preserves_the_original_arguments() {
+        let mut args = vec![std::ffi::OsString::from("fixed"); 8];
+        assert!(!stage_times(&args).unwrap());
+        args.push("--stage-times".into());
+        assert!(stage_times(&args).unwrap());
+        args.push("--stage-times".into());
+        assert!(stage_times(&args).is_err());
+        assert!(stage_times(&args[..7]).is_err());
+        args[8] = "--other".into();
+        assert!(stage_times(&args[..9]).is_err());
+    }
+
+    #[test]
+    fn stage_profile_preserves_order_and_equal_ticks() {
+        let rows = [
+            ("read_ordering", 0),
+            ("parse_manifest", 35),
+            ("read_quality_mask", 35),
+        ];
+        let mut bytes = Vec::new();
+        write_times(&mut bytes, "EPICv2", 937690, &rows).unwrap();
+        assert_eq!(
+            bytes,
+            b"platform\trows\tstage\telapsed_ns\nEPICv2\t937690\tread_ordering\t0\nEPICv2\t937690\tparse_manifest\t35\nEPICv2\t937690\tread_quality_mask\t35\n"
+        );
+    }
+
+    #[test]
+    fn stage_profile_propagates_incomplete_output() {
+        let mut bytes = [0_u8; 42];
+        let rows = [("read_ordering", 2)];
+        let failure = write_times(&mut &mut bytes[..], "EPIC", 866553, &rows).unwrap_err();
+        assert_eq!(failure.kind(), io::ErrorKind::WriteZero);
     }
 
     #[test]

@@ -638,3 +638,34 @@ fn probability_weights_validate_axes_and_preserve_constant_series() {
         }
     }
 }
+
+#[test]
+fn native_fdr_tolerance_never_overrides_a_decision_at_five_percent() {
+    let family = prepare_family(&mapping(), &sets()).unwrap();
+    // The three tested rows have increasing p-values. The first two
+    // adjusted ranks are 3p and 3(0.2)/2. The zero-count row stays at 1.
+    let cutoff = 0.05_f64;
+    let p = cutoff / 3.0;
+    for (raw, adjusted) in [(p, cutoff), (p.next_up(), cutoff.next_up())] {
+        for reported in [cutoff.next_down(), cutoff, cutoff.next_up()] {
+            let native: Vec<_> = family
+                .requests()
+                .zip([(raw, reported), (0.2, 0.3), (1.0, 1.0)])
+                .map(|(request, (raw_p, raw_fdr))| NativeTail {
+                    request: request.clone(),
+                    raw_p,
+                    raw_fdr,
+                })
+                .collect();
+            let result = receive_native_tails(&family, &native);
+            if (reported <= cutoff) != (adjusted <= cutoff) {
+                assert_eq!(result, Err(EnrichmentError::ExchangeMismatch));
+            } else {
+                let rows = result.unwrap();
+                assert_eq!(rows.len(), 3);
+                assert_eq!(rows[0].raw_fdr.to_bits(), reported.to_bits());
+                assert_eq!(rows[0].received_fdr.to_bits(), adjusted.to_bits());
+            }
+        }
+    }
+}

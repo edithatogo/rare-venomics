@@ -428,3 +428,20 @@ fn poobah_evaluates_both_color_channels_and_retains_opposite_channel_signals() {
         assert!(!assay.flags()[idx].contains(CellFlags::FAILED_MEASUREMENT));
     }
 }
+
+#[test]
+fn poobah_masks_only_above_the_threshold_on_the_raw_background_probe() {
+    let raw = fixture_raw(true, false);
+    // cgBg has green maximum 120 and red maximum 130. Both small pools
+    // use the 1..=1000 prior. The smaller upper tail is the red one.
+    let p = 1.0_f64 - 130.0 / 1000.0;
+    for (threshold, masked) in [(p.next_down(), true), (p, false), (p.next_up(), false)] {
+        let mut assay = PreprocessedAssay::from_raw(&raw);
+        let report = assay.detection_poobah(threshold).unwrap();
+        assert!(report.green_used_prior && report.red_used_prior);
+        assert_eq!(assay.detection_pvals()[3].to_bits(), p.to_bits());
+        assert_eq!(assay.poobah_masked()[3], masked);
+        assert_eq!(assay.flags()[3].contains(CellFlags::QC_HELD), masked);
+        assert_eq!(report.newly_masked, usize::from(masked));
+    }
+}

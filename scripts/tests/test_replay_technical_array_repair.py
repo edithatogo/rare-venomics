@@ -26,6 +26,229 @@ PAYLOAD = b"abc"
 PIN: replay.Record = {"bytes": 3, "sha256": hashlib.sha256(PAYLOAD).hexdigest()}
 
 
+class RustStageTests(unittest.TestCase):
+    names = (
+        "read_ordering",
+        "parse_manifest",
+        "read_quality_mask",
+        "read_background",
+        "read_channels",
+        "decode_channels",
+        "parse_idats",
+        "validate_pair",
+        "extract_signals",
+        "prepare_assay",
+        "metadata",
+        "export_raw",
+        "quality_mask",
+        "export_Q",
+        "infer_channel",
+        "export_QC",
+        "dye_bias",
+        "export_QCD",
+        "detection",
+        "export_QCDP",
+        "background",
+        "export_QCDPB",
+    )
+
+    def setUp(self):
+        root = tempfile.TemporaryDirectory()
+        self.addCleanup(root.cleanup)
+        self.path = Path(root.name) / "rust.stdout"
+        self.header = b"platform\trows\tstage\telapsed_ns\n"
+        self.lines = [
+            f"EPIC\t866553\t{key}\t{i * 10000}\n".encode() for i, key in enumerate(self.names)
+        ]
+        self.raw = self.header + b"".join(self.lines)
+
+    def command(self, raw):
+        self.path.write_bytes(raw)
+        return {
+            "role": "Rust repaired full stages",
+            "status": "passed",
+            "returncode": 0,
+            "resource_observation": {"instrumented": True},
+            "stdout": {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()},
+            "elapsed_seconds": 0.001,
+        }
+
+    def receive(self, command, platform="EPIC", rows=866553):
+        return replay.receive_rust_profile(self.path, command, platform, rows)
+
+    def test_cumulative_clock_and_resolution(self):
+        for platform, count in (("EPIC", 866553), ("EPICv2", 937690)):
+            with self.subTest(platform=platform):
+                raw = self.raw.replace(b"EPIC\t866553", f"{platform}\t{count}".encode())
+                raw = raw.replace(b"parse_idats\t60000", b"parse_idats\t50000")
+                result = self.receive(self.command(raw), platform, count)
+                spans = result["stages"]
+                self.assertEqual([v["stage"] for v in spans], list(self.names))
+                self.assertEqual([v["duration_ns"] for v in spans][5:8], [10000, 0, 20000])
+                self.assertEqual(spans[0]["duration_ns"], 0)
+                self.assertEqual(sum(item["duration_ns"] for item in spans), 210000)
+                self.assertEqual(result["elapsed_ns"], 210000)
+                self.assertEqual(result["stdout_sha256"], hashlib.sha256(raw).hexdigest())
+                self.assertFalse(result["performance_acceptance"])
+
+    def test_refuse_invalid_complete_and_partial_profiles(self):
+        first, second, *rest = self.lines
+        for raw in (
+            b"",
+            self.raw[:-1],
+            self.raw + b"\n",
+            self.raw.replace(b"\n", b"\r\n"),
+            self.raw.replace(b"elapsed_ns", b"elapsed_ms"),
+            self.raw.replace(b"EPIC", b"EPICv2", 1),
+            self.raw.replace(b"866553", b"866552", 1),
+            self.raw.replace(first, second),
+            self.raw.replace(second, b"10000\n"),
+            self.header + second + first + b"".join(rest),
+            self.header + b"".join(self.lines[:-1]),
+            self.raw + first,
+            self.raw.replace(b"export_Q\t", b"export_R\t"),
+            self.raw.replace(b"read_background\t30000", b"read_background\t19999"),
+            self.raw.replace(b"\t210000\n", b"\t2000000\n"),
+            self.raw.replace(b"\t210000\n", b"\t" + b"1" * 400 + b"\n"),
+            self.raw + b"1" * 2048,
+            self.header + b"".join(line.rsplit(b"\t", 1)[0] + b"\t0\n" for line in self.lines),
+            *(
+                self.raw.replace(b"\t10000\n", b"\t" + x + b"\n")
+                for x in (
+                    b"-1",
+                    b"NaN",
+                    b"\xff",
+                    b"+1",
+                    b"0e0",
+                    b"0001",
+                    b" 1",
+                    b"10000\t1",
+                    b"",
+                )
+            ),
+        ):
+            with self.subTest(length=len(raw), digest=hashlib.sha256(raw).hexdigest()):
+                with self.assertRaises(ValueError):
+                    self.receive(self.command(raw))
+
+    def test_refuse_mismatched_or_failed_command(self):
+        expected = self.command(self.raw)
+        for edit in (
+            {"role": "C paired-address repair full stages"},
+            {"status": "failed"},
+            {"returncode": 1},
+            {"returncode": False},
+            {"resource_observation": {"instrumented": False}},
+            {"stdout": {**expected["stdout"], "bytes": len(self.raw) + 1}},
+            {"stdout": {**expected["stdout"], "sha256": "0" * 64}},
+            {"elapsed_seconds": float("nan")},
+            {"elapsed_seconds": float("inf")},
+            {"elapsed_seconds": -1.0},
+            {"elapsed_seconds": True},
+        ):
+            with self.subTest(edit=edit), self.assertRaises(ValueError):
+                self.receive(expected | edit)
+        self.path.write_bytes(self.raw.replace(b"\t10000\n", b"\t10001\n"))
+        with self.assertRaises(ValueError):
+            self.receive(expected)
+        self.path.unlink()
+        other = self.path.with_suffix(".old")
+        other.write_bytes(self.raw)
+        self.path.symlink_to(other)
+        with self.assertRaises(ValueError):
+            self.receive(expected)
+
+    @unittest.skipUnless(sys.platform == "linux", "Linux resource accounting")
+    def test_successful_command_binds_the_captured_bytes(self):
+        # Exercise the real command runner with an invented diagnostic stream.
+        events = []
+        replay.run_command(
+            [sys.executable, "-I", "-S", "-c", f"import sys;sys.stdout.buffer.write({self.raw!r})"],
+            self.path.parent,
+            self.path,
+            events,
+            "Rust repaired full stages",
+            time.monotonic() + 15,
+            instrumented=True,
+        )
+        self.assertEqual(len(events), 1)
+        self.assertTrue(events[0]["resource_observation"]["instrumented"])
+        self.assertEqual(self.receive(events[0])["elapsed_ns"], 210000)
+
+    def test_profile_route_leaves_stage_comparisons_mandatory(self):
+        for profiles, platform, count in (
+            (True, "EPIC", 866553),
+            (False, "EPIC", 866553),
+            (False, "HM450", 486427),
+            (True, "HM450", 486427),
+            (True, "EPICv2", 937690),
+        ):
+            with self.subTest(profiles=profiles, platform=platform):
+                self.check_comparisons(profiles, platform, count)
+
+    def check_comparisons(self, profiles, platform, count):
+        root = self.path.parent
+        expected = profiles and platform != "HM450"
+        args = SimpleNamespace(
+            profiles=profiles,
+            rscript="R",
+            native_source=root,
+            r_source=root,
+            c_adapter="C",
+            rust_adapter="Rust",
+        )
+        result = {}
+        paths = dict.fromkeys(
+            ("Grn", "Red", "quality", "mask", "ordering", "all_tracks"), self.path
+        )
+        self.path.write_bytes(b"fixture")
+        stages = []
+
+        def producer(argv, work, stdout, records, role, deadline, *args, **kwargs):
+            if argv[0] != "Rust":
+                return
+            self.assertEqual(len(argv), 9 + int(expected))
+            self.assertEqual(argv[-1] == "--stage-times", expected)
+            self.assertIs(kwargs["instrumented"], expected)
+            if expected:
+                data = self.raw.replace(b"EPIC\t866553", f"{platform}\t{count}".encode())
+                records.append(self.command(data))
+            for engine in replay.receiver.ENGINES:
+                directory = root / engine
+                directory.mkdir(exist_ok=True)
+                for stage in replay.STAGES:
+                    (directory / f"{stage}.tsv").write_bytes(b"test")
+
+        def comparison(inputs, *args):
+            self.assertEqual(set(inputs), set(replay.receiver.ENGINES))
+            stages.append(next(iter(inputs.values())).stem)
+            if len(stages) == len(replay.STAGES):
+                raise ValueError("injected final-stage failure")
+            return {}
+
+        with (
+            patch.object(replay, "download_inputs", return_value=(paths, {})),
+            patch.object(replay.receiver, "ordered_ids", return_value=[]),
+            patch.object(replay, "decode_masks", return_value={}),
+            patch.object(replay, "background_input", return_value={}),
+            patch.object(replay, "run_command", side_effect=producer),
+            patch.object(replay.profiling, "receive_r_profile", return_value={}),
+            patch.object(replay.receiver, "compare_stage", side_effect=comparison),
+        ):
+            spec = {"rows": count, "barcode": "invented"}
+            contract = {
+                "comparison": {"exact_stages": ["raw"]},
+                "limits": {"max_stage_output_total_bytes": 1024},
+            }
+            with self.assertRaisesRegex(ValueError, "injected final-stage failure"):
+                replay.replay_platform(
+                    platform, spec, args, contract, {}, {}, root, result, time.monotonic() + 20
+                )
+            self.assertEqual(stages, list(replay.STAGES))
+            self.assertEqual("rust_profile" in result, expected)
+            self.assertNotEqual(result["status"], "passed")
+
+
 class HM450ContractTests(unittest.TestCase):
     def test_separate_family_preserves_both_epic_contracts(self):
         contract = replay.receiver.load_contract()
