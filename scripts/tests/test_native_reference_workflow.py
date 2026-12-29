@@ -25,6 +25,21 @@ def workflow(name):
     return yaml.load(path.read_text(), Loader=yaml.BaseLoader)
 
 
+def check_installer(case, name, job, path, stage):
+    reference = "scripts/tests/qualify_reference.R"
+    run = workflow(name)
+    for event in ("pull_request", "push"):
+        paths = run["on"][event]["paths"]
+        case.assertIn(reference, paths)
+        case.assertIn("scripts/tests/test_native_reference_workflow.py", paths)
+    scripts = [step.get("run", "") for step in run["jobs"][job]["steps"]]
+    case.assertNotIn("BiocManager::install", "\n".join(scripts))
+    [script] = [s for s in scripts if stage in s]
+    install = f"Rscript --vanilla {path} /input /output {stage} /tmp"
+    case.assertEqual([s.strip() for s in script.splitlines() if stage in s], [install])
+    return script, script.index(install)
+
+
 class NativeReferenceWorkflow(unittest.TestCase):
     def test_both_reference_jobs_check_the_same_originals_before_use(self):
         sources = {
@@ -52,6 +67,13 @@ class NativeReferenceWorkflow(unittest.TestCase):
             commands.append(check["run"])
             self.assertIn(f'-v "{INPUT}:/input:ro"', steps[position + 1]["run"])
         self.assertEqual(*commands)
+
+    def test_cohort_install_precedes_the_comparator(self):
+        script, start = check_installer(
+            self, "native-reference.yml", "reference", "/qualification.R", "qc_cohort_install"
+        )
+        self.assertIn("scripts/tests/qualify_reference.R:/qualification.R:ro", script)
+        self.assertLess(start, script.index("Rscript --vanilla /test_native_cohort_qc.R"))
 
     def test_failed_check_stops_before_recording_the_revision(self):
         steps = workflow("native-reference.yml")["jobs"]["reference"]["steps"]

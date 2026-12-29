@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Verify the sources and stored files for release inventories and unrelated technical reference checks. Preserve the reviewed manifests, original contracts and existing rights and qualification decisions.",
+  "objective": "Restore reproducible repository selection when a fresh R process installs the QC packages for public technical comparators. Preserve the original release checks, input pins, versions and existing scientific decisions.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "feat/check-received-release-metadata-20261228",
-  "pull_request": 549,
+  "branch": "fix/share-qc-package-selection-20261229",
+  "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -77,7 +77,8 @@
     "Verify both GitHub artifacts for the two pushes and one scheduled publisher run through PR #535. Reproduce each Bronze reconciliation, preserve every failed outcome and reject incomplete inventories without exporting metadata.",
     "Match the completed push after PR #536 with the separate archive-only run at its own immutable revision. Retain both first-attempt cancellations. Verify all 304 observations in the shared selection, the offline 67-release projection and all seven strict gaps. Keep the two provider inventories separate and retain the eight unscanned objects. Keep the 18-source and private custody decisions open.",
     "Use the reviewed common reader for all five public inputs of the separate native reference. Keep both triggers and the original consumer stages. A failed reader must stop before the source marker. Recheck all five original hashes and existing stage results on the PR and main.",
-    "Check the two exported files against the complete verified inventory before use. Require a read-only repeat check and reject changed pairs even when each file passes the external reader. Preserve the withheld inventories, reader warnings, strict gaps, private-data restrictions and earlier releases."
+    "Check the two exported files against the complete verified inventory before use. Require a read-only repeat check and reject changed pairs even when each file passes the external reader. Preserve the withheld inventories, reader warnings, strict gaps, private-data restrictions and earlier releases.",
+    "Keep both failed main attempts for PR #557. Verify exact package and repository selection in a fresh session, including explicit CRAN snapshots, missing installations and a failed namespace load despite a reported version. Receive the cohort call through its installed comparator on the PR and on main. Require separate receiving evidence before the public array workflow takes up the shared installer."
   ],
   "context": [
     "AGENTS.md",
@@ -390,7 +391,9 @@
         "scripts/tests/test_advisory_triage.py",
         "research/qualification/release-metadata-readback-2026-12-27/external-validation-2026-12-28.json",
         "research/qualification/release-metadata-readback-2026-12-27/external-validation-2026-12-28.md",
-        "scripts/tests/test_native_reference_workflow.py"
+        "scripts/tests/test_native_reference_workflow.py",
+        "research/qualification/qc-repository-install-2026-12-29/README.md",
+        "research/qualification/qc-repository-install-2026-12-29/test-qc-installs.R"
       ]
     },
     {
@@ -966,12 +969,12 @@
     {
       "path": ".github/workflows/native-reference.yml",
       "kind": "implementation",
-      "sha256": "a2e5d71a3682e9a28d01103f99516744bcc9a69474d237ae5d577d4f197ee252"
+      "sha256": "271c9c98c41528d7318cca0d3e05b5bffd723b7d3d1de7810bce9bae8097df2b"
     },
     {
       "path": "scripts/tests/test_native_reference_workflow.py",
       "kind": "acceptance",
-      "sha256": "6f28fa20d0b8427ba21ba4cea91b228e449a1cf8d641c015e12bd5289b67d6aa"
+      "sha256": "e5d23586ea656db0774177c51c803e840a2a7f26fff879b0b9f5f7fc1d7ff7dd"
     },
     {
       "path": "scripts/assurance_metadata.py",
@@ -997,6 +1000,16 @@
       "path": "conductor/tracks/t00-assurance/plan.md",
       "kind": "acceptance",
       "sha256": "e531ad8c3237f2edde92391182337864f139aae82599bb7fd6977c1c489a1040"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/qc-repository-install-2026-12-29/README.md",
+      "sha256": "e5f8ffc51a414df9f3180b1e20606c8b939685e06321d781fc893ba795d70bd9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/qc-repository-install-2026-12-29/test-qc-installs.R",
+      "sha256": "26a595028fd334125c8c8dafd6f9bdeb5ccf3699ed58e78b7f4358cd036ce71f"
     }
   ],
   "exclusions": [
