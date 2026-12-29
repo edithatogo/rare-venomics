@@ -34,7 +34,7 @@ REPOSITORY_ID = "1467227964"
 INSPECTION_ID = "pmc-supplement-exact-member-inspection-2026-12-19"
 # The acquisition receipt retains its original helper digest. The current runtime
 # includes PRIDE restart recovery and closes HTTP errors between attempts.
-CURRENT_ACQUISITION_SHA256 = "d66706c121f2c824a106d854063bf14f68f1c55c0006f27bd0d6d5c0f5d9f85b"
+CURRENT_ACQUISITION_SHA256 = "7344dfb440cc173d2f717d27e69e07b5a6f9c581edb8cbadfe3ad87e02e95940"
 BINDINGS = {
     "byte_receiving": (
         RECEIVING_PATH,

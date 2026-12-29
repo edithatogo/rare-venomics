@@ -107,3 +107,17 @@ resumption. This corrective successor changes only the new TXT deadline and
 batch selection, their contract and focused evidence. The prepared article and
 ZIP handlers already use dedicated RuntimeError subclasses and need no runtime
 change. Neither draft has executed or received an original.
+
+## Hosted observations and follow-up on 29 December
+
+Both [pinned investigations](../t09-source-integration-2026-12-27/study-checks-2026-12-29.md)
+matched the previous byte identities. The strict screen consumed 23 rows in
+each file, stopping at a person field with no value cell. The strict result
+remains incomplete.
+
+Only that reason enables a second streaming pass over the same verified
+temporary file. It counts recognised first-column person fields with no value
+cell, only blank cells or at least one populated cell. A parse, encoding or
+NUL error marks a partial scan. Neither labels nor values enter the receipt.
+Even a full second pass leaves the original reason, counters, disclosure
+decision and hosting hold intact. The same wall alarm covers both passes.

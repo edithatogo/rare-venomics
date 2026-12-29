@@ -76,6 +76,32 @@ class ContactStructureDiagnostics(unittest.TestCase):
         self.assertEqual(diagnostic["last_nonempty_width"], 1)
         self.assertFalse(diagnostic["scan_reached_eof"])
 
+    def test_isa_count_only_pass_preserves_partial_counts_and_finite_reasons(self):
+        for tail, reason in (
+            (b'"unterminated', "csv_parse_error"),
+            (b"Study Person Email\t\x00", "nul_character"),
+            (b"\xff", "unicode_decode_error"),
+        ):
+            with self.subTest(reason=reason):
+                self.path.write_bytes(b"Study Person Email\n" + tail)
+                counts = study.isa_value_counts(self.path)
+                self.assertFalse(counts["scan_reached_eof"])
+                self.assertEqual(counts["reason"], reason)
+                if reason != "unicode_decode_error":
+                    self.assertEqual(counts["missing_cell_rows"], 1)
+                self.assertEqual(counts["blank_value_rows"], 0)
+                self.assertEqual(counts["populated_rows"], 0)
+
+    def test_count_only_pass_enforces_the_fixed_metadata_limit(self):
+        limit = study.CONTACT_LIMITS["maximum_object_bytes"]
+        self.path.write_bytes(b"x" * limit)
+        self.assertTrue(study.isa_value_counts(self.path)["scan_reached_eof"])
+        for width in (0, limit + 1):
+            with self.subTest(width=width):
+                self.path.write_bytes(b"x" * width)
+                with self.assertRaisesRegex(ValueError, "size"):
+                    study.isa_value_counts(self.path)
+
     def test_later_heading_reports_only_consumed_shape_without_reading_past_it(self):
         body = f"Study Title\t{LABEL}\noperator\t{CONTACT}\nUnread\tVALUE\n".encode()
         ordinary, diagnostic = self.inspect(body)
@@ -350,6 +376,83 @@ class FixedInvestigationReceivingTests(unittest.TestCase):
                 self.assertEqual(tracked.call_args.kwargs["timeout"], 30)
                 self.assertFalse(list(self.parent.glob("investigation-diagnostic-*")))
                 self.assert_safe(report)
+
+    def test_only_the_missing_cell_stop_adds_a_separate_row_count(self):
+        body = (
+            f"\ufeffStudy Title\t{LABEL}\r\nStudy Person Last Name\tfirst\n"
+            "Study Person First Name\n\n INVESTIGATION Person E-mail \t \t\n"
+            f'Study Person Email\t\t"{CONTACT}\nsecond line"\n'
+            "Investigation Person Phone\nOther\tStudy Person Email\n"
+        ).encode()
+        self.replace_body(body)
+        code, report, _, _, requests = self.receive()
+        self.assertEqual(code, 0)
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(report["administrative"], {"contact_review_incomplete": 1})
+        self.assertFalse(report["contact_structure_complete"])
+        self.assertEqual(report["diagnostics"]["reason"], "isa_label_without_value_cell")
+        self.assertEqual(report["diagnostics"]["rows_seen"], 3)
+        self.assertFalse(report["diagnostics"]["scan_reached_eof"])
+        self.assertEqual(
+            report["isa_value_counts"],
+            {
+                "rows_seen": 8,
+                "missing_cell_rows": 2,
+                "blank_value_rows": 1,
+                "populated_rows": 2,
+                "scan_reached_eof": True,
+                "reason": "eof",
+            },
+        )
+        self.assertNotIn("Study Person", json.dumps(report))
+        self.assertTrue(report["temporary_originals_cleanup_complete"])
+        self.assert_safe(report)
+
+    def test_unrelated_stop_does_not_run_a_second_pass(self):
+        with patch.object(study, "isa_value_counts", side_effect=AssertionError) as count:
+            code, report, _, _, _ = self.receive()
+        self.assertEqual(code, 0)
+        count.assert_not_called()
+        self.assertNotIn("isa_value_counts", report)
+
+    def test_recount_must_cover_the_strict_stop_even_if_it_reports_eof(self):
+        self.replace_body(b"Study Title\texample\nStudy Person Email\n")
+        for rows, missing in ((1, 1), (2, 0)):
+            with self.subTest(rows=rows, missing=missing):
+                self.output.unlink(missing_ok=True)
+                counts = {"scan_reached_eof": True, "rows_seen": rows, "missing_cell_rows": missing}
+                with patch.object(study, "isa_value_counts", return_value=counts):
+                    code, report, _, _, _ = self.receive()
+                self.assertEqual(code, 1)
+                self.assertFalse(report["diagnostic_received"])
+                self.assertFalse(report["contact_structure_complete"])
+                self.assertTrue(report["temporary_originals_cleanup_complete"])
+                self.assert_safe(report)
+
+    def test_recount_deadline_preserves_primary_result_and_cleans_up(self):
+        self.replace_body(b"Study Person Last Name\n")
+        with patch.object(study, "isa_value_counts", side_effect=study.InvestigationDeadline):
+            code, report, _, _, requests = self.receive()
+        self.assertEqual(code, 1)
+        self.assertEqual(len(requests), 1)
+        self.assertEqual(report["failure_type"], "InvestigationDeadline")
+        self.assertEqual(report["administrative"], {"contact_review_incomplete": 1})
+        self.assertFalse(report["diagnostic_received"])
+        self.assertTrue(report["temporary_originals_cleanup_complete"])
+        self.assert_safe(report)
+
+    def test_malformed_tail_keeps_the_strict_stop_and_blocks_full_scan_acceptance(self):
+        self.replace_body(b'Study Person Email\n"unterminated')
+        code, report, _, _, _ = self.receive()
+        self.assertEqual(code, 1)
+        self.assertFalse(report["diagnostic_received"])
+        self.assertEqual(report["administrative"], {"contact_review_incomplete": 1})
+        counts = report["isa_value_counts"]
+        self.assertEqual(counts["reason"], "csv_parse_error")
+        self.assertFalse(counts["scan_reached_eof"])
+        self.assertEqual(counts["rows_seen"], 1)
+        self.assertTrue(report["temporary_originals_cleanup_complete"])
+        self.assert_safe(report)
 
     def test_complete_synthetic_structure_still_does_not_approve_people_or_notices(self):
         self.replace_body(b"Study Person First Name\t\nStudy Person Last Name\t\n")
