@@ -1307,6 +1307,9 @@ blanket clipping or alternative method disguised as compatibility.
 - [x] Exercise [24 selected numerical changes](#test-numerical-decisions-at-their-exact-boundaries)
   across the five Rust packages. Preserve the original misses and verify
   the new cutoff tests against each affected comparison separately.
+- [x] [Check both urn endpoints](#enforce-the-draw-limit-at-both-exact-endpoints)
+  against the draw limit. Exercise the transition budget, complete
+  ordered families and a two-axis missingness example.
 - [ ] Apply the migration plan's fault-oriented matrix: properties,
   differential tests, shrunk fuzz cases, targeted mutation and resource limits.
 - [x] Reuse current format/Clippy/coverage/dependency/docs gates; test supported
@@ -2960,3 +2963,50 @@ scientific use and production replacement remain separate.
 [tie-base]: https://github.com/edithatogo/rare-venomics/tree/5ede4a25f061db04105c60d42e717ff671805738/tools/sesame-rs
 [tie-en]: ../../../tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs
 [tie-p]: ../../../tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs
+
+### Enforce the draw limit at both exact endpoints
+
+The [Rust diagnostic][urn-work-limit] used to return an exact zero
+or one for some requests above the documented limit. It evaluated
+the support before checking the draw count. The [independent
+contract][urn-reference] already rejected all such requests. The
+diagnostic now checks valid inputs against the limit before either
+shortcut. The recurrence, native method and threshold stay unchanged.
+
+The [tests][tie-en] include the following two invented cases. With equal
+odds and a budget of zero, the endpoints at 1,000 draws are exact. At
+1,001 draws both cases must return `WorkLimit`, even with the largest
+transition budget.
+
+| Red | White | Cutoff | At 1,000 | Old at 1,001 |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,000 | 0 | 1 | 1 |
+| 1,002 | 1 | 1,002 | 0 | 0 |
+
+Two interior cases spend 13 and 1,999 transitions. Each succeeds at
+the limit and one above. One fewer must fail. A local Linux x86-64
+comparison used seed 20261229 to generate 64 sets of three requests
+above the draw limit. Both exact endpoints changed in every set.
+All 64 interior requests already failed as required. Reducing one
+example of each endpoint while preserving the discrepancy produced
+the two regression cases above. Among 4,374 distinct requests,
+including small populations, only 137 over-limit endpoints changed.
+
+The tests compare all 9,330 ordered probability families of length
+one to five over `{0, 1, 2, 4, 16, 64} / 64` with an integer count
+of terms at or below each threshold. An independent rational
+calculation matched all 44,790 adjusted values exactly. A separate
+six-term example checks a tie that crosses the decision threshold
+when a later rank supplies the minimum.
+
+The [named view test][urn-axis] reorders all three features and
+both assays together in 12 ways. It verifies the original bits,
+the reason for each hold and the visible values. Swapping only
+the assay labels of the status plane must fail.
+
+These tests cover the stated input domains. The wider fault matrix,
+consumer resource observations and scientific qualification remain open.
+
+[urn-work-limit]: ../../../tools/sesame-rs/crates/meth-enrichment/src/statistics.rs
+[urn-reference]: ../../../scripts/tests/test_meth_enrichment_contract.py
+[urn-axis]: ../../../tools/sesame-rs/crates/meth-types/tests/observed_values.rs

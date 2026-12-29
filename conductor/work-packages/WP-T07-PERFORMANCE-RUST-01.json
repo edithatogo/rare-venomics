@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Measure the existing Rust adapter on the two profiled public technical arrays. Separate input handling, pairing, assay preparation, transformations and exports while retaining the established parity decisions and the separate HM450 control. Check the exact decision boundaries in preprocessing and enrichment and verify the internal Rust package interfaces.",
+  "objective": "Enforce the existing 1,000-draw bound before both exact weighted-urn answers. Check the separate transition budget, complete Benjamini–Hochberg families and named missingness under joint feature and assay permutations. Retain the earlier technical measurements and their original scope.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,8 +10,8 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "feat/observe-technical-stage-times-20261229",
-  "pull_request": 551,
+  "branch": "fix/enforce-urn-limit-and-check-families-20261229",
+  "pull_request": null,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
@@ -56,7 +56,8 @@
     "Require all 22 ordered stage offsets on both profiled platforms. Reconstruct adjacent intervals, verify the exact output bytes, digest and enclosing process time, and reject malformed or missing clocks. Repeat the same numerical comparisons through the final stage.",
     "Receive the original untimed HM450 command alongside both instrumented arrays on the PR and main. Preserve all stage comparisons, mask identities and existing admissions. Retain failed runs separately.",
     "Review the five internal packages and their public interfaces, examples, contract versions, licences and release metadata. Verify the dependency sources and locked feature resolution. Keep distribution, numerical portability and performance acceptance separate.",
-    "Use the existing synthetic integration tests for the FDR and pOOBAH boundaries. Preserve all 18 selected changes and six single-comparison checks, including the original misses. Require ordinary test failures and a clean restoration."
+    "Use the existing synthetic integration tests for the FDR and pOOBAH boundaries. Preserve all 18 selected changes and six single-comparison checks, including the original misses. Require ordinary test failures and a clean restoration.",
+    "Replay both formerly accepted 1,001-draw endpoints. Require a work-limit error and preserve valid endpoints, interior budget decisions and input error precedence. Compare all 9,330 ordered probability families with independent counts. Keep exact values and reasons on both axes. Receive the existing native and compiler checks on the PR and main."
   ],
   "context": [
     "AGENTS.md",
@@ -192,7 +193,11 @@
         "scripts/qualify_reference_inputs.py",
         "scripts/tests/test_qualify_reference_inputs.py",
         "tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs",
-        "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs"
+        "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "tools/sesame-rs/crates/meth-enrichment/src/statistics.rs",
+        "tools/sesame-rs/crates/meth-types/tests/observed_values.rs"
       ]
     },
     {
@@ -566,7 +571,7 @@
     {
       "kind": "acceptance",
       "path": "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
-      "sha256": "d6f533117d94729755a7595a1e339245645d3be8f0eb216c4dd00d26219b2f6f"
+      "sha256": "512370b21b4960e1c9b88b7b75bd5aeff8f641bc9f4c0b1492d0df0947b23659"
     },
     {
       "kind": "implementation",
@@ -660,12 +665,22 @@
     },
     {
       "path": "tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs",
-      "sha256": "468c94bbe9bebff27c89140829c8d60f619520e588efb6cd359f6fd534e3898e",
+      "sha256": "a645b94e7c9fef90cfeb8701a5652278683ce81a1ebd2c340b7de040bbf365dd",
       "kind": "implementation"
     },
     {
       "path": "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs",
       "sha256": "6a4e83329ce1d5568a708b3ae6ab4f5a3e88b6ef2d2238cfc07fc30757e1de96",
+      "kind": "implementation"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-enrichment/src/statistics.rs",
+      "sha256": "fa2e88e7fe2152cf662f61cc77a38aebe742c9d649eeb5e06746ea5b991d385a",
+      "kind": "implementation"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-types/tests/observed_values.rs",
+      "sha256": "4dba67be982837f977df493a73230df185ae6722e2dcbf47515603661460f305",
       "kind": "implementation"
     }
   ],
@@ -758,6 +773,7 @@
     "For the original HM450 exchange, retain both complete 154-member profiles and compare 36 stable tables. Mathematical agreement covers 15,995 fixed requests. Keep the 120 native discrepancies and all unsupported platforms and scientific uses on hold.",
     "These elapsed times include instrumentation and cover only the selected technical inputs. They confer no speedup, participant, method or production acceptance. Keep the private route, runner limits, CI requirements and public outputs unchanged.",
     "After receiving PR 550 at ff71f7bf9bbc72959680ba6166f94aab640b4008, root takes the three package records for this T07 handoff. Keep the reviewed implementation paths of PR 549 and PR 550 with their existing owners. Preserve the qualification limits and the prior PR 548 receipts.",
-    "Root receives the enrichment test from tail_gate and owns the preprocessing test after WP-T07-DPB-ATOMIC-01 was received. Keep the original source rules, backends and thresholds. These two tests qualify only the named numerical decisions."
+    "Root receives the enrichment test from tail_gate and owns the preprocessing test after WP-T07-DPB-ATOMIC-01 was received. Keep the original source rules, backends and thresholds. These two tests qualify only the named numerical decisions.",
+    "Root owns the numerical implementation and tests for these checks. The earlier rare disease foundation package is received. Keep the separate native method, scientific holds, thresholds, runtime budgets, private route and CI gates unchanged. The limited trials do not qualify a new method or the full robustness matrix."
   ]
 }
