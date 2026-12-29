@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import math
@@ -209,6 +210,9 @@ def _provenance(root: Path, silver_plan: dict[str, Any]) -> dict[str, Any]:
             l0_nodes[-1]["summary"] += f" {scope} with verified historical readback"
     if by_source:
         raise ValueError("Silver source release absent from the pipeline")
+    for release in l0_nodes:
+        if release.get("received_silver", {}).get("modality") == "methylation":
+            release["public_probe_coverage"] = sfl.probe_coverage(root, release["received_silver"])
     for tbl in cast(list[dict[str, Any]], silver_plan["tables"]):
         ds_id = cast(str, tbl["dataset_id"])
         ds_node_id = f"dataset:{tbl['modality']}:{ds_id}"
@@ -671,6 +675,18 @@ def merge_historical_results(
     return updated
 
 
+def _declares_probe_coverage(item: object) -> bool:
+    """The only permitted occurrence is in the reconstructed public provenance."""
+    if isinstance(item, dict):
+        fields = cast(dict[str, Any], item)
+        return "public_probe_coverage" in fields or any(
+            _declares_probe_coverage(v) for v in fields.values()
+        )
+    if isinstance(item, (list, tuple)):
+        return any(map(_declares_probe_coverage, cast(list[object] | tuple[object, ...], item)))
+    return False
+
+
 def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
     labels: set[str] = set()
     if any(
@@ -681,6 +697,12 @@ def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
         raise ValueError("Silver publication belongs only to Layer 0 provenance")
     provenance = snapshot["layers"]["layer_0_provenance"]
     public = snapshot.get("hub_repository") == HUB_REPOSITORY
+    remainder = {k: v for k, v in snapshot.items() if k != "layers"}
+    remainder["layers"] = {
+        k: v for k, v in snapshot["layers"].items() if not public or k != "layer_0_provenance"
+    }
+    if _declares_probe_coverage(remainder):
+        raise ValueError("Silver probe coverage belongs only to the reviewed public release")
     if public:
         plan = sfl.plan_silver_layers(ROOT)
         anchors = _anchors(ROOT, plan, _study_context(ROOT))
@@ -977,6 +999,8 @@ def hybrid_query(
                         "neighbors": sorted(neighbors.get(nid, set()))[:5],
                     }
                 )
+                if "public_probe_coverage" in node:
+                    hits[-1]["public_probe_coverage"] = copy.deepcopy(node["public_probe_coverage"])
 
     hits.sort(key=lambda item: (-float(item["score"]), cast(str, item["node_id"])))
     hits = hits[:top_k]

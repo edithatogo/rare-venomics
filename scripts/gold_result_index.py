@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, cast
 
 import experiment_pipeline as ep
+import silver_feature_lake as silver
 import silver_gene_identifiers as genes
 import venomics_requalification as vreq
 
@@ -19,6 +20,7 @@ SILVER_REVIEW = (
 )
 SILVER_READER = (
     *genes.SOURCES,
+    *silver.PROBE_SOURCES,
     "scripts/dense_encoder.py",
     SILVER_REVIEW,
     "research/qualification/silver-multimodality-2026-12-26/receive_plan.py",

@@ -30,12 +30,78 @@ class ProbeCoverageTests(unittest.TestCase):
         self.coords = [["chr1", "8", "+", "60"], ["chr1", "9", "-", "5"], ["chr1", "8", "-", "44"]]
         self.ref = probes.silver.received_methylation(ROOT)
         self.index = probes.reviewed_index(ROOT)
-        self.publication = {"received_silver": self.ref}
+        self.publication = {
+            "received_silver": self.ref,
+            "public_probe_coverage": probes.silver.probe_coverage(ROOT, self.ref),
+        }
         self.graph = {
             "layers": {"layer_0_provenance": {"nodes": [self.publication]}},
             "hub_repository": probes.graph.HUB_REPOSITORY,
             "snapshot_id": "a" * 64,
         }
+
+    def test_probe_coverage_pins_and_provenance_source_identity(self):
+        import factorial_pipeline as fp
+        import gold_result_index as gold
+        import graphrag_snapshot as snapshots
+
+        silver = probes.silver
+        ref = self.ref
+        coverage = silver.probe_coverage(ROOT, ref)
+        self.assertEqual(
+            coverage,
+            self.index
+            | {
+                "index_sha256": probes.INDEX_SHA256,
+                "source_release_id": ref["source_release_id"],
+                "gene_assignment": False,
+            },
+        )
+        additions = {probes.INDEX, probes.REFERENCE}
+        for sources in (
+            gold.source_paths(),
+            fp.SOURCE_PATHS,
+            [s["path"] for s in snapshots.source_inventory(ROOT)],
+        ):
+            self.assertTrue(additions.issubset(sources))
+        workflow = ROOT / ".github/workflows"
+        stage = (workflow / "reusable-graphrag-build.yml").read_text().split("id: source\n", 1)[1]
+        for k in additions | {"scripts/silver_feature_lake.py"}:
+            self.assertIn(k, stage.split("source-files.sha256", 1)[0])
+        self.assertIn(
+            probes.REFERENCE, (workflow / "medallion-graphrag-orchestrator.yml").read_text()
+        )
+        for wrong in (
+            {"participant_measurements": 0},
+            {"publication_verified": 1},
+            {"scientific_admission": 0},
+            {"remote_read_verified": False},
+            {"modality": "expression"},
+            {"dataset_id": "other"},
+            {"normalization_id": "0" * 64},
+            {"source_release_id": "other"},
+            {"objects": ref["objects"] + [self.index["object"]]},
+        ):
+            with self.subTest(field=list(wrong)), self.assertRaises(ValueError):
+                silver.probe_coverage(ROOT, ref | wrong)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = root / silver.METHYLATION_RECEIPT
+            receipt.parent.mkdir(parents=True, exist_ok=True)
+            receipt.write_bytes((ROOT / silver.METHYLATION_RECEIPT).read_bytes())
+            for k in (probes.INDEX, probes.REFERENCE):
+                path = root / k
+                with self.assertRaises(ValueError):
+                    silver.probe_coverage(root, ref)
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes((ROOT / k).read_bytes())
+            self.assertEqual(silver.probe_coverage(root, ref), coverage)
+            for key in (probes.REFERENCE, probes.INDEX):
+                p = root / key
+                p.write_bytes(b" " * 16385)
+                with self.assertRaisesRegex(ValueError, "Oversized"):
+                    silver.probe_coverage(root, ref)
+                p.write_bytes((ROOT / key).read_bytes())
 
     def test_reference_only_partners_and_source_order_survive(self):
         other = "multiple_identifiers_at_coordinate"
@@ -141,6 +207,8 @@ class ProbeCoverageTests(unittest.TestCase):
             for nodes in (
                 [],
                 [self.publication] * 2,
+                [{"received_silver": self.ref}],
+                [self.publication | {"public_probe_coverage": {"participant_measurements": 0}}],
                 [{"received_silver": self.ref | {"remote_read_verified": False}}],
             ):
                 self.graph["layers"]["layer_0_provenance"]["nodes"] = nodes
