@@ -35,6 +35,8 @@ class TechnicalReceivingTests(unittest.TestCase):
         required = {
             workflow,
             "scripts/tests/replay_technical_array_repair.py",
+            "scripts/tests/test_replay_technical_array_repair.py",
+            "tools/sesame-rs/**",
             "scripts/tests/test_qualify_technical_arrays.py",
             "research/contracts/sesame-hm450-raw-q-v1.json",
             "research/contracts/sesame-hm450-stages-v1.json",
@@ -54,6 +56,7 @@ class TechnicalReceivingTests(unittest.TestCase):
         self.assertIn("sesame-repair/technical-arrays --profiles", original)
         self.assertNotIn("--hm450", original)
         self.assertIn("sesame-repair/hm450 --hm450", additional)
+        self.assertNotIn("--profiles", additional)
         (intake,) = [x for x in steps if x.get("id") == "receive_sources"]
         self.assertIn("receive_r_sources(root,", intake["run"])
         self.assertIn("uv run --no-project --python 3.15.2", intake["run"])

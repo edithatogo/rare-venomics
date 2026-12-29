@@ -201,6 +201,8 @@ def run_command(
     role: str,
     deadline: float,
     profile_environment: dict[str, str] | None = None,
+    *,
+    instrumented: bool = False,
 ) -> None:
     """Run one bounded producer; capture logs privately and retain only hashes."""
     remaining = deadline - time.monotonic()
@@ -280,7 +282,7 @@ def run_command(
                     "children_lifetime_max_rss_kib_linux": delta.pop("lifetime_max_rss_kib_linux"),
                     **delta,
                     "scope": "Serial waited-child counters. RSS is a lifetime high-water mark in KiB.",
-                    "instrumented": profile_environment is not None,
+                    "instrumented": instrumented or profile_environment is not None,
                     "performance_acceptance": False,
                 }
             except (OSError, ValueError) as accounting_error:
@@ -869,6 +871,84 @@ def aggregate_table(path: Path) -> list[dict[str, str]]:
     return rows
 
 
+RUST_STAGES = (
+    "read_ordering",
+    "parse_manifest",
+    "read_quality_mask",
+    "read_background",
+    "read_channels",
+    "decode_channels",
+    "parse_idats",
+    "validate_pair",
+    "extract_signals",
+    "prepare_assay",
+    "metadata",
+    "export_raw",
+    "quality_mask",
+    "export_Q",
+    "infer_channel",
+    "export_QC",
+    "dye_bias",
+    "export_QCD",
+    "detection",
+    "export_QCDP",
+    "background",
+    "export_QCDPB",
+)
+
+
+def receive_rust_profile(path: Path, command: Record, platform: str, rows: int) -> Record:
+    """Derive adjacent wall intervals only from the successful adapter's stdout."""
+    elapsed = command["elapsed_seconds"]
+    require(
+        command["role"] == "Rust repaired full stages"
+        and command["status"] == "passed"
+        and type(command["returncode"]) is int
+        and command["returncode"] == 0
+        and command["resource_observation"]["instrumented"] is True
+        and type(elapsed) is float
+        and 0 < elapsed <= COMMAND_SECONDS,
+        "invalid profiled Rust invocation",
+    )
+    require(not path.is_symlink() and path.is_file(), "invalid Rust profile log")
+    with path.open("rb") as stream:
+        raw = stream.read(2049)
+    fingerprint = hashlib.sha256(raw).hexdigest()
+    require(
+        len(raw) <= 2048 and command["stdout"] == {"bytes": len(raw), "sha256": fingerprint},
+        "Rust profile log differs",
+    )
+    lines = raw.split(b"\n")
+    require(
+        len(lines) == len(RUST_STAGES) + 2
+        and lines[0] == b"platform\trows\tstage\telapsed_ns"
+        and lines[-1] == b"",
+        "incomplete Rust stage profile",
+    )
+    prior = 0
+    spans: list[Record] = []
+    for name, line in zip(RUST_STAGES, lines[1:-1], strict=True):
+        prefix = f"{platform}\t{rows}\t{name}\t".encode("ascii")
+        require(line.startswith(prefix), "invalid Rust stage identity")
+        value = line[len(prefix) :]
+        require(
+            len(value) <= 12 and value.isdigit() and (value == b"0" or value[:1] != b"0"),
+            "invalid Rust stage clock",
+        )
+        end = int(value)
+        require(end >= prior, "Rust stage clock decreased")
+        spans.append({"stage": name, "elapsed_ns": end, "duration_ns": end - prior})
+        prior = end
+    # The parent rounds the waited child time to six decimal places.
+    require(0 < prior <= round(elapsed * 1e9) + 1000, "invalid Rust stage total")
+    return {
+        "stages": spans,
+        "elapsed_ns": prior,
+        "stdout_sha256": fingerprint,
+        "performance_acceptance": False,
+    }
+
+
 def replay_platform(
     name: str,
     spec: Record,
@@ -939,6 +1019,7 @@ def replay_platform(
         "C paired-address repair full stages",
         deadline,
     )
+    time_rust = args.profiles and name in ("EPIC", "EPICv2")
     run_command(
         [
             str(args.rust_adapter),
@@ -950,13 +1031,19 @@ def replay_platform(
             str(paths["Red"]),
             spec["barcode"],
             str(roots["Rust"]),
+            *(["--stage-times"] if time_rust else []),
         ],
         work,
         work / "rust.stdout",
         commands,
         "Rust repaired full stages",
         deadline,
+        instrumented=time_rust,
     )
+    if time_rust:
+        result["rust_profile"] = receive_rust_profile(
+            work / "rust.stdout", commands[-1], name, spec["rows"]
+        )
     stage_paths = [root / (stage + ".tsv") for root in roots.values() for stage in STAGES]
     require(
         sum(path.stat().st_size for path in stage_paths)
@@ -1035,7 +1122,11 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("rscript", "r-source", "native-source", "c-adapter", "rust-adapter"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--profiles", action="store_true", help="diagnostic Python/R profiles only")
+    parser.add_argument(
+        "--profiles",
+        action="store_true",
+        help="diagnostic Python and R profiles plus EPIC and EPICv2 Rust stage times",
+    )
     parser.add_argument(
         "--hm450", action="store_true", help="only the separately pinned HM450 fixture"
     )
