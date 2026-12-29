@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "scope": "Dependency transport for the two mandatory reference checks on the T09 downloader change",
+  "pull_request": 557,
+  "failed_head": "7289d693e0ec2d3643bf304b1ed39c00a122b5e2",
+  "failed_merge": "6998fd64c95fc44149841a106559f63e2abf7b36",
+  "failed_tree": "675f751a864aa9e8ddb06fca457e726cf897ca32",
+  "attempt": 1,
+  "day": "2026-12-29",
+  "prior_install_source_sha256": "bd75fa7539ad03da2c83989448c4912608afc20e22bcce561d6669a5de32bc34",
+  "observed_http_status": 404,
+  "affected_jobs": [
+    {
+      "workflow_run": 52612828282,
+      "job": 162807221772,
+      "missing": [
+        "vroom_1.7.1.tar.gz"
+      ]
+    },
+    {
+      "workflow_run": 52612828549,
+      "job": 162807457876,
+      "missing": [
+        "vroom_1.7.1.tar.gz"
+      ]
+    },
+    {
+      "workflow_run": 52612828549,
+      "job": 162807458043,
+      "batch": 0,
+      "missing": [
+        "vroom_1.7.1.tar.gz"
+      ],
+      "diagnostic_artifact": 18182204073,
+      "archive_sha256": "e86ad7f0298fb4f074086503d918132522e7eeff5a4ef085cb0492c6b4b3a013",
+      "install_log_sha256": "b335b4bb1927d90fed6f40dc6c138846a945fe05f18ce0e46ceadb20f37359fd"
+    },
+    {
+      "workflow_run": 52612828549,
+      "job": 162807458152,
+      "batch": 2,
+      "missing": [
+        "bit64_4.8.6.tar.gz",
+        "colorspace_2.1-4.tar.gz",
+        "ggplot2_4.0.5.tar.gz",
+        "maps_3.4.4.tar.gz"
+      ],
+      "diagnostic_artifact": 18184355516,
+      "archive_sha256": "f20da1de743e683cb4212a27693d126e58a30d0c792b6c270467b10aa956d756",
+      "install_log_sha256": "fa925443f20d974dc2e2ea187e37c35f8e0e73babf63b5e9f10fa300d9a7e16b"
+    },
+    {
+      "workflow_run": 52612828549,
+      "job": 162807458091,
+      "batch": 3,
+      "missing": [
+        "bit64_4.8.6.tar.gz",
+        "colorspace_2.1-4.tar.gz",
+        "ggplot2_4.0.5.tar.gz",
+        "maps_3.4.4.tar.gz"
+      ],
+      "diagnostic_artifact": 18183018124,
+      "archive_sha256": "962ad824e5f8c58808cf2a1e11603c7b333e1324399eba9ea9315a9beca57c14",
+      "install_log_sha256": "77ad43904b0cb9220861c3b84a3237f1421ded5cca620eda001144a0daf5d67b"
+    },
+    {
+      "workflow_run": 52612828549,
+      "job": 162807458070,
+      "batch": 4,
+      "missing": [
+        "restfulr_0.0.17.tar.gz"
+      ],
+      "diagnostic_artifact": 18184318973,
+      "archive_sha256": "0279cafa5677dbb3d0523be945cfe7171fc5aeb147448a353bc3f02446ec5116",
+      "install_log_sha256": "243638f23d0f3229090cffa13c3bfd23fd6ac6d231c198ddf43ac77161abec2c"
+    },
+    {
+      "workflow_run": 52612828549,
+      "job": 162807458180,
+      "batch": 5,
+      "missing": [
+        "bit64_4.8.6.tar.gz",
+        "colorspace_2.1-4.tar.gz",
+        "ggplot2_4.0.5.tar.gz",
+        "maps_3.4.4.tar.gz"
+      ],
+      "diagnostic_artifact": 18184396741,
+      "archive_sha256": "933a00a5bcffd5f78ed4ef34610eec259c43127a14e4353dafb7ce56d370a869",
+      "install_log_sha256": "03f236c56ab1c5320b901a9a654c1648c110a1117295788b375b2e060b98a3c7"
+    },
+    {
+      "workflow_run": 52612828549,
+      "job": 162807458077,
+      "batch": 6,
+      "missing": [
+        "bit64_4.8.6.tar.gz",
+        "colorspace_2.1-4.tar.gz",
+        "ggplot2_4.0.5.tar.gz",
+        "maps_3.4.4.tar.gz"
+      ],
+      "diagnostic_artifact": 18184915148,
+      "archive_sha256": "a9a769fab499dde51b3e4534e883978c768f1062f2359d249de788ad413dd0fd",
+      "install_log_sha256": "b4623dd957d00c4c4912b0aee45eb7fe65db3d1f543ecc5d7823d914257a3f91"
+    },
+    {
+      "workflow_run": 52612828549,
+      "job": 162807458191,
+      "batch": 7,
+      "missing": [
+        "bit64_4.8.6.tar.gz",
+        "colorspace_2.1-4.tar.gz",
+        "ggplot2_4.0.5.tar.gz",
+        "maps_3.4.4.tar.gz"
+      ],
+      "diagnostic_artifact": 18183709337,
+      "archive_sha256": "b902e9a3a30ed89e1bb1e4622cd655c8e1bc948f6a263b97a969a539198756b5",
+      "install_log_sha256": "56251029a2c6ed6e955e854b1c2e274154bf60b25c9d8f552ff2d42481ea3c0e"
+    }
+  ],
+  "comparison": "A later check outside the hosted jobs read the six source packages from both CRAN endpoints. The files matched both indexes and were byte-identical. No downloaded package was installed by this check.",
+  "lookup_index_sha256": {
+    "https://cran.r-project.org/src/contrib/PACKAGES.gz": "21e4256a28630c5a1872e95cb2748bc88cbb5709c0ad9599003728e605b64afe",
+    "https://cloud.r-project.org/src/contrib/PACKAGES.gz": "21e4256a28630c5a1872e95cb2748bc88cbb5709c0ad9599003728e605b64afe"
+  },
+  "matched_packages": [
+    {
+      "filename": "bit64_4.8.6.tar.gz",
+      "bytes": 179374,
+      "sha256": "a5fcec17ba772a561a7375ca8fd966bdd5f20dd4e89b4dae07d7da933d554b45",
+      "matched_both_index_checksums": true
+    },
+    {
+      "filename": "colorspace_2.1-4.tar.gz",
+      "bytes": 2149687,
+      "sha256": "3bb168c19772bc3f11d15933da008d96505376eab31cb5b3106392a322e9c62c",
+      "matched_both_index_checksums": true
+    },
+    {
+      "filename": "ggplot2_4.0.5.tar.gz",
+      "bytes": 6361473,
+      "sha256": "2a851eb9cf3828a499dd9b4ed17691ace36b7cc6c1a06392398bd8e0aecb4da8",
+      "matched_both_index_checksums": true
+    },
+    {
+      "filename": "maps_3.4.4.tar.gz",
+      "bytes": 2276129,
+      "sha256": "ec1aec4f5cd18908b3cc7f2a60895ee541aaa5b3ab26b14ccb861640d4552334",
+      "matched_both_index_checksums": true
+    },
+    {
+      "filename": "restfulr_0.0.17.tar.gz",
+      "bytes": 15182,
+      "sha256": "e50b9c4a9886f3756a9610f89f24d4de97262e7c5769dc3e4824ce888c304057",
+      "matched_both_index_checksums": true
+    },
+    {
+      "filename": "vroom_1.7.1.tar.gz",
+      "bytes": 619728,
+      "sha256": "7d64f6227fdac3ee64c506654bb1d919e407f92fc2d0d5a2398dbb83001e8790",
+      "matched_both_index_checksums": true
+    }
+  ],
+  "repair": "Select https://cran.r-project.org when the supplied CRAN entry is https://cloud.r-project.org. Keep the Bioconductor repositories, explicit snapshots, native package versions, job limits and all numerical checks. The existing repositories.tsv records the effective choice.",
+  "test": "research/qualification/t09-source-integration-2026-12-27/test-reference-repositories.R",
+  "local_runtime": "R 4.5.0 for five offline selection cases only",
+  "hosted_recovery_at_review": false,
+  "scientific_admission": false,
+  "advisory_failure": {
+    "run": 52612828189,
+    "job": 162807221810,
+    "observed_entries": 65,
+    "existing_limit": 64,
+    "repair": "Retain the previous acceptance text and append the new scope to the final related paragraph. The same prepare and finish commands passed locally, along with 130 advisory tests."
+  },
+  "transport_note": "The initial requests named the package files. The recorded HTTP 404 responses ended in a trailing slash. The cause is unconfirmed. Check the next hosted repository receipt and exact package versions before counting any recovery.",
+  "workflow_job_urls": [
+    "https://github.com/edithatogo/rare-venomics/actions/runs/52612828282/job/162807221772",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/52612828549/job/162807457876",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/52612828549/job/162807458043",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/52612828549/job/162807458152",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/52612828549/job/162807458091",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/52612828549/job/162807458070",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/52612828549/job/162807458180",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/52612828549/job/162807458077",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/52612828549/job/162807458191"
+  ]
+}

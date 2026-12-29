@@ -12,6 +12,10 @@ stopifnot(getRversion()>="4.5.0",getRversion()<"4.6.0",
 expected <- c(sesame="1.28.1",sesameData="1.28.0",
     limma="3.66.0",missMethyl="1.44.0")
 repos <- BiocManager::repositories(version="3.22")
+# Use the CRAN origin for the container default. Preserve explicit snapshots.
+if (identical(unname(repos["CRAN"]), "https://cloud.r-project.org")) {
+    repos["CRAN"] <- "https://cran.r-project.org"
+}
 options(repos=repos)
 if (stage=="install") write.table(data.frame(repository=names(repos),url=unname(repos)),
     file.path(output,"repositories.tsv"),sep="\t",quote=FALSE,row.names=FALSE)

@@ -49,16 +49,32 @@
   ],
   "remaining_review_blockers": [],
   "participant_values": false,
+  "hosted_repair": {
+    "initial_head": "7289d693e0ec2d3643bf304b1ed39c00a122b5e2",
+    "revision_evidence": "research/qualification/t09-source-integration-2026-12-27/reference-repositories-2026-12-29.json",
+    "disposition": "Both reviewers cleared the changes for hosted verification. The initial failures remain recorded.",
+    "actual": true,
+    "scope": "Keep the 64-item acceptance limit and use the CRAN origin for the default container setting only.",
+    "R04": "Confirmed the two individual job excerpts and the first seven retained batch archives. The first eight affected jobs recorded 23 HTTP 404 responses. Later checks of the five affected packages at both endpoints agreed.",
+    "R06": "Confirmed that only the default CRAN endpoint changes. Snapshots, Bioconductor repositories, package versions and all numerical checks remain in place. The local probe cannot establish hosted recovery.",
+    "review_limit": "The reviewers checked the R fixture statically. The integrator ran its five offline cases on R 4.5.0. A synthetic repository label was renamed after the spelling check. All five cases still passed.",
+    "advisory_tests": 130,
+    "hosted_receipt_required": true,
+    "completed_jobs": "The last batch added one failed download of a sixth package. The complete evidence now shows 24 HTTP 404 responses across nine jobs. The sixth package also matched both indexes and its bytes agreed across the two endpoints."
+  },
   "source_revision": "a0386a60ea56a28d469c29263b9bea039fe27a46",
   "reviewed_sha256": {
     "research/qualification/metabolights-investigation-diagnostics-2026-12-27/README.md": "0394686ad4fdd40c0fe7d46a7f41d88696b9715d8ab58c4927648f453859b6c8",
     "research/qualification/mtbls9306-zip-members-2026-12-27/README.md": "3e24900d635165f1e93ca31859736c8fa4b68df8155335d2f209f8bdcadd23ea",
     "research/qualification/mtbls9306-zip-members-2026-12-27/recovery-policy-2026-12-29.json": "2bdc0ddbd1d229ed8c73d7f4513e54c913b2e0bd5121ace0853676ac42462772",
+    "research/qualification/t09-source-integration-2026-12-27/reference-repositories-2026-12-29.json": "1d3560a7cd058c899b028a9422554f6264c6b912fe6d0e6e0954e35e4f39c91c",
     "research/qualification/t09-source-integration-2026-12-27/study-checks-2026-12-29.json": "1af5e2f972ddca769e3a9d514c2806200e247542a723570a97ad834e74506250",
     "research/qualification/t09-source-integration-2026-12-27/study-checks-2026-12-29.md": "d9363a3637cb142e06c6df38e5c60714affef1141634c82b194a8686ad2fa4a0",
+    "research/qualification/t09-source-integration-2026-12-27/test-reference-repositories.R": "01e73bd01c88c32b8a8f0290b04868d145bfdac9b7500da0e23c4a9f454489b8",
     "scripts/acquisition_batch.py": "7344dfb440cc173d2f717d27e69e07b5a6f9c581edb8cbadfe3ad87e02e95940",
     "scripts/bronze_study_check.py": "f518f28aa68a483b28aa78006ad1ade790a7a3165d69fefc7f9927704f3ede7d",
     "scripts/pmc_supplement_members.py": "04b57a86bc4de644945d93ccba4e3587f674ed45e82a2d870eb930cfecde8172",
+    "scripts/tests/qualify_reference.R": "ed9a856c61d2780c3cf81dee157bd6084fbbf538831a456327d03c7611ac7c17",
     "scripts/tests/test_bronze_study_check.py": "d441819233436606727b4630d53e0b11e7c65f83c4b5ddf8d996ead8ffcba1ab",
     "scripts/tests/test_metabolights_investigation_diagnostics.py": "e42c9d3f9cde7f53433266724363bb6f60029bfe10a8e8b7319bd2d86a0c09d4"
   }
