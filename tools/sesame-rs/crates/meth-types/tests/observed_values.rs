@@ -166,3 +166,74 @@ fn status_plane_requires_exact_ordered_identity() {
         ObservationError::Contract(ContractError::AxisMismatch)
     );
 }
+#[test]
+fn reorder_both_named_axes_without_moving_a_hold_to_another_measurement() {
+    // Each row is a named feature, each column a named assay. Store the
+    // permuted inputs in column-major order and read by both coordinates.
+    let measured = CellFlags::MEASURED;
+    let source = [
+        [
+            (-0.0, measured),
+            (0.75, measured.union(CellFlags::FAILED_MEASUREMENT)),
+        ],
+        [
+            (0.25, measured.union(CellFlags::MAPPING_AMBIGUOUS)),
+            (0.5, measured),
+        ],
+        [
+            (f64::NAN, CellFlags::SIGNAL_MISSING),
+            (f64::NAN, CellFlags::PROBE_ABSENT),
+        ],
+    ];
+    let probes = ["first", "second", "third"];
+    let samples = ["left", "right"];
+    for rows in [
+        [0, 1, 2],
+        [0, 2, 1],
+        [1, 0, 2],
+        [1, 2, 0],
+        [2, 0, 1],
+        [2, 1, 0],
+    ] {
+        let features = ids(&rows.map(|r| probes[r]));
+        for cols in [[0, 1], [1, 0]] {
+            let assays = ids(&cols.map(|c| samples[c]));
+            let axes = AxesRef::try_new(&features, &assays).unwrap();
+            let (values, flags): (Vec<_>, Vec<_>) = cols
+                .iter()
+                .flat_map(|&c| rows.map(|r| source[r][c]))
+                .unzip();
+            let observe = |status_axes| {
+                ObservedValuesRef::try_new(
+                    DenseRef::try_new(&values, axes).unwrap(),
+                    DenseRef::try_new(&flags, status_axes).unwrap(),
+                    MethylationScale::Beta,
+                    ValueOrigin::ObservedRaw,
+                )
+            };
+            let view = observe(axes).unwrap();
+            for (r, &feature) in rows.iter().enumerate() {
+                for (c, &assay) in cols.iter().enumerate() {
+                    let (value, reason) = source[feature][assay];
+                    assert_eq!(view.values().axes().feature_ids()[r], probes[feature]);
+                    assert_eq!(view.flags().axes().assay_ids()[c], samples[assay]);
+                    assert_eq!(view.values().get(r, c).unwrap().to_bits(), value.to_bits());
+                    assert_eq!(view.flags().get(r, c), Some(&reason));
+                    let visible = view.analysis_value(r, c).unwrap();
+                    if reason == measured {
+                        assert_eq!(visible.to_bits(), value.to_bits());
+                    } else {
+                        assert!(visible.is_nan());
+                    }
+                }
+            }
+            let mut swapped = assays.clone();
+            swapped.reverse();
+            let wrong = AxesRef::try_new(&features, &swapped).unwrap();
+            assert_eq!(
+                observe(wrong).unwrap_err(),
+                ObservationError::Contract(ContractError::AxisMismatch)
+            );
+        }
+    }
+}

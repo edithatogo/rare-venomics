@@ -669,3 +669,78 @@ fn native_fdr_tolerance_never_overrides_a_decision_at_five_percent() {
         }
     }
 }
+#[test]
+fn draw_limit_applies_before_both_exact_tail_shortcuts() {
+    // Exact endpoints need no transitions, but still require an admitted draw count.
+    for (red, white, cutoff, expected) in [(1, 1000, 0, 1.0), (1002, 1, 1002, 0.0)] {
+        assert_eq!(
+            diagnostic_wallenius_tail(&request(red, white, 1000, 1.0, cutoff), 0),
+            Ok(expected)
+        );
+        for budget in [0, u64::MAX] {
+            assert_eq!(
+                diagnostic_wallenius_tail(&request(red, white, 1001, 1.0, cutoff), budget),
+                Err(EnrichmentError::WorkLimit)
+            );
+        }
+    }
+    assert_eq!(
+        diagnostic_wallenius_tail(&request(1, 1, 1001, 1.0, 1), 0),
+        Err(EnrichmentError::InvalidNumeric)
+    );
+}
+
+#[test]
+fn each_reachable_prior_state_spends_one_transition() {
+    // With equal odds, the last of six balls is white half the time.
+    // The five rows of prior states have widths 1, 2, 3, 4, 3.
+    let balanced = request(3, 3, 5, 1.0, 3);
+    // One red ball is in the first 1000 of 1001 places with probability
+    // 1000/1001. The first row has one state and the next 999 have two.
+    let single = request(1, 1000, 1000, 1.0, 1);
+    for (urn, cost, expected) in [(balanced, 13, 0.5), (single, 1999, 1000.0 / 1001.0)] {
+        assert_eq!(
+            diagnostic_wallenius_tail(&urn, cost - 1),
+            Err(EnrichmentError::WorkLimit)
+        );
+        for budget in [cost, cost + 1] {
+            close(diagnostic_wallenius_tail(&urn, budget).unwrap(), expected);
+        }
+    }
+}
+
+#[test]
+fn bh_matches_threshold_counts_on_complete_ordered_families() {
+    // These dyadic probabilities make scaling by each nonzero input exact.
+    // Use integer threshold counts independently of the sorted suffix algorithm.
+    let grid = [0_u32, 1, 2, 4, 16, 64];
+    for size in 1..=5 {
+        for mut code in 0..grid.len().pow(size) {
+            let units: Vec<_> = (0..size)
+                .map(|_| {
+                    let value = grid[code % grid.len()];
+                    code /= grid.len();
+                    value
+                })
+                .collect();
+            let raw: Vec<_> = units.iter().map(|&v| f64::from(v) / 64.0).collect();
+            let adjusted = adjust_bh(&raw).unwrap();
+            assert_eq!(adjusted.len(), units.len());
+            for (&value, result) in units.iter().zip(adjusted) {
+                let (mut num, mut den) = (1, 1);
+                for &cutoff in units.iter().filter(|&&v| v >= value) {
+                    let rank = units.iter().filter(|&&v| v <= cutoff).count() as u32;
+                    if size * cutoff * den < num * 64 * rank {
+                        (num, den) = (size * cutoff, 64 * rank);
+                    }
+                }
+                assert_eq!(result, f64::from(num) / f64::from(den), "{units:?}");
+                assert_eq!(result <= 0.05, num * 20 <= den, "{units:?}");
+            }
+        }
+    }
+    // Rank four pulls both tied values below the 5% cutoff in the original order.
+    let raw = [7., 1., 40., 8., 256., 7.].map(|v| v / 256.);
+    let expected = [12., 6., 48., 12., 256., 12.].map(|v| v / 256.);
+    assert_eq!(adjust_bh(&raw).unwrap(), expected);
+}

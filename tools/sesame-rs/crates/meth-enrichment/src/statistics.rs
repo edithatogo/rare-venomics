@@ -386,6 +386,9 @@ pub fn diagnostic_wallenius_tail(
     {
         return Err(EnrichmentError::InvalidNumeric);
     }
+    if request.draws > 1000 {
+        return Err(EnrichmentError::WorkLimit);
+    }
     let lower = request.draws.saturating_sub(request.white);
     let upper = request.draws.min(request.red);
     if request.reported_de <= lower {
@@ -393,9 +396,6 @@ pub fn diagnostic_wallenius_tail(
     }
     if request.reported_de > upper {
         return Ok(0.0);
-    }
-    if request.draws > 1000 {
-        return Err(EnrichmentError::WorkLimit);
     }
     let mut transitions = 0_u64;
     for drawn in 0..request.draws {
