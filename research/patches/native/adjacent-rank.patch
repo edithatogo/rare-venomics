@@ -1,0 +1,14 @@
+--- a/native_named_consumer.R
++++ b/native_named_consumer.R
+@@ -208,7 +208,11 @@
+             !anyDuplicated(colnames(Y)),"case" %in% colnames(X),all(is.finite(X)),
+             all(is.finite(Y)|is.na(Y)),!any(is.nan(Y)))
++        # Reuse only the last validated mask for this call with its fixed design.
++        previous <- NULL
+         for (i in seq_len(nrow(Y))) {
+             keep <- is.finite(Y[i,])
++            if (identical(keep,previous)) next
+             stopifnot(sum(keep)-ncol(X)>=5L,qr(X[keep,,drop=FALSE])$rank==ncol(X))
++            previous <- keep
+         }
+         fit <- limma::lmFit(Y,X)

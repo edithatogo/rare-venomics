@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "declared": "2026-12-29 13:32:35 UTC",
+  "prerequisite": "Receive the pinned 14-interval baseline on protected main before hosted comparison.",
+  "scope": "Synthetic-only paired test of skipping the full-rank check on consecutive equal finite masks within one fixed design. One retained mask per call, no model or fit reuse.",
+  "pins": {
+    "candidate.R": "5d8cabc371cb3062999e81294ae0b421fb1bb9a5673b01f7fb26ba27136e0535",
+    "baseline.R": "e8dc8ce1c2d224480b49ba486d22f86a3ce353b08986b6454f79968881915d77",
+    "scale.R": "ad83ad002f2df44673a8ee3bf5edaf5a5f361d7d5093e76147e86fb2e4412825",
+    "adjacent-rank.patch": "3926ff57aa97a547d82f74b55cc2153ad077967d37d45c313704a24245e1fbac"
+  },
+  "profiles": {
+    "sha256": "7c882f426dc390ed3e0cac6579a9967ec52c48762d76c24af1ec2270bc2c4c71",
+    "origins": "Both local size profiles motivated the change. Neither is independent performance validation."
+  },
+  "primary": {
+    "samples": 36,
+    "outcome": "whole child elapsed seconds",
+    "material_improvement_pct": 10
+  },
+  "secondary": {
+    "samples": 22,
+    "descriptive_only": true
+  },
+  "order": [
+    "AB",
+    "AB",
+    "BA",
+    "BA",
+    "AB"
+  ],
+  "A": "baseline.R",
+  "B": "candidate.R",
+  "warmup": "first pair only, additionally hash all complete outputs. Its cost and memory never enter the timing decision.",
+  "repetitions": "Four measured pairs per job per size. Each arm starts a fresh R process and scratch directory after common dependency installation. The two sizes run separately in the existing standard Ubuntu jobs. Repeat under protected main. One job yields at most one runner block.",
+  "cpu_threads": {
+    "BLAS": 1,
+    "OpenMP": 1,
+    "container_cpus": 2
+  },
+  "primary_estimator": "Compare each arm's median of four measured elapsed times within a job. Median of an even count is the arithmetic mean of the middle values. Report candidate/base and all raw pairs. Group by CPU and runtime. Never pool runs across sizes.",
+  "spread": "Flag any arm's max minus min above 20 percent of its median. Four pairs alone cannot calibrate runner variation.",
+  "correctness": "Exact warmup R serialization parity across ten columns for both complete families. All invocations match input, family, aggregate error and hold records. Include changed masks with identical counts, too few residual degrees of freedom, singularity and changed designs.",
+  "limits": "Stop on nonzero exits, SHA mismatches, elapsed clock failures or container/runner constraints. Retain outliers and failures. Record process RSS, not container peak. Investigate any peak increase >5%. No acceptance unless all original gates and independent supported runner evidence are separately met.",
+  "classification": "Descriptive. Use central F04 on eligible hosted blocks. No promotion or change to production code. Local qualification runs and correctness diagnostics never provide an independent block.",
+  "failure_budget": "45 minute workflow, unchanged 85% available memory cap and 6144 MiB minimum. Preserve all failures. No smaller cohorts or split families."
+}

@@ -580,3 +580,9 @@ extend-glob = ['pending-spelling.toml']
 'afe2' = 'afe2'
 'mmanifest_path' = 'mmanifest_path'
 'informations' = 'informations'
+
+# The paired rank trial names the order of the two arms as AB or BA.
+[type.native_rank_order]
+extend-glob = ['rank-protocol.json', 'test_native_rank_reuse.R', 'performance-and-rust-plan.md']
+[type.native_rank_order.extend-identifiers]
+'BA' = 'BA'

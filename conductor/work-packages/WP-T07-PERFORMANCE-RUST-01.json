@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Measure checked mapping views, output and whole-family fitting separately from external checks in the existing synthetic jobs. Preserve the three Rust policies, the C and R comparisons and the expected first-row difference. Reconcile the tenth limma observation against the frozen window. Check the native enrichment exchange separately with tied probabilities and fractional overlaps.",
+  "objective": "Measure the cost of repeating the same design rank check in whole-family synthetic fits. Compare the pinned consumer with a disposable patch that reuses the last successful check within one call. Compare the complete synthetic stage fixture against the same frozen R values on x86-64 and Arm64.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,7 +10,7 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "feat/verify-named-mapping-stages-20261229",
+  "branch": "feat/check-repeated-design-masks-20261229",
   "pull_request": null,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
@@ -59,7 +59,9 @@
     "Use the existing synthetic integration tests for the FDR and pOOBAH boundaries. Preserve all 18 selected changes and six single-comparison checks, including the original misses. Require ordinary test failures and a clean restoration.",
     "Replay both formerly accepted 1,001-draw endpoints. Require a work-limit error and preserve valid endpoints, interior budget decisions and input error precedence. Compare all 9,330 ordered probability families with independent counts. Keep exact values and reasons on both axes. Receive the existing native and compiler checks on the PR and main.",
     "Verify 14 consecutive R elapsed and self CPU intervals at both study sizes. Require the same input hashes, full family membership and numerical checks. Verify the 15 ordered Rust intervals inside the Cargo command, record the separate C, R and build clocks and reject malformed or stalled observations. Require the original audit and results for all three mapping policies. Verify the source tree, independent reviews, protected PR and main receipts, resource limits and unchanged reference contracts. Preserve the separate limma cohort, six observed blocks and the existing calendar and decision rules.",
-    "Show that the exchange rejects both incomplete and extra rows when adjusted probabilities stay unchanged. Reject individual identity changes and inconsistent reported counts. Rebuild the affected integration suites in fresh copies, retain the earlier seven misses and report unexpected results separately from direct assertion failures."
+    "Show that the exchange rejects both incomplete and extra rows when adjusted probabilities stay unchanged. Reject individual identity changes and inconsistent reported counts. Rebuild the affected integration suites in fresh copies, retain the earlier seven misses and report unexpected results separately from direct assertion failures.",
+    "Require agreement with the frozen R reference on 1,018 invented rows in each compiler and feature run. Check the fresh R table independently against the same method and frozen bytes. Preserve missingness, masks and expected errors. Report any failure.",
+    "Freeze the source files and protocol. Verify exact results across all ten output columns for both complete families at each study size. Check equal-size masks, singular designs, changing calls and residual degrees of freedom. Record warmups, all four ordered pairs, input digests, resource limits, failure status and completion. Receive the protected PR and main archives separately and evaluate each job under F04."
   ],
   "context": [
     "AGENTS.md",
@@ -202,7 +204,16 @@
         "tools/sesame-rs/crates/meth-types/tests/observed_values.rs",
         "research/qualification/t07-measurement-2026-12-29/limma-window-update.json",
         "tools/sesame-rs/crates/meth-preprocess/examples/qualify_mapping.rs",
-        "scripts/tests/test_native_named_scale.R"
+        "scripts/tests/test_native_named_scale.R",
+        ".github/workflows/native-named-scale.yml",
+        "research/patches/native/adjacent-rank.patch",
+        "research/qualification/t07-measurement-2026-12-29/rank-protocol.json",
+        "scripts/tests/record_native_fit.R",
+        "scripts/tests/test_native_rank_reuse.R",
+        "tools/sesame-rs/crates/meth-preprocess/src/dpb/parity_regressions.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/fixtures/dpb-stage-reference.tsv",
+        "_typos.toml",
+        "conductor/work-packages/WP-ASSURANCE-01.json"
       ]
     },
     {
@@ -576,7 +587,7 @@
     {
       "kind": "acceptance",
       "path": "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
-      "sha256": "3e7aa31208ead3beeb4b6b7767a8ec0ae8bccc8ca457c0f1181bef72c6adeb12"
+      "sha256": "bf2a8be84ef60fdc6df1d8cd63d3f7a520195ccc713859199320399081aa2972"
     },
     {
       "kind": "implementation",
@@ -702,6 +713,41 @@
       "path": "scripts/tests/test_native_named_scale.R",
       "sha256": "ad83ad002f2df44673a8ee3bf5edaf5a5f361d7d5093e76147e86fb2e4412825",
       "kind": "implementation"
+    },
+    {
+      "path": ".github/workflows/native-named-scale.yml",
+      "sha256": "06fe17469bab7f4be9b5656b5afb5edf18d86075869b70f0292daddf8d0e9296",
+      "kind": "implementation"
+    },
+    {
+      "path": "research/patches/native/adjacent-rank.patch",
+      "sha256": "3926ff57aa97a547d82f74b55cc2153ad077967d37d45c313704a24245e1fbac",
+      "kind": "implementation"
+    },
+    {
+      "path": "research/qualification/t07-measurement-2026-12-29/rank-protocol.json",
+      "sha256": "f743cb1b79ba6b2db8442950d73c72f994445064417c4fc4db4c8b720a74a6b8",
+      "kind": "acceptance"
+    },
+    {
+      "path": "scripts/tests/record_native_fit.R",
+      "sha256": "409b078afb302b944cb057636b366b4f47b009dd495ecb4f54feb639ebf3a97b",
+      "kind": "implementation"
+    },
+    {
+      "path": "scripts/tests/test_native_rank_reuse.R",
+      "sha256": "4ce74bd650fcac526eb84ff378e40759b570236572d7f1e0df6233d5286b6ccb",
+      "kind": "implementation"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/dpb/parity_regressions.rs",
+      "sha256": "ed2323a4aab40e48f470a25828d70cce5541c3c6b8ba5be17378cddfcdba751c",
+      "kind": "implementation"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/tests/fixtures/dpb-stage-reference.tsv",
+      "sha256": "596f66379bbefb0c29bafee89fc51850de21036e38916628caa16bd94809591b",
+      "kind": "acceptance"
     }
   ],
   "exclusions": [
@@ -795,6 +841,9 @@
     "After receiving PR 550 at ff71f7bf9bbc72959680ba6166f94aab640b4008, root takes the three package records for this T07 handoff. Keep the reviewed implementation paths of PR 549 and PR 550 with their existing owners. Preserve the qualification limits and the prior PR 548 receipts.",
     "Root receives the enrichment test from tail_gate and owns the preprocessing test after WP-T07-DPB-ATOMIC-01 was received. Keep the original source rules, backends and thresholds. These two tests qualify only the named numerical decisions.",
     "Root owns the numerical implementation and tests for these checks. The earlier rare disease foundation package is received. Keep the separate native method, scientific holds, thresholds, runtime budgets, private route and CI gates unchanged. The limited trials do not qualify a new method or the full robustness matrix.",
-    "Root receives the mapping example after the earlier native parity package. Use the existing runner and artifact bounds. Preserve the production, scientific and privacy decisions. Preserve the native consumer. These synthetic timings establish no speed improvement, independent moderation reference or cross-platform equivalence."
+    "Root receives the mapping example after the earlier native parity package. Use the existing runner and artifact bounds. Preserve the production, scientific and privacy decisions. Preserve the native consumer. These synthetic timings establish no speed improvement, independent moderation reference or cross-platform equivalence.",
+    "The live R comparison remains on x86-64. The portable test covers only the authored synthetic fixture and allows the original numerical tolerance. It supplies no raw-array or scientific admission.",
+    "The test applies the patch to a disposable copy. Keep the production consumer and all admission decisions unchanged. Only synthetic fixtures are eligible. Repeated commands on a single runner provide no independent replication.",
+    "Receive only the spelling configuration from the biomedical package and the Assurance record from T08. Recognize the exact two-arm order identifier in the frozen rank protocol, driver and plan. Refresh only the Assurance digest for that file. No model, catalogue, control or route change follows from this transfer."
   ]
 }
