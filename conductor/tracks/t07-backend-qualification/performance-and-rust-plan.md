@@ -3246,3 +3246,25 @@ between Rust builds, full-array validation or scientific admission.
 [dpb-receive]: https://github.com/edithatogo/rare-venomics/actions/runs/52535801188/job/162540653799
 [dpb-lock]: ../../../research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-runtime-explicit.txt
 [dpb-sources]: ../../../research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-source-intake.json
+
+### Check exact bytes after numerical parity
+
+The local installed hook on the [PR 555][stage-source] tree covered
+13 of 16 changed lines. Three lines comparing the fresh R output
+with the frozen file ran only in the separate R job. The patch fell
+below the 90% requirement. The merge preceded that result. Retain
+both the failed attempt and the original benchmark observations.
+
+Use one [full-stage comparison][dpb-compare] for the ordinary suite
+and the pinned R job. A second local test changes LF to CRLF. The
+parser reads the same 1,018 rows and all numerical checks must pass.
+Only the final byte comparison should reject this input. Removing
+that comparison must break the test.
+
+Check coverage from the repair base and across the original change.
+Require the live R output on x86-64 as separate evidence. The
+ordinary suite exercises the frozen file on both architectures.
+Neither the assertion test nor the earlier timing runs certify a
+production change.
+
+[stage-source]: https://github.com/edithatogo/rare-venomics/pull/555
