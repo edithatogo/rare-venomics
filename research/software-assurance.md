@@ -36,6 +36,21 @@ tool findings and execution identities. The
 [implementation evidence](qualification/assurance-badges-2026-12-15/README.md)
 distinguishes local checks, hosted qualification and receiving-main verification.
 
+## Checking an assurance bundle
+
+The [deterministic assurance job](../.github/workflows/assurance-deterministic-gates.yml)
+indexes 14 reports and reads them back before upload. Its job summary
+links to the exact attempt and shows the checkout, UTC audit day, A03
+finding count, A07 advisory count and SHA-256 of `assurance-receipt.json`.
+The digest covers the inventory file. Each inventory row identifies the
+bytes of one report. The job keeps diagnostic uploads on failure.
+
+For independent verification, select a successful attempt and download its
+artifact. Use the [readback command](qualification/assurance-receiving-2026-12-27/README.md#verification-and-limits)
+with the checkout, date and IDs from that run. Compare its printed digest
+with the job summary. A readback confirms the bundle contents only. Receiving
+the artifact, evaluating findings and changing milestones remain separate.
+
 ## OpenSSF
 
 The public [Scorecard API](https://api.scorecard.dev/projects/github.com/edithatogo/rare-venomics)

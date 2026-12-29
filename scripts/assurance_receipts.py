@@ -9,13 +9,14 @@ import re
 from collections import Counter
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from a01_registry_policy_audit import build_review_document
 from a03_universal_health_preflight import build_review_artifact
-from advisory_triage import load_json
+from qualification_manifest import loads_strict_json
 
 INDEX = "assurance-receipt.json"
+MAX_FILE_BYTES = 4 * 1024 * 1024
 # Fixed gates. A03 reports existing findings separately from workflow findings.
 PASS_FIELDS = {
     "work_package_receiving.json": "audit_passed",
@@ -89,29 +90,102 @@ def _review(name: str, reports: dict[str, dict[str, Any]], sha: str) -> None:
         raise ValueError(f"{name} review does not match the receipt")
 
 
+def _object(value: object, label: str) -> dict[str, Any]:
+    if not isinstance(value, dict):
+        raise ValueError(f"Expected a JSON object for {label}")
+    return cast(dict[str, Any], value)
+
+
+def _rows(value: object) -> list[dict[str, Any]]:
+    if not isinstance(value, list):
+        raise ValueError("Invalid A07 inventory rows")
+    return [_object(row, "A07 inventory row") for row in cast(list[object], value)]
+
+
+def _count(report: dict[str, Any], field: str, expected: int) -> None:
+    if type(report.get(field)) is not int or report[field] != expected:
+        raise ValueError(f"Inconsistent A07 {field}")
+
+
+def _schedules(audit: dict[str, Any], findings: list[dict[str, Any]], paths: set[str]) -> None:
+    schedule = _object(audit.get("cron_schedule_audit"), "A07 schedule")
+    slots = _rows(schedule.get("utc_collisions"))
+    _count(schedule, "utc_collision_count", 0)
+    _count(schedule, "utc_time_coincidence_count", len(slots))
+    if len(slots) != len(findings):
+        raise ValueError("A07 schedule finding count differs from UTC slots")
+    times: set[str] = set()
+    for slot, item in zip(slots, findings, strict=True):
+        time = slot.get("utc_time")
+        names = slot.get("workflows")
+        if (
+            not isinstance(time, str)
+            or not re.fullmatch(r"(?:[01][0-9]|2[0-3]):[0-5][0-9]", time)
+            or time in times
+            or slot.get("calendar_overlap") is not False
+            or not isinstance(names, list)
+            or not names
+            or not all(
+                isinstance(name, str) and name in paths for name in cast(list[object], names)
+            )
+            or item.get("code") != "cron_utc_time_coincidence"
+            or item.get("calendar_overlap") is not False
+            or item.get("utc_time") != time
+            or item.get("workflows") != names
+        ):
+            raise ValueError("Unexpected A07 schedule finding")
+        times.add(time)
+
+
 def _budget(report: dict[str, Any]) -> int:
-    boundary = report.get("honesty_boundary", {})
-    audit = report.get("workflow_budget_audit", {})
-    count = audit.get("workflow_count")
-    advisory = audit.get("advisory_finding_count")
-    violations = audit.get("budget_violation_count")
+    boundary = _object(report.get("honesty_boundary"), "A07 boundary")
+    audit = _object(report.get("workflow_budget_audit"), "A07 budget")
+    workflows = _rows(audit.get("workflows"))
+    findings = _rows(audit.get("findings"))
+    paths: set[str] = set()
+    per_workflow: list[dict[str, Any]] = []
+    jobs = 0
+    for workflow in workflows:
+        path = workflow.get("path")
+        if (
+            not isinstance(path, str)
+            or not re.fullmatch(r"\.github/workflows/[^/\\\r\n]+\.ya?ml", path)
+            or path in paths
+        ):
+            raise ValueError("Invalid or repeated A07 workflow path")
+        paths.add(path)
+        ids: set[str] = set()
+        for job in _rows(workflow.get("jobs")):
+            identity = job.get("job_id")
+            if not isinstance(identity, str) or not identity.strip() or identity in ids:
+                raise ValueError("Invalid or repeated A07 job identifier")
+            ids.add(identity)
+        if not ids:
+            raise ValueError("Empty A07 job inventory")
+        jobs += len(ids)
+        for item in _rows(workflow.get("findings")):
+            if item.get("workflow") != path:
+                raise ValueError("A07 finding belongs to another workflow")
+            per_workflow.append(item)
+    # The producer appends cross-workflow schedule findings after the individual rows.
+    if findings[: len(per_workflow)] != per_workflow:
+        raise ValueError("A07 finding inventory differs from workflow rows")
+    _schedules(audit, findings[len(per_workflow) :], paths)
+    _count(audit, "workflow_count", len(paths))
+    _count(audit, "job_count", jobs)
+    _count(audit, "advisory_finding_count", len(findings))
+    _count(audit, "budget_violation_count", 0)
     if (
         any(boundary.get(key) is not False for key in BOUNDS["a07.json"])
         or any(
             boundary.get(key) is not True or report.get(key) is not True
             for key in ("timestamp_proxy_is_not_mttr", "timestamp_proxy_is_not_queue_cpu")
         )
-        or type(count) is not int
-        or count < 1
-        or count != len(audit.get("workflows", []))
-        or type(violations) is not int
-        or violations != 0
-        or type(advisory) is not int
-        or advisory != len(audit["findings"])
-        or any(item["severity"] != "advisory" for item in audit["findings"])
+        or not paths
+        or any(item.get("severity") != "advisory" for item in findings)
     ):
         raise ValueError("A07 workflow budget or measurement boundary failed")
-    return advisory
+    return len(findings)
 
 
 def inventory(
@@ -121,12 +195,15 @@ def inventory(
     if (
         not re.fullmatch("[0-9a-f]{40}", sha)
         or date.fromisoformat(day).isoformat() != day
+        or any(type(value) is not int for value in (repository_id, run_id, run_attempt))
         or repository_id != 1467227964
         or min(run_id, run_attempt) < 1
     ):
         raise ValueError("Invalid assurance run identity")
     files: list[dict[str, Any]] = []
-    if root.is_symlink() or any(p.is_symlink() for p in root.rglob("*")):
+    if any(p.is_symlink() for p in (root, *root.parents)) or any(
+        p.is_symlink() for p in root.rglob("*")
+    ):
         raise ValueError("Unexpected symbolic link in assurance output")
     names = {p.relative_to(root).as_posix() for p in root.rglob("*") if not p.is_dir()}
     if names - {INDEX} != FILES:
@@ -134,11 +211,14 @@ def inventory(
     reports: dict[str, dict[str, Any]] = {}
     for name in sorted(FILES):
         path = root / name
-        if not path.is_file() or not 0 < path.stat().st_size <= 4 * 1024 * 1024:
+        if not path.is_file():
+            raise ValueError(f"Invalid type for {name}")
+        with path.open("rb") as stream:
+            data = stream.read(MAX_FILE_BYTES + 1)
+        if not 0 < len(data) <= MAX_FILE_BYTES:
             raise ValueError(f"Invalid size or type for {name}")
-        data = path.read_bytes()
         if name.endswith(".json"):
-            reports[name] = load_json(path)
+            reports[name] = _object(loads_strict_json(data.decode("utf-8")), name)
             _check(name, reports[name], sha, day)
         files.append({"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
     for stage in ("a01", "a03"):
@@ -196,8 +276,20 @@ def main(argv: list[str] | None = None) -> int:
     raw = (json.dumps(result, sort_keys=True, indent=2) + "\n").encode()
     index = args.directory / INDEX
     if args.verify:
-        if index.read_bytes() != raw:
+        if not index.is_file() or index.stat().st_size != len(raw) or index.read_bytes() != raw:
             raise ValueError("Assurance inventory differs from run or files")
+        attempt = f"{args.run_id}/attempts/{args.run_attempt}"
+        print(
+            "### Assurance receipt readback\n\n"
+            f"[Run {args.run_id}, attempt {args.run_attempt}]"
+            f"(https://github.com/edithatogo/rare-venomics/actions/runs/{attempt}) "
+            f"verified {len(result['files'])} files for `{args.source_revision}` "
+            f"on {args.audit_date} UTC.\n\n"
+            "| Report | Count |\n| --- | ---: |\n"
+            f"| A03 recorded findings | {result['a03_recorded_findings']} |\n"
+            f"| A07 advisories | {result['a07_advisory_findings']} |\n\n"
+            f"Inventory SHA-256 `{hashlib.sha256(raw).hexdigest()}`"
+        )
     else:
         with index.open("xb") as output:
             output.write(raw)

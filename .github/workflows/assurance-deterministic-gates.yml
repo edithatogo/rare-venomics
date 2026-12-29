@@ -155,14 +155,18 @@ jobs:
           set -euo pipefail
           python3 scripts/software_release.py check-tree
 
-      - name: Verify and inventory the complete A01-A08 receipts
+      - name: Inventory and read back the complete A01-A08 receipts
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/assurance_receipts.py "$AUDIT_DIR" \
-            --audit-date "$AUDIT_DATE" --source-revision "$GITHUB_SHA" \
-            --repository-id "$GITHUB_REPOSITORY_ID" --run-id "$GITHUB_RUN_ID" \
+          receipt=(
+            python3 scripts/assurance_receipts.py "$AUDIT_DIR"
+            --audit-date "$AUDIT_DATE" --source-revision "$GITHUB_SHA"
+            --repository-id "$GITHUB_REPOSITORY_ID" --run-id "$GITHUB_RUN_ID"
             --run-attempt "$GITHUB_RUN_ATTEMPT"
+          )
+          "${receipt[@]}"
+          "${receipt[@]}" --verify > "$RUNNER_TEMP/assurance-readback.md"
 
       - name: Upload deterministic assurance audit receipts
         if: always()
@@ -172,3 +176,16 @@ jobs:
           path: ${{ runner.temp }}/assurance/
           if-no-files-found: error
           retention-days: 14
+
+      - name: Report receipt status
+        if: always()
+        shell: bash
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          set -euo pipefail
+          if [ "$JOB_STATUS" = success ]; then
+            cat "$RUNNER_TEMP/assurance-readback.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Assurance did not complete successfully. Treat any uploaded files as diagnostics only.' >> "$GITHUB_STEP_SUMMARY"
+          fi
