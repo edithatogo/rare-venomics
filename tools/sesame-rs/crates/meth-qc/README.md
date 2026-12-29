@@ -203,6 +203,16 @@ The destination must not already exist. Each text input is bounded to
 explicit limits. Unknown designs/channels, missing required fields,
 duplicate/noncontiguous sample groups and malformed u16 values fail.
 
+Use a fresh destination in a trusted scratch directory with a single
+writer. Both modes write and flush every file in a new sibling directory
+before renaming it to the requested path. An existing output or staging
+path stops the run. On a write failure the command tries to remove only
+its own staging directory. An interruption or cleanup failure may leave
+that directory behind. Its contents are incomplete and must be ignored.
+Retry with a clean scratch location if the staging name is occupied.
+This protects the final path during ordinary failures. It assumes that
+no other process changes the path and gives no power-loss guarantee.
+
 The detection mode supports fixed invented 10k/100k-locus process benchmarks.
 Profile allocation/copies, instructions, time and memory in separately named
 diagnostic runs. This process boundary includes parsing, validation, median/
@@ -217,6 +227,29 @@ Keep profiling overhead separate from timing comparisons and retain
 allocation/copy visibility controls. Only a measured allocation or compute
 bottleneck should justify replacing shared reader code or adding a different
 algorithm. Production rollout and rollback remain explicit receiving gates.
+
+### Native screen diagnostics
+
+The existing hosted comparator runs the real singleton
+`atlas_qc_methylaid` call on its one approved HM450 technical pair.
+A second run measures the same code with local timers. The installed
+namespaces and production caller stay unchanged. The test checks five
+values, all thresholds, all flags and exact repeat serialization. The
+five-row screen stays in temporary storage. Only aggregate timings are
+added to the retained evidence.
+
+The 13 rows in `array/singleton-profile.tsv` use seconds. R measures
+elapsed time and the current process's user and system CPU time.
+`original`, `instrumented` and `serialize` are separate operations.
+The five subcalls of `summarizeWholeBunch` and the five subcalls of
+`instrumented` are inclusive. Do not add them to their parent. Short
+intervals can round to zero. Both runs follow earlier reference work.
+The comparison does not measure a cold start or establish a speedup.
+
+Run the invented controls from the repository root with
+`Rscript --vanilla tools/sesame-rs/crates/meth-qc/tests/test_profile_screen.R`.
+The installed reference comparison requires the existing pinned hosted
+job. Do not feed it clinical data.
 
 ## Scope and licence
 

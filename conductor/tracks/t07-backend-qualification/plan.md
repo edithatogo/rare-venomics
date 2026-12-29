@@ -1479,3 +1479,14 @@ checks the unrelated HM450 pair against independent mask hashes and earlier
 missing-value counts. Confirm the complete six stages on the proposed and
 receiving trees before deciding SR-07 or SR-08. All sample and rollout
 decisions remain separate.
+
+### 28 December 2026 — QC fixture receiving
+
+Both modes now finish the output files before exposing the requested
+directory. The [local interruption tests](performance-and-rust-plan.md#qc-fixture-output-after-an-interrupted-write)
+cover 17 ordinary write failures and a signal interruption in each mode
+on invented inputs. The retries matched all seven complete files.
+See the [three technical pairs](performance-and-rust-plan.md#receiving-the-three-public-technical-pairs)
+for the earlier six-stage decision and the shared R background.
+Preserve all earlier timing failures and the independent hosted checks.
+The participant route, selected methods and private execution holds stand.
