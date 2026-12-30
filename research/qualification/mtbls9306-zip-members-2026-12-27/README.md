@@ -1,9 +1,9 @@
 # Fixed MTBLS9306 ZIP member comparison
 
-**30 December 2026.** All six regular members of ZIP 1 matched.
-ZIP 0 timed out before verification. The final section records the two
-runs and the proposed limit for an individual ZIP 0 check. Neither run
-authorised a release.
+**30 December 2026.** Both individual ZIP comparisons have now passed.
+The [combined check](#registered-originals-on-30-december-2026) relates
+all twelve members to the two Bronze releases. Both containers remain
+at source. The earlier timeout remains in the record.
 
 ## Original design from 27 December 2026
 
@@ -154,3 +154,36 @@ member results before recording an outcome. Retain every earlier failure.
 If the new window expires, stop and record the remaining source hold.
 No container was retained. These checks do not approve disclosure,
 publication, full deposit preservation or scientific use.
+
+## Registered originals on 30 December 2026
+
+[Run 52686244540](https://github.com/edithatogo/rare-venomics/actions/runs/52686244540)
+selected ZIP 0 alone. The first request transferred zero bytes. The second
+verified 414,341,787 bytes. Six regular members matched, totalling
+576,293,713 expanded bytes. The job reported cleanup after 1,209.513
+seconds. That was within the previous limit, so this run cannot isolate
+the effect of the longer window.
+
+The [inventory](https://github.com/edithatogo/rare-venomics/actions/runs/52680369311)
+verified the two registered RAW releases before this comparison. The
+[combined record](../t09-source-integration-2026-12-27/study-bronze-2026-12-30.json)
+connects each member to its reviewed location by byte count and SHA-256.
+The location digest in each release identifies the source URL. The Hub
+path is checked separately.
+
+| Release | Original locations | Matched locations |
+| --- | ---: | ---: |
+| [First](../../releases/2026-12-27-mtbls9306-raw-originals/manifest.json) | 35 | 11 |
+| [Remaining](../../releases/2026-12-27-mtbls9306-raw-remaining/manifest.json) | 25 | 1 |
+
+The 60 locations represent 54 distinct contents. Fifty occur once,
+two occur twice and two occur three times. Keep every location in the
+release. The inventory compared 60 stored LFS digests and downloaded
+two metadata records. It found both releases already published.
+
+The ZIPs contained 12 distinct matching files with 1,110,820,197 expanded
+bytes. Each matched one registered location. These are existing originals.
+Both ZIP containers and both
+[investigation files](../metabolights-investigation-diagnostics-2026-12-27/README.md)
+remain outside the releases. Complete deposit backup, disclosure
+permission and scientific admission remain open.

@@ -1802,6 +1802,38 @@ class TransportTests(unittest.TestCase):
         )
         self.sync()
 
+    def test_default_batch_picks_up_a_new_registration_once(self):
+        self.add_second_release()
+        releases = self.config["input_releases"]
+        pending = releases.pop()
+        self.sync()  # second.json exists on disk, outside the registered plan.
+        flags = ("--fetch-sources", "--upload", "--discard-verified-source-cache")
+
+        def check(command, expected):
+            code, receipt = self.invoke(command, *(flags if command == "publish-inputs" else ()))
+            self.assertEqual(code, 0)
+            self.assertEqual(receipt["status"], "complete")
+            self.assertEqual(receipt["plan_sha256"], self.plan.sha256)
+            self.assertCountEqual(
+                [(item["release_id"], item["status"]) for item in receipt["releases"]], expected
+            )
+
+        new = "published_verified"
+        present = "already_published_verified"
+        path = "bronze/second/input.tsv"
+        check("publish-inputs", [("test", new)])
+        self.assertNotIn(path, self.hub.snapshots[self.hub.head])
+        self.assertEqual(len(self.hub.calls), 1)
+
+        releases.append(pending)
+        self.sync()
+        check("publish-inputs", [("test", present), ("second", new)])
+        self.assertEqual(self.hub.snapshots[self.hub.head][path], self.data)
+        self.assertEqual(len(self.hub.calls), 2)
+        check("inventory-inputs", [("test", "remote_verified"), ("second", "remote_verified")])
+        check("publish-inputs", [("test", present), ("second", present)])
+        self.assertEqual(len(self.hub.calls), 2)
+
     def study_plan(self):
         return transport.read_plan(TOOL_ROOT.parents[1], "research/experiments/pipeline.json")
 

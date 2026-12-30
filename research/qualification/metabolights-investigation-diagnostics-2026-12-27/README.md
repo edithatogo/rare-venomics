@@ -1,5 +1,11 @@
 # Two fixed investigation TXT diagnostics
 
+**30 December 2026.** Both strict screens remain incomplete. The
+[hosted counts](#hosted-counts-on-30-december-2026) reached the end of
+each file. Neither investigation file is cleared for publication.
+
+## Original design
+
 This inactive increment diagnoses the two retained incomplete contact screens
 without changing the original parser's acceptance rules. It reuses the existing
 study reader, download helper, temporary-file handling and manual study job.
@@ -121,3 +127,23 @@ cell, only blank cells or at least one populated cell. A parse, encoding or
 NUL error marks a partial scan. Neither labels nor values enter the receipt.
 Even a full second pass leaves the original reason, counters, disclosure
 decision and hosting hold intact. The same wall alarm covers both passes.
+
+## Hosted counts on 30 December 2026
+
+[Run 52661764625](https://github.com/edithatogo/rare-venomics/actions/runs/52661764625)
+verified both files and reported cleanup. Each strict screen stopped at
+row 23 on a person field without a value cell. A second pass counted
+recognised person fields until the end of each file.
+
+| Batch | Bytes | Second pass rows | Missing cell | Blank | Populated |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `r36` | 14,967 | 97 | 8 | 2 | 6 |
+| `r153` | 18,996 | 97 | 8 | 2 | 6 |
+
+These counts describe rows. They cannot establish how many people are
+named or whether the contents may be shared. Both original screens and
+both disclosure holds remain in force. The
+[combined record](../t09-source-integration-2026-12-27/study-bronze-2026-12-30.json)
+uses counts and receipt identifiers only for these files. The
+[ZIP comparisons](../mtbls9306-zip-members-2026-12-27/README.md)
+cover a different set of objects.
