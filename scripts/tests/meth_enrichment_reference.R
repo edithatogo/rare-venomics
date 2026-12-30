@@ -3,6 +3,72 @@
 # Independent native intermediate export for the meth-enrichment Rust boundary.
 # Run only in the pinned public-reference GitHub Actions container, after the
 # unchanged qualify_reference.R enrichment stage has produced its original files.
+test_kabuki_profile <- function() {
+    stopifnot(identical(kabuki_counts("primary"),c(385605L,283L)),
+        identical(kabuki_counts("sensitivity"),c(401271L,272L)))
+    reject <- function(value) inherits(try(force(value),silent=TRUE),"try-error")
+    stopifnot(reject(kabuki_counts("synthetic")),reject(kabuki_counts("Primary")))
+    universe <- data.frame(probe=c("cg00000004","cg00000002","cg00000009"))
+    foreground <- data.frame(probe=c("cg00000004","cg00000009"),
+        selected=c("TRUE","TRUE"))
+    observed <- validate_kabuki_inputs(universe,foreground,c(3L,2L))
+    stopifnot(identical(observed$universe,universe$probe),
+        identical(observed$selected,foreground$probe),
+        reject(validate_kabuki_inputs(universe,foreground,c(4L,2L))),
+        reject(validate_kabuki_inputs(universe,foreground,c(3L,1L))),
+        reject(validate_kabuki_inputs(universe,foreground[2:1,],c(3L,2L))))
+    wrong <- foreground
+    wrong$probe[2L] <- "cg00000008"
+    stopifnot(reject(validate_kabuki_inputs(universe,wrong,c(3L,2L))))
+    wrong <- foreground
+    wrong$selected[2L] <- "FALSE"
+    stopifnot(reject(validate_kabuki_inputs(universe,wrong,c(3L,2L))))
+    wrong <- universe
+    wrong$probe[3L] <- wrong$probe[1L]
+    stopifnot(reject(validate_kabuki_inputs(wrong,foreground,c(3L,2L))))
+    wrong <- universe
+    wrong$probe[1L] <- "cg1"
+    stopifnot(reject(validate_kabuki_inputs(wrong,foreground,c(3L,2L))))
+    wrong <- foreground
+    names(wrong)[2L] <- "selection"
+    stopifnot(reject(validate_kabuki_inputs(universe,wrong,c(3L,2L))))
+    native <- data.frame(N=c(14L,24L,8L),DE=c(0L,0L,2L),
+        P.DE=c(1.0000000000000113,0.9999999999999897,0.025))
+    native$FDR <- p.adjust(native$P.DE,"BH")
+    original <- native
+    received <- receive_zero_count_tails(native)
+    stopifnot(identical(native,original),identical(received$P.DE,c(1,1,0.025)),
+        identical(received$FDR,p.adjust(c(1,1,0.025),"BH")),
+        identical(rownames(received),rownames(native)))
+    for(p in c(0.025,0.025+1e-12)) {
+        boundary <- data.frame(N=c(8L,8L),DE=c(2L,2L),P.DE=c(p,0.5))
+        boundary$FDR <- p.adjust(boundary$P.DE,"BH")
+        observed <- receive_zero_count_tails(boundary)
+        stopifnot(identical(observed,boundary),
+            identical(observed$FDR[1L]<=0.05,p==0.025))
+    }
+    wrong <- native
+    wrong$P.DE[3L] <- 1.0000000000000113
+    wrong$FDR <- p.adjust(wrong$P.DE,"BH")
+    stopifnot(reject(receive_zero_count_tails(wrong)))
+    wrong <- native
+    wrong$P.DE[1L] <- 0.99
+    wrong$FDR <- p.adjust(wrong$P.DE,"BH")
+    stopifnot(reject(receive_zero_count_tails(wrong)))
+    wrong <- native
+    wrong$P.DE[3L] <- NA_real_
+    stopifnot(reject(receive_zero_count_tails(wrong)))
+    wrong <- native
+    wrong$FDR[3L] <- 0.9
+    stopifnot(reject(receive_zero_count_tails(wrong)))
+    wrong <- native[-1L,]
+    stopifnot(reject(receive_zero_count_tails(wrong)))
+}
+if(identical(commandArgs(trailingOnly=TRUE),"--kabuki-profile-self-test")) {
+    test_kabuki_profile()
+    cat("Invented Kabuki profile and native receiver controls passed.\n")
+    quit(save="no",status=0L)
+}
 args <- commandArgs(trailingOnly=TRUE)
 if(length(args)!=4L) stop(paste(
     "usage: meth_enrichment_reference.R UNIVERSE_FILE REACTOME_FILE",

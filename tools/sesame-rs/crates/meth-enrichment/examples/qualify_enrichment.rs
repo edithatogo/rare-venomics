@@ -1197,6 +1197,69 @@ fn main() -> ExitCode {
 mod tests {
     use super::*;
 
+    #[test]
+    fn kabuki_profiles_keep_the_two_frozen_axes_separate() {
+        for (name, probes, selected) in [("primary", 385_605, 283), ("sensitivity", 401_271, 272)] {
+            let profile = ExchangeProfile::kabuki(name).unwrap();
+            assert_eq!(profile.counts(), (probes, selected));
+            profile.validate_counts(probes, selected).unwrap();
+            assert!(profile.validate_counts(probes - 1, selected).is_err());
+            assert!(profile.validate_counts(probes, selected - 1).is_err());
+            assert!(profile.validate_counts(4000, 200).is_err());
+        }
+        for name in ["synthetic", "Primary", "", "primary\tsensitivity"] {
+            assert!(ExchangeProfile::kabuki(name).is_err());
+        }
+        ExchangeProfile::Synthetic.validate_counts(4000, 200).unwrap();
+        assert!(ExchangeProfile::Synthetic.validate_counts(385_605, 283).is_err());
+    }
+
+    #[test]
+    fn kabuki_metadata_cannot_relabel_a_synthetic_or_other_family_exchange() {
+        let mut metadata: BTreeMap<String, String> = [
+            ("schema", "kabuki-enrichment-exchange-v1"),
+            ("input_family", "primary"),
+            ("reference_origin", "current_pinned_native"),
+            ("original_source_qualified", "not_applicable"),
+            ("native_family_received", "true"),
+            ("container_digest", "not_asserted"),
+            ("runtime_R", "4.5.2"),
+            ("runtime_platform", "x86_64-pc-linux-gnu"),
+        ]
+        .into_iter()
+        .map(|(key, value)| (key.to_owned(), value.to_owned()))
+        .collect();
+        let primary = ExchangeProfile::kabuki("primary").unwrap();
+        primary.validate_metadata(&metadata).unwrap();
+        assert!(ExchangeProfile::Synthetic.validate_metadata(&metadata).is_err());
+        assert!(ExchangeProfile::kabuki("sensitivity")
+            .unwrap()
+            .validate_metadata(&metadata)
+            .is_err());
+        for (key, value) in [
+            ("schema", "meth-enrichment-exchange-v1"),
+            ("reference_origin", "historical_synthetic"),
+            ("original_source_qualified", "true"),
+            ("native_family_received", "false"),
+            ("container_digest", "sha256:historical-reference-image"),
+            ("runtime_R", ""),
+            ("runtime_platform", ""),
+        ] {
+            let original = metadata.insert(key.to_owned(), value.to_owned()).unwrap();
+            assert!(primary.validate_metadata(&metadata).is_err(), "{key}");
+            metadata.insert(key.to_owned(), original);
+        }
+        let synthetic: BTreeMap<String, String> = [
+            ("schema", "meth-enrichment-exchange-v1"),
+            ("original_source_qualified", "true"),
+        ]
+        .into_iter()
+        .map(|(key, value)| (key.to_owned(), value.to_owned()))
+        .collect();
+        ExchangeProfile::Synthetic.validate_metadata(&synthetic).unwrap();
+        assert!(primary.validate_metadata(&synthetic).is_err());
+    }
+
     fn collection() -> Collection {
         Collection {
             native: ["first", "second"]
