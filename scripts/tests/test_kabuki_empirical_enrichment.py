@@ -290,7 +290,9 @@ class EmpiricalReceiving(unittest.TestCase):
             "foreground_sha256": file_pin(self.private / f"{family}-foreground.tsv")["sha256"],
             "generator_sha256": file_pin(self.root / empirical.NATIVE)["sha256"],
         }
-        (folder / "metadata.tsv").write_bytes(tsv(["key", "value"], metadata.items()))
+        (folder / "metadata.tsv").write_bytes(
+            diagnostic_fixture.encode_tsv(["key", "value"], metadata.items())
+        )
         indices, intermediates = [], []
         for collection, rows in self.diagnostic_rows[family].items():
             for row in rows:
@@ -306,9 +308,11 @@ class EmpiricalReceiving(unittest.TestCase):
                     intermediates.append(
                         [collection, set_id, "tested", 2, 1, 1, 1, 0.2, 0.1, 2, p, p, q, q]
                     )
-        (folder / "set-index.tsv").write_bytes(tsv(diagnostic_fixture.INDEX, indices))
+        (folder / "set-index.tsv").write_bytes(
+            diagnostic_fixture.encode_tsv(diagnostic_fixture.INDEX, indices)
+        )
         (folder / "set-intermediates.tsv").write_bytes(
-            tsv(diagnostic_fixture.INTERMEDIATES, intermediates)
+            diagnostic_fixture.encode_tsv(diagnostic_fixture.INTERMEDIATES, intermediates)
         )
         (folder / "sha256sums.txt").write_text(
             "".join(
@@ -337,9 +341,11 @@ class EmpiricalReceiving(unittest.TestCase):
                     ]
                 )
                 recurrence.append([collection, row["set_id"], row["rust_q"], "computed"])
-        (folder / "rust-tail-diagnostics.tsv").write_bytes(tsv(diagnostic_fixture.TAILS, tails))
+        (folder / "rust-tail-diagnostics.tsv").write_bytes(
+            diagnostic_fixture.encode_tsv(diagnostic_fixture.TAILS, tails)
+        )
         (folder / "rust-recurrence-family.tsv").write_bytes(
-            tsv(diagnostic_fixture.RECURRENCE, recurrence)
+            diagnostic_fixture.encode_tsv(diagnostic_fixture.RECURRENCE, recurrence)
         )
         write_json(folder / "summary.json", self.summary(family))
 

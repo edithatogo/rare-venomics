@@ -275,6 +275,24 @@
       "kind": "implementation",
       "path": "scripts/tests/test_kabuki_enrichment_diagnostics.py",
       "sha256": "41814b074ad917140147d25bd71f35c82f37171ec9204fc3c811db2a9d30a17a"
+    },
+    {
+      "baseline_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "98cffc6f1c1b9bd952f314187c4a95e40ba0fdb45608b548d1b80339008d5c06"
+    },
+    {
+      "baseline_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "2623f557bed9d65767e2e01d72618e895f8101d2af472dda0424aeabbf76e275"
+    },
+    {
+      "baseline_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "sha256": "2209013c2d007618fe4a3d7c9dba9a78416851e11519c8ab8c5f2ed0177d93be"
     }
   ],
   "outstanding_assessments": [
@@ -777,7 +795,17 @@
     "replacement": false,
     "scientific_admission": false,
     "scope": "Public synthetic replay at the stated older source. Relevant R and preservation blobs unchanged on 03e5f41b; fresh current-head receiving still required.",
-    "reviewer": "/root/empirical_contract"
+    "reviewer": "/root/empirical_contract",
+    "full_pipeline_provider_observation": {
+      "run_id": 52754788624,
+      "attempt": 1,
+      "conclusion": "success",
+      "returned_jobs": 15,
+      "successful_jobs": 15,
+      "known_truth_receiving_job": 163317965248,
+      "reviewer": "/root/native_profile_repair",
+      "scope": "Original public software and frozen known-truth replay; no new independent trials or empirical/scientific admission."
+    }
   },
   "diagnostics_and_resources_red_observation": {
     "candidate_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
@@ -901,5 +929,54 @@
       "decision": "No blocking source finding. Original installation failures remain failed; bounded retention failure also skips the unchanged probe. Actual installed-runtime qualification pending."
     },
     "actual_installed_probe": "pending"
+  },
+  "diagnostics_implementation_first_hosted_observation": {
+    "candidate_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+    "tested_merge_revision": "4a09b18a8e3f1639c640b2a37b60fc711da5918e",
+    "run_id": 52767377120,
+    "job_id": 163323100691,
+    "conclusion": "failure",
+    "tests_executed": 121,
+    "failures": 11,
+    "errors": 1,
+    "passing_groups": {
+      "diagnostics": 39,
+      "shared_resource_controls": 9,
+      "actual_process_controls": 5,
+      "input_receiver": 18,
+      "runtime_controls": 18
+    },
+    "failure_scope": "New consumer fixture passes numeric metadata and table cells into the older string-only TSV helper. The native-process fixture aborts before orchestration acceptance.",
+    "artifact_id": 18248036793,
+    "artifact_bytes": 5225,
+    "artifact_verified_sha256": "474c0d22ae25a83abe29995d09e981152a2bfedcfb37ae8ad24294c79fbb3d54",
+    "original_log_bytes": 37009,
+    "original_log_sha256": "6a9b431bd40cedb7e51b951b6fff5aa818539584900f55c58f855d91a7e0e1eb",
+    "not_executed_after_failure": [
+      "existing performance/replay regression suites",
+      "coverage report",
+      "ownership checks",
+      "Ruff/format/Pyright",
+      "installed native runtime"
+    ],
+    "native_runtime_job": 163326273595,
+    "native_runtime_conclusion": "skipped",
+    "repair_scope": "Use the existing invented diagnostic TSV encoder for five new numeric fixture writes. Native methods, scientific values, assertions and actual consumer implementation remain unchanged.",
+    "repair_sha256": "ab21aeb2260e490fb23c2d9964b23277839b87d2e5fcf73c5e72b428829e68a2",
+    "reviewer": "/root/engineering_review",
+    "review_decision": "No blocking source finding in exact five-call encoder repair; fresh hosted verification required."
+  },
+  "implementation_deterministic_receipt": {
+    "candidate_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+    "tested_merge_revision": "4a09b18a8e3f1639c640b2a37b60fc711da5918e",
+    "run_id": 52767377131,
+    "job_id": 163323100574,
+    "conclusion": "success",
+    "artifact_id": 18247861986,
+    "artifact_bytes": 43144,
+    "artifact_reported_sha256": "30f00b8888c6d5df5657e1da7bef2546347566b216e66ab7ef1ac17a1988879b",
+    "dependency_review_run": 52767377241,
+    "dependency_review_job": 163323101510,
+    "dependency_review_conclusion": "success"
   }
 }
