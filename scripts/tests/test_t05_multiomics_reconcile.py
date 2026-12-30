@@ -40,6 +40,85 @@ def make_result(url: str, body_bytes: bytes, status: int = 200) -> t05.FetchResu
 
 
 class T05ReconcileTests(unittest.TestCase):
+    def test_distinct_source_totals_gate_the_overlap_for_each_arm(self):
+        baseline = json.loads(
+            (t05.ROOT / t05.OUT_DIR_DEFAULT / "pairing-reconciliation.json").read_bytes()
+        )["cohorts"]
+        series = {
+            row[f"{arm}_gse"]: row[f"{arm}_gsm_count"]
+            for row in baseline
+            for arm in ("methylation", "rna")
+        }
+        self.assertEqual(
+            series, {"GSE191276": 7, "GSE191274": 25, "GSE152427": 57, "GSE152421": 36}
+        )
+        for changed in series:
+            for case in ("expected", "extra", "missing", "duplicate", "missing_link"):
+                with (
+                    self.subTest(changed=changed, case=case),
+                    tempfile.TemporaryDirectory() as work,
+                ):
+
+                    def fetch(url, changed=changed, case=case):
+                        if endpoint(url) != "geo":
+                            return self._fake_fetcher(url)
+                        gse = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["acc"][0]
+                        ids = list(range(1, series[gse] + 1))
+                        if changed == gse:
+                            if case == "extra":
+                                ids.append(len(ids) + 1)
+                            elif case == "missing":
+                                ids.pop()
+                            elif case == "duplicate":
+                                ids[-1] = ids[0]
+                        # Only the two ADNP arms share an invented identifier.
+                        offset = list(series).index(gse) * 100
+                        records = []
+                        for i in ids:
+                            bio = 1 if gse.startswith("GSE152") and i == 1 else offset + i + 1
+                            records.append(f"^SAMPLE = GSM{offset + i}\n")
+                            if not (gse == changed and case == "missing_link" and i == ids[-1]):
+                                records.append(f"!Sample_relation = BioSample: SAMN{bio}\n")
+                        return make_result(url, "".join(records).encode())
+
+                    folder = Path(work) / "out"
+                    t05.run_reconciliation(Path(work), out_dir=folder, fetcher=fetch)
+                    raw = (folder / "pairing-reconciliation.json").read_text(encoding="utf-8")
+                    summary = (folder / "README.md").read_text(encoding="utf-8")
+                    self.assertNotRegex(raw + summary, r"GSM[0-9]|SAMN[0-9]")
+                    self.assertEqual(
+                        "Review required" in summary, case in {"extra", "missing", "duplicate"}
+                    )
+                    for row, original in zip(json.loads(raw)["cohorts"], baseline, strict=True):
+                        drift = False
+                        partial = False
+                        for arm in ("methylation", "rna"):
+                            gse = original[f"{arm}_gse"]
+                            self.assertEqual(row[f"{arm}_gse"], gse)
+                            self.assertEqual(row[f"expected_{arm}_gsm_count"], series[gse])
+                            delta = 0
+                            if gse == changed and case in {"extra", "missing", "duplicate"}:
+                                drift = True
+                                delta = 1 if case == "extra" else -1
+                            missing = gse == changed and case == "missing_link"
+                            partial |= missing
+                            self.assertEqual(row[f"{arm}_gsm_count"], series[gse] + delta)
+                            self.assertEqual(
+                                row[f"{arm}_gsms_with_biosample"],
+                                series[gse] + delta - int(missing),
+                            )
+                        shared = int(original["cohort"] == "ADNP")
+                        self.assertIs(row["source_total_review_required"], drift)
+                        held = drift or partial
+                        self.assertEqual(row["observed_shared_biosample_count"], shared)
+                        self.assertEqual(row["shared_biosample_count"], None if held else shared)
+                        if held:
+                            state = "observed_shared_partial" if shared else "unknown"
+                        else:
+                            state = "observed_shared" if shared else "observed_disjoint"
+                        self.assertEqual(row["biosample_overlap"], state)
+                        self.assertIs(row["sample_wise_correlation_admitted"], False)
+
     def test_offline_endpoint_uses_the_fixed_host_and_service_path(self):
         with self.assertRaises(KeyError):
             endpoint("https://example.invalid/ContentService/search/query")
@@ -92,11 +171,12 @@ class T05ReconcileTests(unittest.TestCase):
             pairing = json.loads(
                 (out_dir / "pairing-reconciliation.json").read_text(encoding="utf-8")
             )
-            self.assertEqual(pairing["schema_version"], 2)
+            self.assertEqual(pairing["schema_version"], 3)
             for row, count, state in zip(
-                pairing["cohorts"], (0, 1), ("observed_disjoint", "observed_shared"), strict=True
+                pairing["cohorts"], (0, 1), ("unknown", "observed_shared_partial"), strict=True
             ):
-                self.assertEqual(row["shared_biosample_count"], count)
+                self.assertIs(row["source_total_review_required"], True)
+                self.assertIsNone(row["shared_biosample_count"])
                 self.assertEqual(row["observed_shared_biosample_count"], count)
                 self.assertEqual(row["biosample_overlap"], state)
                 self.assertIs(row["sample_wise_correlation_admitted"], False)

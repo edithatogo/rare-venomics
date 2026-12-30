@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "projection_sha256": "16f986ecdcfa74f3e041c357978a614f43ddeccb88fb00b7a23a600b0e264565",
+  "tests_sha256": "89fc3a6bb651626954d328d404e338cb56fd121d3b5a323341e37eaa13d58582",
+  "scope": "Offline source comparison of two successful publisher inventories. The separate R check on the second revision failed twice.",
+  "runs": [
+    {
+      "run": 52446434591,
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52446434591/job/162248648687",
+      "source": "dfcf613371461abc61b9f6b21af5f50b39299308",
+      "event": "push",
+      "attempt": 1,
+      "inventory_revision": "6f657c2bfd9a642671f3a182a73ad1746e9884fa",
+      "artifact": 18113429285,
+      "archive_sha256": "f7a293924abc318da054c0e1f6583c45dd12b4bd0461e90927f440dcfeaa5a5e",
+      "inventory_sha256": "1e7c577e26085c4c9d32e7c030f180fa14362a26bcabfc9f6fd58910496826a7",
+      "reconciliation_sha256": "768ab464dfe22b6ab37aa1923ec62bd065ae6f586778f0812f9ceb6382752312",
+      "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      "unchanged_inventory_sha256": "9d4c8414f37cc9592f6c1be694b1272eee9a53ab2f923243f807ca5c76b87a15",
+      "default_croissant_sha256": "67217f9c6a0652bf1643ff6b49aa7992aa6d3b2e2bc1da3b048440925bb93eb7",
+      "context_croissant_sha256": "652c27abcc92419f72620e9426f9c4225fa1ff6511bc7f5cf5cc51da1f6c6413",
+      "content_version": "1.0.0+sha256.1f943c0a63460b5970e80b2144c822affac0b0a5d5df777b56ebf452f4e13abe",
+      "canonical_document_sha256": "1743785aad96caaa6dc16aeb336327fcf806f6925c03a617204fee03a79a82af",
+      "rows_sha256": "70dcd12f532121647ab49cb8d163cce8eed0cb2f343a22cc9e218798f2861fdb",
+      "extension_sha256": "5c2f5881e537cfb8de2460abbc1a79cc8051d7a6f5b9ba0dbfacfbebc3912281",
+      "expanded_extension_sha256": "5c2f5881e537cfb8de2460abbc1a79cc8051d7a6f5b9ba0dbfacfbebc3912281",
+      "row_changes_rejected": {
+        "row-rehashed": 536,
+        "term-rehashed": 28,
+        "boundary-rehashed": 37,
+        "added-context-rehashed": 3,
+        "version": 8,
+        "missing-rehashed": 5,
+        "legacy": 1
+      },
+      "schema_only_passed": 610,
+      "control_fingerprint": "72b0964ed6b3b38b9ed9bd311d36a8212762a35c01ed65370d7e372e3fb35998",
+      "semantic_changes": 14,
+      "checked_cells": 536
+    },
+    {
+      "run": 52626315799,
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52626315799/job/162862595889",
+      "source": "14e56508c75f722738a2c014e1bebe6cf950e833",
+      "event": "push",
+      "attempt": 1,
+      "inventory_revision": "db0c43abd88498444da359d8cd01006bf9a39e11",
+      "artifact": 18190614027,
+      "archive_sha256": "ceebe8aea9ae0e1dd2eab6467b40e493f7ca401b2df275773790b23423f1c17b",
+      "inventory_sha256": "43255cb6f529790a5468229fb1efac6bd915b0465d2dab8392b2e6d7e53fd7a0",
+      "reconciliation_sha256": "5267fd375af31af6d3b7d21dea412542f12b6bc4a6cde948ea3d4ac9f8df69d7",
+      "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+      "unchanged_inventory_sha256": "c606253f6acb725cc8c80c40573ac3eb06c225fee40ebfb4d29183bb8e91ad04",
+      "default_croissant_sha256": "c867ac56ef2d470f865385a08cd1fd728a4e799ee87d6fba4ceb2f2d9f7195ee",
+      "context_croissant_sha256": "85a644347ff64052f5ff622768d60db7121beda749d484bf205ba84dd1c1b058",
+      "content_version": "1.0.0+sha256.5948ffe4873af8d048fd6068ac2a2492f014f5148f86d2a720005eb3ab98bc25",
+      "canonical_document_sha256": "42db741fabedb21e29c5be130d15d4d9eb860b8343c91a689d0a55290ae5759c",
+      "rows_sha256": "58e761e5f5a477709cf216df115eb93bd176bc456555b56486574ea338fad4bc",
+      "extension_sha256": "5c2f5881e537cfb8de2460abbc1a79cc8051d7a6f5b9ba0dbfacfbebc3912281",
+      "expanded_extension_sha256": "5c2f5881e537cfb8de2460abbc1a79cc8051d7a6f5b9ba0dbfacfbebc3912281",
+      "row_changes_rejected": {
+        "row-rehashed": 536,
+        "term-rehashed": 28,
+        "boundary-rehashed": 37,
+        "added-context-rehashed": 3,
+        "version": 8,
+        "missing-rehashed": 5,
+        "legacy": 1
+      },
+      "schema_only_passed": 610,
+      "control_fingerprint": "fecf4d370db2ffc29d6526de9c4a76ffe6f9fb8d165ac54cd827271d872849dd",
+      "semantic_changes": 14,
+      "checked_cells": 536
+    }
+  ],
+  "changed_fields": {
+    "releases/manifest_url": 67,
+    "releases/hub_revision": 60
+  },
+  "strict_gaps": [
+    "missing_biocroissant_assay_type",
+    "missing_biocroissant_organism",
+    "missing_biocroissant_protocol_reference"
+  ],
+  "network_requests": 0,
+  "participant_access": false,
+  "publication": false,
+  "scientific_admission": false,
+  "promotes_a08": false,
+  "external": {
+    "python": "3.12.16",
+    "mlcroissant": "1.1.1",
+    "pyld": "3.3.0",
+    "rdflib": "7.6.0",
+    "environment_sha256": "3b429b75237c4e8dda6c7fb989293f2b724ce81e6f8385148386d1b545ee4562",
+    "warnings": [
+      "Missing recommended datePublished",
+      "ConjunctiveGraph deprecation"
+    ]
+  }
+}

@@ -847,3 +847,16 @@ Check the original identities and stage results on the PR and main.
 [aux-fail]: https://github.com/edithatogo/rare-venomics/actions/runs/52425172198/job/162170991354
 [aux-tests]: ../../../scripts/tests/test_native_reference_workflow.py
 [aux-transfer]: ../../../research/qualification/t07-enrichment-stages-2026-12-28/protocol.md#recover-the-five-public-reference-inputs
+
+## 29 December — A08 release inventory context
+
+The [offline comparison][inventory-context] verified the optional rights
+and version fields against two publisher inventories. Each contained
+67 rows with eight fields. Exact comparison rejected 618 altered exports
+per inventory, including 610 that passed the core schema check. The
+earlier format remains the default. Strict BioCroissant reports three
+gaps with the option and seven without it. The inventory spans different
+organisms, assays and protocols. Source rights, publication, independent
+R qualification and scientific admission remain separate. A08 stays open.
+
+[inventory-context]: ../../../research/qualification/release-metadata-readback-2026-12-27/inventory-context-2026-12-29.md

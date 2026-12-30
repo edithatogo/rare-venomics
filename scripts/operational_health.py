@@ -13,6 +13,8 @@ from pathlib import Path
 from statistics import mean, median
 from typing import Any, cast
 
+from a07_workflow_health_monitor import COMPLETED_OUTCOMES, observed_outcome
+
 REPOSITORY = "edithatogo/rare-venomics"
 
 
@@ -75,7 +77,9 @@ def measure(snapshot: dict[str, Any], start: str, end: str) -> dict[str, Any]:
             grouped[run["workflow_id"]].append(run)
     workflows: list[dict[str, Any]] = []
     for workflow_id, selected in sorted(grouped.items()):
-        selected.sort(key=lambda run: (stamp(run["updated_at"] or run["created_at"]), run["id"]))
+        selected.sort(
+            key=lambda run: (stamp(run.get("updated_at") or run["created_at"]), run["id"])
+        )
         queue: list[float] = []
         elapsed: list[float] = []
         recoveries: list[dict[str, Any]] = []
@@ -89,20 +93,18 @@ def measure(snapshot: dict[str, Any], start: str, end: str) -> dict[str, Any]:
             updated = stamp(run["updated_at"]) if run.get("updated_at") else None
             if started is not None and created <= started <= right:
                 queue.append((started - created).total_seconds())
-            outcome = run["conclusion"] or run["status"]
-            if updated is not None and updated > right:
+            latest = updated or started or created
+            outcome = observed_outcome(run, updated, latest, observed)
+            if right < latest <= observed:
                 outcomes["unknown_at_window_end"] += 1
                 post_window[outcome] += 1
                 continue
-            if run["status"] == "completed" and updated is None:
-                outcomes["unknown_completion_time"] += 1
-                continue
             outcomes[outcome] += 1
-            if run["status"] != "completed" or updated is None:
+            if updated is None or outcome not in COMPLETED_OUTCOMES:
                 continue
             if started is not None and started <= updated:
                 elapsed.append((updated - started).total_seconds())
-            if run["conclusion"] in {"failure", "timed_out"}:
+            if outcome in {"failure", "timed_out"}:
                 if incident is None:
                     incident = {
                         "first_failed_run": run["id"],
@@ -111,7 +113,7 @@ def measure(snapshot: dict[str, Any], start: str, end: str) -> dict[str, Any]:
                         "prior_success_in_window": last_success is not None,
                     }
                 incident["failed_runs"] += 1
-            elif run["conclusion"] == "success":
+            elif outcome == "success":
                 last_success = updated
                 if incident is not None:
                     interval = (

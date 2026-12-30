@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Restore reproducible repository selection when a fresh R process installs the QC packages for public technical comparators. Preserve the original release checks, input pins, versions and existing scientific decisions.",
+  "objective": "Keep incomplete observations visible in assurance reports. Require observed run completions, check four T05 source totals and qualify the rights and version of an optional offline inventory export.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -10,10 +10,11 @@
     "A05.advanced_verification",
     "A06.release_assurance",
     "A07.operational_maturity",
-    "A08.hub_assurance"
+    "A08.hub_assurance",
+    "T05.results"
   ],
   "integrator": "root",
-  "branch": "fix/share-qc-package-selection-20261229",
+  "branch": "fix/qualify-coverage-and-inventory-evidence-20261230",
   "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
@@ -78,7 +79,8 @@
     "Match the completed push after PR #536 with the separate archive-only run at its own immutable revision. Retain both first-attempt cancellations. Verify all 304 observations in the shared selection, the offline 67-release projection and all seven strict gaps. Keep the two provider inventories separate and retain the eight unscanned objects. Keep the 18-source and private custody decisions open.",
     "Use the reviewed common reader for all five public inputs of the separate native reference. Keep both triggers and the original consumer stages. A failed reader must stop before the source marker. Recheck all five original hashes and existing stage results on the PR and main.",
     "Check the two exported files against the complete verified inventory before use. Require a read-only repeat check and reject changed pairs even when each file passes the external reader. Preserve the withheld inventories, reader warnings, strict gaps, private-data restrictions and earlier releases.",
-    "Keep both failed main attempts for PR #557. Verify exact package and repository selection in a fresh session, including explicit CRAN snapshots, missing installations and a failed namespace load despite a reported version. Receive the cohort call through its installed comparator on the PR and on main. Require separate receiving evidence before the public array workflow takes up the shared installer."
+    "Keep both failed main attempts for PR #557. Verify exact package and repository selection in a fresh session, including explicit CRAN snapshots, missing installations and a failed namespace load despite a reported version. Receive the cohort call through its installed comparator on the PR and on main. Require separate receiving evidence before the public array workflow takes up the shared installer.",
+    "Reconstruct both formats from two publisher inventories. Check all 536 public values per inventory, distinct project terms, the nested reader output, false admission flags, source-bound versions and altered inputs. Retain the separate failed R check on the later input. Require consistent, timed completions for success and recovery. Preserve the 302-run history and its 269-run window. Compare all four T05 source totals and withhold full overlap whenever totals drift or links are missing."
   ],
   "context": [
     "AGENTS.md",
@@ -393,7 +395,11 @@
         "research/qualification/release-metadata-readback-2026-12-27/external-validation-2026-12-28.md",
         "scripts/tests/test_native_reference_workflow.py",
         "research/qualification/qc-repository-install-2026-12-29/README.md",
-        "research/qualification/qc-repository-install-2026-12-29/test-qc-installs.R"
+        "research/qualification/qc-repository-install-2026-12-29/test-qc-installs.R",
+        "research/qualification/release-metadata-readback-2026-12-27/inventory-context-2026-12-29.json",
+        "research/qualification/release-metadata-readback-2026-12-27/inventory-context-2026-12-29.md",
+        "scripts/a07_ops_telemetry_audit.py",
+        "scripts/tests/test_a07_ops_telemetry_audit.py"
       ]
     },
     {
@@ -979,12 +985,12 @@
     {
       "path": "scripts/assurance_metadata.py",
       "kind": "implementation",
-      "sha256": "b7bb2687bf9f676ef8cb3df3ab1da7fe540f7dd6de64464fbdf6bc9bb3cbade7"
+      "sha256": "16f986ecdcfa74f3e041c357978a614f43ddeccb88fb00b7a23a600b0e264565"
     },
     {
       "path": "scripts/tests/test_assurance_metadata.py",
       "kind": "acceptance",
-      "sha256": "ac7ac763995c4f11d7431f947489ad729b2d1a8bbb6c2c36545ec9507dbdf730"
+      "sha256": "89fc3a6bb651626954d328d404e338cb56fd121d3b5a323341e37eaa13d58582"
     },
     {
       "path": "research/qualification/release-metadata-readback-2026-12-27/external-validation-2026-12-28.md",
@@ -999,7 +1005,7 @@
     {
       "path": "conductor/tracks/t00-assurance/plan.md",
       "kind": "acceptance",
-      "sha256": "e531ad8c3237f2edde92391182337864f139aae82599bb7fd6977c1c489a1040"
+      "sha256": "0b97cf7ac6b2c445b299c59e4e0981002307fd599a0ecf3c4340630a7001a329"
     },
     {
       "kind": "acceptance",
@@ -1010,6 +1016,51 @@
       "kind": "acceptance",
       "path": "research/qualification/qc-repository-install-2026-12-29/test-qc-installs.R",
       "sha256": "26a595028fd334125c8c8dafd6f9bdeb5ccf3699ed58e78b7f4358cd036ce71f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/inventory-context-2026-12-29.json",
+      "sha256": "151f28d9d5dcdeeda6a0ebae7caf514ea1119e959b3ef1e2359d4a179d464d0f"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/release-metadata-readback-2026-12-27/inventory-context-2026-12-29.md",
+      "sha256": "5c08ed3a10d8e56978b63414b93a77e85ad818b76f304363a192c752ad33d434"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/a07_ops_telemetry_audit.py",
+      "sha256": "63af3d81ee3b21ed5fed4eb507baa91783c4e1eddc10b08afc9cfa80cf6cb0a0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/operational_health.py",
+      "sha256": "fff5b31d0f5eabda426b014788519c7d9bbf9b5003143595bf9bfb831eb1ccf3"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_a07_ops_telemetry_audit.py",
+      "sha256": "2b4412effe16fde4db6f2b42447d3b7a4822bcfe49720a2937d93b00672fd627"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_operational_health.py",
+      "sha256": "0177d3857b8dd0e9dc77d3c19f7784aed9e7b6a07e0de58590c990b69a3ee862"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/t05_multiomics_reconcile.py",
+      "sha256": "821f4280a2426df999f67d4560a39fd85765ce79e2994e165d0e5c71e5123874"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_t05_multiomics_reconcile.py",
+      "sha256": "15a66a9e8c230b8e37a33dc192c38f3b98d10579c669edb09bad78e085001b8c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/a07_workflow_health_monitor.py",
+      "sha256": "601b92b4add5ecd1595ffdeb9befd2a6fe662e8b82198439b17656dd9a79c628"
     }
   ],
   "exclusions": [
@@ -1118,6 +1169,7 @@
     "Transfer scripts/dense_retrieval.py to WP-BIOMED-EMBEDDINGS-01 to share candidate ranking. Preserve validation of development and advisory queries, exact work-package references and all decision boundaries. No ranking consumer can write repository labels.",
     "The retrieval comparison takes the two advisory reader files to align the package size limit. Keep all entry limits, text views, the four MiB advisory budget and the read-only boundary.",
     "Return the T08 plan to its integrator for public gene name lookup. Retain the independent Silver and Gold receiving decisions, and refresh the current plan digest from 5a9ba665e6e55add97f05c8d73ae1b85ea371bbcf45ca28eedfd8f33431d2f62.",
-    "The Assurance owner resumes both advisory reader paths after the package reader replay. The new record and registry bounds remain in force."
+    "The Assurance owner resumes both advisory reader paths after the package reader replay. The new record and registry bounds remain in force.",
+    "The optional inventory context is for offline verification. It grants no source rights, permission to expose participant data, A08 completion or approval to publish an export. The operational summaries grant no reliability or recovery target. Source totals cannot establish identity, independence, biological pairing or admission."
   ]
 }

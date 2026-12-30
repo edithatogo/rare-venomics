@@ -39,6 +39,55 @@ def capture(runs):
 
 
 class MeasurementTests(unittest.TestCase):
+    def test_invalid_and_unobserved_states_cannot_claim_recovery(self):
+        rows = [
+            run(1, "failure", 1),
+            {**run(2, "success", 2), "status": "in_progress"},
+            run(3, None, 3),
+            {**run(4, "success", 4), "updated_at": None},
+            run(5, "cancelled", 5),
+            {**run(6, None, 6), "status": "success"},
+            run(7, "unrecognized", 7),
+            {**run(8, "success", 8), "updated_at": "2026-12-10T02:00:00Z"},
+            {**run(9, None, 9), "status": "queued"},
+        ]
+        before = self.measure(rows)["workflows"][0]
+        self.assertEqual(
+            before["outcomes"],
+            {
+                "failure": 1,
+                "cancelled": 1,
+                "queued": 1,
+                "unknown_state": 2,
+                "inconsistent_state": 2,
+                "unknown_completion_time": 1,
+                "unknown_after_observation": 1,
+            },
+        )
+        self.assertEqual(before["post_window_outcomes"], {})
+        self.assertEqual(before["elapsed_upper_bound_seconds"]["n"], 2)
+        self.assertIsNone(before["last_success_updated_at"])
+        self.assertEqual(before["unresolved_failure_episode"]["failed_runs"], 1)
+        rows.append(run(10, "success", 10))
+        after = self.measure(rows)["workflows"][0]
+        self.assertEqual(after["recovery_pairs"][0]["recovered_by_run"], 10)
+        self.assertIsNone(after["unresolved_failure_episode"])
+        self.assertEqual(after["outcomes"]["success"], 1)
+
+    def test_start_after_the_window_without_update_is_not_an_active_observation(self):
+        active = run(1, None, 2)
+        active.update(status="in_progress", run_started_at="2026-12-10T00:20:00Z")
+        del active["updated_at"]
+        summary = health.measure(capture([active]), self.start, "2026-12-10T00:10:00Z")
+        result = summary["workflows"][0]
+        self.assertEqual(result["outcomes"], {"unknown_at_window_end": 1})
+        self.assertEqual(result["post_window_outcomes"], {"in_progress": 1})
+        self.assertEqual(result["queue_seconds"]["n"], 0)
+        active["run_started_at"] = "2026-12-10T02:00:00Z"
+        future = self.measure([active])["workflows"][0]
+        self.assertEqual(future["outcomes"], {"unknown_after_observation": 1})
+        self.assertEqual(future["post_window_outcomes"], {})
+
     start = "2026-12-10T00:00:00Z"
     end = "2026-12-10T01:00:00Z"
 
