@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Keep the standard Bronze publisher eligible after a short remote read failure without weakening the exact-current-main Strict CI prerequisite.",
+  "objective": "Reuse a registered engineering result only when the current verified inventory identifies the same Hub snapshot, experiment, analysis and plan. Preserve reuse of unchanged results across commits and all scientific holds. Check changes to each factorial cache input in the existing medallion pull request workflow. Reconcile each verified analysis from a single recursive listing at the inventory revision.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -11,14 +11,14 @@
     "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "fix/bound-publisher-gate-read-retry-20261230",
+  "branch": "fix/verify-registered-output-reuse-20261230",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
     "Bind historical Layer 3 result families to each fixed original manifest, N2, protocol, execution and complete output inventory. Source receivers read actual immutable bytes. Structural graph validation alone grants no fresh scientific admission or cache authority.",
     "Qualify the pinned public biomedical ONNX CPU encoder on cold and offline-warm paths with complete asset hashes, exact input/model/runtime identity, finite unit vectors and replayed queries. Preserve independent relevance/numerical/clinical/scientific holds.",
     "Generate the closed seven-object typed graph snapshot plus unchanged publisher manifest/provenance. Reconstruct and verify all nine immutable remote objects and the actual bounded node/vector DuckDB join; learned queries must use the exact indexed model and encoder/query code identity.",
-    "Bind factorial plan and cache identity to full immutable inputs, method/parameter/source/runtime contracts. Schedule every eligible whole-family shard within the existing resource cap, preserve attempts, and reject missing, failed, duplicate, contradictory or stale receipts during complete reconciliation.",
+    "Bind factorial plan and cache identity to full immutable inputs, method/parameter/source/runtime contracts. Schedule every eligible whole-family shard within the existing resource cap, preserve attempts, and reject missing, failed, duplicate, contradictory or stale receipts during complete reconciliation. For the registered input loop, match the inventory command, checkout and plan. Require verified output identities at the same Hub revision and canonical experiment paths. Match the selected plan, retain valid older outputs and stop on inconsistent receipts before creating a result. Every source and environment path used by the factorial cache key must select the existing medallion pull request check. Bound reuse to 100 analyses. Group the existing listing without skipping manifest, object, identity or semantic checks.",
     "Qualify producer/consumer source and artifact hashes on the actual locked hosted runtime; retain all held, null and failed dispositions. Pairwise scientific work remains held without reviewed specimen/biological linkage.",
     "Receive only after independent exact-source review, current-base installed native-hook replay, all applicable protected hosted/provider checks and receiving-main execution.",
     "Execute only the two original complete frozen consumers after an explicit manual workflow_dispatch opt-in. Enforce the actual current-main run, exact run attempt, artifact identity/time window, full output bytes and all original native scientific checks. Schedules and default/manual-without-opt-in calls remain held.",
@@ -315,7 +315,9 @@
         "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/qualification/bronze-prerequisite-2026-12-30/README.md",
         "scripts/publisher_gate_wait.py",
-        "scripts/tests/test_publisher_gate_transport.py"
+        "scripts/tests/test_publisher_gate_transport.py",
+        "scripts/experiment_pipeline.py",
+        "scripts/tests/test_experiment_pipeline.py"
       ]
     },
     {
@@ -434,7 +436,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/medallion-graphrag-orchestrator.yml",
-      "sha256": "58fc56b335983df9b5c8410bb0c5bfd9158b7707fb7fe6e5597c32a1741b28e9"
+      "sha256": "8e2f0cf38d06e6650ffcc7ce667d9c746bb5f90da1afe60a203fa2216b8ef1d4"
     },
     {
       "kind": "implementation",
@@ -514,7 +516,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_modular_workflows.py",
-      "sha256": "dbcaf2000a6ee2facfa63f35d65cf2ce3cd7071f3b3d4483de31666f8c8550d8"
+      "sha256": "5a50164d1fb6cacda245a1a54c441c46b381769e47cd11a0e939df577c89eab8"
     },
     {
       "kind": "implementation",
@@ -805,7 +807,7 @@
     {
       "kind": "implementation",
       "path": "research/medallion-layout.md",
-      "sha256": "011fdd218bf54accf389b15a556bda46e95e0785758dc6cce4d2dd090e06da9d"
+      "sha256": "5ce077fec2dcd420b1913bd8200201a70b33080355d02e217f3019c51c0bd4d6"
     },
     {
       "kind": "implementation",
@@ -1047,12 +1049,12 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/pipeline.py",
-      "sha256": "ed1aa9cab537dd3b6308ef3a196f839362d1d89aec696569023cbb691b864e39"
+      "sha256": "e5343e33f50ec069f264c36c72259d4a75f1784418ba8826e91499e231f5c307"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_pipeline.py",
-      "sha256": "939668e6b12c9c42e9244cfa09df64d1858a4bff2a1da197650f86a00cfcd7c6"
+      "sha256": "e9def3a99489bcca08d172216c07afbf9c54ca23ee5962f278abb18dafeecd6c"
     },
     {
       "kind": "implementation",
@@ -1253,6 +1255,16 @@
       "kind": "implementation",
       "path": "scripts/tests/test_publisher_gate_transport.py",
       "sha256": "0b060384be8efb0bbfbcfd2577f67fef8742a7ec4f7090d7880d51a03bd9d836"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/experiment_pipeline.py",
+      "sha256": "f2de640796b0311983988d67d31acfcdae5816382d87c21017b950712e5b1d9c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_experiment_pipeline.py",
+      "sha256": "913d195b8c746be8afe4aa910facf29d6cf36771c002cc384c884a13b67a6dbc"
     }
   ],
   "exclusions": [
@@ -1382,7 +1394,7 @@
     "The optional protected diagnostic writes no Silver or Gold data and adds no graph edge. The shared reader and workflow change future software identities. Existing results keep their original identity and holds. Retain no reference rows or participant measurements. The WP-T08-MEDALLION-CONTRACTS-01 integrator receives its own record and the Assurance record for this change and keeps the prior catalogue disposition.",
     "Public probe coverage is release metadata only. Keep the seven shared identifiers distinct and the Silver map unmapped. No new edge, gene assignment, crosswalk, scientific result, participant value, reference row or access permission follows. The T08 integrator receives the four affected work package records for this delivery and preserves existing objectives outside this scope.",
     "Return the T07 and T08 package records to root for the T07 numerical input checks after receiving PR 552 at 90c480107506e8087c98415a54777be641284f46. Keep the public graph code, reference evidence and publication decisions unchanged.",
-    "Report outcomes in the existing Bronze receipt, summary and log. Preserve workflow gates, failure handling, registrations, permissions, private custody and disclosure limits. Receive the registration tests from #564. Change only the read-only prerequisite command, its new wrapper, tests and guide. Preserve the frozen gate, all downstream decisions, permissions, release manifests and write paths."
+    "Report outcomes in the existing Bronze receipt, summary and log. Preserve workflow gates, failure handling, registrations, permissions, private custody and disclosure limits. Receive the registration tests from #564. Change only the read-only prerequisite command, its new wrapper, tests and guide. Preserve the frozen gate, all downstream decisions, permissions, release manifests and write paths. The Assurance root writer retains its modular workflow test. Root takes the two unreserved experiment reader and test files in this package. Keep the publication route, approvals, writer permissions, stored bundles and all participant and scientific restrictions unchanged. The reader change requires a fresh engineering result under its new code identity. Only the medallion pull request filter changes. Preserve all workflow jobs, token scopes, main checks, schedules and manual choices."
   ],
   "pull_request": null
 }

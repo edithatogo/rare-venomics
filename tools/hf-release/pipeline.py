@@ -37,6 +37,7 @@ Record = dict[str, Any]
 CacheIdentity = tuple[int, int, int, int, int]
 MAX_RECORD = 2 * 1024 * 1024
 MAX_BUNDLE = 64 * 1024 * 1024
+MAX_OUTPUT_OBJECTS = 600
 SOURCE_DISK_RESERVE = 2_000_000_000
 SOURCE_FETCH_ATTEMPTS = 3
 TOP_OUTPUTS = {
@@ -751,7 +752,7 @@ def output_rows(manifest: Record) -> list[Record]:
     ):
         raise pub.ReleaseError("invalid canonical run identity")
     rows = records(manifest.get("objects"))
-    if len(rows) > 600:
+    if len(rows) > MAX_OUTPUT_OBJECTS:
         raise pub.ReleaseError("output file inventory exceeds the bounded bundle")
     seen: set[str] = set()
     total = 0
@@ -795,6 +796,12 @@ def inspect_output(api: HfApi, plan: Plan, revision: str, prefix: str) -> Record
         )
         if isinstance(item, RepoFile)
     ]
+    return _inspect_output_files(api, plan, revision, prefix, files)
+
+
+def _inspect_output_files(
+    api: HfApi, plan: Plan, revision: str, prefix: str, files: list[RepoFile]
+) -> Record:
     by_path = {item.path: item for item in files}
     manifest_path = prefix + "/output-manifest.json"
     if len(by_path) != len(files) or manifest_path not in by_path:
@@ -839,7 +846,9 @@ def known_outputs(api: HfApi, plan: Plan, revision: str) -> list[Record]:
     prefix = f"gold/experiments/{plan.value['experiment_id']}"
     if not api.get_paths_info(pub.HUB_REPOSITORY, [prefix], repo_type="dataset", revision=revision):
         return []
-    paths: set[str] = set()
+    # The recursive listing already supplies the metadata for each immutable bundle.
+    member = re.compile(re.escape(prefix) + r"/([0-9a-f]{64})/.+")
+    groups: dict[str, list[RepoFile]] = {}
     for item in api.list_repo_tree(
         pub.HUB_REPOSITORY,
         path_in_repo=prefix,
@@ -847,15 +856,23 @@ def known_outputs(api: HfApi, plan: Plan, revision: str) -> list[Record]:
         repo_type="dataset",
         revision=revision,
     ):
-        if isinstance(item, RepoFile):
-            suffix = item.path.removeprefix(prefix + "/")
-            identity, separator, _name = suffix.partition("/")
-            if not separator or not re.fullmatch(r"[0-9a-f]{64}", identity):
-                raise pub.ReleaseError("unregistered output inventory path")
-            paths.add(prefix + "/" + identity)
-            if len(paths) > 100:
-                raise pub.ReleaseError("output inventory exceeds the bounded reconciliation batch")
-    return [inspect_output(api, plan, revision, path) for path in sorted(paths)]
+        if not isinstance(item, RepoFile):
+            continue
+        match = member.fullmatch(item.path)
+        if not match:
+            raise pub.ReleaseError("unregistered output inventory path")
+        files = groups.setdefault(match[1], [])
+        if len(groups) > 100:
+            raise pub.ReleaseError("output inventory exceeds the bounded reconciliation batch")
+        files.append(item)
+        if len(files) > MAX_OUTPUT_OBJECTS + 1:  # Objects plus the manifest.
+            raise pub.ReleaseError("output file inventory exceeds the bounded bundle")
+    if not groups:
+        raise pub.ReleaseError("existing output inventory is empty")
+    return [
+        _inspect_output_files(api, plan, revision, f"{prefix}/{identity}", files)
+        for identity, files in sorted(groups.items())
+    ]
 
 
 def download_input(

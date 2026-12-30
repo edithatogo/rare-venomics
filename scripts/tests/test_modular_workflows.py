@@ -251,6 +251,8 @@ class TestModularWorkflows(unittest.TestCase):
         doc = yaml.safe_load(orch)
         paths = doc.get("on", doc.get(True))["pull_request"]["paths"]
         inputs = {
+            *fp.SOURCE_PATHS,
+            *fp.ep.ENVIRONMENT_PATHS,
             "research/experiments/pipeline.json",
             "scripts/graphrag_snapshot.py",
             "scripts/layered_hybrid_graphrag.py",

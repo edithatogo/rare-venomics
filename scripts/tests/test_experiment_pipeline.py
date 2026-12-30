@@ -314,46 +314,133 @@ class ExperimentPipelineTests(unittest.TestCase):
             ep.compute_analysis_id({"a": "c"}, "a" * 64, inputs, gates),
         )
 
-    def test_dedup_does_not_execute_or_republish(self):
+    def output_inventory(self):
         plan = self.plan()
-        inventory = {
+        key = plan["analysis_id"]
+        return {
             "schema_version": 1,
             "record_type": "pipeline_inventory",
+            "command": "inventory-inputs",
             "status": "complete",
+            "source_revision": "a" * 40,
             "plan_sha256": plan["plan_sha256"],
-            "hub_revision": "f" * 40,
+            "hub_revision": "e" * 40,
             "known_outputs": [
                 {
-                    "analysis_id": plan["analysis_id"],
-                    "hub_revision": "b" * 40,
+                    "analysis_id": key,
+                    "hub_revision": "e" * 40,
                     "manifest_sha256": "c" * 64,
                     "source_revision": "d" * 40,
                     "run_id": "sha256:" + "e" * 64,
                     "status": "published_verified",
                     "completion_eligible": True,
                     "outcome": "complete",
-                    "prefix": "gold/experiments/previous",
+                    "prefix": f"gold/experiments/receiving-test/{key}",
+                    "plan_sha256": plan["plan_sha256"],
+                    "input_receipts_sha256": "b" * 64,
                 }
             ],
         }
+
+    def test_reuse_respects_the_publisher_inventory_limit(self):
+        inventory = self.output_inventory()
+        outputs = inventory["known_outputs"]
+        for i in range(1, 101):
+            outputs.append(
+                dict(
+                    outputs[0],
+                    analysis_id=f"{i:064x}",
+                    prefix=f"gold/experiments/receiving-test/{i:064x}",
+                )
+            )
         path = self.work / "inventory.json"
         self.save(path, inventory)
-        with patch.object(ep, "run_adapter", side_effect=AssertionError("must not execute")):
+        with self.assertRaisesRegex(ValueError, "inventory exceeds"):
+            self.invoke("oversized", known_outputs=path)
+        self.assertFalse((self.work / "oversized").exists())
+        outputs.pop()
+        self.save(path, inventory)
+        accepted = self.invoke(known_outputs=path)
+        self.assertEqual(accepted["known_output"], outputs[0])
+
+    def test_dedup_does_not_execute_or_republish(self):
+        inventory = self.output_inventory()
+        selected = inventory["known_outputs"][0]
+        # A new inventory can verify outputs created on earlier commits and plans.
+        older = dict(
+            selected,
+            analysis_id="f" * 64,
+            plan_sha256="f" * 64,
+            prefix="gold/experiments/receiving-test/" + "f" * 64,
+        )
+        inventory["known_outputs"].insert(0, older)
+        path = self.work / "inventory.json"
+        self.save(path, inventory)
+        with patch.object(ep, "execute", side_effect=AssertionError("must not execute")):
             skipped = self.invoke(known_outputs=path)
         self.assertEqual(skipped["status"], "already_published_verified")
+        self.assertEqual(skipped["known_output"], selected)
+        self.assertEqual(skipped["source_revision"], "a" * 40)
+        self.assertEqual(skipped["inventory_sha256"], ep.digest(path.read_bytes()))
         self.assertEqual([p.name for p in (self.work / "output").iterdir()], ["skip.json"])
-        self.assertIsNone(ep.known_output(None, plan))
-        inventory["known_outputs"][0]["analysis_id"] = "a" * 64
+
+        inventory["known_outputs"] = [older]
         self.save(path, inventory)
-        self.assertIsNone(ep.known_output(path, plan))
-        inventory["known_outputs"][0]["completion_eligible"] = False
-        self.save(path, inventory)
-        with self.assertRaisesRegex(ValueError, "failed or ambiguous"):
-            ep.known_output(path, plan)
-        inventory["status"] = "failed"
-        self.save(path, inventory)
-        with self.assertRaises(ValueError):
-            ep.known_output(path, plan)
+        self.invoke("different", known_outputs=path)
+        self.assertTrue((self.work / "different/result.json").is_file())
+        self.assertFalse((self.work / "different/skip.json").exists())
+
+    def test_reuse_requires_a_consistent_inventory_before_execution(self):
+        path = self.work / "inventory.json"
+        original = self.output_inventory()
+        key = original["known_outputs"][0]["analysis_id"]
+        for i, change in enumerate(
+            (
+                lambda d: d.update(status="failed"),
+                lambda d: d.update(command="publish-inputs"),
+                lambda d: d.update(source_revision="d" * 40),
+                lambda d: d.pop("source_revision"),
+                lambda d: d.update(plan_sha256="c" * 64),
+                lambda d: d.update(hub_revision="b" * 40),
+                lambda d: d["known_outputs"].append(d["known_outputs"][0]),
+                lambda d: d["known_outputs"][0].update(hub_revision="b" * 40),
+                lambda d: d["known_outputs"][0].update(completion_eligible=False),
+                lambda d: d["known_outputs"][0].update(scientific_admission=True),
+                lambda d: d["known_outputs"][0].update(completion_eligible=1),
+                lambda d: d["known_outputs"][0].update(run_id="f" * 64),
+                lambda d: d["known_outputs"][0].update(source_revision="main"),
+                lambda d: d["known_outputs"][0].update(manifest_sha256="0" * 64),
+                lambda d: d["known_outputs"].append(
+                    dict(
+                        d["known_outputs"][0],
+                        analysis_id="b" * 64,
+                        plan_sha256="b" * 64,
+                        prefix="gold/experiments/receiving-test/" + "b" * 64,
+                        extra_field="unexpected",
+                    )
+                ),
+                lambda d: d["known_outputs"][0].update(plan_sha256="f" * 64),
+                lambda d: d["known_outputs"][0].pop("plan_sha256"),
+                lambda d: d["known_outputs"][0].pop("input_receipts_sha256"),
+                lambda d: d["known_outputs"][0].update(input_receipts_sha256="0" * 64),
+                lambda d: d["known_outputs"][0].update(
+                    prefix="gold/experiments/receiving-test/" + "f" * 64
+                ),
+                lambda d: d["known_outputs"][0].update(prefix="gold/experiments/other/" + key),
+                lambda d: d["known_outputs"][0].update(
+                    prefix="gold/experiment-attempts/receiving-test/" + key
+                ),
+            )
+        ):
+            with self.subTest(change=i), patch.object(ep, "execute") as execute:
+                candidate = copy.deepcopy(original)
+                change(candidate)
+                self.save(path, candidate)
+                out = f"invalid-{i}"
+                with self.assertRaises(ValueError):
+                    self.invoke(out, known_outputs=path)
+                execute.assert_not_called()
+                self.assertFalse((self.work / out).exists())
 
     def test_runtime_and_lock_changes_cannot_reuse_a_result(self):
         baseline = self.invoke("baseline", mode="plan")

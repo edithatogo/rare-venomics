@@ -23,7 +23,7 @@ from urllib.error import HTTPError, URLError
 
 from httpx2 import Request, Response
 from huggingface_hub.errors import HfHubHTTPError
-from huggingface_hub.hf_api import RepoFile
+from huggingface_hub.hf_api import RepoFile, RepoFolder
 
 TOOL_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOL_ROOT))
@@ -2353,6 +2353,63 @@ class OutputTransportTests(unittest.TestCase):
         with self.assertRaisesRegex(pub.ReleaseError, "bounded"):
             transport.known_outputs(self.hub, self.plan, self.hub.head)
 
+    def test_output_inventory_lists_once_and_verifies_every_analysis_at_that_revision(self):
+        bundle, manifest = self.bundle()
+        first = self.publish(bundle)
+        (bundle / "output-manifest.json").write_bytes(
+            encoded({**manifest, "analysis_id": "a" * 64})
+        )
+        second = self.publish(bundle)
+        revision = self.hub.head
+        self.hub.lfs.add(first["prefix"] + "/report.md")
+        self.hub.reads.clear()
+        self.hub.downloads.clear()
+        with (
+            patch.object(self.hub, "list_repo_tree", wraps=self.hub.list_repo_tree) as listing,
+            patch.object(transport, "validate_semantics") as validate,
+        ):
+            outputs = transport.known_outputs(self.hub, self.plan, revision)
+        listing.assert_called_once_with(
+            pub.HUB_REPOSITORY,
+            path_in_repo="gold/experiments/test-experiment",
+            recursive=True,
+            repo_type="dataset",
+            revision=revision,
+        )
+        self.assertEqual(self.hub.reads, [revision, revision])
+        self.assertEqual([o["prefix"] for o in outputs], [second["prefix"], first["prefix"]])
+        self.assertEqual([o["hub_revision"] for o in outputs], [revision, revision])
+        self.assertCountEqual(
+            self.hub.downloads, [(revision, p) for p in self.hub.snapshots[revision]]
+        )
+        self.assertEqual(validate.call_count, 2)
+
+    def test_output_inventory_rejects_bad_parent_entries_before_download(self):
+        bundle, manifest = self.bundle()
+        prefix = self.publish(bundle)["prefix"]
+        revision = self.hub.head
+        self.hub.downloads.clear()
+
+        def entry(path):
+            return RepoFile(path=path, size=0, oid="0" * 40)
+
+        row = entry(prefix + "/output-manifest.json")
+        for entries, error in (
+            ([], "empty"),
+            ([RepoFolder(path=prefix, oid="1" * 40)], "empty"),
+            ([entry(manifest["analysis_id"] + "/report.md")], "unregistered"),
+            ([entry(prefix + "/")], "unregistered"),
+            ([row, row], "missing or duplicate"),
+            ([entry(f"{prefix}/{i}") for i in range(602)], "bounded"),
+        ):
+            with (
+                self.subTest(error=error, count=len(entries)),
+                patch.object(self.hub, "list_repo_tree", return_value=iter(entries)),
+                self.assertRaisesRegex(pub.ReleaseError, error),
+            ):
+                transport.known_outputs(self.hub, self.plan, revision)
+        self.assertEqual(self.hub.downloads, [])
+
     def test_output_readback_reuses_single_immutable_inventory(self):
         bundle, manifest = self.bundle()
         published = self.publish(bundle)
@@ -2534,6 +2591,7 @@ class RealValidatorTransportTests(unittest.TestCase):
             prefix = payloads[-1].path_in_repo.removesuffix("/output-manifest.json")
             with patch.object(pub, "public_download", side_effect=hub.download):
                 known = transport.inspect_output(hub, plan, hub.head, prefix)
+                self.assertEqual(transport.known_outputs(hub, plan, hub.head), [known])
             self.assertEqual(known["analysis_id"], manifest["analysis_id"])
             self.assertTrue(known["completion_eligible"])
             # Rehashing an invented analysis identity does not make a forged plan valid.
