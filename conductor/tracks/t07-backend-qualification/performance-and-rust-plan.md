@@ -1316,6 +1316,10 @@ blanket clipping or alternative method disguised as compatibility.
 - [x] [Check both urn endpoints](#enforce-the-draw-limit-at-both-exact-endpoints)
   against the draw limit. Exercise the transition budget, complete
   ordered families and a two-axis missingness example.
+- [x] Check [three sources per target](#check-the-first-source-within-each-target)
+  under all three projection rules. Verify all 64 invented status
+  combinations. Keep the two earlier misses and require both to fail
+  on the contributor count in the extended test.
 - [ ] Apply the migration plan's fault-oriented matrix: properties,
   differential tests, shrunk fuzz cases, targeted mutation and resource limits.
 - [x] Reuse current format/Clippy/coverage/dependency/docs gates; test supported
@@ -3268,3 +3272,121 @@ Neither the assertion test nor the earlier timing runs certify a
 production change.
 
 [stage-source]: https://github.com/edithatogo/rare-venomics/pull/555
+
+### Receive the frozen reference repair and the rank trial
+
+[PR 556][three-repair] restored the exact-byte test. Both
+[the PR][three-ci] and [main][three-main] passed all 44 verification
+checks. Coverage was six of six changed lines for the repair and 19
+of 20 against the parent of PR 555. The failed PR 555 check stands.
+Across the two events, 36 instrumented jobs and 70 uploads stayed
+within their recorded budgets. Sampled counters can miss a peak.
+
+Keep the original rank check. The series using the [paired protocol][adjacent-plan]
+on `a0386a60` stopped after two of six planned dispatches. Each size
+had two jobs. Each job ran both arms once to warm up, then four
+measured pairs. All four jobs passed the output checks. The median
+elapsed times below cover the whole child process in seconds.
+
+| Job | Columns | Original | Adjacent masks |
+| --- | ---: | ---: | ---: |
+| [First primary][three-r1] | 36 | 57.3145 | 44.6270 |
+| [Second primary][three-r2] | 36 | 64.2880 | 50.7555 |
+| [First secondary][three-s1] | 22 | 55.2070 | 41.1585 |
+| [Second secondary][three-s2] | 22 | 56.1350 | 42.4090 |
+
+The local six-run plan was fixed at 16:46:03 UTC on 29 December
+with SHA-256
+`6091971b5e3d7e7bf65cf9004598ee397a13f8dcd3a5061f2c14da755782c694`.
+The primary jobs used different processors and kernels. The first
+ran on AMD EPYC with the Azure kernel. The second ran on Intel Xeon
+with the AWS kernel. The prespecified rule stops the series at a
+primary runtime change. Keep the four unrun dispatches in the
+denominator. The two secondary jobs share a runtime but cannot
+complete a six-job series. Neither size establishes a performance
+gain. The test changes no production fit or default.
+
+[three-repair]: https://github.com/edithatogo/rare-venomics/pull/556
+[three-ci]: https://github.com/edithatogo/rare-venomics/actions/runs/52585342753
+[three-main]: https://github.com/edithatogo/rare-venomics/actions/runs/52593929157
+[three-r1]: https://github.com/edithatogo/rare-venomics/actions/runs/52606974784/job/162787117637
+[three-r2]: https://github.com/edithatogo/rare-venomics/actions/runs/52609134498/job/162794529335
+[three-s1]: https://github.com/edithatogo/rare-venomics/actions/runs/52606974784/job/162787117068
+[three-s2]: https://github.com/edithatogo/rare-venomics/actions/runs/52609134498/job/162794528811
+
+### Check the first source within each target
+
+The [mapping suite][three-mapping] missed two changes to the
+[projection][three-method]. Limiting each target to two sources
+lost the third measurement. Requiring source index zero for the
+first-row policy lost the first member of a later target.
+
+Use two targets in reverse order of appearance. The first source
+stands alone. The other three have beta values of 1, 4 and 10
+sixteenths. Test every combination of measured, missing, failed
+and QC-held values on one invented assay. Of the 64 cases, 37
+have at least one QC hold. Of the 27 remaining cases, nine have
+a usable first row and 19 have at least one usable measurement.
+The mean of each nonempty subset is exactly representable.
+Check both outputs, contributor counts, status and source reasons
+under all three selection rules.
+
+To reproduce the two misses, use the [single-change procedure](#repeat-the-fault-checks)
+with `meth-preprocess` and `measured_mapping_srs10`. Compare the
+original suite at `a0386a60` with the extended suite. In one copy,
+change `members.iter().enumerate()` to
+`members.iter().take(2).enumerate()`. On a fresh copy change
+`position == 0` to `source == 0`. With all values present, the
+first change gave two contributors instead of three. The second
+gave zero instead of one. Keep the singleton count at one.
+
+The original 11 tests rejected 12 of 14 individual changes.
+The added test rejected ten, including both misses. All 28
+restorations matched their own executable hashes and outcomes.
+These trials used Rust 1.95.0 with all features on Linux x86-64.
+An earlier substitution failed to compile and earned no credit.
+
+Two independent agents checked the local evidence. The first logs
+lacked exact commands. A follow-up captured commands and compiler
+identities for Rust 1.95.0, 1.97.1 and 1.100.1.
+The nine local invocations used three compilers and six different
+binaries. Each compiler produced the same binary for default and
+all features. Keep hosted checks separate. Require the named test
+on both architectures before recording hosted coverage. This
+synthetic case supplies no new probe mapping, device qualification
+or scientific admission.
+
+#### Check assay and target order separately
+
+A separate local comparison used the same 68 files in the Rust workspace at
+`a0386a60` and `14e56508`. Keep source order fixed. For each of
+256 invented families, reverse the assay order and the target
+order in separate runs. Compare by ID. The original families have
+6,408 target and assay combinations, including 924 without a
+source. Values are multiples of 1/1024 between zero and one.
+Compute each mean as a rational number before rounding once to
+binary64. Compare the bits, missingness, status, counts, source
+reasons and ordered membership for each rule.
+
+All 57,672 output rows matched on Linux x86-64 with Rust 1.95.0,
+1.97.1 and the restored 1.95.0 build. Reusing the first assay for
+values changed 728 of 768 trials. Reusing it for flags changed
+all 768. Both substitutions already failed two existing tests.
+Using absolute row zero changed 597 trials. Keeping at most two
+members changed all 768. For each change take the first differing
+example. Remove one assay, source or unused target at a time
+while preserving the same policy and field error. Across 369
+deletion checks, none of the nine final single deletions retained
+the error. This establishes local minimality only.
+
+The first verifier missed edits to a source hash, two run hashes
+and a count. The separate receiver verified the Git files and
+regenerated the report. It rejected 58 changes including those
+four. A second clean build reproduced all 22 records. Check the
+independent manifest against
+`a05eea0c9a9dea668c3a5c4eb011c93f24c2416580cefc11ddde6d58aee5d19b`
+before reusing that evidence. The reversals are paired checks.
+No resource, production or platform qualification follows.
+
+[three-mapping]: ../../../tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs
+[three-method]: ../../../tools/sesame-rs/crates/meth-preprocess/src/mapping.rs

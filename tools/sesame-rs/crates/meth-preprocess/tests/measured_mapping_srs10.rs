@@ -683,3 +683,93 @@ fn common_locus_join_retains_held_membership_and_left_order_without_changing_sca
         MappingError::ScaleMismatch
     );
 }
+
+#[test]
+fn three_replicates_use_target_local_order_and_keep_late_holds() {
+    fn check<Rule>(mapped: &MappedValues<Rule>, flags: [CellFlags; 4], expected: f64, n: usize) {
+        let measured = CellFlags::MEASURED;
+        let union = flags[1].union(flags[2]).union(flags[3]);
+        let status = if union.intersects(CellFlags::QC_HELD) {
+            union
+        } else if n == 0 {
+            union.union(CellFlags::SIGNAL_MISSING)
+        } else {
+            measured
+        };
+        assert_eq!(mapped.source_status_union, [union, measured], "{flags:?}");
+        assert_eq!(mapped.contributing_counts, [n, 1], "{flags:?}");
+        assert_eq!(mapped.flags, [status, measured], "{flags:?}");
+        assert_eq!(mapped.values[1], 0.875);
+        if n == 0 {
+            assert!(mapped.values[0].is_nan(), "{flags:?}");
+        } else {
+            assert_eq!(mapped.values[0], expected / 16.0, "{flags:?}");
+        }
+        mapped.observed_view().unwrap();
+    }
+
+    let sources = ids(&["other", "z", "a", "m"]);
+    let targets = ids(&["triple", "single"]);
+    let assays = ids(&["sample"]);
+    let rows = sources
+        .iter()
+        .enumerate()
+        .map(|(i, source_id)| ProbeMappingRow {
+            source_id,
+            targets: if i == 0 { &targets[1..] } else { &targets[..1] },
+            disposition: MappingDisposition::Matched,
+        })
+        .collect::<Vec<_>>();
+    let plan = MappingPlan::try_new(&sources, &targets, &rows).unwrap();
+
+    // Each bit marks a usable replicate (z = 1, a = 2, m = 4). The entries
+    // below are in sixteenths. Every nonempty subset has an exact binary mean.
+    let first = [0, 1, 4, 1, 10, 1, 4, 1];
+    let means = [0.0, 1.0, 4.0, 2.5, 10.0, 5.5, 7.0, 5.0];
+    let measured = CellFlags::MEASURED;
+    let missing = CellFlags::SIGNAL_MISSING;
+    let failed = measured.union(CellFlags::FAILED_MEASUREMENT);
+    let held = measured.union(CellFlags::QC_HELD);
+    let states = [measured, missing, failed, held];
+    // A failed measurement can yield to a later value. A QC hold vetoes
+    // the whole target, even if it comes after the selected replicate.
+    for case in 0..64 {
+        let flags = [
+            measured,
+            states[case % 4],
+            states[case / 4 % 4],
+            states[case / 16],
+        ];
+        let mut values = [0.875, 0.0625, 0.25, 0.625];
+        for (value, flag) in values.iter_mut().zip(flags) {
+            if flag == missing {
+                *value = f64::NAN;
+            }
+        }
+        let input = observed(&sources, &assays, &values, &flags, MethylationScale::Beta);
+        let row = plan
+            .apply_first_source_row_including_missing(&input)
+            .unwrap();
+        let finite = plan
+            .apply(&input, ReplicateCollapseRule::FirstSource)
+            .unwrap();
+        let mean = plan
+            .apply(&input, ReplicateCollapseRule::MeanObserved)
+            .unwrap();
+        let allowed = if flags.contains(&held) {
+            0
+        } else {
+            usize::from(flags[1] == measured)
+                + 2 * usize::from(flags[2] == measured)
+                + 4 * usize::from(flags[3] == measured)
+        };
+        check(&row, flags, 1.0, allowed & 1);
+        check(
+            &finite,
+            flags,
+            f64::from(first[allowed]),
+            usize::from(allowed != 0),
+        );
+        check(&mean, flags, means[allowed], allowed.count_ones() as usize);
+    }
+}
