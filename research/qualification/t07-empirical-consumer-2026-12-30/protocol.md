@@ -57,6 +57,11 @@ mapping weights, equivalent CpG counts and fractional selected counts.
 
 ## Native method and complete families
 
+The empirical entry point is `scripts/tests/kabuki_enrichment_reference.R`.
+Keep the historical `meth_enrichment_reference.R` exporter byte-identical to
+its received native companion. Both invoke the installed native method; the
+separate entry point preserves the historical archive and its integrity gate.
+
 Invoke the installed original `gometh` and `gsameth`, with native mapping and
 probability weighting. Use `prior.prob=TRUE`, `equiv.cpg=TRUE`,
 `fract.counts=TRUE`, `genomic.features="ALL"`, `sig.genes=FALSE` and

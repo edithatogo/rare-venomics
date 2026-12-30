@@ -1,4 +1,23 @@
-# Private execution readiness
+# Hosted execution readiness
+
+## Service choice received
+
+On 30 December 2026, the owner answered the outstanding host question:
+"The rare-venomics repo. Open." Record ordinary ephemeral GitHub-hosted
+processing in the open `edithatogo/rare-venomics` repository as the designated
+service. No further host-selection or blanket institutional-approval question
+is pending. A NAS or private companion repository is not required by this
+designation.
+
+The [current-use determination][authority] and subsequent
+[registered-source rights reconciliation][rights] remain received. Preserve
+the accepted cohorts, original scientific freeze and historical admission.
+The owner designated a processing service, not public release of restricted
+archive bytes, per-CpG outputs, projections or private logs. Those materials
+must remain inside the execution boundary and approved private retention;
+only validated aggregate receipts may enter public artifacts.
+
+## Historical operational snapshot
 
 Observation date: 30 December 2026, Australia/Brisbane. The read-only
 `/root/operational_reconciliation` agent inspected the repository
@@ -14,107 +33,75 @@ inspection, not permanent repository state.
 | Repository variables | Only `COLAB_PREFLIGHT_ENABLED=true` |
 | Private dispatches | None in the inspected history |
 
-Select and approve the actual host before registration. Establish the approved
-private environment and branch restrictions, then let the custodian supply
-read-only archive access through secret management. Keep both opt-ins absent
-or false until the prerequisites below are verified.
-
 Settings inspected: [runners][runners], [environments][environments],
 [Actions secrets][secrets] and [Actions variables][variables]. No settings were
 changed and no secret value or restricted research input was accessed by this
 inspection.
 
-## Existing authority and the unresolved decision
+The [original route][historical-route] and its source qualification remain
+historical evidence. Its [workflow][private-workflow] still names the
+self-hosted Linux X64 runner, `rare-omics-local` label and
+`rare-omics-private` environment. The receiver also explicitly requires
+`RUNNER_ENVIRONMENT=self-hosted`. That route remains dormant. The newly
+designated hosted route has not yet been implemented or qualified by this
+documentation update.
 
-[Source policy][authority] records the owner's 8 December confirmation of an
-institutional determination for current use. That determination remains valid
-within its recorded scope. Do not reopen the accepted cohort admission or ask
-for a blanket research approval again.
+## Exact archive exists; workflow delivery is missing
 
-The outstanding fact is the approved processing/storage arrangement for these
-restricted outputs. Repository ownership, machine availability and a runner
-label do not establish that approval. `pleiadesnas` is a possible technical
-candidate only; no approval of that machine for these data has been verified.
+Metadata-only inspection located
+`Kabuki_primary_results_2026-12-10.zip` in the owner's saved files. Its
+recorded size is 116,335,165 bytes, with 55 members and 307,147,874
+uncompressed bytes. The delivery README and index record archive SHA-256:
 
-An authorized investigator or institutional operator must identify the approved
-host or service, responsible custodian, permitted access and output/retention
-conditions. Keep any credentials, signed URLs and private data out of chat,
-repository files, workflow inputs and public logs. Supply the exact contracted
-archive through the approved secret-management mechanism.
+```text
+761be63e2582845e50833929f5537a7b11cb104a2d736a4b5d7a911d9bfc3cf0
+```
 
-## Execution architecture proposal
+The known Library identity is:
 
-Do not attach a persistent NAS runner to the public repository on the basis of
-the source implementation alone. GitHub's [secure-use guidance][github-security]
-warns against self-hosted runners for public repositories and explains that
-environment protection does not isolate the runner.
+```text
+libfile_fde3_f-95a2e7f16bfc8191b972fda809910962_605af75a60648191a02355f2b028b722
+```
 
-The proposed arrangement is a private companion execution repository using a
-dedicated ephemeral Linux X64 instance in an approved environment, a restricted
-execution identity, explicit trusted-source binding, governed read-only
-archive access and verified destruction of temporary state. A private
-repository alone is insufficient: runner isolation, access, source control,
-retention and institution-specific hosting conditions still require evidence.
-Confirm that the account plan supports the required private-environment
-features before choosing that route.
+These metadata match the [input contract][input-contract] and the earlier
+[consumer decision][consumer-decision]. No ZIP payload was fetched or freshly
+rehashed by this inspection. The delivery record excludes actual
+individual-sample M tables; the stored per-CpG numerical exports still retain
+their private disclosure boundary.
 
-This is a proposal requiring owner approval for the material architecture and
-access-control change, followed by the actual institutional host decision.
-No companion repository, environment, secret, runner or schedule is created
-by this package. The existing workflow remains dormant. If an already approved
-equivalent architecture is available, prefer it after its scope and isolation
-are established.
+The missing access mechanism is a supported, read-only transfer from this
+existing saved archive to the hosted job. The current downloader needs a
+direct HTTPS archive source, supplied through `KABUKI_CPG_ARCHIVE_URL` using
+secret management; a Library UI link is not that endpoint. No such
+workflow-readable delivery has been configured or verified. Do not substitute
+a public mirror, another archive, regenerated foreground or newly fitted model.
+Preserve all archive, seven-member, protocol, N1 and admission pins. Keep
+credentials and signed source URLs out of chat, source and public output.
 
-## Activation remains held
+## Next technical adaptation and activation requirements
 
-The source addition does not authorize a private run. The concrete host,
-architecture and access arrangement remain unresolved. Before activation,
-record their approval, confirm the trusted-main restriction and exact reviewed
-source, and verify governed access to the exact archive. The existing route
-names `rare-omics-private`, Linux X64 and `rare-omics-local`; those names are
-required configuration for that route, not proof of approval. A changed private
-architecture requires corresponding reviewed source/identity guards.
-
-The following prerequisites remain explicit holds:
-
-### Approved execution and access
-
-Record the actual host or service, approved architecture, custodian, execution
-identity, archive access, and output/retention conditions within the recorded
-institutional scope.
-
-### Detailed private evidence
-
-Establish an approved same-boundary arrangement to retain and independently
-review native exchanges, comparisons, commands, outcomes, timing, and failed
-attempts before temporary cleanup. Then verify disposal according to those
-conditions.
-
-### Compiled native runtime closure
-
-Require reviewed binary/build or immutable-image provenance for the native
-libraries and their dependencies, including compiled BiasedUrn. The current
-DESCRIPTION/data pins, deparsed R functions, session record and executable
-digests do not close every compiled library.
-
-### Preinstalled offline runtime
-
-Provision the contracted R 4.5.x packages and pinned reference payload, Rust
-1.95.0 and a complete locked Cargo dependency cache. The helper uses
-`cargo --locked --offline`; it does not install R packages or provision a host.
-
-### Separate empirical configuration
-
-Select the verified local Reactome payload with
-`KABUKI_ENRICHMENT_REACTOME_FILE`. Set
-`KABUKI_EMPIRICAL_ENRICHMENT_ENABLED=true` only after the empirical
-prerequisites are met.
-
-### Hosted qualification
-
-Require meaningful invented-input checks of source/input binding, process
-termination, failure propagation and receipt validation. Obtain independent
-review of the exact receiving revision.
+1. Add an explicit hosted route for this named T07 consumer, retaining the
+   repository ID, trusted-main, manual-dispatch and exact-source guards. Adapt
+   the receiver's route check without pretending the runner is self-hosted or
+   widening the general cohort-QC route. Preserve the old scientific records.
+2. Qualify the hosted native runtime before acquiring the restricted archive.
+   Use the [existing public reference bootstrap][reference-workflow], pinned
+   Reactome payload, R 4.5.x packages, Rust 1.95.0 and locked offline Cargo
+   dependencies. Record compiled native binary/build or image provenance,
+   including BiasedUrn and dependencies; DESCRIPTION/data pins and deparsed
+   functions do not identify every compiled library.
+3. Establish the exact archive delivery above. Receiving and empirical
+   comparison must use the complete frozen inputs within the same ephemeral
+   job. Retain separate input and empirical opt-ins and the verified local
+   `KABUKI_ENRICHMENT_REACTOME_FILE` configuration.
+4. Implement and review a private evidence lifecycle for detailed exchanges,
+   commands, outcomes, timings and failed attempts before temporary cleanup.
+   Public aggregate counters cannot replace those records for later scientific
+   discrepancy review. Do not upload private evidence to public artifacts.
+5. Qualify the changed route in Actions with invented controls, independently
+   review the exact source and receiving revision, then observe actual input
+   receiving, empirical execution and cleanup. Prior source qualification
+   does not establish that the adapted route has executed.
 
 The observed settings did not contain `KABUKI_PRIVATE_INPUTS_ENABLED`,
 `KABUKI_EMPIRICAL_ENRICHMENT_ENABLED` or
@@ -124,24 +111,20 @@ does not itself enable empirical comparison. The empirical step additionally
 requires successful input receiving and its own explicit opt-in. Actual input
 receiving and empirical comparison must execute in the same approved job.
 
-The current [workflow source][private-workflow] declares a 65-minute job and a
+The existing [workflow source][private-workflow] declares a 65-minute job and a
 42-minute empirical step. Its seven declared step limits total 61 minutes.
 The empirical wrapper bounds the helper to 2,400 seconds with a 15-second
 termination grace per signal phase; the helper's individual private commands
 use a 5-second grace per phase. These are source-level limits, not observed
-runtime or evidence that interruption cleanup succeeds on an approved host.
-Keep both opt-ins off while lifecycle qualification and operational holds are
-outstanding.
+runtime or qualification of the prospective hosted adaptation. Keep both
+opt-ins off until delivery and the remaining technical prerequisites pass.
 
 The current cleanup removes the attempt's entire private checkout, including
 detailed exchanges, stderr/stdout and command receipts. Only validated aggregate
-receipts are selected for public artifact retention (14 days). Consequently,
-the current source does not yet provide the governed detailed-evidence retention
-needed for later independent scientific discrepancy review. Establish and review
-that arrangement before activation; do not export private evidence to public
-artifacts to fill this gap. Cleanup success must be checked independently from
-numerical success, and host interruption can prevent the cleanup step. An
-approved host destruction/reconciliation process remains necessary.
+receipts are selected for public artifact retention (14 days). The governed
+detailed-evidence retention/review path therefore remains to be implemented.
+Check cleanup independently from numerical success and retain an explicit
+interruption disposition when removal is not observed.
 
 Ranking assessment, resource profiling and a paired performance comparison
 remain unavailable in this increment. A successful native receiver or diagnostic
@@ -169,5 +152,9 @@ private dispatch, private input receiving or empirical scientific execution.
 [secrets]: https://github.com/edithatogo/rare-venomics/settings/secrets/actions
 [variables]: https://github.com/edithatogo/rare-venomics/settings/variables/actions
 [authority]: ../../source-access-ethics.md#8-december--owner-confirmation-for-current-use
-[github-security]: https://docs.github.com/en/actions/reference/security/secure-use
+[rights]: ../t00-rights-reconciliation-2026-12-10.json
+[historical-route]: ../t07-private-input-route-2026-12-28/README.md
+[input-contract]: ../../contracts/kabuki-enrichment-inputs-v1.json
+[consumer-decision]: ../t07-supported-domain-2026-12-28/consumer-decision.md
 [private-workflow]: ../../../.github/workflows/kabuki-private-inputs.yml
+[reference-workflow]: ../../../.github/workflows/performance-rust-qualification.yml

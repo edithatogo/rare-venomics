@@ -40,13 +40,80 @@
       "kind": "implementation",
       "path": ".github/workflows/performance-rust-qualification.yml",
       "sha256": "e0ca0d8988375ef9f5acd9fb3a6ab5cf0231247b8e7a4cd15fa4586be657bbfc"
+    },
+    {
+      "work_package": "WP-ASSURANCE-01",
+      "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+      "kind": "implementation",
+      "path": "_typos.toml",
+      "sha256": "ca3ed52794ffaf9451592aea4ff547b827dc850e738968c33621d7b256f91186"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "d50deab5290159edeb9895a4fd874351ef3fb4c2651fbd701e1d9efee67980c2"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "6169406950e466f63a93b07a831a6cf8128728d5bf37eb469121a45d70fdc3dd"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": ".github/workflows/performance-rust-qualification.yml",
+      "sha256": "411a493e6ca22a8d9b099d3723d1bb97c94dfcd8b8bcfcc20f97a2c8a6cc5fc3"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/contracts/kabuki-enrichment-empirical-v1.json",
+      "sha256": "084f2acb177309d9d8ad72e0160d182a0af9e17ea5e366959ed0e1a78631bf77"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+      "sha256": "80344762d21f3d57dff4ca6834e4b426d9af377f623f807af79a79a67f33e380"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "53ee923611375640a6154d29d48c7f3ebb4e4fa18c7cf809881fb52839be86d6"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+      "sha256": "6b992ab89aa942072f3138c13bfd29ab556db85eb630307897426cfc89968180"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "4490ef0df913d9c5198265f3df1fee4bdf011b19c3ea21810ac3247e9390377b"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "scripts/kabuki_empirical_enrichment.py",
+      "sha256": "fbf04a83325083233878b7b8f74394996dda835d7098208398b06b7e21263a91"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "scripts/tests/meth_enrichment_reference.R",
+      "sha256": "79e14992c4153ad4bcb8f981409d1afcf36882127fb302a5d31052ee7e5326b8"
     }
   ],
   "outstanding_assessments": [
     "actual private receiving and both empirical comparisons",
     "ranking assessment",
     "resource profiling and paired performance",
-    "compiled native runtime identity and approved host",
+    "compiled native runtime identity and qualified hosted execution route",
     "governed detailed private evidence retention and review",
     "independent empirical scientific assessment"
   ],
@@ -93,6 +160,43 @@
         "assurance": "failed documentation MD013 line-length; source reformatted without changing the gate"
       },
       "limits": "Invented archive/process evidence only; native R/Cargo responses in Python orchestration are simulated. No private data execution or empirical numerical agreement."
+    },
+    {
+      "candidate_revision": "5b979596c79fb4cc3926e58f66a2e775f8545766",
+      "tree": "c3ec5dc612a89268fae3d8df1f182c17a57489ee",
+      "focused_run": 52741208417,
+      "focused_job": 163234610525,
+      "focused_conclusion": "success",
+      "artifact_id": 18236846804,
+      "artifact_api_sha256": "a462f5781a26fef5b16fb60d0e45e5339b76a9063d8c74ac3d8afbbd082114b6",
+      "tests": {
+        "passed": 51,
+        "consumer_coverage_percent": 97,
+        "input_receiver_coverage_percent": 98,
+        "actual_process_controls_passed": 5,
+        "actual_process_controls_skipped": 0
+      },
+      "runtime_guard": "Actual invented children observed RUSTUP_AUTO_INSTALL=0 after the controller inherited1. This qualifies the environment override, not an actual missing-toolchain experiment.",
+      "ownership": "T07 and T08 context/conflict checks passed",
+      "format_and_types": "Ruff passed; seven files formatted; Pyright zero errors/warnings",
+      "assurance": {
+        "run": 52741208998,
+        "job": 163234613771,
+        "failure": "Three literal spelling findings in unchanged review evidence: typed Pyright counters and the recorded source-inspection command. Markdown now passed.",
+        "correction": "Three exact file-scoped literal exceptions preserve review bytes. No global word exception, file exclusion or review decision change."
+      },
+      "full_gates": "pending at this receipt",
+      "native_preservation": {
+        "run": 52741208386,
+        "job": 163234983316,
+        "artifact_id": 18236654528,
+        "artifact_sha256": "04396d913d6fb5cad84cde2eed859e9c053353cbb941451389a14e85815c17d2",
+        "conclusion": "failure",
+        "preservation_errors": 5,
+        "preservation_tests": 45,
+        "observed": "Five existing preservation tests rejected the changed historical exporter before native enrichment execution. Four Rust compiler/architecture jobs passed.",
+        "repair": "Restore the historical exporter byte-for-byte and use a separate empirical-only entry point. No preserved exporter identity or archive integrity gate is changed."
+      }
     }
   ],
   "receiving": {
@@ -103,7 +207,7 @@
   "post_focus_changes": {
     "rust": "Three formatting-only hunks from pinned rustfmt1.95.0; no compilation or project test was run locally.",
     "documentation": "Wrapped long Markdown tables without changing the gate; preserved accepted GSE116300 CpG admission and reconciled the later T07 extension/observation requirements.",
-    "private_runtime_guard": "Set RUSTUP_AUTO_INSTALL=0 for private subprocesses, because Cargo --offline alone does not disable rustup toolchain installation. Actual invented child controls start from inherited1 and require0. Fresh hosted verification is pending for these changed bytes.",
+    "private_runtime_guard": "Set RUSTUP_AUTO_INSTALL=0 for private subprocesses. Fresh candidate5b979 hosted process controls observed0 after inherited1; the earlier source-only review is preserved.",
     "rustup_documentation": "https://rust-lang.github.io/rustup/environment-variables.html",
     "independent_guard_review": {
       "agent": "engineering_review",
@@ -113,6 +217,32 @@
         "scripts/kabuki_empirical_enrichment.py": "fbf04a83325083233878b7b8f74394996dda835d7098208398b06b7e21263a91",
         "scripts/tests/test_kabuki_empirical_enrichment_processes.py": "3a2614574a5e292dc5fa402cde80c389f8d6cc92d40e97c953a2097c1bcca259"
       }
+    },
+    "native_profile_split": {
+      "historical_exporter": "scripts/tests/meth_enrichment_reference.R",
+      "empirical_exporter": "scripts/tests/kabuki_enrichment_reference.R",
+      "scope": "Separate entry point; same installed native methods and empirical CLI. Public hosted qualification is pending."
     }
+  },
+  "integration_base_update": {
+    "previous_main": "8bd359707be951416840888db37f2359d639400b",
+    "received_main": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "candidate_merge": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+    "observed": "PR567 Nextflow changes and their Assurance metadata are preserved; only the current typo configuration digest is refreshed in that metadata."
+  },
+  "owner_host_designation": {
+    "date": "2026-12-30",
+    "reply": "The rare-venomics repo. Open.",
+    "interpretation": "Ordinary ephemeral GitHub-hosted processing in the open repository; restricted archive, member, projection and log bytes remain excluded from public artifacts.",
+    "institutional_current_use": "previously confirmed; not reopened",
+    "current_workflow": "self-hosted route remains dormant pending prospective hosted adaptation and qualification",
+    "missing_access": "No workflow-readable delivery or secret is configured for the exact frozen archive. The existing Library file metadata identifies its original bytes; no private bytes were read here."
+  },
+  "hosted_route_test_first": {
+    "phase": "test-only; receiver still rejects github-hosted",
+    "new_control": "test_owner_designated_hosted_route_receives_and_self_hosted_stops_before_reads",
+    "expected_observation": "Invented hosted receiving must fail until the separately authorized scoped route implementation changes. Self-hosted receiving must subsequently be rejected before private access.",
+    "actual_hosted_private_execution": false,
+    "project_tests_run_locally": false
   }
 }

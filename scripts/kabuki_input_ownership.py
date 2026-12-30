@@ -13,6 +13,7 @@ ROUTE_PATHS = (
     ".github/workflows/kabuki-private-inputs.yml",
     "scripts/kabuki_enrichment_inputs.py",
     "scripts/kabuki_empirical_enrichment.py",
+    "scripts/tests/kabuki_enrichment_reference.R",
     "scripts/kabuki_input_ownership.py",
     "scripts/tests/test_kabuki_enrichment_inputs.py",
     "scripts/tests/test_kabuki_empirical_enrichment.py",

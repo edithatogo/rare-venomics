@@ -24,7 +24,7 @@ PROTOCOL = "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md
 COMPANION = (
     "research/qualification/t07-native-reference-attribution-2026-12-20/archive-companion.json"
 )
-NATIVE = "scripts/tests/meth_enrichment_reference.R"
+NATIVE = "scripts/tests/kabuki_enrichment_reference.R"
 RUST = "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs"
 INVENTORY_COLUMNS = ["package", "version", "role", "relative_path", "size_bytes", "sha256"]
 COUNTERS = (

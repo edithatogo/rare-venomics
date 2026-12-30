@@ -6,6 +6,9 @@ inputs. The [prospective protocol](protocol.md) and
 [contract](../../contracts/kabuki-enrichment-empirical-v1.json) bind its intended
 comparison. The existing synthetic enrichment route retains its original
 4,000/200 input profile and acceptance criteria.
+Its native exporter remains byte-identical to the received archive companion.
+The empirical consumer has a separate GPL-noticed R entry point,
+`scripts/tests/kabuki_enrichment_reference.R`, using the same installed methods.
 
 ## Acceptance boundary
 
@@ -47,14 +50,15 @@ those boundaries.
 ## Operational status and next receiving sequence
 
 The [dated settings observation](operational-readiness.md) records missing
-runner, environment and archive-access configuration. The private execution
-opt-in remains disabled. The previously confirmed institutional determination
-for current use is retained; approval of the exact host and execution
-arrangement remains a separate prerequisite.
+environment and archive-access configuration. The owner has designated the open
+repository for ordinary ephemeral GitHub-hosted processing. The private
+execution opt-in remains disabled while the hosted source adaptation, exact
+archive delivery, runtime and evidence lifecycle are qualified. The confirmed
+institutional determination for current use is retained.
 
 Receive the substantive code and prospective contract through current-base
 hosted checks, independent review, protected merge and fresh main verification.
-Then establish the approved execution arrangement, verify its private access
+Then qualify the designated hosted execution arrangement, verify private access
 and runtime identities, run both complete empirical families, and receive the
 validated aggregate assessment plus actual cleanup outcome. Unavailable or
 failed stages remain visible. Broader T07 observation windows and other

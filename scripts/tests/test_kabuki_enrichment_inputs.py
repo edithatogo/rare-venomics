@@ -345,6 +345,36 @@ class PrivateInputReceiving(unittest.TestCase):
             ("check-ignore", "--", "data/silver/kabuki-input-projection"),
         )
 
+    def test_owner_designated_hosted_route_receives_and_self_hosted_stops_before_reads(self):
+        with (
+            self.subTest(route="github-hosted"),
+            patch.dict(os.environ, {"RUNNER_ENVIRONMENT": "github-hosted"}),
+        ):
+            receipt = self.run_attempt("owner-hosted")
+            receiving.validate_public_receipt(receipt)
+            self.assertEqual(receipt["status"], "received")
+            self.assertEqual(receipt["source_revision"], self.environment["GITHUB_SHA"])
+            self.assertEqual(receipt["run_id"], self.environment["GITHUB_RUN_ID"])
+            self.assertEqual(receipt["families"], self.contract["families"])
+            self.assertEqual(
+                (self.root / "data/silver/owner-hosted/primary-universe.tsv").read_bytes(),
+                b"probe\ncg00000002\ncg00000001\n",
+            )
+            self.download.assert_called_once()
+
+        self.download.reset_mock()
+        self.source_mock.reset_mock()
+        with (
+            self.subTest(route="self-hosted"),
+            patch.dict(os.environ, {"RUNNER_ENVIRONMENT": "self-hosted"}),
+            patch.object(receiving, "archive_url", wraps=receiving.archive_url) as secret_read,
+        ):
+            self.assert_failure(self.run_attempt("wrong-host"), "guard")
+            secret_read.assert_not_called()
+            self.source_mock.assert_not_called()
+            self.download.assert_not_called()
+            self.assertFalse((self.root / "data/silver/wrong-host").exists())
+
     def test_wrong_route_is_rejected_before_secret_or_network(self):
         cases = {
             "GITHUB_ACTIONS": "false",
