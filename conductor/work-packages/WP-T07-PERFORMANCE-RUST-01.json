@@ -232,7 +232,8 @@
         "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
         "research/contracts/kabuki-enrichment-empirical-v1.json",
         "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
-        "research/qualification/t07-empirical-consumer-2026-12-30/README.md"
+        "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+        "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs"
       ]
     },
     {
@@ -273,8 +274,7 @@
     {
       "owner": "scientific_profile",
       "paths": [
-        "scripts/tests/meth_enrichment_reference.R",
-        "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs"
+        "scripts/tests/meth_enrichment_reference.R"
       ]
     },
     {
@@ -582,7 +582,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/kabuki-inputs-qualification.yml",
-      "sha256": "fb939275d20534c698d51a7973687811a5ad1dab9005e83ed111e0de869b0128"
+      "sha256": "d50deab5290159edeb9895a4fd874351ef3fb4c2651fbd701e1d9efee67980c2"
     },
     {
       "kind": "acceptance",
@@ -592,7 +592,7 @@
     {
       "kind": "implementation",
       "path": "scripts/kabuki_input_ownership.py",
-      "sha256": "fb5c2ca434137f47eaede8400520370731ca730efd28699be15d59956a80a024"
+      "sha256": "6169406950e466f63a93b07a831a6cf8128728d5bf37eb469121a45d70fdc3dd"
     },
     {
       "kind": "acceptance",
@@ -837,15 +837,15 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
-      "sha256": "0c19da9f6dc4415895e27caeb0555c1f0b10717cfb5a94eb1362ff3c08bf66df"
+      "sha256": "e1356cd0c5871b545b93c5adb0b4f97290915116102fbf49a094de3ea0865e3d"
     },
     {
-      "kind": "review",
+      "kind": "acceptance",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-initial.json",
       "sha256": "3cbbe3af556b33e03ba491dc641970bbaa5b25c333ee2d5244caa47b9dfbe50e"
     },
     {
-      "kind": "review",
+      "kind": "acceptance",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-initial.json",
       "sha256": "ac909fa31e0912e1926f529773b89f36a9c85ccb8a9f7c622601d39b61e5afb6"
     },
@@ -867,7 +867,12 @@
     {
       "kind": "implementation",
       "path": "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
-      "sha256": "6d43ee9fa3e026b2258509e0ae3c80833ccb90fd0cd8b2dac40f49dfca7e9230"
+      "sha256": "7833ad46da98392bd74af88984f70fb242c17607ce00adc284cf196d374aaa6b"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment_processes.py",
+      "sha256": "60df685389649c81cd13125117d6bea586d64ae472f4d919b029e4c1f384ef9c"
     }
   ],
   "exclusions": [

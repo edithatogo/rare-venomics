@@ -181,10 +181,10 @@ fn write_kabuki_summary(
         };
         fields.push(format!("  \"{key}\": {encoded}"));
     }
-    write!(
+    writeln!(
         output,
         "{{\n  \"schema\": \"kabuki-enrichment-comparison-summary-v1\",\n  \
-         \"input_family\": \"{family}\",\n{}\n}}\n",
+         \"input_family\": \"{family}\",\n{}\n}}",
         fields.join(",\n")
     )?;
     Ok(())

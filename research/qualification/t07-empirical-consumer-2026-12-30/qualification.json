@@ -46,5 +46,22 @@
     "compiled native runtime identity and approved host",
     "governed detailed private evidence retention and review",
     "independent empirical scientific assessment"
+  ],
+  "hosted_attempts": [
+    {
+      "candidate_revision": "f8c95d49d15f3db9280cb5e25ff1312bf96e8762",
+      "tree": "556a870c7aed34e75ccee0960de8a98939d7d1cc",
+      "focused_run": 52738017834,
+      "focused_job": 163223906290,
+      "focused_conclusion": "failure",
+      "tests": {
+        "passed": 46,
+        "consumer_coverage_percent": 97,
+        "input_receiver_coverage_percent": 98
+      },
+      "failure": "Conductor context rejected two new evidence entries whose kind was review; the pinned engine accepts implementation, execution, acceptance and receiving. Initial reviews remain changes-requested evidence; the supported acceptance evidence category does not relabel their decisions.",
+      "format_and_types": "not reached",
+      "full_gates": "pending"
+    }
   ]
 }

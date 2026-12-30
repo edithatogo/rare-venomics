@@ -16,6 +16,7 @@ ROUTE_PATHS = (
     "scripts/kabuki_input_ownership.py",
     "scripts/tests/test_kabuki_enrichment_inputs.py",
     "scripts/tests/test_kabuki_empirical_enrichment.py",
+    "scripts/tests/test_kabuki_empirical_enrichment_processes.py",
     "scripts/tests/test_kabuki_input_ownership.py",
     "research/contracts/kabuki-enrichment-inputs-v1.json",
     "research/contracts/kabuki-enrichment-empirical-v1.json",
