@@ -233,7 +233,9 @@
         "research/contracts/kabuki-enrichment-empirical-v1.json",
         "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
         "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
-        "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs"
+        "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
+        "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+        "scripts/tests/test_kabuki_empirical_enrichment_processes.py"
       ]
     },
     {
@@ -280,22 +282,22 @@
     {
       "owner": "empirical_contract",
       "paths": [
-        "scripts/tests/test_kabuki_empirical_enrichment.py",
-        "scripts/tests/test_kabuki_empirical_enrichment_processes.py"
+        "scripts/tests/test_kabuki_empirical_enrichment.py"
       ]
     },
     {
       "owner": "operational_reconciliation",
       "paths": [
         "research/qualification/t07-empirical-consumer-2026-12-30/baseline.json",
-        "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
-        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-initial.json"
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-initial.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-repairs.json"
       ]
     },
     {
       "owner": "engineering_review",
       "paths": [
-        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-initial.json"
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-initial.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-repairs.json"
       ]
     }
   ],
@@ -817,7 +819,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
-      "sha256": "51af98e681a954d26f62cbc4a020ff5cc59368b9105fd2e89b2c7bbf4ca8e612"
+      "sha256": "80344762d21f3d57dff4ca6834e4b426d9af377f623f807af79a79a67f33e380"
     },
     {
       "kind": "implementation",
@@ -827,7 +829,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
-      "sha256": "09434de1000b085afbea91c05767cbc05a5bcba824e2539f05d2f714f02fba0c"
+      "sha256": "53ee923611375640a6154d29d48c7f3ebb4e4fa18c7cf809881fb52839be86d6"
     },
     {
       "kind": "implementation",
@@ -837,7 +839,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
-      "sha256": "e1356cd0c5871b545b93c5adb0b4f97290915116102fbf49a094de3ea0865e3d"
+      "sha256": "4490ef0df913d9c5198265f3df1fee4bdf011b19c3ea21810ac3247e9390377b"
     },
     {
       "kind": "acceptance",
@@ -852,7 +854,7 @@
     {
       "kind": "implementation",
       "path": "scripts/kabuki_empirical_enrichment.py",
-      "sha256": "6dc1d31a8616a82479c34c06f8fa2b498e9fb4212f5c59ebd2c53a80ca8a37a0"
+      "sha256": "fbf04a83325083233878b7b8f74394996dda835d7098208398b06b7e21263a91"
     },
     {
       "kind": "implementation",
@@ -867,12 +869,22 @@
     {
       "kind": "implementation",
       "path": "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
-      "sha256": "7833ad46da98392bd74af88984f70fb242c17607ce00adc284cf196d374aaa6b"
+      "sha256": "2651f27f673646e0179e8fe45c148f86d12d47dc799d44cf43dc51869dee46ed"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_kabuki_empirical_enrichment_processes.py",
-      "sha256": "60df685389649c81cd13125117d6bea586d64ae472f4d919b029e4c1f384ef9c"
+      "sha256": "3a2614574a5e292dc5fa402cde80c389f8d6cc92d40e97c953a2097c1bcca259"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-repairs.json",
+      "sha256": "ed54c646fb5cafd62af492c66f18dfcefbfb64a067656ca78f903327a16ef872"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-repairs.json",
+      "sha256": "abaae48d7dfa5ba7ad337788eba9826707b739829f8616a2cbeff00e15939bc3"
     }
   ],
   "exclusions": [

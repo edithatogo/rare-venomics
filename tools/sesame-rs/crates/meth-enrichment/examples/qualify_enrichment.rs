@@ -64,7 +64,10 @@ impl ExchangeProfile {
     }
 
     fn validate_counts(self, probes: usize, selected: usize) -> Result<()> {
-        ensure((probes, selected) == self.counts(), "frozen input axis drift")
+        ensure(
+            (probes, selected) == self.counts(),
+            "frozen input axis drift",
+        )
     }
 
     fn validate_metadata(self, metadata: &BTreeMap<String, String>) -> Result<()> {
@@ -143,7 +146,10 @@ fn write_kabuki_summary(
         .family()
         .ok_or_else(|| failure("synthetic exchange cannot issue a Kabuki summary"))?;
     ensure(
-        metrics.iter().map(|(key, _)| *key).eq(QUALIFICATION_METRICS),
+        metrics
+            .iter()
+            .map(|(key, _)| *key)
+            .eq(QUALIFICATION_METRICS),
         "incomplete aggregate summary",
     )?;
     let mut fields = Vec::new();
@@ -1392,10 +1398,7 @@ mod tests {
 
     #[test]
     fn kabuki_profiles_keep_the_two_frozen_axes_separate() {
-        for (name, probes, selected) in [
-            ("primary", 385_605, 283),
-            ("sensitivity", 401_271, 272),
-        ] {
+        for (name, probes, selected) in [("primary", 385_605, 283), ("sensitivity", 401_271, 272)] {
             let profile = ExchangeProfile::kabuki(name).unwrap();
             assert_eq!(profile.counts(), (probes, selected));
             profile.validate_counts(probes, selected).unwrap();

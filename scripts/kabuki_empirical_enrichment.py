@@ -276,6 +276,7 @@ def run_private(
                 stdout=stdout,
                 stderr=stderr,
                 start_new_session=True,
+                env={**os.environ, "RUSTUP_AUTO_INSTALL": "0"},
             )
             try:
                 returncode = process.wait(timeout=seconds)

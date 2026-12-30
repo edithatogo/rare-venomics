@@ -67,14 +67,31 @@ Catalogue presence is not an accepted frozen enrichment input. The new contract
 admits only the two explicitly named Kabuki projections; none of the rows below
 inherits a numerical or scientific result from another dataset.
 
-| Candidate | Reusable component | Evidence required before an extension |
+| Candidate | Reuse | Remaining gate |
 | --- | --- | --- |
-| Kabuki primary and sensitivity | Existing HM450 mapping, complete native families and private orchestration | Actual same-job receiving, approved runtime/evidence lifecycle, both empirical comparisons and independent assessment |
-| Kabuki replication GSE116300 | The same receiving and comparison structure | Its own molecular eligibility, independence, preprocessing, frozen universe/foreground and signed admission record |
-| Kabuki EPIC GSE218186 | Contracts and comparison orchestration | Platform-specific annotation closure and qualification, plus independent cohort and covariate evidence |
-| Sotos/Weaver GSE74432 | HM450 comparison components where the platform is verified | Separate NSD1/EZH2 eligibility, controls, rights, frozen projections, native provenance and assessment |
-| Sotos EPIC GSE191276 | Shared validation structure | EPIC reference qualification, three individual cases/three individual controls kept distinct from the pooled DNA sample, and accepted frozen results |
-| ADNP GSE152427 | Shared input/provenance and family assessment structure | Qualified affected identifiers and mutation classes, independence, rights, accepted preprocessing and frozen projections |
+| Kabuki primary/sensitivity | HM450 comparison | Actual execution/review |
+| Kabuki GSE116300 | Receiving/comparison | Frozen enrichment scope |
+| Kabuki EPIC GSE218186 | Contracts/orchestration | Platform qualification |
+| Sotos/Weaver GSE74432 | HM450 components | Separate disease admissions |
+| Sotos EPIC GSE191276 | Validation structure | EPIC and cohort admission |
+| ADNP GSE152427 | Provenance/family assessment | Affected sample admission |
+
+The named Kabuki families still require actual same-job receiving, the approved
+runtime and evidence lifecycle, both empirical comparisons and independent
+assessment. Every extension must retain its applicable molecular eligibility,
+independence, rights, accepted preprocessing, frozen universe/foreground, native
+provenance and admission record. Do not reopen a previously accepted admission.
+
+The accepted GSE116300 CpG replication admission remains valid. A new enrichment
+consumer needs separately frozen enrichment families, original accepted-output
+provenance and qualified execution/review. GSE218186 needs platform-specific
+annotation closure and qualification, plus independent cohort and covariate
+evidence. HM450 components are reusable for GSE74432 only
+where that platform is verified; its NSD1 and EZH2 strata need separate controls
+and assessment. GSE191276 requires EPIC reference qualification and must keep
+its three individual cases and three individual controls distinct from the
+pooled DNA sample. GSE152427 requires qualified affected identifiers and
+mutation classes. None receives automatic acceptance from the Kabuki result.
 
 RNA datasets and unresolved methylation/RNA pairing are outside this selected-CpG
 consumer. Ranking diagnostics, resource profiling, paired performance and any
@@ -82,4 +99,50 @@ broader observation window retain their explicit outstanding status. The native
 reference remains in place; no default backend or consumer-admission record is
 changed by this package.
 
+## Remaining T07 extension requirements
+
+All ten original T07 milestones are complete in
+[the dependency record](../../../conductor/dependencies.json). The active
+[P01-P12 performance and Rust extension][performance] does not reopen the
+accepted native first-CpG route, selected40 admission or twelve received Kabuki
+discovery/replication cells. Current consumer decisions take precedence over
+older incomplete-discovery planning text.
+
+The named HM450, EPIC and EPICv2 technical-pair comparisons retain their received
+six-stage result using the R-selected background. Independent background
+selection, cohort/default replacement and supported performance claims remain
+outside that acceptance. The native preservation and bounded evaluator
+restoration exercises are also complete within their recorded scopes.
+
+The latest [retained observation update][window], dated 29 December, records
+ten scheduled dates: four failed, six split across runtimes and zero eligible
+dates. Four dates remain, so the minimum of ten qualifying dates cannot be met.
+Preserve the frozen window through 2 January and its assessment on
+3 January 2027 at 13:17 Australia/Brisbane. Keep the missing anchor closure and
+failed/split dates visible. A subsequent attempt needs a separately approved
+prospective window, stable source/runtime, verified aggregate access and six
+comparable blocks; do not reset the anchor or count retries as new dates.
+
+Remaining performance workloads need frozen source/lock/input/oracle manifests,
+validated measurement scope, missing whole-job resource observations, direct
+native profiling and matched uninstrumented repetitions. Existing clocks,
+allocation reductions or faster observed medians do not establish the required
+performance claim. The stopped adjacent-mask rank trial remains stopped under
+its runtime-change rule, including its four unrun dispatches in the denominator.
+
+Additional domains, platforms or custom sets need independent references and
+complete-family qualification. Before a default backend changes, a real frozen
+consumer still needs downstream shadow comparison, restart/interruption safety,
+rollback, release reproducibility and exact-source review. Dependency changes
+need affected-consumer requalification; the bounded evaluator rehearsal does
+not satisfy that general requirement.
+
+Selected-CpG missMethyl comparison does not admit the distinct T02 Brown/CAMERA
+programme, whose covariance/inter-gene correlation, method-review, calibration
+and frozen-protocol gates remain. T03 and broader interpretation/publication
+retain their own N0-N3, contribution and clinical-validity requirements. An
+inconclusive replacement decision remains a valid outcome.
+
 [consumer]: ../t07-supported-domain-2026-12-28/consumer-decision.md
+[performance]: ../../../conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md
+[window]: ../t07-measurement-2026-12-29/limma-window-update.json

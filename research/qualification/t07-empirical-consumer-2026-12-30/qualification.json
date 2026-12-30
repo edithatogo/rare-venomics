@@ -11,10 +11,13 @@
     "artifact_id": 18233733776,
     "archive_sha256": "920b98c6ce7eb16b45fef1e513c0913474d9656d987b147b4c30b09b444d44de",
     "log_sha256": "9320426cf0b1fccee69b9648b68c3018b2768cc44481393341f479a45a4f7441",
-    "observed": "Eight Rust E0433 compiler errors: ExchangeProfile does not yet exist. This is an expected test-first failure, not accepted source."
+    "observed": "Eight Rust E0433 compiler errors: ExchangeProfile does not yet exist. This is an expected test-first failure, not accepted source.",
+    "strict_run_id": 52734316652,
+    "strict_job_id": 163211436665,
+    "python_red_observed": "Original native-hook diagnostics report ModuleNotFoundError for kabuki_empirical_enrichment before the implementation existed."
   },
   "candidate_qualification": "pending",
-  "independent_review": "changes_requested; repair verification pending",
+  "independent_review": "initial changes-requested reviews preserved; affected-source repair reviews conditionally accept observed focused scope, subject to full gates and exact receiving",
   "actual_private_execution": false,
   "empirical_scientific_qualification": "unexecuted",
   "production_replacement": false,
@@ -62,6 +65,54 @@
       "failure": "Conductor context rejected two new evidence entries whose kind was review; the pinned engine accepts implementation, execution, acceptance and receiving. Initial reviews remain changes-requested evidence; the supported acceptance evidence category does not relabel their decisions.",
       "format_and_types": "not reached",
       "full_gates": "pending"
+    },
+    {
+      "candidate_revision": "eb749de30da39dea1bd79054dea864e293fe4a18",
+      "tested_merge_revision": "e06ece4e59a8bbcc1442ce7682890ebee8a92e6d",
+      "tree": "0f0629aab70f1852c904251fd2a22dbe34e3775a",
+      "focused_run": 52738693816,
+      "focused_job": 163226168972,
+      "focused_conclusion": "success",
+      "artifact_id": 18235277865,
+      "artifact_sha256": "dc16182038b7a75dcc01edd03bb8d8cf91099580b12f9dfa98a3fcb8c28314d7",
+      "tests": {
+        "passed": 51,
+        "consumer_coverage_percent": 97,
+        "input_receiver_coverage_percent": 98,
+        "actual_process_controls_passed": 5,
+        "actual_process_controls_skipped": 0
+      },
+      "ownership": "T07 and T08 context/conflict checks passed",
+      "format_and_types": "Ruff passed; seven files formatted; Pyright zero errors/warnings",
+      "full_gates": {
+        "strict_run": 52738693815,
+        "strict": "pending at this receipt",
+        "p1_run": 52738693803,
+        "p1": "pending at this receipt",
+        "assurance_run": 52738694312,
+        "assurance": "failed documentation MD013 line-length; source reformatted without changing the gate"
+      },
+      "limits": "Invented archive/process evidence only; native R/Cargo responses in Python orchestration are simulated. No private data execution or empirical numerical agreement."
     }
-  ]
+  ],
+  "receiving": {
+    "pull_request": 566,
+    "status": "pending full gates and protected receiving",
+    "record_location": "Exact final candidate checks and receiving-main receipts are linked from PR566; pre-receiving results do not establish main acceptance."
+  },
+  "post_focus_changes": {
+    "rust": "Three formatting-only hunks from pinned rustfmt1.95.0; no compilation or project test was run locally.",
+    "documentation": "Wrapped long Markdown tables without changing the gate; preserved accepted GSE116300 CpG admission and reconciled the later T07 extension/observation requirements.",
+    "private_runtime_guard": "Set RUSTUP_AUTO_INSTALL=0 for private subprocesses, because Cargo --offline alone does not disable rustup toolchain installation. Actual invented child controls start from inherited1 and require0. Fresh hosted verification is pending for these changed bytes.",
+    "rustup_documentation": "https://rust-lang.github.io/rustup/environment-variables.html",
+    "independent_guard_review": {
+      "agent": "engineering_review",
+      "mode": "source inspection only",
+      "decision": "The explicit override addresses the absent-toolchain auto-install path; fresh hosted controls required. Prior review and51-test results are not relabelled as testing this change.",
+      "files": {
+        "scripts/kabuki_empirical_enrichment.py": "fbf04a83325083233878b7b8f74394996dda835d7098208398b06b7e21263a91",
+        "scripts/tests/test_kabuki_empirical_enrichment_processes.py": "3a2614574a5e292dc5fa402cde80c389f8d6cc92d40e97c953a2097c1bcca259"
+      }
+    }
+  }
 }

@@ -27,6 +27,8 @@ root = Path(sys.argv[1])
 mode = sys.argv[2]
 role = sys.argv[3] if len(sys.argv) > 3 else "child"
 os.umask(0o077)
+if os.environ.get("RUSTUP_AUTO_INSTALL") != "0":
+    raise RuntimeError("private commands must not auto-install a toolchain")
 
 def term(_signum, _frame):
     (root / f"{role}.term").write_text("cleanup observed\\n", encoding="utf-8")
@@ -154,6 +156,7 @@ class EmpiricalProcessControls(unittest.TestCase):
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             start_new_session=True,
+            env={**os.environ, "RUSTUP_AUTO_INSTALL": "1"},
         )
         self.controllers.append(controller)
         return folder, controller

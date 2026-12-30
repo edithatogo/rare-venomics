@@ -6,13 +6,18 @@ settings while the source baseline was
 `8bd359707be951416840888db37f2359d639400b`. The observations below describe that
 inspection, not permanent repository state.
 
-| Component | Observed state | Remaining action |
-| --- | --- | --- |
-| Self-hosted runners | No runners configured | Select and approve the actual execution host before registration |
-| Environments | No environments configured | Establish the approved private environment and branch restrictions |
-| Environment/repository secrets | No secrets configured | Custodian supplies governed read-only archive access through secret management |
-| Repository variables | Only `COLAB_PREFLIGHT_ENABLED=true` | Keep both private-input and empirical opt-ins absent or false until their prerequisites are verified |
-| Actual private receiving | No private dispatch observed in the inspected workflow history | Execute the reviewed route only after the operational prerequisites are met |
+| Component | Observed state |
+| --- | --- |
+| Self-hosted runners | None configured |
+| Environments | None configured |
+| Environment/repository secrets | None configured |
+| Repository variables | Only `COLAB_PREFLIGHT_ENABLED=true` |
+| Private dispatches | None in the inspected history |
+
+Select and approve the actual host before registration. Establish the approved
+private environment and branch restrictions, then let the custodian supply
+read-only archive access through secret management. Keep both opt-ins absent
+or false until the prerequisites below are verified.
 
 Settings inspected: [runners][runners], [environments][environments],
 [Actions secrets][secrets] and [Actions variables][variables]. No settings were
@@ -72,14 +77,44 @@ architecture requires corresponding reviewed source/identity guards.
 
 The following prerequisites remain explicit holds:
 
-| Prerequisite | Evidence required before activation |
-| --- | --- |
-| Approved execution and access | Actual host or service, approved architecture, custodian, execution identity, archive access, and output/retention conditions within the recorded institutional scope |
-| Detailed private evidence | An approved same-boundary arrangement to retain and independently review native exchanges, comparisons, commands, outcomes, timing, and failed attempts before temporary cleanup; then verified disposal according to those conditions |
-| Compiled native runtime closure | Reviewed binary/build or immutable-image provenance covering the native libraries and their dependencies, including the compiled BiasedUrn implementation; the current DESCRIPTION/data pins, deparsed R functions, session record and executable digests do not close every compiled library |
-| Preinstalled offline runtime | The contracted R 4.5.x packages and pinned reference payload, Rust 1.95.0 and a complete locked Cargo dependency cache; the helper uses `cargo --locked --offline` and does not install R packages or provision a host |
-| Separate empirical configuration | A verified local Reactome payload selected by `KABUKI_ENRICHMENT_REACTOME_FILE`, and an explicit `KABUKI_EMPIRICAL_ENRICHMENT_ENABLED=true` only after empirical prerequisites are met |
-| Hosted qualification | Meaningful invented-input checks of source/input binding, process termination, failure propagation and receipt validation, followed by independent review of the exact receiving revision |
+### Approved execution and access
+
+Record the actual host or service, approved architecture, custodian, execution
+identity, archive access, and output/retention conditions within the recorded
+institutional scope.
+
+### Detailed private evidence
+
+Establish an approved same-boundary arrangement to retain and independently
+review native exchanges, comparisons, commands, outcomes, timing, and failed
+attempts before temporary cleanup. Then verify disposal according to those
+conditions.
+
+### Compiled native runtime closure
+
+Require reviewed binary/build or immutable-image provenance for the native
+libraries and their dependencies, including compiled BiasedUrn. The current
+DESCRIPTION/data pins, deparsed R functions, session record and executable
+digests do not close every compiled library.
+
+### Preinstalled offline runtime
+
+Provision the contracted R 4.5.x packages and pinned reference payload, Rust
+1.95.0 and a complete locked Cargo dependency cache. The helper uses
+`cargo --locked --offline`; it does not install R packages or provision a host.
+
+### Separate empirical configuration
+
+Select the verified local Reactome payload with
+`KABUKI_ENRICHMENT_REACTOME_FILE`. Set
+`KABUKI_EMPIRICAL_ENRICHMENT_ENABLED=true` only after the empirical
+prerequisites are met.
+
+### Hosted qualification
+
+Require meaningful invented-input checks of source/input binding, process
+termination, failure propagation and receipt validation. Obtain independent
+review of the exact receiving revision.
 
 The observed settings did not contain `KABUKI_PRIVATE_INPUTS_ENABLED`,
 `KABUKI_EMPIRICAL_ENRICHMENT_ENABLED` or

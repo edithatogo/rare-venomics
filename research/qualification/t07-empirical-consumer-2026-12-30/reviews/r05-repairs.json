@@ -1,0 +1,383 @@
+{
+  "schema_version": 2,
+  "review_id": "t07-empirical-consumer-r05-repairs-2026-12-30",
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "eb749de30da39dea1bd79054dea864e293fe4a18",
+  "candidate_tree": "0f0629aab70f1852c904251fd2a22dbe34e3775a",
+  "base_revision": "8bd359707be951416840888db37f2359d639400b",
+  "prior_review": {
+    "path": "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-initial.json",
+    "sha256": "ac909fa31e0912e1926f529773b89f36a9c85ccb8a9f7c622601d39b61e5afb6",
+    "preserved": true
+  },
+  "scope": "Affected R05 repair review of exact process lifecycle, timeout envelope, closed public receipts, frozen inputs and references, R/Rust profiles, ownership integration and original hosted invented-input/process evidence. Conditional engineering source acceptance only.",
+  "execution_mode": "Actual independent agent source and artifact review. Local repository and original ZIP reads plus independent GitHub job-log, step, workflow-state and merge-tree reads. No project tests, scientific analysis, compiler, formatter or private execution run locally by this reviewer.",
+  "reviewers": [
+    {
+      "agent": "/root/engineering_review",
+      "model": "GPT-6 Astra Pro",
+      "provider_build": "not exposed",
+      "roles": [
+        "R05"
+      ],
+      "independent_of_author": true,
+      "authorized_write": "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-repairs.json"
+    }
+  ],
+  "reviewed_overlays": [
+    {
+      "path": "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
+      "committed_blob": "a97b6424ec84a3daa232b1a48f28cc05b38161d1",
+      "reviewed_blob": "3f8381bc4cbbecf3714b5914d5fd769658c88f9b",
+      "sha256": "2651f27f673646e0179e8fe45c148f86d12d47dc799d44cf43dc51869dee46ed",
+      "observation": "Three formatting-only hunks: multiline ensure arguments, iterator chaining and test-array layout. No changed acceptance value, condition, profile or calculation identified. Official Rust 1.95 formatter provenance was reported by the integrator; reviewer inspected the diff without running the formatter.",
+      "in_focused_test_tree": false
+    },
+    {
+      "path": "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+      "committed_blob": "a074818ed9b06d7a367b941651330304b9e7d6ef",
+      "reviewed_blob": "91dba3a26325fb443c708b706fb3011d72042d22",
+      "sha256": "ba204536637cea038190729c234e360c7e104a21d17c07029d7ca77a45e6974a",
+      "observation": "Adds the separate repair-review paths to their respective owners and transfers operational-readiness.md from operational_reconciliation to root for the announced serial formatting repair. The old readiness owner entry is removed. Final expanded path ownership still requires hosted verification.",
+      "in_focused_test_tree": false
+    },
+    {
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+      "reviewed_blob": "e5baa385ef47f5478a900d2084182f55b2dd3ab2",
+      "sha256": "264536456c3a74e80883c04ec838faff3f24e62801cfb1c6a2f614ab0e824105",
+      "observation": "Long table content moved to shorter rows and adjacent wrapped requirements. No automatic cohort, scientific, ranking or performance admission introduced.",
+      "in_focused_test_tree": false
+    },
+    {
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "reviewed_blob": "d0ed11253ea97c502321ce1631572796605ea048",
+      "sha256": "53ee923611375640a6154d29d48c7f3ebb4e4fa18c7cf809881fb52839be86d6",
+      "observation": "Long tables replaced with short observations and wrapped prerequisite sections. Host/access, compiled-runtime, detailed-evidence, offline-runtime, separate opt-in and hosted-review requirements remain explicit. No executable or protocol change.",
+      "in_focused_test_tree": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Terminate and reap native process groups before cleanup on timeout or cancellation.",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py blob 458e07b465c63e7c6303a4181178bebd6abeccfa",
+        ".github/workflows/kabuki-private-inputs.yml blob 2f475f764c34a4b45fcb81d50b2811d1760e5945",
+        "scripts/tests/test_kabuki_empirical_enrichment_processes.py blob 8a550c11acba0c8b6017e688f3ffda8deaadecb0",
+        "Actions 52738693816 / job 163226168972",
+        "Artifact 18235277865 synthetic.log"
+      ],
+      "observation": "The helper now uses plain Popen with start_new_session, explicit bounded waits, SIGTERM followed by SIGKILL for the process group, and suppression of repeated SIGINT/SIGTERM during cleanup. No implicit unbounded Popen context-manager exit remains. A protected final block restores handlers. Private invocation receipts record command, status, final exit code, timeout, grace and elapsed wall time. The outer workflow uses the same helper with 15-second grace per phase; inner calls default to 5 seconds.",
+      "interpretation": "The original lifecycle source defect is repaired for the reviewed boundary. Original hosted invented controls passed success/nonzero exit, timeout with resistant child and grandchild, SIGINT, SIGTERM, repeated cancellation and nested outer cancellation, checking stopped descendants and private receipt modes.",
+      "recommended_action": "Retain these controls in final full qualification. Approved-host cleanup and host-loss reconciliation remain separate operational evidence.",
+      "status": "resolved",
+      "verification": {
+        "method": "Exact source inspection and original hosted evidence; no local execution.",
+        "process_test_methods_passed": 5,
+        "process_tests_skipped": 0,
+        "nested_fixture_limit": "The actual nested fixture uses a shortened 1-second inner grace and 15-second outer grace; production 5-second inner and 15-second outer values were independently checked in source."
+      }
+    },
+    {
+      "id": "R05-02",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Reserve job-level headroom for cleanup and aggregate receipt retention.",
+      "evidence": [
+        ".github/workflows/kabuki-private-inputs.yml blob 2f475f764c34a4b45fcb81d50b2811d1760e5945",
+        "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md"
+      ],
+      "observation": "The job envelope is now 65 minutes. Declared step limits are 1, 2, 2, 10, 42, 2 and 2 minutes, totalling 61. The empirical outer command remains bounded to 2400 seconds. Inner scientific computation deadlines were not expanded to manufacture a pass.",
+      "interpretation": "The scheduling regression is repaired with four minutes of declared headroom. This is static budget evidence, not an empirical runtime or approved-host cleanup result.",
+      "recommended_action": "Retain the limits and verify actual cleanup separately after an approved private attempt.",
+      "status": "resolved"
+    },
+    {
+      "id": "R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Close actual compiled native runtime identity before empirical activation.",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py: reference_inventory, R_PREFLIGHT, prepare_runtime",
+        "scripts/tests/meth_enrichment_reference.R: installed-input inventory",
+        "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md"
+      ],
+      "observation": "The 13 installed-input pins and 8 deparsed-function pins remain intact, but they do not identify every loaded compiled library. Readiness now expressly requires reviewed binary/build or immutable-image provenance, including compiled BiasedUrn and dependencies.",
+      "interpretation": "The limitation is retained accurately. No runtime mismatch was observed, and no empirical runtime has been qualified by this repair.",
+      "recommended_action": "Keep activation disabled until the approved concrete runtime closes this identity requirement.",
+      "status": "held"
+    },
+    {
+      "id": "R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Retain sufficient private evidence for numerical discrepancy investigation.",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py: invocation receipts",
+        ".github/workflows/kabuki-private-inputs.yml: cleanup and aggregate artifacts",
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+        "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+        "Actions 52738693816 process controls"
+      ],
+      "observation": "Structured invocation recording is repaired and the hosted controls check its outcome, final exit code, timeout, grace, elapsed time and private file modes. The workflow still deletes detailed exchanges and logs. Protocol and readiness explicitly require an approved same-boundary retention or review arrangement before cleanup and state that aggregate counters are insufficient for later discrepancy attribution.",
+      "interpretation": "Private execution observability improved, but the approved detailed-evidence lifecycle is still unimplemented. This remains an activation hold and does not authorize public private-data export.",
+      "recommended_action": "Implement and independently review that approved evidence lifecycle before activation. Preserve the R06-02 hold.",
+      "status": "held",
+      "partially_resolved": "Structured private command/outcome/timing evidence.",
+      "cross_review_finding": "R06-02"
+    }
+  ],
+  "source_rechecks": [
+    {
+      "check": "Frozen axes and immutable inputs",
+      "outcome": "No further confirmed defect identified.",
+      "evidence": "Same-job source/tree/run/attempt and contract linkage; original archive, seven members and five projections checked before/after use; exact primary 385605/283 and sensitivity 401271/272 R axes and foreground order."
+    },
+    {
+      "check": "R/Rust profiles and complete native receiving",
+      "outcome": "No further confirmed source-interface defect identified; actual native qualification remains pending.",
+      "evidence": "Explicit empirical metadata and family counts; raw native values preserved; correction limited to the established zero-DE rule; full-family BH and decisions checked; default 4000/200 synthetic selection and explicit-profile-only JSON summary preserved."
+    },
+    {
+      "check": "Closed public aggregate boundary",
+      "outcome": "Source controls retained and focused invented checks passed.",
+      "evidence": "Exact key sets, bounded counters, closed stages and false admission flags; private process logs, bounded stdout receipt read and only three explicitly named aggregate artifacts. Passing tests cover partial families, redaction, receipt drift and final rechecks."
+    },
+    {
+      "check": "Ownership integration",
+      "outcome": "Focused tested path set passed; final expanded set remains a gate.",
+      "evidence": "All 18 focused changed paths partitioned exactly once into T07; empty T08 retained; both context/conflict checks ran and both conflict artifacts contain errors=[]. New repair paths and the serial readiness transfer were inspected separately."
+    },
+    {
+      "check": "Ranking and performance",
+      "outcome": "Outstanding status explicit.",
+      "evidence": "Protocol/readiness retain ranking assessment, resource profiling and paired performance as unavailable. Wall-time records create no speed or efficiency claim."
+    }
+  ],
+  "hosted_evidence": {
+    "run_id": 52738693816,
+    "job_id": 163226168972,
+    "attempt": 1,
+    "conclusion": "success",
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52738693816",
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52738693816/job/163226168972",
+    "tested_merge_revision": "e06ece4e59a8bbcc1442ce7682890ebee8a92e6d",
+    "tested_merge_tree": "0f0629aab70f1852c904251fd2a22dbe34e3775a",
+    "merge_identity": "Independently fetched the exact merge commit through GitHub API. Its tree equals the candidate tree; parents are the recorded base and candidate.",
+    "artifact": {
+      "id": 18235277865,
+      "name": "kabuki-input-route-qualification-52738693816-1",
+      "size_bytes": 89358,
+      "sha256": "dc16182038b7a75dcc01edd03bb8d8cf91099580b12f9dfa98a3fcb8c28314d7",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/52738693816/artifacts/18235277865",
+      "verification": "Original ZIP SHA256 matched the supplied pin and independently fetched upload-log digest. Members were read without extracting or executing code.",
+      "inspected_members": [
+        "synthetic.log",
+        "coverage.txt",
+        "ownership.json",
+        "WP-T07-PERFORMANCE-RUST-01-conflicts.json",
+        "WP-T08-MEDALLION-CONTRACTS-01-conflicts.json"
+      ]
+    },
+    "tests": {
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "reported_seconds": 13.063,
+      "empirical_unit_methods": 29,
+      "real_invented_process_methods": 5,
+      "original_input_receiver_methods": 17,
+      "scope": "Real process controls ran on Linux GitHub Actions with wholly invented children; no scientific R/Rust computation was established by this workflow."
+    },
+    "coverage": {
+      "consumer": {
+        "statements": 300,
+        "missing_statements": 7,
+        "branches": 46,
+        "partial_branches": 1,
+        "reported_percent": 97
+      },
+      "original_receiver": {
+        "statements": 366,
+        "missing_statements": 4,
+        "branches": 76,
+        "partial_branches": 5,
+        "reported_percent": 98
+      },
+      "scope": "Focused branch-enabled coverage; not the final strict patch-coverage gate."
+    },
+    "formatting_and_types": {
+      "verification": "Independently read original job log and successful job-step summaries.",
+      "ruff_check": "passed",
+      "ruff_files_already_formatted": 7,
+      "pyright_errors": 0,
+      "pyright_warnings": 0,
+      "pyright_informations": 0
+    },
+    "ownership": {
+      "changed_paths": 18,
+      "t07_paths": 18,
+      "t08_paths": 0,
+      "t07_conflict_errors": 0,
+      "t08_conflict_errors": 0,
+      "context_and_conflicts_step": "success",
+      "authority_note": "Artifacts explicitly do not grant remote-state verification, scientific acceptance, status mutation or write authority."
+    }
+  },
+  "full_gate_snapshot": {
+    "scope": "Observed workflow states for the recorded candidate, not later final source.",
+    "runs": [
+      {
+        "run_id": 52738693815,
+        "name": "Strict CI",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "run_id": 52738693803,
+        "name": "P1 Rust and performance qualification",
+        "status": "pending",
+        "conclusion": null
+      },
+      {
+        "run_id": 52738694312,
+        "name": "Repository assurance qualification",
+        "status": "completed",
+        "conclusion": "failure"
+      },
+      {
+        "run_id": 52738693820,
+        "name": "Assurance deterministic gates",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "failure_followthrough": "Integrator identified MD013 overlong tables in new README/readiness as the repository-assurance failure. Reviewer independently inspected the subsequent documentation diff: requirements are preserved in shorter tables and wrapped sections. That formatting repair still requires hosted assurance; it is not a scientific-policy relaxation.",
+    "disposition": "Full candidate acceptance held pending final exact-source strict/P1/native qualification, privacy/provider and required hook gates, fresh assurance and receiving-main verification. Focused success waives none of them."
+  },
+  "attempted_falsification": [
+    {
+      "method": "Actual source plus original hosted process evidence",
+      "challenge": "Resistant descendants or repeated/nested cancellation could defeat cleanup.",
+      "result": "Inspected bounded cleanup and signal suppression; read all five passing real invented-process controls and assertions for stopped descendants, restored handlers, nested cleanup and private records. R05-01 resolved within that scope."
+    },
+    {
+      "method": "Static budget arithmetic",
+      "challenge": "Job envelope could still preempt cleanup or receipt retention.",
+      "result": "Recomputed 61 declared step minutes against 65 job minutes; inner computation deadlines retained. R05-02 resolved."
+    },
+    {
+      "method": "Source and artifact provenance review",
+      "challenge": "Focused success could belong to different source or changed artifact bytes.",
+      "result": "Verified original ZIP digest against upload log, actual tested merge revision and matching candidate tree. Later overlays are explicitly excluded from the focused coverage claim."
+    },
+    {
+      "method": "Actual source review",
+      "challenge": "Empirical mode could change synthetic selection or accept the wrong family.",
+      "result": "Re-read explicit R/Rust modes, fixed counts, provenance metadata and summary creation. No further source-interface defect found; native execution remains a separate gate."
+    },
+    {
+      "method": "Actual source and hosted artifact review",
+      "challenge": "Receipt or ownership controls could conceal incomplete family evidence or omit changed paths.",
+      "result": "Inspected exact-key validators and passing failure/redaction/recheck controls; read 18-path ownership and both conflict artifacts. Final expanded path checks remain required."
+    },
+    {
+      "method": "Document-to-source cross-check",
+      "challenge": "Repair text could claim missing runtime, retention, ranking or performance evidence.",
+      "result": "Verified explicit holds/unavailable states. R05-03/04 remain held. Subsequent MD013 repair preserves those requirements."
+    }
+  ],
+  "adversarial_findings": {
+    "method": "Actual defensive engineering, provenance and claim review; no exploit or vulnerability reproduction.",
+    "resolved_initial_findings": [
+      "R05-01",
+      "R05-02"
+    ],
+    "retained_activation_holds": [
+      "R05-03",
+      "R05-04"
+    ],
+    "new_confirmed_source_blockers": [],
+    "delivery_hold": "Exact final full qualification and receiving-main verification, including hosted acceptance of the documentation-format repair.",
+    "local_project_execution_by_reviewer": false
+  },
+  "strongest_alternative_explanation": "Correct bounded orchestration and 51 passing invented tests can coexist with failed full empirical comparison because native runtime, complete axes, resource requirements or numerical cases differ. The tests substantiate the engineering controls exercised; they do not establish unchanged compiled code, approved detailed-evidence retention, full-scale execution or scientific equivalence.",
+  "decision": "Accept affected R05 source repairs conditionally: R05-01 and R05-02 are resolved by exact source inspection and the original hosted evidence applicable to them. No further confirmed source blocker identified. Full candidate acceptance remains held pending final exact-source gates, native qualification, required hook replay and receiving-main verification; the observed assurance failure is not waived.",
+  "decision_impact": "Continue the bounded candidate with the unchanged initial review and this separate repair receipt. Keep empirical execution disabled until approved host/access, compiled-runtime closure and detailed private evidence lifecycle are implemented and reviewed. No empirical, scientific, replacement, production, clinical or publication claim admitted.",
+  "limitations": [
+    "Later formatting, ownership and review-file overlays were not in the focused tested tree and require final full checks.",
+    "Hosted process controls use invented children and shortened fixture timings; they do not establish approved-host native workload, runner-loss or complete workflow cancellation behavior.",
+    "The focused Python workflow does not execute the full R reference or establish native numerical parity.",
+    "Compiled-runtime and detailed private evidence lifecycle remain held despite better documentation and invocation records.",
+    "Final strict patch coverage, P1/native-hook and receiving-main success were unavailable at review time.",
+    "The original repository-assurance failure was observed directly; its MD013-only diagnosis was supplied by the integrator. The formatting repair was source-reviewed but not yet accepted by hosted assurance.",
+    "No private input, secret or restricted output accessed; no project tests or scientific computations run locally by this reviewer.",
+    "Separate contexts use the same exposed model; no model diversity or human peer review claimed.",
+    "Initial-review source hashes remain uncaptured as recorded in the unchanged initial receipt; repaired hashes here are not substituted for them."
+  ],
+  "evidence": [
+    {
+      "path": "scripts/kabuki_empirical_enrichment.py",
+      "blob": "458e07b465c63e7c6303a4181178bebd6abeccfa",
+      "sha256": "6dc1d31a8616a82479c34c06f8fa2b498e9fb4212f5c59ebd2c53a80ca8a37a0"
+    },
+    {
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "blob": "e5db5b8e239512c4be59de77263d8c505af5064f",
+      "sha256": "1807c395c07fd0a69cb9a5d4ce4ec490f7a6e50093a6ffbb22144081def05b30"
+    },
+    {
+      "path": "scripts/tests/test_kabuki_empirical_enrichment_processes.py",
+      "blob": "8a550c11acba0c8b6017e688f3ffda8deaadecb0",
+      "sha256": "60df685389649c81cd13125117d6bea586d64ae472f4d919b029e4c1f384ef9c"
+    },
+    {
+      "path": "scripts/kabuki_input_ownership.py",
+      "blob": "ddb7a49240f4c272ac8b216fea4cdd7963fa4f25",
+      "sha256": "6169406950e466f63a93b07a831a6cf8128728d5bf37eb469121a45d70fdc3dd"
+    },
+    {
+      "path": "scripts/tests/meth_enrichment_reference.R",
+      "blob": "32227ab4fe27eb5d1811fd1e521e6a027827d053",
+      "sha256": "79e14992c4153ad4bcb8f981409d1afcf36882127fb302a5d31052ee7e5326b8"
+    },
+    {
+      "path": ".github/workflows/kabuki-private-inputs.yml",
+      "blob": "2f475f764c34a4b45fcb81d50b2811d1760e5945",
+      "sha256": "ee2b3fdad461cee9850b6037e3753efd2c5d9c4ebcec517752164fadbde2d9de"
+    },
+    {
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "blob": "9f4c327ccbee28ff332992928a6d958b0a82f4f6",
+      "sha256": "d50deab5290159edeb9895a4fd874351ef3fb4c2651fbd701e1d9efee67980c2"
+    },
+    {
+      "path": ".github/workflows/performance-rust-qualification.yml",
+      "blob": "1329cdd81f59a1c0e648a906d7498f725118980e",
+      "sha256": "411a493e6ca22a8d9b099d3723d1bb97c94dfcd8b8bcfcc20f97a2c8a6cc5fc3"
+    },
+    {
+      "path": "research/contracts/kabuki-enrichment-empirical-v1.json",
+      "blob": "e2627e0f49e6334f6e06e193a7b05a547c441477",
+      "sha256": "084f2acb177309d9d8ad72e0160d182a0af9e17ea5e366959ed0e1a78631bf77"
+    },
+    {
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+      "blob": "c7d0f41e849c58fb85ace2b33da4c2d6c9bd9200",
+      "sha256": "6b992ab89aa942072f3138c13bfd29ab556db85eb630307897426cfc89968180"
+    },
+    {
+      "kind": "remote_job_log",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/52738693816/job/163226168972",
+      "access": "Independently fetched job logs and step summaries."
+    },
+    {
+      "kind": "remote_merge_tree",
+      "url": "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/e06ece4e59a8bbcc1442ce7682890ebee8a92e6d",
+      "access": "Independently fetched GitHub Git commit metadata."
+    }
+  ]
+}
