@@ -51,6 +51,159 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  historical-checksum-review-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      CAPTURE_DIR: ${{ runner.temp }}/kabuki-nonsecret-review-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Capture the original blocking checksum identities without changing admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --no-project --python 3.15.2 python -I -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          os.umask(0o077)
+          for key in tuple(os.environ):
+              if key.startswith("GIT_"):
+                  del os.environ[key]
+          os.environ.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="/dev/null",
+                            GIT_CONFIG_SYSTEM="/dev/null", GIT_NO_REPLACE_OBJECTS="1",
+                            GIT_TERMINAL_PROMPT="0")
+          output = Path(os.environ["CAPTURE_DIR"])
+          output.mkdir(mode=0o700)
+          producer_revision = "8008037eb6c2d96091d7aa3c693f09c28ca1b516"
+          base = "c242957ab42e2873a72521159a048ef3e2fffc2f"
+          head = "9954f021cb2614a5b189100b5d228fce3af10be4"
+          source_path = "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json"
+          value_digest = "8a67211278faa2f76e1d657c9718aecdfb5f8d7986d11c8e6a9aebff0b0b6f88"
+          proofs = {
+              171: ("54575b6321d19bb790993399e20a152ebc390ab2",
+                    "85de261503fb99e3654ba321ccfa8890572c297d9ea0702e0bc79520dd2cfd40"),
+              207: ("d7babcbb3a47fdda8c528dfb5a62a76d346131a5",
+                    "8f40215f7925f970eaf1ce3a83fd6744e05d78a85225282d9782af17c4eb20d0"),
+          }
+          receipt = {
+              "schema": "kabuki-historical-checksum-review-capture-v1",
+              "status": "failed", "producer_revision": producer_revision,
+              "base_revision": base, "head_revision": head,
+              "workflow_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "native_scan_exit_code": None, "native_scan_passed": False,
+              "admission_changed": False, "identities": [],
+              "scientific_admission": False, "private_inputs_accessed": False,
+          }
+          stage = "setup"
+
+          def git(folder, *arguments):
+              command = ["git", "-c", "core.hooksPath=/dev/null", "-c",
+                         "credential.helper=", "-c", "init.templateDir=",
+                         "-c", "submodule.recurse=false", *arguments]
+              result = subprocess.run(command, cwd=folder, stdin=subprocess.DEVNULL,
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                      timeout=120, check=True)
+              if len(result.stdout) > 1048576:
+                  raise ValueError("bounded public source read failed")
+              return result.stdout
+
+          def checkout(repository, destination, revision):
+              git(output, "clone", "--no-checkout", "--no-tags",
+                  "https://github.com/" + repository + ".git", str(destination))
+              git(destination, "fetch", "--no-tags", "origin", revision)
+              git(destination, "checkout", "--detach", revision)
+              assert git(destination, "rev-parse", "HEAD").decode().strip() == revision
+              assert git(destination, "rev-parse", "--is-shallow-repository").strip() == b"false"
+              assert not git(destination, "status", "--porcelain", "--untracked-files=all")
+
+          try:
+              producer = output / "producer"
+              source = output / "source"
+              checkout("edithatogo/repository-standards", producer, producer_revision)
+              checkout("edithatogo/rare-venomics", source, head)
+              git(source, "merge-base", "--is-ancestor", base, head)
+              stage = "installer"
+              subprocess.run([sys.executable, "-I", "-B",
+                              str(producer / "scripts/install_gitleaks.py"),
+                              "--destination", str(output / "tools")],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, timeout=120, check=True)
+              binary = output / "tools/gitleaks"
+              sys.path.insert(0, str(producer / "scripts"))
+              import secrets_scan as scanner
+
+              original = scanner.is_reviewed_nonsecret
+              captured = []
+              unexpected = []
+
+              def observe(finding, reviewed, *, enabled):
+                  identity = scanner.finding_identity(finding)
+                  if (identity is not None and len(captured) < 2
+                          and identity[1] == source_path and identity[2] == "generic-api-key"
+                          and identity[3] in proofs and identity[4] == value_digest):
+                      captured.append(identity)
+                  elif len(unexpected) < 1:
+                      unexpected.append(True)
+                  return original(finding, reviewed, enabled=enabled)
+
+              stage = "native_scan"
+              scanner.is_reviewed_nonsecret = observe
+              try:
+                  code, summary = scanner.scan(source, base=base, head=head, binary=str(binary))
+              finally:
+                  scanner.is_reviewed_nonsecret = original
+              receipt["native_scan_exit_code"] = code
+              assert code == 1 and not unexpected and len(captured) == 2
+              assert {row[3] for row in captured} == set(proofs)
+              assert summary["mode"] == "commit_range" and summary["status"] == "findings"
+              assert summary["detected_finding_count"] == summary["finding_count"] == 2
+              assert summary["reviewed_nonsecret_count"] == 0
+              stage = "source_proof"
+              identities = []
+              for commit, path, rule, line, digest in sorted(captured):
+                  assert re.fullmatch(r"[0-9a-f]{40}", commit)
+                  blob, expected_digest = proofs[line]
+                  entry = git(source, "ls-tree", "-z", commit, "--", path)
+                  assert entry == f"100644 blob {blob}\t{path}\0".encode()
+                  size = int(git(source, "cat-file", "-s", blob))
+                  assert 0 < size <= 1048576
+                  raw = git(source, "cat-file", "blob", blob)
+                  assert len(raw) == size and hashlib.sha256(raw).hexdigest() == expected_digest
+                  identities.append({"commit": commit, "path": path, "rule_id": rule,
+                                     "line": line, "value_sha256": digest,
+                                     "source_blob": blob, "source_sha256": expected_digest})
+              receipt.update(status="expected_failure_captured", identities=identities,
+                             scanner_version="8.30.1",
+                             scanner_binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest())
+          except Exception:
+              receipt["failure_stage"] = stage
+          finally:
+              raw = json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n"
+              assert len(raw.encode()) <= 16384
+              (output / "receipt.json").write_text(raw, encoding="utf-8")
+          print("Historical checksum capture: " + receipt["status"])
+          raise SystemExit(0 if receipt["status"] == "expected_failure_captured" else 1)
+          PY
+      - name: Retain only the bounded native identity receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-checksum-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.CAPTURE_DIR }}/receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
   qualify:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -182,7 +335,7 @@ jobs:
             --image "$REFERENCE_IMAGE"
       - name: Retain software-only runtime evidence and failure diagnostics
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v6.0.0
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: kabuki-native-runtime-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/verification/kabuki-native-runtime/

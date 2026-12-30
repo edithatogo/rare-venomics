@@ -38,13 +38,28 @@ Settings inspected: [runners][runners], [environments][environments],
 changed and no secret value or restricted research input was accessed by this
 inspection.
 
+## Environment configured with execution disabled
+
+After the host designation, the integrator created `rare-omics-private` through
+the authenticated GitHub settings UI on 30 December. The saved deployment policy
+is **Selected branches and tags**, with one exact branch rule, `main`, and no
+tag rules. Administrator bypass of configured protection rules is disabled.
+GitHub confirmed each saved change. No secret, environment variable or
+execution opt-in was added, and no private workflow was dispatched.
+
+This supersedes the earlier missing-environment observation without altering
+that historical settings snapshot. Archive delivery and private detailed-evidence
+retention remain unconfigured. The empty environment grants no archive access.
+
 The [original route][historical-route] and its source qualification remain
 historical evidence. That version named a self-hosted Linux X64 runner and
 `rare-omics-local` label. This candidate adapts the named workflow to
 `ubuntu-24.04` and requires `RUNNER_ENVIRONMENT=github-hosted` plus the exact
 main workflow identity. The general cohort-QC route remains unchanged. The
 `rare-omics-private` environment and both opt-ins are retained. Source review
-is complete; fresh hosted route qualification and actual execution are pending.
+is complete; the hosted-positive and rejected-route controls passed within the
+52 existing tests at candidate `a035b60e`. Full source qualification and actual
+private execution remain pending.
 
 ## Exact archive exists; workflow delivery is missing
 
@@ -107,7 +122,7 @@ credentials and signed source URLs out of chat, source and public output.
    receiving, empirical execution and cleanup. Prior source qualification
    does not establish that the adapted route has executed.
 
-The observed settings did not contain `KABUKI_PRIVATE_INPUTS_ENABLED`,
+The settings inspections did not contain `KABUKI_PRIVATE_INPUTS_ENABLED`,
 `KABUKI_EMPIRICAL_ENRICHMENT_ENABLED` or
 `KABUKI_ENRICHMENT_REACTOME_FILE`. No setting was enabled by this package.
 The outer workflow gate requires `KABUKI_PRIVATE_INPUTS_ENABLED=true`; that

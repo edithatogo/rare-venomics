@@ -49,8 +49,9 @@ those boundaries.
 
 ## Operational status and next receiving sequence
 
-The [dated settings observation](operational-readiness.md) records missing
-environment and archive-access configuration. The owner has designated the open
+The [dated settings record](operational-readiness.md) preserves the original
+inspection and subsequent creation of the main-only private environment.
+Archive access remains unconfigured. The owner has designated the open
 repository for ordinary ephemeral GitHub-hosted processing. The private
 execution opt-in remains disabled while the hosted source adaptation, exact
 archive delivery, runtime and evidence lifecycle are qualified. The confirmed
@@ -118,9 +119,12 @@ selection, cohort/default replacement and supported performance claims remain
 outside that acceptance. The native preservation and bounded evaluator
 restoration exercises are also complete within their recorded scopes.
 
-The latest [retained observation update][window], dated 29 December, records
-ten scheduled dates: four failed, six split across runtimes and zero eligible
-dates. Four dates remain, so the minimum of ten qualifying dates cannot be met.
+The [retained observation update][window], dated 29 December, remains unchanged.
+The [30 December reconciliation](qualification.json) adds the original
+[scheduled observation][latest-window]: eleven dates are now observed, with
+four failed, seven split across runtimes and zero eligible dates. Today's six
+blocks span four runtime strata; all 32 comparison receipts are inconclusive.
+Three dates remain, so the minimum of ten qualifying dates cannot be met.
 Preserve the frozen window through 2 January and its assessment on
 3 January 2027 at 13:17 Australia/Brisbane. Keep the missing anchor closure and
 failed/split dates visible. A subsequent attempt needs a separately approved
@@ -150,3 +154,4 @@ inconclusive replacement decision remains a valid outcome.
 [consumer]: ../t07-supported-domain-2026-12-28/consumer-decision.md
 [performance]: ../../../conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md
 [window]: ../t07-measurement-2026-12-29/limma-window-update.json
+[latest-window]: https://github.com/edithatogo/limma-rust/actions/runs/52733518520

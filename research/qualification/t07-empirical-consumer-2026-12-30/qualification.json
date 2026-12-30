@@ -143,6 +143,30 @@
       "kind": "implementation",
       "path": "scripts/tests/test_kabuki_enrichment_inputs.py",
       "sha256": "c84ae767f45bd72e6d6f4c9cd1444d2a5509f2ba529cb636c54258e1f1bfbac5"
+    },
+    {
+      "baseline_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "b2bd07e7e29a1dc8a009cd87603a277944523bec2f09c68c76528811b6a285df"
+    },
+    {
+      "baseline_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+      "sha256": "c7672246b486a1ce1a6fd0e5ed921076aeb260c26eb39e44461989261c8f0c63"
+    },
+    {
+      "baseline_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "cc9f36fe6e239ef3a7f42793e91a49658fb078579218e89d28e1dcfc60d2f727"
+    },
+    {
+      "baseline_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "85de261503fb99e3654ba321ccfa8890572c297d9ea0702e0bc79520dd2cfd40"
     }
   ],
   "outstanding_assessments": [
@@ -204,7 +228,6 @@
       "focused_job": 163234610525,
       "focused_conclusion": "success",
       "artifact_id": 18236846804,
-      "artifact_api_sha256": "a462f5781a26fef5b16fb60d0e45e5339b76a9063d8c74ac3d8afbbd082114b6",
       "tests": {
         "passed": 51,
         "consumer_coverage_percent": 97,
@@ -231,8 +254,16 @@
         "preservation_errors": 5,
         "preservation_tests": 45,
         "observed": "Five existing preservation tests rejected the changed historical exporter before native enrichment execution. Four Rust compiler/architecture jobs passed.",
-        "repair": "Restore the historical exporter byte-for-byte and use a separate empirical-only entry point. No preserved exporter identity or archive integrity gate is changed."
-      }
+        "repair": "Restore the historical exporter byte-for-byte and use a separate empirical-only entry point. No preserved exporter identity or archive integrity gate is changed.",
+        "known_truth_batches": "All eight original batch jobs succeeded; these replay the same frozen cases and do not create independent trials.",
+        "receiving_job": 163260305023,
+        "receiving_conclusion": "failure",
+        "receiving_observation": "Original transport receipt lists original native anchor not received, ORIGINAL_RESULT=failure and ANCHOR_RESULT=skipped. No scientific assembly was credited.",
+        "receiving_artifact_id": 18239872738,
+        "receiving_artifact_upload_sha256": "ebfec10e1baea9a6ac55f17194a6f60f8988c75f33840a1709f4299feba9ca6d"
+      },
+      "artifact_sha256": "a462f5781a26fef5b16fb60d0e45e5339b76a9063d8c74ac3d8afbbd082114b6",
+      "artifact_verification": "Independent engineering reviewer downloaded all 89,500 archive bytes and recomputed this digest on 30 December. Earlier API-only observation is preserved in the original source revisions."
     },
     {
       "candidate_revision": "8752582b1f6b9456514360ae518046ef7327627c",
@@ -274,7 +305,15 @@
     "previous_main": "8bd359707be951416840888db37f2359d639400b",
     "received_main": "c242957ab42e2873a72521159a048ef3e2fffc2f",
     "candidate_merge": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
-    "observed": "PR567 Nextflow changes and their Assurance metadata are preserved; only the current typo configuration digest is refreshed in that metadata."
+    "observed": "PR567 Nextflow changes and their Assurance metadata are preserved; only the current typo configuration digest is refreshed in that metadata.",
+    "received_main_verification": {
+      "strict_run": 52741574978,
+      "strict_job": 163235842989,
+      "conclusion": "success",
+      "privacy_job": 163235842573,
+      "privacy_conclusion": "success",
+      "scope": "Independent current-main baseline only; does not qualify this candidate."
+    }
   },
   "owner_host_designation": {
     "date": "2026-12-30",
@@ -297,7 +336,14 @@
     "artifact_upload_sha256": "b0cbe56fd66d52a06558e179fa06969746fc7179d7f4260cf3ec345a9a997812",
     "tests": 52,
     "failed_subtests": 2,
-    "observed": "Hosted receiving returned failed; self-hosted returned received. Both are the intended test-first failures before the scoped guard change."
+    "observed": "Hosted receiving returned failed; self-hosted returned received. Both are the intended test-first failures before the scoped guard change.",
+    "implemented_guard_observation": {
+      "candidate_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "run_id": 52749524162,
+      "job_id": 163262684884,
+      "observed": "All 52 existing receiver, consumer and actual-process tests passed, including the hosted-positive and self-hosted/wrong-workflow negative controls. The separate new runtime test module then failed to import as intended.",
+      "actual_private_execution": false
+    }
   },
   "hosted_and_license_source_review": {
     "reviewer": "/root/engineering_review",
@@ -314,11 +360,133 @@
     }
   },
   "native_runtime_test_first": {
-    "phase": "tests only; implementation absent",
+    "phase": "implementation ready; fresh hosted qualification pending",
     "path": "scripts/tests/test_kabuki_enrichment_runtime.py",
     "methods": 18,
     "sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb",
-    "expected_observation": "ModuleNotFoundError for kabuki_hosted_runtime before implementation; not yet observed.",
-    "actual_private_input_access": false
+    "expected_observation": "ModuleNotFoundError for kabuki_hosted_runtime before implementation.",
+    "actual_private_input_access": false,
+    "candidate_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+    "run_id": 52749524162,
+    "job_id": 163262684884,
+    "artifact_id": 18241545118,
+    "observed": "53 collected: 52 existing tests passed and one loader error named the absent kabuki_hosted_runtime module. The 18 runtime methods were not executed before their module existed.",
+    "artifact_reported_sha256": "b2f0f346ef328efdc8dfa475607c9088d8eed6ccc04202e4a0229557b8072dbe",
+    "implementation_path": "scripts/kabuki_hosted_runtime.py",
+    "implementation_sha256": "cd2f9ee1896fe2973ec7a6868dc5b09a12e5ad8da43ae54bafb7a61ee519dbb1",
+    "implementation_scope": "Observed loaded R DLLs, actual libR mapping and ldd dependencies; not a whole-image/build attestation. Exact installed reference and function pins are unchanged. Image provenance needs original Actions setup evidence.",
+    "private_input_access": false,
+    "local_project_execution": false
+  },
+  "limma_observation_reconciliation": {
+    "observation_date": "2026-12-30",
+    "timezone": "Australia/Brisbane",
+    "reviewer": "/root/operational_reconciliation",
+    "mode": "Read-only provider inventory, downloaded original public aggregate artifacts and source inspection; no local project analysis or tests.",
+    "prior_receipt": "research/qualification/t07-measurement-2026-12-29/limma-window-update.json",
+    "prior_receipt_unchanged": true,
+    "observed_scheduled_dates": 11,
+    "provider_failed_dates": 4,
+    "runtime_split_dates": 7,
+    "eligible_dates": 0,
+    "future_collection_dates": 3,
+    "latest_run": 52733518520,
+    "latest_job": 163209710885,
+    "attempt": 1,
+    "source_revision": "af940bcb0c1716c324f662d7c7f19b85115602ea",
+    "artifact_id": 18233434539,
+    "artifact_verified_sha256": "42f11ec04aac2326b096a802d2b211228c9bf2424be19013842f8e9945654ecd",
+    "provider_conclusion": "success",
+    "missing_blocks": [],
+    "runtime_strata_pairs": [
+      2,
+      1,
+      2,
+      1
+    ],
+    "required_pairs": 6,
+    "comparison_receipts": 32,
+    "comparison_classification": "all inconclusive",
+    "assessment_job": 163209874663,
+    "assessment_today": "skipped",
+    "anchor_run": 50607106263,
+    "anchor_source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+    "anchor_artifact_id": 17360397405,
+    "anchor_artifact_verified_sha256": "e2700abc1d33cb5416eaea02c9329edc0bc9f1b82b5ef12ee57f4dd1f627bdd6",
+    "anchor_observation": "The 210-byte archive contains only failure.json with HTTPError; no cohort.json or initial source closure. The original aggregate log reports HTTP 403 rate-limit failure.",
+    "remaining_observation_dates": [
+      "2026-12-31",
+      "2027-01-01",
+      "2027-01-02"
+    ],
+    "collection_ends": "2027-01-03T10:00:00+10:00",
+    "nominal_final_assessment": "2027-01-03T13:17:00+10:00",
+    "holds": [
+      "missing original anchor closure",
+      "source drift from the original anchor",
+      "runtime-split cohorts",
+      "minimum ten eligible dates cannot be reached with zero eligible and three dates remaining"
+    ],
+    "window_changed": false,
+    "final_assessment_executed": false,
+    "speedup_claim": false,
+    "scientific_admission": false
+  },
+  "disabled_environment_configuration": {
+    "date": "2026-12-30",
+    "service": "GitHub Actions in edithatogo/rare-venomics",
+    "environment": "rare-omics-private",
+    "branch_policy": "Selected branches and tags",
+    "allowed_branches": [
+      "main"
+    ],
+    "allowed_tags": [],
+    "administrator_bypass": false,
+    "secrets_configured": false,
+    "environment_variables_configured": false,
+    "execution_opt_ins_enabled": false,
+    "observed_result": "GitHub UI confirmed environment creation, saved branch rule main, one branch and zero tags allowed, and saved administrator-bypass disabled. No private execution was dispatched.",
+    "settings_url": "https://github.com/edithatogo/rare-venomics/settings/environments"
+  },
+  "metadata_and_privacy_followup": {
+    "candidate_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+    "deterministic_run": 52749524379,
+    "deterministic_job": 163262692413,
+    "artifact_id": 18240638827,
+    "artifact_verified_sha256": "f7eb33806d731967dbb789ef7509b6b0ddc2663fbf8f7338fc3188e0621d9eb4",
+    "finding": "One evidence_sha256_mismatch for this qualification file; the previous revision digest had not been refreshed after later metadata edits. A04 was not reached.",
+    "privacy_run": 52749524121,
+    "privacy_job": 163262685770,
+    "staged_job": 163262685820,
+    "verified_nonsecret_role": "Both reported source occurrences contain the verified public artifact digest for artifact18236846804. Current key renamed to artifact_sha256 without changing the value or provenance. Immutable historical occurrences and failed scans remain.",
+    "historical_disposition": "Exact native scanner identity collection and central reviewed-finding receiving are pending; no local allowlist or scanner exclusion was added.",
+    "reviewer": "/root/engineering_review"
+  },
+  "native_runtime_source_review": {
+    "reviewer": "/root/native_profile_repair",
+    "mode": "Actual independent read-only source review; no tests or R execution",
+    "decision": "No blocking finding for bounded public software observation; actual hosted execution, native compatibility and provider-image receiving pending.",
+    "module_sha256": "cd2f9ee1896fe2973ec7a6868dc5b09a12e5ad8da43ae54bafb7a61ee519dbb1",
+    "test_sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb",
+    "reviewed_workflow_sha256": "e0add7355d33cb445a164af21b975fe37b378664a70f09f7680bca15d629f28f",
+    "scope": "Native probe and native-runtime job only. The subsequent separate checksum capture job was not part of this review.",
+    "limits": [
+      "The 2 GiB bound concerns accepted inventory size, not cumulative read I/O.",
+      "Failed files remain in the original artifact even when receipt.evidence is empty.",
+      "Loaded DLL and ldd observations do not cover libraries first loaded by a later empirical analysis."
+    ]
+  },
+  "historical_checksum_capture": {
+    "status": "implemented; original hosted capture pending",
+    "producer_revision": "8008037eb6c2d96091d7aa3c693f09c28ca1b516",
+    "base_revision": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "failed_merge_revision": "9954f021cb2614a5b189100b5d228fce3af10be4",
+    "scope": "Passive original-matcher observation; expected native rejection remains required. No admission policy or mandatory privacy check changed. Only source-verified identities may be published.",
+    "reviewer_of_reuse_route": "/root/engineering_review",
+    "central_owner_pr": 805,
+    "central_owner_branch": "fix/models-lang-d03-receiving-review-20261230",
+    "central_owner_observed_head": "15c2c1fee15c66cac73c5aab825b5b53503042b3",
+    "central_base_observed": "5f2baa65d7381ad7fcd704a4079bbf461850bfd1",
+    "ownership_disposition": "Existing active shared-path owner preserved; no competing privacy PR, owner agreement or central edit claimed."
   }
 }
