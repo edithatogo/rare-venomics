@@ -1851,6 +1851,7 @@ class ArchiveTests(unittest.TestCase):
         capture = 'tee -a "$GITHUB_STEP_SUMMARY" |'
         selection = (
             "awk '/^[*][*](Scope limited|Registered transfers) / || /^Newly published / "
+            "|| /^Actions step outcomes / "
             r"|| /^\[Inventory revision /'"
         )
         self.assertIn("set -euo pipefail", step)
@@ -1861,7 +1862,8 @@ class ArchiveTests(unittest.TestCase):
         counts = "Newly published 0 · Already present 1 · Pinned reuse 0."
         revision = "[Inventory revision fixture](example)"
         limited = "**Scope limited to the reviewed preservation batch.**"
-        body = [totals, "- Held release fixture", counts, revision, "unrelated details"]
+        steps = "Actions step outcomes — acquisition failure · inventory success."
+        body = [steps, totals, "- Held release fixture", counts, revision, "unrelated details"]
         with tempfile.TemporaryDirectory() as work:
             target = Path(work) / "summary"
             for code, prefix in ((0, []), (0, [limited]), (1, []), (1, [limited])):
@@ -1882,7 +1884,9 @@ class ArchiveTests(unittest.TestCase):
                     timeout=10,
                 )
                 self.assertEqual(result.returncode, code)
-                self.assertEqual(result.stdout.splitlines(), [*prefix, totals, counts, revision])
+                self.assertEqual(
+                    result.stdout.splitlines(), [*prefix, steps, totals, counts, revision]
+                )
                 self.assertEqual(
                     target.read_text().splitlines(), ["earlier summary", *prefix, *body]
                 )
@@ -1895,6 +1899,10 @@ class ArchiveTests(unittest.TestCase):
         early, rest = after.split("id: receive")
         self.assertIn("if: always() && steps.environment.outcome == 'success'", early)
         self.assertIn("scripts/bronze_reconcile.py", early)
+        self.assertIn("ACQUISITION_OUTCOME: ${{ steps.inputs.outcome }}", early)
+        self.assertIn("INVENTORY_OUTCOME: ${{ steps.inventory.outcome }}", early)
+        self.assertIn('--step-outcomes "$ACQUISITION_OUTCOME" "$INVENTORY_OUTCOME"', early)
+        self.assertIn("steps.inputs.outcome == 'failure'", rest)
         self.assertIn(' --run-attempt "$GITHUB_RUN_ATTEMPT"', early)
         self.assertIn('"$GITHUB_STEP_SUMMARY"', early)
         self.assertNotIn("GH_TOKEN", early)
@@ -1935,6 +1943,21 @@ class ArchiveTests(unittest.TestCase):
                 "2",
             ]
             result = directory / "bronze-reconciliation.json"
+            with contextlib.redirect_stderr(io.StringIO()):
+                for invalid in (["success"], ["held", "success"], ["success", "failed"]):
+                    with self.assertRaises(SystemExit) as error:
+                        archive.main([*args, "--step-outcomes", *invalid])
+                    self.assertEqual(error.exception.code, 2)
+            self.assertFalse(result.exists())
+            self.assertEqual(archive.main([*args, "--step-outcomes", "cancelled", "skipped"]), 1)
+            missing = json.loads(result.read_bytes())
+            self.assertEqual(missing["status"], "held")
+            self.assertEqual(
+                missing["step_outcomes"], {"acquisition": "cancelled", "inventory": "skipped"}
+            )
+            self.assertIn("acquisition cancelled · inventory skipped", log.getvalue())
+            self.assertEqual(archive.main([*args, "--step-outcomes", "success", "success"]), 1)
+            self.assertEqual(json.loads(result.read_bytes())["status"], "held")
             self.assertEqual(archive.main(args), 1)
             self.assertEqual(json.loads(result.read_bytes())["status"], "held")
             for filename, record in zip(
@@ -1948,6 +1971,15 @@ class ArchiveTests(unittest.TestCase):
             body = json.loads(result.read_bytes())
             self.assertEqual((body["run_id"], body["run_attempt"]), (42, 2))
             self.assertEqual(body["record_type"], "bronze_reconciliation")
+            self.assertNotIn("step_outcomes", body)
+            # A later failure cannot undo a verified transfer. The workflow still fails.
+            self.assertEqual(archive.main([*args, "--step-outcomes", "failure", "success"]), 0)
+            mixed = json.loads(result.read_bytes())
+            self.assertEqual(
+                mixed.pop("step_outcomes"), {"acquisition": "failure", "inventory": "success"}
+            )
+            self.assertEqual(mixed, body)
+            self.assertIn("acquisition failure · inventory success", log.getvalue())
             self.assertIn("incomplete", log.getvalue())
             self.assertIn("pinned objects", log.getvalue())
             self.assertIn("held", log.getvalue())

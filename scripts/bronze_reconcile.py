@@ -1959,6 +1959,12 @@ def check_tracked(root: Path, pins: dict[str, str]) -> None:
 
 def summary(result: Record) -> None:
     print("### Bronze archive\n")
+    if "step_outcomes" in result:
+        steps = result["step_outcomes"]
+        print(
+            f"Actions step outcomes — acquisition {steps['acquisition']} · "
+            f"inventory {steps['inventory']}.\n"
+        )
     if result["verification_scope"] == "reviewed_archive_batch":
         print("**Scope limited to the reviewed preservation batch.**\n")
     if "verified_releases" not in result:
@@ -2101,6 +2107,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--run-id", type=int, required=True)
     parser.add_argument("--run-attempt", type=int, required=True)
     parser.add_argument("--scope", choices=("registered", "archive"), default="registered")
+    parser.add_argument(
+        "--step-outcomes",
+        nargs=2,
+        metavar=("ACQUISITION", "INVENTORY"),
+        choices=("success", "failure", "cancelled", "skipped"),
+        help="Actions outcomes before continue-on-error, separate from release verification",
+    )
     args = parser.parse_args(argv)
     archive_only = args.scope == "archive"
     directory = args.receipts.absolute()
@@ -2114,6 +2127,9 @@ def main(argv: list[str] | None = None) -> int:
         "status": "held",
         "scientific_admission": False,
     }
+    if args.step_outcomes:
+        acquisition, inventory_step = args.step_outcomes
+        result["step_outcomes"] = {"acquisition": acquisition, "inventory": inventory_step}
     stage = "run"
     try:
         if min(args.run_id, args.run_attempt) <= 0:

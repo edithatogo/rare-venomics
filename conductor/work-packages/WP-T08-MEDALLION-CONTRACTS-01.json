@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Restore the automatic Bronze check on current main after both pre-acquisition stops in run 52645146581. Use the publisher’s existing Strict CI reader and preserve all earlier medallion contracts, source decisions and release limits.",
+  "objective": "Test automatic pickup of registered Bronze releases, record the two Actions step outcomes and reconcile the study ZIP members with the approved RAW deposits.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -11,7 +11,7 @@
     "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "fix/recheck-bronze-current-main-20261230",
+  "branch": "test/registered-bronze-pickup-20261230",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -76,7 +76,7 @@
     "Reserve time for inventory and reconciliation after a slow acquisition. The publisher must preserve failures and current-main identity checks. Only a complete verified release earns transfer credit. Before acquisition, check the newest exact push result without filtering out failures. Bound the second check to three minutes. Require an inventory, reconciliation and read-back on the receiving revision before recording recovery.",
     "Retain the failed hosted read. Join observations to each approved axis without expanding both dimensions first. Verify complete coverage and reject substituted keys under the existing budgets. Reuse each free Bronze reader, keep at most two in flight and stop new reads for a release on observed failure. Require a fresh hosted read before Gold delivery.",
     "Restore verification on the combined main after PR #530. Keep approval holds on frozen workflows, named setup actions and the Rust toolchain. Distinguish ungated major and minor changes. Retain the issue snapshot and both original source pins.",
-    "For the fourteen independent MTBLS5430 preservation groups, exercise a complete turn of starting positions under interruption. Verify later approvals and already listed groups first. Reuse the exact pinned manifests, serial publication and existing limits. A listing can affect ordering only. Keep the inventory in registered order and preserve held receipts on any interruption or missing release."
+    "For the fourteen independent MTBLS5430 preservation groups, exercise a complete turn of starting positions under interruption. Verify later approvals and already listed groups first. Reuse the exact pinned manifests, serial publication and existing limits. A listing can affect ordering only. Keep the inventory in registered order and preserve held receipts on any interruption or missing release. Test the default batch before and after registering one additional manifest. Check its exact bytes, verify both releases at inventory and repeat without a duplicate write. Reconcile the published example with its original register. Check the two registered RAW releases against the 60 approved locations. Keep both ZIP originals and both incomplete investigation screens outside the release decision. Record acquisition and inventory outcomes before continue-on-error, independently of release verification."
   ],
   "context": [
     "AGENTS.md",
@@ -657,7 +657,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/publish-hf.yml",
-      "sha256": "ff190448d70a4085e965c80463a0e6e6406fbc748d558d3b5785d41cb5ab89a5"
+      "sha256": "d3e7b30960d8f8d2da02d995efb61f843560c0473af85b70af0926acbb3c5c47"
     },
     {
       "kind": "implementation",
@@ -802,7 +802,7 @@
     {
       "kind": "implementation",
       "path": "research/medallion-layout.md",
-      "sha256": "b4821d77339107ea686c4f2c39c5fe9ef0e7872bde3f15ae44dd1da5a675531c"
+      "sha256": "011fdd218bf54accf389b15a556bda46e95e0785758dc6cce4d2dd090e06da9d"
     },
     {
       "kind": "implementation",
@@ -897,12 +897,12 @@
     {
       "kind": "implementation",
       "path": "scripts/bronze_reconcile.py",
-      "sha256": "82c7f48dc6560c858b8fb3b8f68380e7a1e31c879ba86bd38ee5b551bc7c76d4"
+      "sha256": "315f92f3e2e70a25ea965b5e54210d29a2a11c2b6d20083f4b8a645114e25248"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "15948f5575af1479907acd438c8504d61db2979a90b4f544aa528ff74b207baa"
+      "sha256": "9cbae787132c36ac0eb00afec49e8a80eab60277cd7253537e72429e819ade77"
     },
     {
       "kind": "implementation",
@@ -1049,7 +1049,7 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_pipeline.py",
-      "sha256": "5344367588052c0f6f9d307d6a7316a25a157bbc7fe081d0297cf321c2362c50"
+      "sha256": "939668e6b12c9c42e9244cfa09df64d1858a4bff2a1da197650f86a00cfcd7c6"
     },
     {
       "kind": "implementation",
@@ -1363,7 +1363,8 @@
     "T08 received the producer change in PR 544 at 334684206e9fecdc63eea895571790a09bdfe6e5. Strict runs 52376115427 and 52379588858 verified the same tree. The PR job in 52376115237 verified three fixture requests without calling the Hub. GitHub Actions retained the receipt and export checksum. Runs 52376115237 and 52379588978 each catalogued all 35 fixed accessions on their final attempt. Main publisher 52379588868 verified nine metadata objects at Hub revision 4c645b4f9a2446ddbd8c67e32514f1e8b256ca17. Its separate live search completed 10 of 18 requests, with 0 partial and 8 failed. It returned 676 observations across 674 source accessions. Preserve all prior holds. This accepts the bounded handoff only. No automatic approval, source payload or scientific admission follows.",
     "The optional protected diagnostic writes no Silver or Gold data and adds no graph edge. The shared reader and workflow change future software identities. Existing results keep their original identity and holds. Retain no reference rows or participant measurements. The WP-T08-MEDALLION-CONTRACTS-01 integrator receives its own record and the Assurance record for this change and keeps the prior catalogue disposition.",
     "Public probe coverage is release metadata only. Keep the seven shared identifiers distinct and the Silver map unmapped. No new edge, gene assignment, crosswalk, scientific result, participant value, reference row or access permission follows. The T08 integrator receives the four affected work package records for this delivery and preserves existing objectives outside this scope.",
-    "Return the T07 and T08 package records to root for the T07 numerical input checks after receiving PR 552 at 90c480107506e8087c98415a54777be641284f46. Keep the public graph code, reference evidence and publication decisions unchanged."
+    "Return the T07 and T08 package records to root for the T07 numerical input checks after receiving PR 552 at 90c480107506e8087c98415a54777be641284f46. Keep the public graph code, reference evidence and publication decisions unchanged.",
+    "Report outcomes in the existing Bronze receipt, summary and log. Preserve workflow gates, failure handling, registrations, permissions, private custody and disclosure limits."
   ],
   "pull_request": null
 }

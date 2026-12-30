@@ -31,6 +31,65 @@ the current [Conductor readiness record](../conductor/dependencies.json).
 [venomics-results]: releases/2026-12-11-venomics-first-results/N2.md
 [t09-received]: qualification/t09-estate-schedule-2026-12-08.md
 
+## Automatic Bronze pickup
+
+All three streams use the same [reviewed input register](experiments/pipeline.json).
+A search decision or a manifest file alone leaves a dataset outside the
+publisher's selection.
+
+1. Check access, redistribution and hosting for each object under the
+   [rights register](dataset-rights.md). Keep restricted originals in their
+   approved environment. Keep participant methylation values off the public
+   Hub. Only reviewed non-participant tables and disclosure-safe metadata
+   may enter the public methylation release.
+2. For a cleared new release, record the ID, owning milestone, manifest
+   path and exact SHA-256 in `input_releases` with mode `publish`. A
+   storage-only release can have empty `consumer_stages`. Mode `reuse`
+   checks a pinned existing release.
+   Merge the reviewed change through protected checks.
+3. The main push starts the [standard publisher](../.github/workflows/publish-hf.yml).
+   After Strict CI succeeds on the exact current main, the default batch
+   considers the full register without a manual dispatch or release selector.
+   A six-hour schedule provides further opportunities to check for arrivals.
+   Queue delays, unavailable sources and failed gates can defer pickup.
+4. Check the run's `bronze-reconciliation-*` artifact. Match the plan digest
+   and release ID in `input-publication.json` and `inventory.json`. Require
+   `remote_verified` at the immutable Hub revision and check outstanding
+   holds in `bronze-reconciliation.json`. Read the transfer outcome separately
+   from downstream analysis and whole-study coverage.
+
+The [30 December push](https://github.com/edithatogo/rare-venomics/actions/runs/52655891305)
+verified 60 existing releases and seven pinned reuses. Of those 67 releases,
+54 contained Bronze paths. Examples by stream include
+`2026-12-08-methylation-originals-wave1` (rare disease),
+`2026-12-11-v01-public-sources` (clinical toxinology) and
+`2026-12-11-v02-animal-originals` (comparative venomics).
+The [offline transport test](../tools/hf-release/tests/test_pipeline.py)
+checks how an additional registration changes the next batch and how a
+repeat run avoids duplicate writes.
+
+The acquisition step uses `continue-on-error` so the job can check the
+inventory and preserve receipts after a failure. In
+[one failed run](https://github.com/edithatogo/rare-venomics/actions/runs/52141100796/attempts/1),
+GitHub marked acquisition successful even though the step's shell exited
+with code 1. Check the final job result and each release receipt. A failed
+batch can still contain verified transfers.
+
+The two outcomes in `bronze-reconciliation.json` describe the whole
+acquisition and inventory steps before GitHub applies `continue-on-error`.
+Read `step_outcomes.acquisition` and `step_outcomes.inventory` alongside
+the release rows. A step may fail after transferring some files. A
+successful step alone cannot verify any object. If a step was skipped or
+cancelled, its label records that state. Older receipts and runs that
+never reach reconciliation may lack these outcomes. Treat them as unknown.
+The job summary and the reconciliation log also show both outcomes.
+
+The [two ZIP checks](qualification/mtbls9306-zip-members-2026-12-27/README.md)
+show what a registered release covers. Twelve members matched originals
+already in Bronze. Neither ZIP was retained. The
+[investigation files](qualification/metabolights-investigation-diagnostics-2026-12-27/README.md)
+stay at source because their strict screens stopped early.
+
 ## Gold catalogue and current publication boundary
 
 The [26 December Gold guide][gold-catalogue] describes four public Silver
