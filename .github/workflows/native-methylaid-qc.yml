@@ -7,6 +7,9 @@ on:
       - scripts/qualification_resources.py
       - scripts/tests/test_qualification_resources.py
       - scripts/tests/test_native_methylaid_qc.R
+      - scripts/tests/qualify_reference.R
+      - scripts/tests/test_native_reference_workflow.py
+      - scripts/tests/test_native_methylaid_workflow.py
       - scripts/tests/performance_harness_canary.py
       - scripts/tests/performance_update.py
       - scripts/tests/test_performance_harness_canary.py
@@ -34,6 +37,9 @@ on:
       - scripts/qualification_resources.py
       - scripts/tests/test_qualification_resources.py
       - scripts/tests/test_native_methylaid_qc.R
+      - scripts/tests/qualify_reference.R
+      - scripts/tests/test_native_reference_workflow.py
+      - scripts/tests/test_native_methylaid_workflow.py
       - scripts/tests/performance_harness_canary.py
       - scripts/tests/performance_update.py
       - scripts/tests/test_performance_harness_canary.py
@@ -134,6 +140,8 @@ jobs:
             scripts/native_cohort_qc.R \
             scripts/cohort_native_qc.py \
             scripts/tests/test_cohort_native_qc.py \
+            scripts/tests/qualify_reference.R \
+            scripts/tests/test_native_methylaid_qc.R \
             .github/workflows/native-methylaid-qc.yml > "$output/input-sha256.txt"
           timeout --signal=TERM --kill-after=10s 180s \
             rustup toolchain install 1.95.0 --profile minimal > "$output/toolchain-install.log" 2>&1
@@ -212,7 +220,7 @@ jobs:
             -v "$GITHUB_WORKSPACE:/workspace:ro" \
             -v "$GITHUB_WORKSPACE/artifacts/meth-qc:/workspace/artifacts/meth-qc" \
             -w /workspace -v "$output:/output" "$REFERENCE_IMAGE" bash -euc '
-              Rscript --vanilla -e "BiocManager::install(c(\"MethylAid\",\"minfi\",\"IlluminaHumanMethylation450kmanifest\"),version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)"
+              Rscript --vanilla scripts/tests/qualify_reference.R /input /output qc_array_install /tmp
               Rscript --vanilla tools/sesame-rs/crates/meth-qc/tests/native_summary_oracle.R \
                 tools/sesame-rs/crates/meth-qc/tests/fixtures/hm450-summary-v1.tsv \
                 artifacts/meth-qc/rust-summary.tsv artifacts/meth-qc
