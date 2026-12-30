@@ -16,7 +16,7 @@
     "strict_job_id": 163211436665,
     "python_red_observed": "Original native-hook diagnostics report ModuleNotFoundError for kabuki_empirical_enrichment before the implementation existed."
   },
-  "candidate_qualification": "Production route-scope and public provisioning-capacity repairs independently source reviewed; fresh hosted requalification pending",
+  "candidate_qualification": "Current a64 focused controls and shared harness pass; Strict retains historical-checksum failure. Installed native preflight hit its DLL inventory cap; bounded capacity repair is tests first.",
   "independent_review": "initial changes-requested reviews preserved; affected-source repair reviews conditionally accept observed focused scope, subject to full gates and exact receiving",
   "actual_private_execution": false,
   "empirical_scientific_qualification": "unexecuted",
@@ -329,6 +329,24 @@
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
       "sha256": "c6f2d52212e53abcc6940243a428b6ae2e1255ae4d5e82c5d0362d5249f06ce9"
+    },
+    {
+      "baseline_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "49bdedff01d7e816521af8e8e9109107a813ae8e9cb8c02ba4667eaf19dfb76a"
+    },
+    {
+      "baseline_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "1512ff794d7040b76dbd93c9b442d77aa8c2dc20ddf066b3a4c415fb9225a806"
+    },
+    {
+      "baseline_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_runtime.py",
+      "sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb"
     }
   ],
   "outstanding_assessments": [
@@ -1283,5 +1301,195 @@
     ],
     "private_workflow_changed": false,
     "private_execution_enabled": false
+  },
+  "route_scope_budget_hosted_observation": {
+    "candidate_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+    "tested_merge_revision": "3791b7783060a67bd4c27b463a694f5589486132",
+    "base_revision": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "focused": {
+      "run_id": 52779322459,
+      "job_id": 163363879426,
+      "conclusion": "success",
+      "focused_tests": 121,
+      "performance_regressions": 31,
+      "replay_regressions": 48,
+      "ownership_scope_tests": 5,
+      "total_tests": 205,
+      "coverage_percent": 98,
+      "consumer_coverage_percent": 97,
+      "diagnostics_coverage_percent": 99,
+      "inputs_coverage_percent": 98,
+      "runtime_coverage_percent": 97,
+      "performance_helper_coverage_percent": 100,
+      "ruff": "passed",
+      "formatted_files": 14,
+      "pyright_errors": 0,
+      "pyright_warnings": 0,
+      "owned_paths": 37,
+      "t07_conflict_errors": [],
+      "t08_conflict_errors": [],
+      "artifact_id": 18253028668,
+      "artifact_bytes": 96449,
+      "artifact_verified_sha256": "e1150e77843816615013849779831fe56237f76c6f8199ea13031b1dd3fd0000",
+      "original_job_log_bytes": 82685,
+      "original_job_log_sha256": "4a30ac099822d03cc334a899476044b7be845a92b8409e5c88ab19fcde8296a6",
+      "reviewer": "/root/engineering_review"
+    },
+    "strict": {
+      "run_id": 52779322493,
+      "job_id": 163363879393,
+      "conclusion": "failure",
+      "native_hook_checks_passed": 43,
+      "native_hook_checks_total": 44,
+      "failed_checks": [
+        "history-secrets"
+      ],
+      "standalone_strict_step": "skipped",
+      "coverage_publication_step": "skipped",
+      "harness_tests": 3951,
+      "harness_failures": 0,
+      "harness_skips": 5,
+      "harness_elapsed_seconds": 497.628,
+      "repaired_route_scope_test": "passed",
+      "publisher_tests_passed": 792,
+      "publisher_elapsed_seconds": 350.223,
+      "native_hook_elapsed_seconds": 1151.537,
+      "patch_coverage_percent": 97,
+      "patch_changed_lines": 961,
+      "patch_missing_lines": 24,
+      "artifact_id": 18253818549,
+      "artifact_bytes": 573144,
+      "artifact_verified_sha256": "ef968a2d6c2029d79d73e2502d59e5ba07fb9c655ec945191a0e2ce0ef8fcf75",
+      "original_receipt_sha256": "c9c105a7e2bd079c882b30273022c07ab59a091992852d4af0d2be325d0cc10b",
+      "original_harness_log_sha256": "e5745b67654a17eef75d9d89f2e3c6dbbd7d288738214b62bd74a7cd857e297c"
+    },
+    "deterministic": {
+      "run_id": 52779322389,
+      "job_id": 163363877858,
+      "conclusion": "success",
+      "artifact_id": 18252128812,
+      "artifact_bytes": 43156,
+      "artifact_reported_sha256": "b9cc1aba48e9db45a48422d79d339a1fbcd0138dc8ce038c410f85eeb361919d"
+    },
+    "repository_assurance": {
+      "run_id": 52779323548,
+      "successful_substantive_jobs": 10,
+      "conditional_diagnostic_skipped": 1,
+      "universal_health_job_id": 163363882795,
+      "link_errors": 0
+    },
+    "privacy": {
+      "job_id": 163363879561,
+      "conclusion": "failure",
+      "commit_range_blockers": 1,
+      "full_history_detections": 9,
+      "full_history_reviewed_nonsecrets": 8,
+      "full_history_blockers": 1,
+      "historical_scan_log_sha256": "a258f7c417b9032af326861e4100c3786f1785a5e036ea7a036ec0b786714e76",
+      "presidio_selected_files": 37,
+      "presidio_findings": 0,
+      "dependency_review": "success"
+    },
+    "gate_reviewer": "/root/empirical_contract",
+    "local_project_execution": false
+  },
+  "installed_native_capacity_failure": {
+    "candidate_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+    "tested_merge_revision": "3791b7783060a67bd4c27b463a694f5589486132",
+    "run_id": 52779322459,
+    "job_id": 163367482355,
+    "conclusion": "failure",
+    "setup": {
+      "exit_code": 0,
+      "elapsed_seconds": 735,
+      "both_streams_complete": true,
+      "artifact_id": 18254641805,
+      "artifact_bytes": 27029,
+      "artifact_verified_sha256": "394977152b78022d0ffe3ef158c47d07442e75b9b1358f91eee4eb66027345d5"
+    },
+    "preflight": {
+      "exit_code": 1,
+      "elapsed_seconds": 8.742741249,
+      "stderr": "Error: length(paths) <= 63L is not TRUE\nExecution halted",
+      "failure_stage": "preflight",
+      "actual_non_builtin_dll_count": null,
+      "observed_count_bound": "greater than 63; exact count was not retained",
+      "artifact_id": 18254044166,
+      "artifact_bytes": 13028,
+      "artifact_verified_sha256": "216c693b0eb45da8982c86a6cafb6fd67bb26a09697cba0f41261541e262ef99"
+    },
+    "original_job_log": {
+      "bytes": 47141,
+      "sha256": "4075f578219560a9a97f35088678aca0661b5661a1190dc56d4d5882aa7751ed",
+      "encoding": "provider-returned UTF-8 text; no separate transport digest"
+    },
+    "direct_retained_evidence": {
+      "matching_package_versions": 7,
+      "present_expected_installed_paths": 13,
+      "matching_deparsed_function_payloads": 8,
+      "expected_inventory_sha256": "496bc39cbc6ef88a39e7ceb63f9108fe1fd95c9da12ad6701d1a214ee8de2b79",
+      "actual_installed_file_hash_comparison": "not executed after failed R preflight",
+      "compiled_library_inventory": "not collected",
+      "ldd_closure": "not collected"
+    },
+    "receipt_identity_inventories": "empty; direct retained-version/function comparisons do not change the failed receipt",
+    "probe_source_sha256": "0911cc03489fbff773986129802cbfd9e8b2676fb6212f6b739a3b5ca94cb6ca",
+    "installer_source_sha256": "6b152e1a31e86d43a0c77aeffbf2d11051ccc6647309c0b3684a159250b735e9",
+    "workflow_source_sha256": "24c15b77bd445c344f5e1bbf714be02dad7416a32c813c95a1206b1a3982e812",
+    "reviewers": [
+      "/root/native_profile_repair",
+      "/root/engineering_review",
+      "/root/capacity_review"
+    ],
+    "private_inputs_accessed": false,
+    "runtime_qualified": false,
+    "scientific_admission_changed": false,
+    "reference_pins_changed": false
+  },
+  "native_inventory_capacity_tests_first": {
+    "baseline_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+    "status": "independently reviewed tests-only candidate; hosted red pending",
+    "proposed_total_library_capacity": 128,
+    "proposed_non_builtin_library_capacity": 127,
+    "proposed_evidence_file_capacity": 512,
+    "maximum_success_evidence_files": 408,
+    "evidence_file_derivation": "21 fixed evidence files including early DLL count TSV, plus three files per ldd command for each of 128 libraries and the R executable",
+    "preserved_limits": [
+      "64 KiB per text evidence file",
+      "512 MiB per binary",
+      "2 GiB aggregate software identity",
+      "256 dependent libraries",
+      "128 paths per ldd output",
+      "proc maps bounds and identity rechecks",
+      "210-second outer probe timeout"
+    ],
+    "proposed_early_evidence": "dll-counts.tsv written before the R overflow refusal; actual builtin and non-builtin counts plus fixed capacities",
+    "source_writer": "/root/runtime_capacity_tests",
+    "independent_reviewer": "/root/capacity_review",
+    "local_project_execution": false,
+    "reference_pins_changed": false,
+    "scientific_thresholds_changed": false,
+    "test_path": "scripts/tests/test_kabuki_enrichment_runtime.py",
+    "test_sha256": "bfbc05bbba1ecf41d53dd51bf03e18eadc19fa56ddd53b81262d114483a832f9",
+    "added_test_methods": 5,
+    "total_runtime_test_methods": 23,
+    "implementation_sha256": "0911cc03489fbff773986129802cbfd9e8b2676fb6212f6b739a3b5ca94cb6ca",
+    "independent_review": "No blocking source findings. Tests isolate 128 inclusive libraries versus 129, exact 408-file real evidence shape, 512 versus 513 collector/receipt bounds, early counts and original failed execution. Static emitted-R and mocked controls do not establish actual R evaluation.",
+    "reviewer": "/root/capacity_review",
+    "local_formatter_applied_as_edit": true
+  },
+  "central_checksum_successor_observation": {
+    "historical_handoff": "https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8222114915",
+    "successor_pull_request": "https://github.com/edithatogo/repository-standards/pull/831",
+    "successor_head": "d98cf91d6f5e49cf02772e4ab28fbe413e69aa4e",
+    "received_main": "fa616623d9a2eb556326e57357ffe44c7640568c",
+    "finding_records_blob": "cd02fa8599ed94873dca22d0d0ccdaa996a7f918",
+    "merge_copy_records_blob": "f0315f6c659abba4e8b9647551500b2f9abec1ae",
+    "our_two_native_identities_present": false,
+    "received_producer_available": false,
+    "consumer_pin_unchanged": true,
+    "reviewer": "/root/receiving_watch",
+    "scope": "Exact two historical checksum identities still require central adoption, qualification and protected receiving; repinning to the currently observed producer alone would not resolve the finding.",
+    "forwarded_handoff": "https://github.com/edithatogo/repository-standards/pull/831#issuecomment-8226647166"
   }
 }

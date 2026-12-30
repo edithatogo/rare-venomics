@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -152,6 +153,7 @@ class HostedNativeRuntime(unittest.TestCase):
         self.reported_paths = [str(path) for path in self.installed]
         self.ldd_text = None
         self.process_error = None
+        self.native_capacity_failure = False
         self.after_preflight = None
         self.after_ldd = None
         self.commands = []
@@ -202,6 +204,13 @@ class HostedNativeRuntime(unittest.TestCase):
         path = self.executables.get(name)
         return str(path) if path else None
 
+    def library_count(self, count):
+        for index in range(len(self.libraries), count):
+            name = f"invented{index:03d}"
+            path = self.software / "lib" / f"{name}.so"
+            path.write_bytes(f"invented software bytes: {name}\n".encode())
+            self.libraries.append({"name": name, "path": str(path)})
+
     def software_process(self, command, folder, label, seconds, **kwargs):
         self.assertGreater(seconds, 0)
         self.assertLessEqual(seconds, 180)
@@ -211,7 +220,26 @@ class HostedNativeRuntime(unittest.TestCase):
         stderr = folder / f"{label}.stderr"
         stdout.write_text("", encoding="utf-8")
         stderr.write_text("invented software diagnostic\n", encoding="utf-8")
+        execution = {
+            "command": command,
+            "status": "succeeded",
+            "exit_code": 0,
+            "timeout_seconds": seconds,
+            "termination_grace_seconds": kwargs.get("termination_grace_seconds", 5),
+            "elapsed_seconds": 0.01,
+            "resource_observation": None,
+            "resource_unavailable_reason": "unavailable",
+        }
+        execution_path = folder / f"{label}-execution.json"
+        write_json(execution_path, execution)
         if self.process_error is not None:
+            execution.update(
+                status="timed_out"
+                if isinstance(self.process_error, subprocess.TimeoutExpired)
+                else "failed",
+                exit_code=None,
+            )
+            write_json(execution_path, execution)
             raise self.process_error
         if command[0] == str(self.executables["Rscript"]):
             self.assertEqual(command[1:3], ["--vanilla", "-e"])
@@ -224,11 +252,41 @@ class HostedNativeRuntime(unittest.TestCase):
             Path(command[-2]).write_text("\n".join(self.reported_paths) + "\n", encoding="utf-8")
             for name, raw in self.functions.items():
                 (folder / name).write_bytes(raw)
+            (folder / "installed-package-versions.tsv").write_text(
+                table(
+                    ["package", "installed_version"],
+                    list(self.contract["packages"].items()),
+                ),
+                encoding="utf-8",
+            )
+            (folder / "session-info.txt").write_text("R version 4.5.2; invented session\n")
+            (folder / "builtin-dlls.tsv").write_text(
+                table(["name", "path"], [["base", "base"]]), encoding="utf-8"
+            )
+            (folder / "dll-counts.tsv").write_text(
+                table(
+                    ["key", "value"],
+                    [
+                        ["builtin", 1],
+                        ["non_builtin", sum(row["name"] != "libR" for row in self.libraries)],
+                        ["non_builtin_limit", 127],
+                        ["total_library_limit", 128],
+                    ],
+                ),
+                encoding="utf-8",
+            )
+            if self.native_capacity_failure:
+                stderr.write_text("invented non-builtin DLL capacity overflow\n", encoding="utf-8")
+                execution.update(status="failed", exit_code=1)
+                write_json(execution_path, execution)
+                raise ValueError("invented native DLL capacity overflow")
+            (folder / "loaded-libR-maps.txt").write_text(
+                f"invented process map {self.software}/lib/libR.so\n", encoding="utf-8"
+            )
             (folder / "loaded-dlls.tsv").write_text(
                 table(["name", "path"], [[row["name"], row["path"]] for row in self.libraries]),
                 encoding="utf-8",
             )
-            (folder / "session-info.txt").write_text("R version 4.5.2; invented session\n")
             (folder / "compiler-info.txt").write_text("CC=gcc\nCXX=g++\n")
             (folder / "platform.tsv").write_text(
                 table(
@@ -460,7 +518,10 @@ class HostedNativeRuntime(unittest.TestCase):
                 [{"name": "BiasedUrn", "path": "relative"}, *original[1:]],
                 [*original[:3], {"name": "stats", "path": str(self.software)}],
                 [*original[:3], {"name": "stats", "path": str(self.software / "absent.so")}],
-                [{"name": f"dll{i}", "path": original[0]["path"]} for i in range(65)],
+                [
+                    *original,
+                    *({"name": f"dll{i}", "path": original[0]["path"]} for i in range(125)),
+                ],
             )
         )
         for libraries in variants:
@@ -469,6 +530,116 @@ class HostedNativeRuntime(unittest.TestCase):
                 self.failure(self.attempt(), "libraries")
             self.reset_output()
         self.libraries = original
+
+    def test_128_libraries_including_libr_retain_the_complete_evidence_inventory(self):
+        self.library_count(128)
+        result = self.attempt()
+        self.assertEqual(result["status"], "passed")
+        probe.validate_receipt(result)
+        self.assertEqual(len(result["loaded_libraries"]), 128)
+        self.assertEqual(sum(row["name"] == "libR" for row in result["loaded_libraries"]), 1)
+        fixed = {
+            "expected-inputs.tsv",
+            "installed-paths.txt",
+            *self.functions,
+            "r-preflight.stdout",
+            "r-preflight.stderr",
+            "r-preflight-execution.json",
+            "installed-package-versions.tsv",
+            "session-info.txt",
+            "builtin-dlls.tsv",
+            "dll-counts.tsv",
+            "loaded-libR-maps.txt",
+            "loaded-dlls.tsv",
+            "compiler-info.txt",
+            "platform.tsv",
+        }
+        ldd = {
+            f"ldd-{index:03d}{suffix}"
+            for index in range(129)
+            for suffix in (".stdout", ".stderr", "-execution.json")
+        }
+        self.assertEqual(len(fixed), 21)
+        self.assertEqual(set(result["evidence"]), fixed | ldd)
+        self.assertEqual(len(result["evidence"]), 408)
+        for name, identity in result["evidence"].items():
+            self.assertEqual(identity, pin(self.output / name))
+        self.assertEqual(len(self.commands), 130)
+        self.private_receiver.assert_not_called()
+        self.archive.assert_not_called()
+        self.download.assert_not_called()
+
+    def test_129_reported_libraries_are_refused_before_dependency_execution(self):
+        self.library_count(129)
+        result = self.attempt()
+        self.failure(result, "libraries")
+        self.assertEqual(result["loaded_libraries"], [])
+        self.assertEqual(result["shared_dependencies"], [])
+        self.assertEqual(len(self.commands), 1)
+        self.assertTrue((self.output / "loaded-dlls.tsv").is_file())
+
+    def test_emitted_r_program_records_counts_before_the_nonbuiltin_capacity_guard(self):
+        program = probe.R_PROBE
+        count_write = program.index('"dll-counts.tsv"')
+        guard = re.search(r"length\(paths\)\s*<=\s*127L", program)
+        self.assertIsNotNone(guard)
+        if guard is None:
+            self.fail("missing finite non-builtin DLL guard")
+        self.assertLess(count_write, guard.start())
+        before_write = program[:count_write]
+        for field, value in (
+            ("builtin", r"sum\(builtin\)"),
+            ("non_builtin", r"sum\(!builtin\)"),
+            ("non_builtin_limit", "127L"),
+            ("total_library_limit", "128L"),
+        ):
+            self.assertRegex(before_write, rf"\b{field}\s*=\s*{value}")
+
+    def test_native_capacity_failure_preserves_counts_and_original_failure(self):
+        self.library_count(129)
+        self.native_capacity_failure = True
+        result = self.attempt()
+        self.failure(result, "preflight")
+        with (self.output / "dll-counts.tsv").open(encoding="utf-8", newline="") as stream:
+            self.assertEqual(
+                list(csv.DictReader(stream, delimiter="\t")),
+                [
+                    {"key": "builtin", "value": "1"},
+                    {"key": "non_builtin", "value": "128"},
+                    {"key": "non_builtin_limit", "value": "127"},
+                    {"key": "total_library_limit", "value": "128"},
+                ],
+            )
+        execution = json.loads((self.output / "r-preflight-execution.json").read_text())
+        self.assertEqual(execution["status"], "failed")
+        self.assertEqual(execution["exit_code"], 1)
+        self.assertEqual(result["installed_inputs"], [])
+        self.assertEqual(result["native_functions"], [])
+        self.assertEqual(result["loaded_libraries"], [])
+        self.assertEqual(result["shared_dependencies"], [])
+        self.assertFalse((self.output / "loaded-dlls.tsv").exists())
+        self.assertEqual(json.loads((self.output / "receipt.json").read_text()), result)
+        self.assertEqual(len(self.commands), 1)
+        self.private_receiver.assert_not_called()
+        self.archive.assert_not_called()
+        self.download.assert_not_called()
+
+    def test_public_evidence_accepts_512_files_and_refuses_513(self):
+        result = self.attempt()
+        self.assertEqual(result["status"], "passed")
+        for index in range(512 - len(result["evidence"])):
+            (self.output / f"invented-{index:03d}.txt").write_text("invented evidence\n")
+        evidence = probe.collect_evidence(self.output)
+        self.assertEqual(len(evidence), 512)
+        result["evidence"] = evidence
+        probe.validate_receipt(result)
+        extra = self.output / "one-too-many.txt"
+        extra.write_text("invented excess evidence\n")
+        with self.assertRaises(ValueError):
+            probe.collect_evidence(self.output)
+        result["evidence"][extra.name] = pin(extra)
+        with self.assertRaises(ValueError):
+            probe.validate_receipt(result)
 
     def test_ldd_parser_accepts_resolved_library_and_loader_rows(self):
         value = (

@@ -119,7 +119,20 @@ credentials and signed source URLs out of chat, source and public output.
    capacity correction permits 1,800 seconds plus a ten-second kill grace in a
    31-minute installation step and 45-minute job. All configured native step
    limits total 42 minutes. The image, installer, strict probe and scientific
-   thresholds remain fixed; the new budget has not yet qualified a runtime.
+   thresholds remain fixed. At source `a64fb1c`, run `52779322459`, installation
+   subsequently completed in 735 seconds with exit zero and complete bounded
+   logs. The native probe failed after 8.743 seconds because the non-builtin
+   library inventory exceeded 63 entries; its exact count was not retained.
+   All seven observed package versions and eight retained function payloads
+   match the fixed reference, but the thirteen installed-file hash comparisons
+   and compiled dependency closure did not execute. The failed receipt and
+   original artifacts remain preserved.
+   A tests-first repair proposes a fixed total capacity of 128 libraries,
+   including explicit `libR`, and 512 evidence files. Its complete successful
+   evidence shape uses at most 408 files. An early count TSV will preserve the
+   actual counts before any overflow refusal. All other byte, dependency,
+   process and identity bounds, the 210-second probe deadline and scientific
+   pins remain unchanged. Source preparation is not runtime qualification.
 3. Establish the exact archive delivery above. Receiving and empirical
    comparison must use the complete frozen inputs within the same ephemeral
    job. Retain separate input and empirical opt-ins and the verified local
