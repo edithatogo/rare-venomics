@@ -953,7 +953,9 @@ class StudyZipMemberTests(unittest.TestCase):
         self.assertNotIn(self.marker, json.dumps(result))
         return matched, result
 
-    def run_zip(self, *, batch_name="z0", payload=None, source=None, guard=None, transfer=None):
+    def run_zip(
+        self, *, batch_name="z0", payload=None, source=None, guard=None, transfer=None, timeout=1500
+    ):
         payload = self.payload if payload is None else payload
         sources = self.sources if source is None else [source, self.sources[1]]
 
@@ -961,7 +963,7 @@ class StudyZipMemberTests(unittest.TestCase):
             self.assertEqual(batch.batch_id, "public-study-check")
             self.assertEqual(batch.adapter, "fixed-version")
             self.assertTrue(trace_transfer)
-            self.assertEqual(batch.limits, {"timeout_seconds": 1500, "retries": 2})
+            self.assertEqual(batch.limits, {"timeout_seconds": timeout, "retries": 2})
             observations.append({"number": 1, "received_bytes": len(payload)})
             path.write_bytes(payload)
             return selected.url
@@ -1010,7 +1012,12 @@ class StudyZipMemberTests(unittest.TestCase):
             study.ZIP_RECOVERY_LIMITS,
             {**study.ZIP_LIMITS, "timeout_seconds": 1500, "total_wall_seconds": 1800},
         )
-        for name in ("ZIP_RECOVERY_SHA256", "ZIP_EVIDENCE_SHA256"):
+        for name in (
+            "ZIP_RECOVERY_SHA256",
+            "ZIP_EVIDENCE_SHA256",
+            "ZIP_WINDOW_SHA256",
+            "ZIP_RECEIPTS_SHA256",
+        ):
             with (
                 self.subTest(name=name),
                 patch.object(study, name, "0" * 64),
@@ -1055,6 +1062,73 @@ class StudyZipMemberTests(unittest.TestCase):
                 self.assertTrue(report["temporary_originals_cleanup_complete"])
                 self.assertFalse(report["raw_retained"])
                 request.assert_called_once_with(self.sources[0].url, timeout=120)
+                self.output.unlink()
+
+    def test_solo_window_pins_only_the_archives_that_timed_out(self):
+        self.assertEqual(study.ZIP_WINDOW_INDICES, (0,))
+        self.assertEqual(
+            study.ZIP_WINDOW_LIMITS,
+            {**study.ZIP_RECOVERY_LIMITS, "timeout_seconds": 2400, "total_wall_seconds": 2700},
+        )
+        with patch.dict(study.ZIP_WINDOW_LIMITS, {"retries": 3}), self.assertRaises(ValueError):
+            study.zip_member_contract()
+        with patch.object(study, "ZIP_WINDOW_INDICES", ()), self.assertRaises(ValueError):
+            study.zip_member_contract()
+
+    def test_solo_window_requires_the_matching_individual_selector(self):
+        for index in (0, 1):
+            for value in ("disabled", "all", "0", "1"):
+                with (
+                    self.subTest(index=index, selector=value),
+                    patch.dict(os.environ, {"ZIP_MEMBERS": value}),
+                    patch.object(study.signal, "setitimer", wraps=study.signal.setitimer) as timer,
+                ):
+                    selected = index == 0 and value == "0"
+                    code, report, _, get = self.run_zip(
+                        batch_name=f"z{index}", timeout=2400 if selected else 1500
+                    )
+                    self.assertEqual(code, 0)
+                    get.assert_called_once()
+                    self.assertIs(report["single_archive_window"], selected)
+                    self.assertEqual(report["transfer_window_sha256"], study.ZIP_WINDOW_SHA256)
+                    for path, digest in (
+                        (study.ZIP_WINDOW, study.ZIP_WINDOW_SHA256),
+                        (study.ZIP_RECEIPTS, study.ZIP_RECEIPTS_SHA256),
+                    ):
+                        self.assertEqual(report["source_bindings"][path], digest)
+                    expected = study.ZIP_WINDOW_LIMITS if selected else study.ZIP_RECOVERY_LIMITS
+                    self.assertEqual(report["effective_limits"], expected)
+                    timer.assert_any_call(study.signal.ITIMER_REAL, 2700 if selected else 1800)
+                    self.assertEqual(study.signal.getitimer(study.signal.ITIMER_REAL), (0.0, 0.0))
+                    self.output.unlink()
+
+    def test_solo_budget_observes_eof_after_the_old_deadline_and_rejects_late_data(self):
+        for arrival in (1700, 2401):
+            with (
+                self.subTest(arrival=arrival),
+                patch.dict(os.environ, {"ZIP_MEMBERS": "0"}),
+                patch.object(study.acq, "time") as clock,
+                patch.object(study.acq.urllib.request, "build_opener") as opener,
+            ):
+                clock.monotonic.side_effect = [0, 0, arrival, arrival]
+                response = opener.return_value.open.return_value.__enter__.return_value
+                response.geturl.return_value = self.sources[0].url
+                response.getcode.return_value = 200
+                response.read.side_effect = [self.payload, b""]
+                code, report, _, _ = self.run_zip(transfer=study.acq.download)
+                self.assertTrue(report["temporary_originals_cleanup_complete"])
+                self.assertFalse(report["raw_retained"])
+                self.assertEqual(report["transferred_bytes"], len(self.payload))
+                if arrival == 1700:
+                    self.assertEqual(code, 0)
+                    self.assertTrue(report["archive_bytes_verified"])
+                    self.assertEqual(report["file_bytes_at_cleanup"], len(self.payload))
+                else:
+                    self.assertEqual(code, 1)
+                    self.assertEqual(report["budget_reason"], "time_budget")
+                    self.assertEqual(report["file_bytes_at_cleanup"], 0)
+                    self.assertFalse(report["archive_bytes_verified"])
+                    self.assertIsNone(report["member_observation"])
                 self.output.unlink()
 
     def test_zip_receipt_distinguishes_a_resumed_prefix_from_a_full_restart(self):
@@ -1376,6 +1450,7 @@ class StudyZipMemberTests(unittest.TestCase):
             "fail-fast: false",
             "timeout-minutes: 55",
             "github.ref == 'refs/heads/main'",
+            "ZIP_MEMBERS: ${{ inputs.review_mtbls9306_zip_members || 'disabled' }}",
             'case "$ZIP_MEMBERS" in disabled|all|0|1)',
             '"$VERIFY_STUDY" == "true" || "$RETRY_STUDY" == "true"',
             'python scripts/bronze_study_check.py --batch "$BATCH"',

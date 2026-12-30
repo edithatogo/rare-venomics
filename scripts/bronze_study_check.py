@@ -68,6 +68,14 @@ ZIP_EVIDENCE = (
     "research/qualification/t09-source-integration-2026-12-27/study-checks-2026-12-29.json"
 )
 ZIP_EVIDENCE_SHA256 = "1af5e2f972ddca769e3a9d514c2806200e247542a723570a97ad834e74506250"
+ZIP_WINDOW_INDICES = (0,)
+ZIP_WINDOW_LIMITS = {**ZIP_RECOVERY_LIMITS, "timeout_seconds": 2400, "total_wall_seconds": 2700}
+ZIP_WINDOW = ZIP_DIRECTORY + "/transfer-window-2026-12-30.json"
+ZIP_WINDOW_SHA256 = "f342bfecbc8747012167e5f606159ff5a094e71c1c530a6c0e6ccd7b8d667e5c"
+ZIP_RECEIPTS = (
+    "research/qualification/t09-source-integration-2026-12-27/zip-receipts-2026-12-30.json"
+)
+ZIP_RECEIPTS_SHA256 = "aac6076ade18a4b183fff664cf031ab7c87ce64e1a69f31d70236fb2aeac1b44"
 
 
 ARTICLE_DIRECTORY = "research/qualification/pmc-remaining-article-files-2026-12-27"
@@ -758,6 +766,21 @@ def zip_member_contract() -> tuple[Record, list[StudyFile]]:
         "fixed ZIP recovery policy differs",
     )
     acq.record(ROOT / ZIP_EVIDENCE, expected_digest=ZIP_EVIDENCE_SHA256)
+    window = acq.record(ROOT / ZIP_WINDOW, expected_digest=ZIP_WINDOW_SHA256)
+    pmc.require(
+        window
+        == {
+            "schema_version": 2,
+            "archive_indices": list(ZIP_WINDOW_INDICES),
+            "single_selection_only": True,
+            "previous_policy_sha256": ZIP_RECOVERY_SHA256,
+            "receipt_summary_sha256": ZIP_RECEIPTS_SHA256,
+            "limits": ZIP_WINDOW_LIMITS,
+            "default_enabled": False,
+        },
+        "fixed ZIP transfer window differs",
+    )
+    acq.record(ROOT / ZIP_RECEIPTS, expected_digest=ZIP_RECEIPTS_SHA256)
     documents: dict[str, Record] = {
         binding["path"]: acq.record(ROOT / binding["path"], expected_digest=binding["sha256"])
         for binding in contract["upstream_bindings"]
@@ -952,6 +975,10 @@ def zip_member_main(args: argparse.Namespace) -> int:
     except (OSError, ValueError):
         return 1
     archive_index = int(args.batch[1])
+    # The workflow also accepts "all". Keep that parallel route on the earlier budget.
+    single = os.environ.get("ZIP_MEMBERS") == str(archive_index)
+    extended = single and archive_index in ZIP_WINDOW_INDICES
+    limits = ZIP_WINDOW_LIMITS if extended else ZIP_RECOVERY_LIMITS
     report: Record = {
         "schema_version": 1,
         "qualification_id": ZIP_QUALIFICATION_ID,
@@ -963,7 +990,9 @@ def zip_member_main(args: argparse.Namespace) -> int:
         "archive_index": archive_index,
         "contract_sha256": ZIP_CONTRACT_SHA256,
         "recovery_policy_sha256": ZIP_RECOVERY_SHA256,
-        "effective_limits": ZIP_RECOVERY_LIMITS,
+        "transfer_window_sha256": ZIP_WINDOW_SHA256,
+        "single_archive_window": extended,
+        "effective_limits": limits,
         "source_before_validated": False,
         "source_after_validated": False,
         "source_bindings": {},
@@ -1003,6 +1032,8 @@ def zip_member_main(args: argparse.Namespace) -> int:
                 ZIP_CONTRACT,
                 ZIP_RECOVERY,
                 ZIP_EVIDENCE,
+                ZIP_WINDOW,
+                ZIP_RECEIPTS,
                 ARTICLE,
                 *(row["path"] for row in contract["upstream_bindings"]),
             }
@@ -1032,7 +1063,7 @@ def zip_member_main(args: argparse.Namespace) -> int:
         work = Path(tempfile.mkdtemp(prefix="mtbls9306-zip-", dir=output.parent))
         target = work / "temporary-object"
         previous_handler = signal.signal(signal.SIGALRM, zip_member_timeout)
-        signal.setitimer(signal.ITIMER_REAL, ZIP_RECOVERY_LIMITS["total_wall_seconds"])
+        signal.setitimer(signal.ITIMER_REAL, limits["total_wall_seconds"])
         batch = acq.Batch(
             "public-study-check",
             "fixed-version",
@@ -1040,7 +1071,7 @@ def zip_member_main(args: argparse.Namespace) -> int:
             INDEX_DIGEST,
             ARTICLE_DIGEST,
             (source,),
-            {key: ZIP_RECOVERY_LIMITS[key] for key in ("timeout_seconds", "retries")},
+            {key: limits[key] for key in ("timeout_seconds", "retries")},
         )
         report["archive_observation"] = measure(
             source, batch, target, observations=report["transfer_attempts"], trace_transfer=True

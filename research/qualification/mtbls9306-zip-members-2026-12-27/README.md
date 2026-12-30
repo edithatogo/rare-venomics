@@ -1,5 +1,16 @@
 # Fixed MTBLS9306 ZIP member comparison
 
+**30 December 2026.** All six regular members of ZIP 1 matched.
+ZIP 0 timed out before verification. The final section records the two
+runs and the proposed limit for an individual ZIP 0 check. Neither run
+authorised a release.
+
+## Original design from 27 December 2026
+
+The sections through “Validation and later preservation” record the
+original design and the evidence available on 27 December. The dated
+updates below give the later limits and hosted outcomes.
+
 This inactive source increment compares regular members of two already
 measured public ZIPs with the sixty reviewed MTBLS9306 RAW locator identities.
 It uses the existing hosted study job, extracts no member to disk and does
@@ -103,3 +114,43 @@ or time overrun has a fixed reason, with the rejected chunk counted as
 received before the write. No URL, redirect, archive size, expansion,
 checksum, cleanup or release rule changes. Keep the selectors disabled by
 default. Check one original at a time from a clean workspace on protected main.
+
+## 30 December 2026 — one slow transfer
+
+The [two receipts](../t09-source-integration-2026-12-27/zip-receipts-2026-12-30.json)
+come from separate selections on protected main at
+`15df16c9e436e53606a44d3060df40a452472abe`. Both jobs used the previous
+recovery policy. The runner reported cleanup in both cases.
+
+| Selection | Run | Result |
+| --- | --- | --- |
+| ZIP 0 | [52661947332](https://github.com/edithatogo/rare-venomics/actions/runs/52661947332) | The 1,500-second limit stopped the transfer at 367,001,600 of 414,341,787 bytes. No checksum or member credit. |
+| ZIP 1 | [52665641438](https://github.com/edithatogo/rare-venomics/actions/runs/52665641438) | The checksum matched for all 380,219,237 bytes in 499.548 seconds. Six regular members totalling 534,526,484 bytes matched six existing locations. |
+
+ZIP 0 recorded 365,953,024 bytes before cleanup at 1,501.231 seconds. The
+reader counted the final 1 MiB chunk before testing the deadline and
+stopped before writing it. At the observed rate the transfer would have
+taken about 1,695 seconds. The rate is an estimate from one partial read.
+
+The [new policy](transfer-window-2026-12-30.json) allows 2,400 seconds
+across the initial request and at most two retries for the individual
+`0` selection only. The operation alarm allows 2,700 seconds. That leaves
+600 seconds of the existing 55-minute job for other steps and cleanup.
+The earlier policy still applies to ZIP 1, both jobs under `all` and
+a local run without the matching individual selection. There is no
+change to URLs, sizes, range handling, redirects, expansion limits,
+checksums, disk reserve, cleanup or the default-off selector.
+
+The first offline reader expected 14 source files. Its assertion failed
+because the earlier recovery policy and its evidence raised the count to
+16. Both reviews checked all 16 hashes against the original revision.
+They also checked the elapsed time, the partial write, the two prior
+screening records and explicit nested holds. The comparison preserves
+JSON types, including the distinction between false and zero.
+
+After protected receiving, check ZIP 0 alone. Keep all other study inputs
+off. Check the new policy and receipt hashes, job, artifact, cleanup and
+member results before recording an outcome. Retain every earlier failure.
+If the new window expires, stop and record the remaining source hold.
+No container was retained. These checks do not approve disclosure,
+publication, full deposit preservation or scientific use.

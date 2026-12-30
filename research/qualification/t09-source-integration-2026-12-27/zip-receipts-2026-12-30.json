@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "source_revision": "15df16c9e436e53606a44d3060df40a452472abe",
+  "source_tree": "20fef2669eee54520a09a3fd15b8f635973fb904",
+  "workflow": ".github/workflows/reusable-discovery-intake.yml",
+  "workflow_id": 459815394,
+  "previous_policy_sha256": "2bdc0ddbd1d229ed8c73d7f4513e54c913b2e0bd5121ace0853676ac42462772",
+  "source_file_count": 16,
+  "observations": [
+    {
+      "index": 0,
+      "selector": "z0",
+      "run": 52661947332,
+      "attempt": 1,
+      "job": 162972339990,
+      "conclusion": "failure",
+      "artifact": 18204608040,
+      "artifact_sha256": "88176ecc09b58d714c0e53843f2f9a4255eb9b823b695811f452460de610281c",
+      "receipt_sha256": "2e48c351fb984c4f499919bacdaf899d5bdaa2ad2bac532b983f5366e484b419",
+      "original_bytes": 414341787,
+      "attempts": [
+        {
+          "number": 1,
+          "outcome": "time_budget",
+          "received_bytes": 367001600,
+          "requested_offset": 0,
+          "write_offset": 0
+        }
+      ],
+      "received_bytes": 367001600,
+      "bytes_before_cleanup": 365953024,
+      "elapsed_milliseconds": 1501231,
+      "budget_reason": "time_budget",
+      "failure_type": "ExactTransferError",
+      "archive_bytes_verified": false,
+      "member_inventory_verified": false,
+      "counts": {
+        "metadata_bytes": 0,
+        "transferred_bytes": 367001600,
+        "checksums": 0,
+        "checked": 0,
+        "unobserved": 0,
+        "regular": 0,
+        "directories": 0,
+        "matched": 0,
+        "unmatched": 0,
+        "processed": 0
+      },
+      "cleanup_reported": true,
+      "reader_controls": 37,
+      "window_controls": 14
+    },
+    {
+      "index": 1,
+      "selector": "z1",
+      "run": 52665641438,
+      "attempt": 1,
+      "job": 162984535532,
+      "conclusion": "success",
+      "artifact": 18206340782,
+      "artifact_sha256": "911cd59820bdbff8c936ae7d50b5210c38132aa879f05ced1aa4b794075aa542",
+      "receipt_sha256": "4062e19afa0d2d9a24370ccf6c1eb5f39e8a8384260f6b07168544fac3fc7417",
+      "original_bytes": 380219237,
+      "attempts": [
+        {
+          "number": 1,
+          "received_bytes": 380219237,
+          "requested_offset": 0,
+          "write_offset": 0
+        }
+      ],
+      "received_bytes": 380219237,
+      "bytes_before_cleanup": 380219237,
+      "elapsed_milliseconds": 499548,
+      "budget_reason": null,
+      "failure_type": null,
+      "archive_bytes_verified": true,
+      "member_inventory_verified": true,
+      "counts": {
+        "metadata_bytes": 0,
+        "transferred_bytes": 380219237,
+        "checksums": 1,
+        "checked": 1,
+        "unobserved": 0,
+        "regular": 6,
+        "directories": 0,
+        "matched": 6,
+        "unmatched": 0,
+        "processed": 534526484
+      },
+      "cleanup_reported": true,
+      "reader_controls": 74,
+      "window_controls": 64
+    }
+  ],
+  "reader_review": {
+    "independent": [
+      "R04",
+      "R06"
+    ],
+    "previous_expected_files": 14,
+    "verified_files": 16,
+    "corrections": [
+      "Include the recovery policy and earlier results in the source count.",
+      "Check elapsed time against the job duration and the transfer deadline on a timeout.",
+      "Bound the unwritten part of a timed-out transfer by one read."
+    ]
+  },
+  "retained_originals": false,
+  "disclosure_approved": false,
+  "publication": false,
+  "scientific_admission": false,
+  "complete_dataset_backup": false
+}
