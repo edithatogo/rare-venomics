@@ -167,6 +167,18 @@
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
       "sha256": "85de261503fb99e3654ba321ccfa8890572c297d9ea0702e0bc79520dd2cfd40"
+    },
+    {
+      "baseline_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "c278b675da3528c7128e9a059e2479acda1a3df98e6b1e21b29c53e225de0927"
+    },
+    {
+      "baseline_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "2683806b2d76da321d380f7734b7c7d3a411c720388b111bb5c1c892f1658819"
     }
   ],
   "outstanding_assessments": [
@@ -487,6 +499,19 @@
     "central_owner_branch": "fix/models-lang-d03-receiving-review-20261230",
     "central_owner_observed_head": "15c2c1fee15c66cac73c5aab825b5b53503042b3",
     "central_base_observed": "5f2baa65d7381ad7fcd704a4079bbf461850bfd1",
-    "ownership_disposition": "Existing active shared-path owner preserved; no competing privacy PR, owner agreement or central edit claimed."
+    "ownership_disposition": "Existing active shared-path owner preserved; no competing privacy PR, owner agreement or central edit claimed.",
+    "source_review": {
+      "reviewer": "/root/engineering_review",
+      "workflow_sha256": "c278b675da3528c7128e9a059e2479acda1a3df98e6b1e21b29c53e225de0927",
+      "decision": "No blocking source finding in capture semantics; actual execution remained pending. The subsequent provider validation failure is retained separately."
+    },
+    "workflow_validation_failure": {
+      "candidate_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+      "run_id": 52754783478,
+      "conclusion": "failure",
+      "jobs_executed": 0,
+      "observed": "Original GitHub run annotation rejects runner.temp at job-level env, line58 column20. No focused tests, native probe or checksum capture ran in this workflow.",
+      "correction": "Move the capture directory expression to the execution step env and use runner.temp in the artifact step with input. Preserve all fixed native capture inputs and required rejection."
+    }
   }
 }
