@@ -60,7 +60,7 @@ jobs:
           SOURCE_REVISION: ${{ github.sha }}
         shell: bash
         run: >-
-          uv run --no-project --python 3.15.2 python scripts/publisher_strict_gate.py
+          uv run --no-project --python 3.15.2 python scripts/publisher_gate_wait.py
           --source-revision "$SOURCE_REVISION"
           --receipt "$RUNNER_TEMP/publisher-strict-gate.json"
       - name: Preserve read-only prerequisite outcome

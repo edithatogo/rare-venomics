@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Test automatic pickup of registered Bronze releases, record the two Actions step outcomes and reconcile the study ZIP members with the approved RAW deposits.",
+  "objective": "Keep the standard Bronze publisher eligible after a short remote read failure without weakening the exact-current-main Strict CI prerequisite.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -11,7 +11,7 @@
     "T08.api_catalogue"
   ],
   "integrator": "root",
-  "branch": "test/registered-bronze-pickup-20261230",
+  "branch": "fix/bound-publisher-gate-read-retry-20261230",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
     "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
@@ -68,7 +68,7 @@
     "Check the exact shared health action against the combined changes. Preserve both reviewed gitlinks and all source dispositions. Qualify the existing two permitted retries with a longer final wait. Preserve pins and all publisher prerequisites. Check the actual main receipt and publication separately.",
     "Receive the shared documentation decision from PR 514 at b79ba02e3c5a58d517bd796feea6c377b7bce96a. Preserve its 109 exact immutable entries and twelve affected guide blobs; restore the seven matching current guide pins. Earlier candidate-only formatting and failed observations remain historical evidence. The T09 source, tests, workflow and independently reviewed spelling repair stay unchanged; require new exact-current-base hosted and native receiving.",
     "Verify signatures, counts and exact logged trailer and footer ranges at 16 addresses from five receipts. Reject stale cache and graph identities. Require hosted evidence. Keep all scientific holds.",
-    "Reproduce the failed 51 of 67 publisher outcome. Verify the exact provider ledger and approvals before bounded continuation. Reject missing or altered bytes and incomplete receipts. Retain two public readers, serial release commits, the 2 GB reserve and the 120 minute workflow ceiling. Verify publication independently on main.",
+    "Reproduce the failed 51 of 67 publisher outcome. Verify the exact provider ledger and approvals before bounded continuation. Reject missing or altered bytes and incomplete receipts. Retain two public readers, serial release commits, the 2 GB reserve and the 120 minute workflow ceiling. Verify publication independently on main. Repeat the original read-only gate only after a recognised temporary remote read failure. Require the current source, original checks and one unrounded deadline. Retain both frozen inventories.",
     "Bind the reviewed table set, earlier range and count check, metadata graph, protected source and actual attempt. Verify all 171,416,865 public bytes by digest and size, both dimensions for each publication and the separate factual index before reporting success. Keep identifiers and values inside runner scratch.",
     "Rebuild the closed proof from the reviewed sixteen tables and bind it to the run, attempt and range receipt before any trusted Gold cache access or export. Include the full key-reader implementation in the source digest. A preview can report no protected proof.",
     "Verify the fixed catalogue after Rust changes on a protected revision. Each Actions attempt must stand alone. Bind the five projections to their receipt and the provider artifact. Require all 35 accessions at once and keep the scientific, publication and source rights decisions separate. Separately receive the 18-request Searchright collection at the new reviewed revision. Verify fixture handoff, per-query status, byte identities and all nine immutable objects. Exclude the three capped upstream control queries from live coverage.",
@@ -312,7 +312,10 @@
         "research/qualification/public-epic-coverage-2026-12-28/index.json",
         "scripts/silver_probe_identifiers.py",
         "scripts/tests/test_silver_probe_identifiers.py",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json"
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/qualification/bronze-prerequisite-2026-12-30/README.md",
+        "scripts/publisher_gate_wait.py",
+        "scripts/tests/test_publisher_gate_transport.py"
       ]
     },
     {
@@ -657,7 +660,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/publish-hf.yml",
-      "sha256": "d3e7b30960d8f8d2da02d995efb61f843560c0473af85b70af0926acbb3c5c47"
+      "sha256": "ab9d6cef97c67efb61ceb68f726b32903bcb8c82f761207c012437855603167d"
     },
     {
       "kind": "implementation",
@@ -792,7 +795,7 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_gold_workflow.py",
-      "sha256": "b03001ec1ce959d3231a20fe736d3a1b3666defb17419cc51f3cea99dc1ab3d5"
+      "sha256": "926c070f298cd5c069655d081f1ca94de3b6022773f588dfabffffdf20c176ce"
     },
     {
       "kind": "implementation",
@@ -1235,6 +1238,21 @@
       "path": "research/qualification/public-epic-coverage-2026-12-28/index.json",
       "kind": "acceptance",
       "sha256": "c5c534dc437d3aec44642b69e614089efb7bb590430e7fd09023ee6328a9c9c0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/bronze-prerequisite-2026-12-30/README.md",
+      "sha256": "760f83e133937600a3433cf3d5319b055c49f865291a97183ec219d0aa59470e"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/publisher_gate_wait.py",
+      "sha256": "9fabf26f5f0e11a0afdce010c2a7abbbca055ab703411b1bf35cb5254a223b4c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_publisher_gate_transport.py",
+      "sha256": "0b060384be8efb0bbfbcfd2577f67fef8742a7ec4f7090d7880d51a03bd9d836"
     }
   ],
   "exclusions": [
@@ -1364,7 +1382,7 @@
     "The optional protected diagnostic writes no Silver or Gold data and adds no graph edge. The shared reader and workflow change future software identities. Existing results keep their original identity and holds. Retain no reference rows or participant measurements. The WP-T08-MEDALLION-CONTRACTS-01 integrator receives its own record and the Assurance record for this change and keeps the prior catalogue disposition.",
     "Public probe coverage is release metadata only. Keep the seven shared identifiers distinct and the Silver map unmapped. No new edge, gene assignment, crosswalk, scientific result, participant value, reference row or access permission follows. The T08 integrator receives the four affected work package records for this delivery and preserves existing objectives outside this scope.",
     "Return the T07 and T08 package records to root for the T07 numerical input checks after receiving PR 552 at 90c480107506e8087c98415a54777be641284f46. Keep the public graph code, reference evidence and publication decisions unchanged.",
-    "Report outcomes in the existing Bronze receipt, summary and log. Preserve workflow gates, failure handling, registrations, permissions, private custody and disclosure limits."
+    "Report outcomes in the existing Bronze receipt, summary and log. Preserve workflow gates, failure handling, registrations, permissions, private custody and disclosure limits. Receive the registration tests from #564. Change only the read-only prerequisite command, its new wrapper, tests and guide. Preserve the frozen gate, all downstream decisions, permissions, release manifests and write paths."
   ],
   "pull_request": null
 }

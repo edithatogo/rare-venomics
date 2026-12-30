@@ -220,8 +220,12 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         prerequisite = step_block(
             self.strict, "Wait for successful Strict CI on exact current main"
         )
-        self.assertIn("scripts/publisher_strict_gate.py", script(prerequisite))
-        self.assertIn('--source-revision "$SOURCE_REVISION"', script(prerequisite))
+        self.assertEqual(
+            script(prerequisite),
+            "uv run --no-project --python 3.15.2 python scripts/publisher_gate_wait.py "
+            '--source-revision "$SOURCE_REVISION" '
+            '--receipt "$RUNNER_TEMP/publisher-strict-gate.json"',
+        )
 
     def test_gold_run_input_is_explicit_and_checkout_matches_the_checked_source(self):
         input_block = self.workflow.split("      gold_run_id:\n", 1)[1].split("permissions:", 1)[0]
