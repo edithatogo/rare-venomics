@@ -293,6 +293,18 @@
       "kind": "implementation",
       "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
       "sha256": "2209013c2d007618fe4a3d7c9dba9a78416851e11519c8ab8c5f2ed0177d93be"
+    },
+    {
+      "baseline_revision": "1b92af6a483272398b3ae2906c9b83b89e4cb4bd",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "249cbf02a824060cc9ed875f08056e7499219d9b4431064c3de8dbf6dbaee38b"
+    },
+    {
+      "baseline_revision": "1b92af6a483272398b3ae2906c9b83b89e4cb4bd",
+      "kind": "implementation",
+      "path": "scripts/kabuki_enrichment_diagnostics.py",
+      "sha256": "640d6cefeb2c93970ba01968ef195713d919310ec1ffabfe413ebd6b0d96253d"
     }
   ],
   "outstanding_assessments": [
@@ -978,5 +990,88 @@
     "dependency_review_run": 52767377241,
     "dependency_review_job": 163323101510,
     "dependency_review_conclusion": "success"
+  },
+  "implementation_strict_hook_observation": {
+    "candidate_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+    "tested_merge_revision": "4a09b18a8e3f1639c640b2a37b60fc711da5918e",
+    "run_id": 52767377241,
+    "job_id": 163323102246,
+    "conclusion": "cancelled",
+    "native_hook_observation": "python-lint and python-format passed; python-types failed with four partially unknown mapping/pin errors in scripts/kabuki_enrichment_diagnostics.py before cancellation. The separate strict-verification step was skipped.",
+    "artifact_id": 18249485104,
+    "artifact_bytes": 54387,
+    "artifact_verified_sha256": "4ca1da0b6e03bd13131259881e879043094af8bd1a57e6d4d54325f0df2e6399",
+    "original_types_log_bytes": 1155,
+    "original_types_log_sha256": "9ebe1f4e1e6cf84d2a15ebbad8f3c4ffbe713cd8e105e747675cbb0d7ee4e002",
+    "evidence_reviewers": [
+      "/root/empirical_contract",
+      "/root/engineering_review"
+    ],
+    "repair": {
+      "path": "scripts/kabuki_enrichment_diagnostics.py",
+      "sha256": "f1a1c0bc999da540d3bd39ed8d32ba303768d9f038a77dcb8b49498e633c3fcb",
+      "scope": "Use the existing _mapping shape guard and cast for the files map and each pin; exact keys, integer/size/hash validation, scientific behavior and tests unchanged.",
+      "independent_reviewer": "/root/native_profile_repair",
+      "source_review": "No blocking behavioral finding in the sole typing-repair hunk.",
+      "unchanged_test_sha256": "e02c034487f4d9f3c55472b26a392d082a5320659d4d0d15defa051171e3ad63",
+      "fresh_hosted_verification": "pending"
+    },
+    "local_project_execution": false
+  },
+  "native_known_truth_receiving_observation": {
+    "candidate_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+    "tested_merge_revision": "400ba9d53fb87618b58b79d67c1f51628eaebd6d",
+    "run_id": 52754788624,
+    "attempt": 1,
+    "job_id": 163317965248,
+    "conclusion": "success",
+    "successful_jobs": 15,
+    "artifact_id": 18247377117,
+    "artifact_bytes": 11580742,
+    "artifact_verified_sha256": "b5453ca1af80aa3ae821d5d85573578cfb64b0703be55b0f593ecc752516c4a7",
+    "archive_inventory": {
+      "unique_safe_regular_members": 48,
+      "expanded_bytes": 27329208,
+      "verification_scope": "Original outer size/hash and selected small receipt CRC/hash verified; no claim that every large member was re-evaluated."
+    },
+    "anchor_artifact_id": 18244088245,
+    "anchor_bytes": 1595,
+    "anchor_verified_sha256": "38886956c334b1fbe524c43795c4ba881354d880b3e5508200c95b152da3d1de",
+    "anchor_transport": "Provider returned raw JSON despite archive MIME; preserved as received and byte-identical to embedded anchor.",
+    "original_provider_log_bytes": 150580,
+    "original_provider_log_sha256": "2bad89e737199272b15c7a39f501d67e1530dc921007f1ecf90e923715387662",
+    "execution_status": "completed_receiving",
+    "ready_batches": 8,
+    "cases": 3072,
+    "set_outcomes": 33792,
+    "assembly_exit_code": 0,
+    "receiver_exit_code": 0,
+    "combined_exit_code": 0,
+    "interval_exit_code": 0,
+    "primary_status": "inconclusive",
+    "native_computed": 3072,
+    "native_attempted": 3072,
+    "missing_or_invalid": 0,
+    "receiver_failures": 0,
+    "recurrence_native_mismatched_terms": 14522,
+    "recurrence_assessment": "secondary_descriptive_unqualified",
+    "bounds_observation": {
+      "fixed_en07_attribution_complete": true,
+      "inputs_reverified": true,
+      "fixture_mathematical_comparison_passed": true,
+      "unresolved_classes": 0,
+      "legacy_p_mismatches": 10968,
+      "legacy_q_mismatches": 9125,
+      "decision_mismatches": 0,
+      "native_raw_p_above_one": 59
+    },
+    "batch_payload_scope": "Recorded sizes and hashes of all eight payload archives matched original provider metadata; payload archives were not downloaded again.",
+    "reviewer": "/root/native_profile_repair",
+    "scope": "Retained original public synthetic worker observations. Receipt/transport completion creates no new independent trials and does not qualify the actual empirical consumer or installed runtime.",
+    "scientific_admission": false,
+    "performance_acceptance": false,
+    "production_replacement": false,
+    "standalone_adoption": false,
+    "default_changed": false
   }
 }

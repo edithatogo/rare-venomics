@@ -265,11 +265,12 @@ def _expected(value: Record) -> Record:
         _require(type(value[key]) is int)
         result[key] = _count(value[key])
     _require(0 < result["tested"] and result["selected"] <= result["tested"])
-    _require(isinstance(value["files"], dict) and value["files"].keys() == set(FILES))
+    files = _mapping(value["files"])
+    _require(files.keys() == set(FILES))
     pins: dict[str, Record] = {}
     for name in FILES:
-        pin = value["files"][name]
-        _require(isinstance(pin, dict) and pin.keys() == {"bytes", "sha256"})
+        pin = _mapping(files[name])
+        _require(pin.keys() == {"bytes", "sha256"})
         _require(type(pin["bytes"]) is int)
         size = _count(pin["bytes"])
         _require(0 < size <= MAX_FILE_BYTES)
