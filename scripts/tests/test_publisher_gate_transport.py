@@ -14,9 +14,9 @@ from pathlib import Path
 from unittest.mock import call, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import publisher_gate_wait as wait
-
-from scripts.tests.test_publisher_strict_gate import SHA, context, payload, run_record
+from test_publisher_strict_gate import SHA, context, payload, run_record
 
 ROOT = Path(__file__).resolve().parents[2]
 gate = wait.gate
