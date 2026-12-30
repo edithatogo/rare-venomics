@@ -13,6 +13,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import assurance_metadata as module
+from a08_biocroissant_validator import validate_croissant_document
 
 
 class MetadataProjectionTests(unittest.TestCase):
@@ -126,7 +127,10 @@ class MetadataProjectionTests(unittest.TestCase):
             ("source_revision", "main"),
             ("hub_revision", "main"),
         ):
-            with self.subTest(key=key, value=value), self.assertRaises(module.pub.ReleaseError):
+            with (
+                self.subTest(key=key, value=value),
+                self.assertRaises(module.pub.ReleaseError),
+            ):
                 self.project({**self.receipt, key: value})
 
     def test_only_a_complete_input_inventory_can_be_projected(self):
@@ -140,7 +144,10 @@ class MetadataProjectionTests(unittest.TestCase):
             ("http_status", 503),
             ("hub_revision", "0" * 40),
         ):
-            with self.subTest(key=key, value=value), self.assertRaises(module.pub.ReleaseError):
+            with (
+                self.subTest(key=key, value=value),
+                self.assertRaises(module.pub.ReleaseError),
+            ):
                 self.project({**self.receipt, key: value})
         altered = copy.deepcopy(self.receipt)
         altered["source_revision"] = "0" * 40
@@ -152,7 +159,9 @@ class MetadataProjectionTests(unittest.TestCase):
             with self.assertRaises(module.pub.ReleaseError):
                 self.project({k: v for k, v in self.receipt.items() if k != field})
 
-    def test_every_registered_object_and_manifest_must_have_a_verified_observation(self):
+    def test_every_registered_object_and_manifest_must_have_a_verified_observation(
+        self,
+    ):
         for slot in (0, 1):
             for change in (
                 lambda r: r.pop("remote_objects"),
@@ -256,7 +265,10 @@ class MetadataProjectionTests(unittest.TestCase):
             for value in (None, "changed"):
                 altered = copy.deepcopy(self.receipt)
                 altered["releases"][0][key] = value
-                with self.subTest(key=key, value=value), self.assertRaises(module.pub.ReleaseError):
+                with (
+                    self.subTest(key=key, value=value),
+                    self.assertRaises(module.pub.ReleaseError),
+                ):
                     self.project(altered)
 
     def test_selected_objects_and_registry_changes_are_rejected(self):
@@ -287,7 +299,94 @@ class MetadataProjectionTests(unittest.TestCase):
         self.assertEqual(module.croissant(result), document)
         self.assertIn("/" + "b" * 40 + "/LICENSES.md", document["license"])
 
-    def run_cli(self, option, destination):
+    def test_inventory_context_keeps_the_mixed_biology_unassigned(self):
+        result = self.project()
+        previous = module.croissant(result)
+        snapshot = json.dumps(previous, indent=2)
+        document = module.croissant(result, inventory_context=True)
+        terms = (
+            "bioCroissant",
+            "rightsBoundary",
+            "codeLicense",
+            "datasetRedistributionRights",
+            "codeAndDataRightsSeparated",
+            "admits_real_cohorts",
+            "promotes_a08",
+        )
+        prefix = "https://huggingface.co/datasets/edithatogo/rare-omics-atlas#"
+        self.assertEqual(
+            document["@context"],
+            {**previous["@context"], **{key: prefix + key for key in terms}},
+        )
+        self.assertTrue(set(terms).isdisjoint(previous["@context"]))
+        self.assertEqual(
+            {k: v for k, v in document.items() if k not in ("bioCroissant", "version", "@context")},
+            {k: v for k, v in previous.items() if k != "@context"},
+        )
+        self.assertEqual(json.dumps(module.croissant(result), indent=2), snapshot)
+        self.assertNotIn("version", previous)
+        self.assertNotIn("bioCroissant", previous)
+        bio = document["bioCroissant"]
+        self.assertEqual(set(bio), {"rightsBoundary", "admits_real_cohorts", "promotes_a08"})
+        self.assertIs(bio["admits_real_cohorts"], False)
+        self.assertIs(bio["promotes_a08"], False)
+        self.assertEqual(bio["rightsBoundary"]["codeLicense"], "Apache-2.0")
+        self.assertIs(bio["rightsBoundary"]["codeAndDataRightsSeparated"], True)
+        self.assertIn("no dataset rights", bio["rightsBoundary"]["datasetRedistributionRights"])
+        self.assertTrue(validate_croissant_document(document, require_biocroissant=False).valid)
+        strict = validate_croissant_document(document)
+        self.assertFalse(strict.valid)
+        self.assertEqual(
+            sorted(f.code for f in strict.findings),
+            [
+                "missing_biocroissant_assay_type",
+                "missing_biocroissant_organism",
+                "missing_biocroissant_protocol_reference",
+            ],
+        )
+
+    def test_inventory_version_covers_only_the_public_document(self):
+        result = self.project()
+
+        def export():
+            return module.croissant(result, inventory_context=True)
+
+        first = export()
+        public = dict(first)
+        version = public.pop("version")
+        data = json.dumps(public, sort_keys=True, separators=(",", ":")).encode()
+        self.assertEqual(version, "1.0.0+sha256." + hashlib.sha256(data).hexdigest())
+        result["releases"][0]["private_note"] = "internal annotation"
+        result["readback_receipt_sha256"] = "e" * 64
+        self.assertEqual(export(), first)
+        result["releases"][0]["declared_bytes"] += 1
+        self.assertNotEqual(export()["version"], version)
+
+    def test_inventory_context_must_match_on_readback(self):
+        current, prior = self.root / "current", self.root / "prior"
+        option = "--inventory-context"
+        self.run_cli("--out", prior)
+        self.run_cli("--out", current, option)
+        self.assertEqual(
+            (current / "release-inventory.json").read_bytes(),
+            (prior / "release-inventory.json").read_bytes(),
+        )
+        self.run_cli("--check", current, option)
+        for folder, flags in ((prior, (option,)), (current, ())):
+            with self.assertRaises(module.pub.ReleaseError):
+                self.run_cli("--check", folder, *flags)
+        path = current / "croissant.json"
+        doc = json.loads(path.read_bytes())
+        self.assertEqual(doc, module.croissant(self.project(), inventory_context=True))
+        for field in ("admits_real_cohorts", "promotes_a08"):
+            changed = copy.deepcopy(doc)
+            changed["bioCroissant"][field] = True
+            path.write_text(json.dumps(changed, indent=2) + "\n")
+            with self.assertRaises(module.pub.ReleaseError):
+                self.run_cli("--check", current, option)
+            self.assertIs(json.loads(path.read_bytes())["bioCroissant"][field], True)
+
+    def run_cli(self, option, destination, *flags):
         receipt = self.root / "receipt.json"
         receipt.write_text(json.dumps(self.receipt))
         argv = [
@@ -298,6 +397,7 @@ class MetadataProjectionTests(unittest.TestCase):
             str(receipt),
             option,
             str(destination),
+            *flags,
         ]
         with patch.object(sys, "argv", argv):
             module.main()
@@ -382,7 +482,8 @@ class MetadataProjectionTests(unittest.TestCase):
             self.run_cli("--check", folder)
 
     @unittest.skipIf(
-        sys.platform == "win32", "Creating symlinks on Windows can require additional rights"
+        sys.platform == "win32",
+        "Creating symlinks on Windows can require additional rights",
     )
     def test_check_rejects_links_even_to_identical_content(self):
         folder = self.root / "pair"

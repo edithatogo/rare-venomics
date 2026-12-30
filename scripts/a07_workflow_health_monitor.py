@@ -55,6 +55,8 @@ FAILURE_CONCLUSIONS: Final[frozenset[str]] = frozenset(
     {"failure", "timed_out", "startup_failure", "action_required", "cancelled", "stale"}
 )
 
+COMPLETED_OUTCOMES: Final[frozenset[str]] = GREEN_CONCLUSIONS | FAILURE_CONCLUSIONS
+
 TriageClass = Literal["green", "never_run", "stale_failure", "active_failure", "in_progress"]
 StageStatus = Literal["passed", "failed", "not_present"]
 
@@ -214,6 +216,29 @@ def resolve_caller_path(raw: Path, label: str, *, must_exist: bool = False) -> P
     if must_exist and not resolved.exists():
         raise FileNotFoundError(f"{label} does not exist: {raw}")
     return resolved
+
+
+def observed_outcome(
+    run: dict[str, Any],
+    updated: datetime | None,
+    latest: datetime,
+    observed: datetime | None,
+) -> str:
+    """Report provider state only when its status, conclusion and time agree."""
+    if observed is not None and latest > observed:
+        return "unknown_after_observation"
+    status, conclusion = run.get("status"), run.get("conclusion")
+    if not isinstance(status, str) or (status != "completed" and status not in ACTIVE_RUN_STATUSES):
+        return "unknown_state"
+    if conclusion is not None and (
+        not isinstance(conclusion, str) or conclusion not in COMPLETED_OUTCOMES
+    ):
+        return "unknown_state"
+    if status != "completed":
+        return status if conclusion is None else "inconsistent_state"
+    if conclusion is None:
+        return "inconsistent_state"
+    return conclusion if updated is not None else "unknown_completion_time"
 
 
 def parse_iso_utc(value: object, field_name: str) -> datetime:

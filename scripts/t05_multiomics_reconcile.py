@@ -32,6 +32,10 @@ COHORT_PAIRS = (
     ("ADNP", "GSE152427", "GSE152421", ""),
 )
 
+# Distinct GSM totals from the 13 December pairing report in OUT_DIR_DEFAULT.
+# Matching counts cannot establish unchanged membership or biological pairing.
+EXPECTED_GSM_TOTALS = {"GSE191276": 7, "GSE191274": 25, "GSE152427": 57, "GSE152421": 36}
+
 OLS_QUERIES = (
     ("mondo", "Sotos syndrome", "MONDO:0019349"),
     ("mondo", "Helsmoortel-Van der Aa syndrome", "MONDO:0014379"),
@@ -254,7 +258,10 @@ def run_reconciliation(
             r_res.body.decode("utf-8", errors="replace")
         )
         shared_biosamples = len(m_bio & r_bio)
-        complete = m_covered == m_cnt and r_covered == r_cnt
+        expected_m = EXPECTED_GSM_TOTALS[meth_gse]
+        expected_r = EXPECTED_GSM_TOTALS[rna_gse]
+        changed = (m_cnt, r_cnt) != (expected_m, expected_r)
+        complete = not changed and m_covered == m_cnt and r_covered == r_cnt
         if shared_biosamples:
             overlap = "observed_shared" if complete else "observed_shared_partial"
         elif complete:
@@ -266,13 +273,16 @@ def run_reconciliation(
                 "cohort": cohort,
                 "parent_gse": parent_gse or None,
                 "methylation_gse": meth_gse,
+                "expected_methylation_gsm_count": expected_m,
                 "methylation_gsm_count": m_cnt,
                 "methylation_gsms_with_biosample": m_covered,
                 "methylation_biosample_count": len(m_bio),
                 "rna_gse": rna_gse,
+                "expected_rna_gsm_count": expected_r,
                 "rna_gsm_count": r_cnt,
                 "rna_gsms_with_biosample": r_covered,
                 "rna_biosample_count": len(r_bio),
+                "source_total_review_required": changed,
                 "biosample_overlap": overlap,
                 "observed_shared_biosample_count": shared_biosamples,
                 "shared_biosample_count": shared_biosamples if complete else None,
@@ -307,7 +317,7 @@ def run_reconciliation(
     reactome_entries = [_chromatin_pathway(r_res.body)]
 
     pairing_report = {
-        "schema_version": 2,
+        "schema_version": 3,
         "scope": "T05.01/T05.02 aggregate GEO pairing reconciliation; zero sample IDs emitted",
         "cohorts": pair_rows,
     }
@@ -352,6 +362,20 @@ def run_reconciliation(
             f"| {row['rna_gsms_with_biosample']}/{row['rna_gsm_count']} "
             f"| {row['observed_shared_biosample_count']} | {row['biosample_overlap']} |"
         )
+    readme_lines.extend(
+        [
+            "",
+            "Coverage shows linked records over distinct observed records.",
+            "Matching totals cannot establish unchanged membership or participant pairing.",
+        ]
+    )
+    for row in pair_rows:
+        if row["source_total_review_required"]:
+            readme_lines.append(
+                f"- Review required for {row['cohort']}. The 13 December reference has "
+                f"{row['expected_methylation_gsm_count']} methylation and "
+                f"{row['expected_rna_gsm_count']} RNA records."
+            )
     readme_lines.extend(
         [
             "",

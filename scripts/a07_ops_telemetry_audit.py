@@ -15,6 +15,8 @@ from pathlib import Path
 from statistics import mean, median
 from typing import Any, cast
 
+from a07_workflow_health_monitor import COMPLETED_OUTCOMES, observed_outcome
+
 SCHEMA_VERSION = 1
 WORK_PACKAGE_ID = "WP-A07-OPS-TELEMETRY-01"
 MILESTONE_ID = "A07.operational_maturity"
@@ -921,9 +923,10 @@ def analyze_run_snapshot(snapshot: Any) -> dict[str, Any]:
             raise ValueError(f"Unsupported snapshot schema_version: {version!r}")
 
     observed_at_raw = snap.get("observed_at")
-    observed_at_iso: str | None = None
-    if observed_at_raw is not None:
-        observed_at_iso = _parse_iso_utc(observed_at_raw, "observed_at").isoformat()
+    observed = (
+        _parse_iso_utc(observed_at_raw, "observed_at") if observed_at_raw is not None else None
+    )
+    observed_at_iso = observed.isoformat() if observed is not None else None
 
     runs_raw = snap.get("runs")
     if not isinstance(runs_raw, list):
@@ -1045,24 +1048,22 @@ def analyze_run_snapshot(snapshot: Any) -> dict[str, Any]:
 
         for run in family_runs:
             names_seen.add(str(run["name"]))
-            outcome_label = str(run["conclusion"] or run["status"])
-            outcomes[outcome_label] += 1
-            overall_outcomes[outcome_label] += 1
-
             created = cast(datetime, run["created"])
             started = cast(datetime | None, run["started"])
             updated = cast(datetime | None, run["updated"])
 
-            if started is not None:
+            outcome = observed_outcome(run, updated, updated or started or created, observed)
+            outcomes[outcome] += 1
+            overall_outcomes[outcome] += 1
+            if started is not None and (observed is None or started <= observed):
                 queue_proxies.append((started - created).total_seconds())
-            if run["status"] != "completed" or updated is None:
+            if updated is None or outcome not in COMPLETED_OUTCOMES:
                 continue
             completed_count += 1
             if started is not None:
                 elapsed_proxies.append((updated - started).total_seconds())
 
-            conclusion = cast(str | None, run["conclusion"])
-            if conclusion in ("failure", "timed_out"):
+            if outcome in ("failure", "timed_out"):
                 if active_incident is None:
                     active_incident = {
                         "first_failed_run_id": int(run["id"]),
@@ -1074,7 +1075,7 @@ def analyze_run_snapshot(snapshot: Any) -> dict[str, Any]:
                 active_incident["failed_runs_in_episode"] = (
                     int(active_incident["failed_runs_in_episode"]) + 1
                 )
-            elif conclusion == "success":
+            elif outcome == "success":
                 last_success = updated
                 if active_incident is not None:
                     interval_seconds = (

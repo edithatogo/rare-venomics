@@ -133,7 +133,7 @@ def inventory(root: Path, receipt: Record) -> Record:
     }
 
 
-def croissant(value: Record) -> Record:
+def croissant(value: Record, *, inventory_context: bool = False) -> Record:
     """Emit an inline metadata RecordSet; no raw data URL or loader is introduced."""
     fields = (
         ("release_id", "Text"),
@@ -145,7 +145,7 @@ def croissant(value: Record) -> Record:
         ("rights", "Text"),
         ("scientific_admission", "Text"),
     )
-    return {
+    document: Record = {
         "@context": CONTEXT,
         "@type": "sc:Dataset",
         "name": "Rare Omics Atlas release metadata",
@@ -180,6 +180,29 @@ def croissant(value: Record) -> Record:
             }
         ],
     }
+    if inventory_context:
+        # The inventory has no shared organism, assay or protocol.
+        rights = {
+            "codeLicense": "Apache-2.0",
+            "datasetRedistributionRights": (
+                "The code license grants no dataset rights. Consult each source's terms "
+                "and the notices for its release before redistribution."
+            ),
+            "codeAndDataRightsSeparated": True,
+        }
+        extension = {
+            "rightsBoundary": rights,
+            "admits_real_cohorts": False,
+            "promotes_a08": False,
+        }
+        # Give each project term its own IRI outside the Schema.org vocabulary.
+        terms = ("bioCroissant", *extension, *rights)
+        document["@context"] = {**CONTEXT, **{key: f"{HUB}#{key}" for key in terms}}
+        document["bioCroissant"] = extension
+        # Version the visible metadata. Operator annotations remain outside it.
+        body = json.dumps(document, sort_keys=True, separators=(",", ":")).encode()
+        document["version"] = "1.0.0+sha256." + pipeline.digest(body)
+    return document
 
 
 def check_export(directory: Path, expected: dict[str, bytes]) -> None:
@@ -205,6 +228,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--receipt", type=Path, required=True)
+    parser.add_argument(
+        "--inventory-context",
+        action="store_true",
+        help="Include the metadata version, source rights and admission limits in the export or check",
+    )
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--out", type=Path, help="Write and check a new metadata directory")
     mode.add_argument("--check", type=Path, help="Compare an existing export without writing")
@@ -214,7 +242,10 @@ def main() -> None:
         name: (json.dumps(document, indent=2) + "\n").encode()
         for name, document in (
             ("release-inventory.json", value),
-            ("croissant.json", croissant(value)),
+            (
+                "croissant.json",
+                croissant(value, inventory_context=args.inventory_context),
+            ),
         )
     }
     if args.check is not None:

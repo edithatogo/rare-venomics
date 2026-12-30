@@ -463,6 +463,58 @@ jobs:
 
 
 class TestSnapshotTelemetryAnalyzer(unittest.TestCase):
+    def test_only_observed_consistent_completions_count_or_close_an_episode(self):
+        rows = [
+            _make_run(1, conclusion="failure"),
+            _make_run(2, status="in_progress"),
+            _make_run(3, conclusion=None),
+            _make_run(4, updated_at=None),
+            _make_run(5, conclusion="cancelled"),
+            _make_run(6, status="success", conclusion=None),
+            _make_run(7, conclusion="unrecognized"),
+            _make_run(8, updated_at="2026-12-10T00:06:00Z"),
+            _make_run(9, conclusion="timed_out", updated_at=None),
+            _make_run(10, status="queued", conclusion=None),
+        ]
+
+        def family():
+            report = audit.analyze_run_snapshot(
+                {"observed_at": "2026-12-10T00:05:00Z", "runs": rows}
+            )
+            result = report["families"][0]
+            self.assertEqual(result["outcomes"], report["overall_outcomes"])
+            self.assertEqual(sum(result["outcomes"].values()), len(rows))
+            self.assertLessEqual(
+                result["success_count"] + result["failure_count"], result["completed_count"]
+            )
+            return result
+
+        before = family()
+        self.assertEqual(
+            before["outcomes"],
+            {
+                "failure": 1,
+                "cancelled": 1,
+                "queued": 1,
+                "unknown_state": 2,
+                "inconsistent_state": 2,
+                "unknown_completion_time": 2,
+                "unknown_after_observation": 1,
+            },
+        )
+        self.assertEqual(before["completed_count"], 2)
+        self.assertEqual(before["elapsed_wall_clock_proxy_seconds"]["n"], 2)
+        self.assertEqual(before["success_count"], 0)
+        self.assertEqual(before["decisive_success_rate"], 0)
+        self.assertFalse(before["recovery_pairs"])
+        self.assertEqual(before["unresolved_failure_episode"]["failed_runs_in_episode"], 1)
+        rows.append(_make_run(11, updated_at="2026-12-10T00:05:00Z"))
+        after = family()
+        self.assertEqual(after["success_count"], 1)
+        self.assertEqual(after["decisive_success_rate"], 0.5)
+        self.assertIsNone(after["unresolved_failure_episode"])
+        self.assertEqual(after["recovery_pairs"][0]["recovered_by_run_id"], 11)
+
     """Test empty, malformed, and realistic synthetic Actions run snapshots."""
 
     def test_empty_snapshot_returns_advisory_and_honesty_flags(self) -> None:
