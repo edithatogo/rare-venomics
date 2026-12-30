@@ -107,6 +107,42 @@
       "kind": "implementation",
       "path": "scripts/tests/meth_enrichment_reference.R",
       "sha256": "79e14992c4153ad4bcb8f981409d1afcf36882127fb302a5d31052ee7e5326b8"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "61111c17c4e12b56a8c66a2de919e1ffb358b7214ee29cca56a1e7936197976f"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "04c8dceac3d5330dd293e6ffa189c6d4584e1346511a2f462e7eef3788c76711"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-private-inputs.yml",
+      "sha256": "ee2b3fdad461cee9850b6037e3753efd2c5d9c4ebcec517752164fadbde2d9de"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "74d27c1512a78c95e99eb79d24cf0e8f7d12daa7708f55fda87a163e3651a722"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "sha256": "1807c395c07fd0a69cb9a5d4ce4ec490f7a6e50093a6ffbb22144081def05b30"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_inputs.py",
+      "sha256": "c84ae767f45bd72e6d6f4c9cd1444d2a5509f2ba529cb636c54258e1f1bfbac5"
     }
   ],
   "outstanding_assessments": [
@@ -197,6 +233,16 @@
         "observed": "Five existing preservation tests rejected the changed historical exporter before native enrichment execution. Four Rust compiler/architecture jobs passed.",
         "repair": "Restore the historical exporter byte-for-byte and use a separate empirical-only entry point. No preserved exporter identity or archive integrity gate is changed."
       }
+    },
+    {
+      "candidate_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "tree": "72f057735fde357121d1306f099e520bb14e6955",
+      "deterministic_run": 52746749805,
+      "deterministic_job": 163253280139,
+      "artifact_id": 18239315989,
+      "artifact_sha256": "6ad881733522ecb387ba2edf1d0cf1733fc747d98c6e9c487be1ede016607e03",
+      "finding": "One code_license_mismatch: new empirical GPL R file was outside the auditor exact two-file reviewed set. REUSE itself resolved GPL correctly; no uncovered file or source-rights boundary failure.",
+      "repair": "Register only the new exact reviewed GPL path, preserve embedded original-notice checks and Apache default, extend existing invalid-notice/override/nearby-path controls."
     }
   ],
   "receiving": {
@@ -235,14 +281,44 @@
     "reply": "The rare-venomics repo. Open.",
     "interpretation": "Ordinary ephemeral GitHub-hosted processing in the open repository; restricted archive, member, projection and log bytes remain excluded from public artifacts.",
     "institutional_current_use": "previously confirmed; not reopened",
-    "current_workflow": "self-hosted route remains dormant pending prospective hosted adaptation and qualification",
+    "current_workflow": "Scoped ubuntu-24.04 hosted route implemented; actual execution and full qualification remain pending. Generic cohort QC unchanged.",
     "missing_access": "No workflow-readable delivery or secret is configured for the exact frozen archive. The existing Library file metadata identifies its original bytes; no private bytes were read here."
   },
   "hosted_route_test_first": {
-    "phase": "test-only; receiver still rejects github-hosted",
+    "phase": "original expected failure observed; scoped implementation awaiting fresh qualification",
     "new_control": "test_owner_designated_hosted_route_receives_and_self_hosted_stops_before_reads",
     "expected_observation": "Invented hosted receiving must fail until the separately authorized scoped route implementation changes. Self-hosted receiving must subsequently be rejected before private access.",
     "actual_hosted_private_execution": false,
-    "project_tests_run_locally": false
+    "project_tests_run_locally": false,
+    "candidate_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+    "run_id": 52746749813,
+    "job_id": 163253279568,
+    "artifact_id": 18240205934,
+    "artifact_upload_sha256": "b0cbe56fd66d52a06558e179fa06969746fc7179d7f4260cf3ec345a9a997812",
+    "tests": 52,
+    "failed_subtests": 2,
+    "observed": "Hosted receiving returned failed; self-hosted returned received. Both are the intended test-first failures before the scoped guard change."
+  },
+  "hosted_and_license_source_review": {
+    "reviewer": "/root/engineering_review",
+    "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+    "mode": "actual independent read-only source review; no local tests",
+    "decision": "No blocking or major finding in the two bounded repairs; fresh hosted gates pending. Runtime probe excluded.",
+    "files": {
+      "scripts/a04_reuse_spdx_audit.py": "e9468956a2a389aa53e863908e470403c6106a29e5747136256bcb4f98359832",
+      "scripts/tests/test_a04_reuse_spdx_audit.py": "a016bf31a69e3cd00ff8d35bee31e4f0c1d236632f4bde6dff70699c6ffb8269",
+      "scripts/kabuki_enrichment_inputs.py": "ece734aff0bb50def1cc54d073e32c7e8a941224b156141e9113a4a45c99841f",
+      "scripts/tests/test_kabuki_enrichment_inputs.py": "f58da7af47b5ef8c7f40abe12e0832e15fffe8c575506b6e4f205031416f8ac8",
+      "scripts/tests/test_kabuki_empirical_enrichment.py": "4471c51aa09dda701e487cf6c08edf92f16eb2cba802db593c42ff71fb678cff",
+      ".github/workflows/kabuki-private-inputs.yml": "70355e03bd07da324a129450f97c0330043e7826a6aced470aa19fdbae51617c"
+    }
+  },
+  "native_runtime_test_first": {
+    "phase": "tests only; implementation absent",
+    "path": "scripts/tests/test_kabuki_enrichment_runtime.py",
+    "methods": 18,
+    "sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb",
+    "expected_observation": "ModuleNotFoundError for kabuki_hosted_runtime before implementation; not yet observed.",
+    "actual_private_input_access": false
   }
 }

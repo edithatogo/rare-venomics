@@ -39,12 +39,12 @@ changed and no secret value or restricted research input was accessed by this
 inspection.
 
 The [original route][historical-route] and its source qualification remain
-historical evidence. Its [workflow][private-workflow] still names the
-self-hosted Linux X64 runner, `rare-omics-local` label and
-`rare-omics-private` environment. The receiver also explicitly requires
-`RUNNER_ENVIRONMENT=self-hosted`. That route remains dormant. The newly
-designated hosted route has not yet been implemented or qualified by this
-documentation update.
+historical evidence. That version named a self-hosted Linux X64 runner and
+`rare-omics-local` label. This candidate adapts the named workflow to
+`ubuntu-24.04` and requires `RUNNER_ENVIRONMENT=github-hosted` plus the exact
+main workflow identity. The general cohort-QC route remains unchanged. The
+`rare-omics-private` environment and both opt-ins are retained. Source review
+is complete; fresh hosted route qualification and actual execution are pending.
 
 ## Exact archive exists; workflow delivery is missing
 
@@ -80,12 +80,16 @@ credentials and signed source URLs out of chat, source and public output.
 
 ## Next technical adaptation and activation requirements
 
-1. Add an explicit hosted route for this named T07 consumer, retaining the
-   repository ID, trusted-main, manual-dispatch and exact-source guards. Adapt
-   the receiver's route check without pretending the runner is self-hosted or
-   widening the general cohort-QC route. Preserve the old scientific records.
-2. Qualify the hosted native runtime before acquiring the restricted archive.
-   Use the [existing public reference bootstrap][reference-workflow], pinned
+1. Qualify the implemented hosted route for this named T07 consumer. Its
+   repository ID, trusted-main, manual-dispatch, exact-workflow and source
+   guards remain explicit. Preserve the old scientific records and the
+   unchanged general cohort-QC route.
+2. Qualify the native runtime before empirical comparison. First inspect the
+   unchanged pinned base image against all thirteen installed files and eight
+   function identities, before any R installation. Record observed compiled
+   libraries and dependencies. An absent or changed reference remains a failure;
+   never rewrite historical build metadata to manufacture equality. Reuse the
+   [existing public reference bootstrap][reference-workflow], pinned
    Reactome payload, R 4.5.x packages, Rust 1.95.0 and locked offline Cargo
    dependencies. Record compiled native binary/build or image provenance,
    including BiasedUrn and dependencies; DESCRIPTION/data pins and deparsed
@@ -116,8 +120,10 @@ The existing [workflow source][private-workflow] declares a 65-minute job and a
 The empirical wrapper bounds the helper to 2,400 seconds with a 15-second
 termination grace per signal phase; the helper's individual private commands
 use a 5-second grace per phase. These are source-level limits, not observed
-runtime or qualification of the prospective hosted adaptation. Keep both
-opt-ins off until delivery and the remaining technical prerequisites pass.
+runtime or qualification of the hosted adaptation. Input receiving needs
+qualified source, protected main access and exact archive delivery. Empirical
+activation additionally needs the qualified shared runtime and detailed-evidence
+lifecycle. Keep each opt-in off until its own prerequisites pass.
 
 The current cleanup removes the attempt's entire private checkout, including
 detailed exchanges, stderr/stdout and command receipts. Only validated aggregate

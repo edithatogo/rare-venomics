@@ -235,7 +235,9 @@
         "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
         "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
         "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
-        "scripts/tests/test_kabuki_empirical_enrichment_processes.py"
+        "scripts/tests/test_kabuki_empirical_enrichment_processes.py",
+        "scripts/tests/test_kabuki_empirical_enrichment.py",
+        "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md"
       ]
     },
     {
@@ -269,8 +271,9 @@
     {
       "owner": "empirical_contract",
       "paths": [
-        "scripts/tests/test_kabuki_empirical_enrichment.py",
-        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-native-profile-split.json"
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-native-profile-split.json",
+        "scripts/kabuki_hosted_runtime.py",
+        "scripts/tests/test_kabuki_enrichment_runtime.py"
       ]
     },
     {
@@ -278,8 +281,7 @@
       "paths": [
         "research/qualification/t07-empirical-consumer-2026-12-30/baseline.json",
         "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-initial.json",
-        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-repairs.json",
-        "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md"
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-repairs.json"
       ]
     },
     {
@@ -583,7 +585,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/kabuki-inputs-qualification.yml",
-      "sha256": "61111c17c4e12b56a8c66a2de919e1ffb358b7214ee29cca56a1e7936197976f"
+      "sha256": "b2bd07e7e29a1dc8a009cd87603a277944523bec2f09c68c76528811b6a285df"
     },
     {
       "kind": "acceptance",
@@ -593,7 +595,7 @@
     {
       "kind": "implementation",
       "path": "scripts/kabuki_input_ownership.py",
-      "sha256": "04c8dceac3d5330dd293e6ffa189c6d4584e1346511a2f462e7eef3788c76711"
+      "sha256": "193ebf2de7df1fac1392c3fa4b09bee89c62a46fff1ebacb75ab103b99c78792"
     },
     {
       "kind": "acceptance",
@@ -808,7 +810,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/kabuki-private-inputs.yml",
-      "sha256": "ee2b3fdad461cee9850b6037e3753efd2c5d9c4ebcec517752164fadbde2d9de"
+      "sha256": "70355e03bd07da324a129450f97c0330043e7826a6aced470aa19fdbae51617c"
     },
     {
       "kind": "implementation",
@@ -828,7 +830,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
-      "sha256": "74d27c1512a78c95e99eb79d24cf0e8f7d12daa7708f55fda87a163e3651a722"
+      "sha256": "cc9f36fe6e239ef3a7f42793e91a49658fb078579218e89d28e1dcfc60d2f727"
     },
     {
       "kind": "implementation",
@@ -863,7 +865,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
-      "sha256": "1807c395c07fd0a69cb9a5d4ce4ec490f7a6e50093a6ffbb22144081def05b30"
+      "sha256": "4471c51aa09dda701e487cf6c08edf92f16eb2cba802db593c42ff71fb678cff"
     },
     {
       "kind": "implementation",
@@ -918,7 +920,27 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_kabuki_enrichment_inputs.py",
-      "sha256": "c84ae767f45bd72e6d6f4c9cd1444d2a5509f2ba529cb636c54258e1f1bfbac5"
+      "sha256": "f58da7af47b5ef8c7f40abe12e0832e15fffe8c575506b6e4f205031416f8ac8"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/a04_reuse_spdx_audit.py",
+      "sha256": "e9468956a2a389aa53e863908e470403c6106a29e5747136256bcb4f98359832"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/kabuki_enrichment_inputs.py",
+      "sha256": "ece734aff0bb50def1cc54d073e32c7e8a941224b156141e9113a4a45c99841f"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_a04_reuse_spdx_audit.py",
+      "sha256": "a016bf31a69e3cd00ff8d35bee31e4f0c1d236632f4bde6dff70699c6ffb8269"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_runtime.py",
+      "sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb"
     }
   ],
   "exclusions": [

@@ -17,7 +17,7 @@ jobs:
       github.repository == 'edithatogo/rare-venomics' &&
       github.ref == 'refs/heads/main' &&
       vars.KABUKI_PRIVATE_INPUTS_ENABLED == 'true'
-    runs-on: ${{ fromJSON('["self-hosted","Linux","X64","rare-omics-local"]') }}
+    runs-on: ubuntu-24.04
     environment: rare-omics-private
     timeout-minutes: 65
     defaults:

@@ -160,7 +160,10 @@ class PrivateInputReceiving(unittest.TestCase):
             "GITHUB_REPOSITORY_ID": "1467227964",
             "GITHUB_REF": "refs/heads/main",
             "GITHUB_EVENT_NAME": "workflow_dispatch",
-            "RUNNER_ENVIRONMENT": "self-hosted",
+            "GITHUB_WORKFLOW_REF": (
+                "edithatogo/rare-venomics/.github/workflows/kabuki-private-inputs.yml@refs/heads/main"
+            ),
+            "RUNNER_ENVIRONMENT": "github-hosted",
             "RUNNER_OS": "Linux",
             "RUNNER_ARCH": "X64",
             "GITHUB_SHA": "a" * 40,
@@ -382,16 +385,23 @@ class PrivateInputReceiving(unittest.TestCase):
             "GITHUB_REPOSITORY_ID": "1",
             "GITHUB_REF": "refs/pull/1/merge",
             "GITHUB_EVENT_NAME": "push",
-            "RUNNER_ENVIRONMENT": "github-hosted",
+            "RUNNER_ENVIRONMENT": "self-hosted",
             "RUNNER_OS": "Windows",
             "RUNNER_ARCH": "ARM64",
             "GITHUB_SHA": "unknown",
             "GITHUB_WORKFLOW_SHA": "b" * 40,
             "GITHUB_RUN_ID": "arbitrary-text",
         }
+        wrong_workflows = (
+            "edithatogo/rare-venomics/.github/workflows/other.yml@refs/heads/main",
+            "edithatogo/rare-venomics/.github/workflows/kabuki-private-inputs.yml@refs/heads/candidate",
+            "",
+        )
         with patch.object(receiving, "archive_url") as secret_read:
-            for key, value in cases.items():
-                with self.subTest(key=key), patch.dict(os.environ, {key: value}):
+            for key, value in list(cases.items()) + [
+                ("GITHUB_WORKFLOW_REF", ref) for ref in wrong_workflows
+            ]:
+                with self.subTest(key=key, value=value), patch.dict(os.environ, {key: value}):
                     self.assert_failure(self.run_attempt(), "guard")
         secret_read.assert_not_called()
         self.download.assert_not_called()

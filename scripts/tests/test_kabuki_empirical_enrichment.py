@@ -143,7 +143,11 @@ class EmpiricalReceiving(unittest.TestCase):
                     "GITHUB_REPOSITORY_ID": "1467227964",
                     "GITHUB_REF": "refs/heads/main",
                     "GITHUB_EVENT_NAME": "workflow_dispatch",
-                    "RUNNER_ENVIRONMENT": "self-hosted",
+                    "GITHUB_WORKFLOW_REF": (
+                        "edithatogo/rare-venomics/.github/workflows/"
+                        "kabuki-private-inputs.yml@refs/heads/main"
+                    ),
+                    "RUNNER_ENVIRONMENT": "github-hosted",
                     "RUNNER_OS": "Linux",
                     "RUNNER_ARCH": "X64",
                     "GITHUB_SHA": "a" * 40,
@@ -768,14 +772,15 @@ class EmpiricalReceiving(unittest.TestCase):
             self.assertEqual(execution["timeout_seconds"], 540)
             self.assertGreaterEqual(execution["elapsed_seconds"], 0)
 
-    def test_original_private_actions_guard_rejects_other_routes_before_reads(self):
+    def test_named_hosted_actions_guard_rejects_other_routes_before_reads(self):
         for key, value in (
             ("GITHUB_ACTIONS", "false"),
             ("GITHUB_REPOSITORY", "someone/else"),
             ("GITHUB_REPOSITORY_ID", "1"),
             ("GITHUB_REF", "refs/heads/candidate"),
             ("GITHUB_EVENT_NAME", "pull_request"),
-            ("RUNNER_ENVIRONMENT", "github-hosted"),
+            ("GITHUB_WORKFLOW_REF", "edithatogo/rare-venomics/other.yml@refs/heads/main"),
+            ("RUNNER_ENVIRONMENT", "self-hosted"),
             ("RUNNER_OS", "Windows"),
             ("RUNNER_ARCH", "ARM64"),
             ("GITHUB_SHA", "unbound"),

@@ -22,11 +22,16 @@ MILESTONES: Final[tuple[str, str]] = (
     "A06.release_assurance",
 )
 EXPECTED_CODE_LICENSE: Final[str] = "Apache-2.0"
-# Reviewed native exporter and its known-truth companion, not a general GPL exception.
+# Reviewed native export entry points and known-truth companion; exact paths only.
 METH_ENRICHMENT_REFERENCE_PATH: Final[str] = "scripts/tests/meth_enrichment_reference.R"
 METH_ENRICHMENT_KNOWN_TRUTH_PATH: Final[str] = "scripts/tests/meth_enrichment_known_truth.R"
+KABUKI_ENRICHMENT_REFERENCE_PATH: Final[str] = "scripts/tests/kabuki_enrichment_reference.R"
 REVIEWED_METH_ENRICHMENT_PATHS: Final[frozenset[str]] = frozenset(
-    {METH_ENRICHMENT_REFERENCE_PATH, METH_ENRICHMENT_KNOWN_TRUTH_PATH}
+    {
+        METH_ENRICHMENT_REFERENCE_PATH,
+        METH_ENRICHMENT_KNOWN_TRUTH_PATH,
+        KABUKI_ENRICHMENT_REFERENCE_PATH,
+    }
 )
 METH_ENRICHMENT_REFERENCE_LICENSE: Final[str] = "GPL-2.0-only"
 HGNC_REL_PATH: Final[str] = "research/registries/hgnc-gene-references.json"
