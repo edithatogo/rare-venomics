@@ -2,11 +2,17 @@
 # Installed native package qualification, unrelated technical/synthetic inputs only.
 args <- commandArgs(trailingOnly=TRUE)
 stopifnot(length(args)==4L)
-stage <- match.arg(args[3],c("install","technical","limma","enrichment","annotation"))
+stage <- args[3]
+stopifnot(stage %in% c("install","technical","limma","enrichment","annotation",
+    "qc_cohort_install","qc_array_install"))
 scratch <- normalizePath(args[4],mustWork=TRUE)
 input <- normalizePath(args[1],mustWork=TRUE)
 output <- normalizePath(args[2],mustWork=TRUE)
-options(timeout=600,Ncpus=2,warn=1)
+# Each QC installation starts a fresh R process with its own repositories.
+qc <- switch(stage,
+    qc_cohort_install = "MethylAid",
+    qc_array_install = c("MethylAid","minfi","IlluminaHumanMethylation450kmanifest"))
+if (is.null(qc)) options(timeout=600,Ncpus=2,warn=1)
 stopifnot(getRversion()>="4.5.0",getRversion()<"4.6.0",
     as.character(BiocManager::version())=="3.22")
 expected <- c(sesame="1.28.1",sesameData="1.28.0",
@@ -19,7 +25,19 @@ if (identical(unname(repos["CRAN"]), "https://cloud.r-project.org")) {
 options(repos=repos)
 if (stage=="install") write.table(data.frame(repository=names(repos),url=unname(repos)),
     file.path(output,"repositories.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
-if (stage=="install") BiocManager::install(names(expected),version="3.22",ask=FALSE,update=FALSE,Ncpus=2L)
+if (stage=="install" || !is.null(qc)) {
+    packages <- if (is.null(qc)) names(expected) else qc
+    BiocManager::install(packages,version="3.22",ask=FALSE,update=FALSE,Ncpus=2L)
+    if (!is.null(qc)) {
+        # A warning can leave a dependency absent. The consumers still check versions.
+        if (!all(qc %in% rownames(installed.packages(noCache=TRUE)))) {
+            stop("Missing QC package after installation")
+        }
+        # A versioned MethylAid installation may still lack an imported package.
+        loadNamespace("MethylAid")
+        quit(save="no",status=0L)
+    }
+}
 versions <- vapply(names(expected),function(p) as.character(packageVersion(p)),character(1))
 stopifnot(identical(versions,expected))
 if (stage=="install") write.table(installed.packages()[,c("Package","Version","Built"),drop=FALSE],

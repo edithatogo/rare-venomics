@@ -131,7 +131,7 @@ jobs:
                 /output/native-inference /output/native-command-integration
               echo "Passed stage: admitted-entry qualification on invented full-width matrices"
               echo "Starting stage: cohort QC adapter on unrelated technical fixture"
-              Rscript --vanilla -e "BiocManager::install(\"MethylAid\", version=\"3.22\", ask=FALSE, update=FALSE, Ncpus=2L)"
+              Rscript --vanilla /qualification.R /input /output qc_cohort_install /tmp
               if [ -x /usr/bin/time ]; then
                 /usr/bin/time -v -o /output/cohort-native-resource.txt \
                   Rscript --vanilla /test_native_cohort_qc.R \
