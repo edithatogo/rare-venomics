@@ -255,6 +255,14 @@ jobs:
             --data-file=artifacts/verification/kabuki-inputs/.coverage \
             --include='*/scripts/kabuki_enrichment_inputs.py,*/scripts/kabuki_empirical_enrichment.py,*/scripts/kabuki_hosted_runtime.py,*/scripts/kabuki_enrichment_diagnostics.py,*/scripts/performance_profile.py' \
             --show-missing | tee artifacts/verification/kabuki-inputs/coverage.txt
+      - name: Check qualification route scope regressions
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            -m unittest discover -s scripts/tests \
+            -p 'test_kabuki_input_ownership.py' -v \
+            2>&1 | tee artifacts/verification/kabuki-inputs/ownership-scope-tests.log
       - name: Check exact candidate ownership
         run: |
           set -euo pipefail
@@ -336,7 +344,7 @@ jobs:
   native-runtime:
     needs: qualify
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     container:
       image: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
     defaults:
@@ -351,16 +359,18 @@ jobs:
       MKL_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        timeout-minutes: 2
         with:
           persist-credentials: false
           submodules: false
           fetch-depth: 1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        timeout-minutes: 2
         with:
           version: '0.13.15'
           enable-cache: false
       - name: Install the existing public reference dependencies
-        timeout-minutes: 14
+        timeout-minutes: 31
         run: |
           set -euo pipefail
           test "$(git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
@@ -374,7 +384,7 @@ jobs:
           INSTALL_STARTED_UTC="$(date -u +%FT%TZ)"
           install_started_seconds="$SECONDS"
           set +e
-          timeout --signal=TERM --kill-after=10s 810s \
+          timeout --signal=TERM --kill-after=10s 1800s \
             Rscript --vanilla scripts/tests/qualify_reference.R \
             "$setup/inputs" "$setup/output" install "$setup/scratch" \
             > "$setup/install.stdout" 2> "$setup/install.stderr"

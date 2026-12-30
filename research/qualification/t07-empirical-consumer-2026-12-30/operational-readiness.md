@@ -112,6 +112,14 @@ credentials and signed source URLs out of chat, source and public output.
    dependencies. Record compiled native binary/build or image provenance,
    including BiasedUrn and dependencies; DESCRIPTION/data pins and deparsed
    functions do not identify every compiled library.
+   The first installed-route attempt, run `52771624808` at `7508b24`,
+   stopped with exit 124 at its 810-second installation limit while the EPICv2
+   annotation dependency was still building. Its complete bounded logs are
+   preserved; the strict probe did not execute. The reviewed public-only
+   capacity correction permits 1,800 seconds plus a ten-second kill grace in a
+   31-minute installation step and 45-minute job. All configured native step
+   limits total 42 minutes. The image, installer, strict probe and scientific
+   thresholds remain fixed; the new budget has not yet qualified a runtime.
 3. Establish the exact archive delivery above. Receiving and empirical
    comparison must use the complete frozen inputs within the same ephemeral
    job. Retain separate input and empirical opt-ins and the verified local
@@ -142,6 +150,17 @@ runtime or qualification of the hosted adaptation. Input receiving needs
 qualified source, protected main access and exact archive delivery. Empirical
 activation additionally needs the qualified shared runtime and detailed-evidence
 lifecycle. Keep each opt-in off until its own prerequisites pass.
+
+The private workflow currently provisions only uv/Python. Reusing the public
+Rust installation/build and pinned Reactome fetch still requires a public
+same-filesystem R/Rust/Python smoke check, including the offline Cargo build
+and exact checkout trust. The actual private job must bind its compiled R
+closure to received qualification; a successful separate public worker does
+not establish that identity. Adding the revised 31-minute installation and
+four-minute probe to the existing 61 minutes of private step limits would
+exceed the 65-minute job before Rust, image and Reactome overhead. Runtime
+packaging and the private evidence lifecycle therefore need a deliberate
+bounded budget revision or reusable prequalified runtime before activation.
 
 The current cleanup removes the attempt's entire private checkout, including
 detailed exchanges, stderr/stdout and command receipts. Only validated aggregate

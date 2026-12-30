@@ -16,7 +16,7 @@
     "strict_job_id": 163211436665,
     "python_red_observed": "Original native-hook diagnostics report ModuleNotFoundError for kabuki_empirical_enrichment before the implementation existed."
   },
-  "candidate_qualification": "Implementation source reviewed; fresh hosted focused/full qualification pending",
+  "candidate_qualification": "Production route-scope and public provisioning-capacity repairs independently source reviewed; fresh hosted requalification pending",
   "independent_review": "initial changes-requested reviews preserved; affected-source repair reviews conditionally accept observed focused scope, subject to full gates and exact receiving",
   "actual_private_execution": false,
   "empirical_scientific_qualification": "unexecuted",
@@ -305,6 +305,30 @@
       "kind": "implementation",
       "path": "scripts/kabuki_enrichment_diagnostics.py",
       "sha256": "640d6cefeb2c93970ba01968ef195713d919310ec1ffabfe413ebd6b0d96253d"
+    },
+    {
+      "baseline_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "3f79f87f2d6c9bd43fdd27e3014e816cfd2c7f1251b067af6196f72b03e6739c"
+    },
+    {
+      "baseline_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "193ebf2de7df1fac1392c3fa4b09bee89c62a46fff1ebacb75ab103b99c78792"
+    },
+    {
+      "baseline_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "034a2e5b46b983d7de020f183fc21d8cc4d724349ac73c362970a62ca2a53367"
+    },
+    {
+      "baseline_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "c6f2d52212e53abcc6940243a428b6ae2e1255ae4d5e82c5d0362d5249f06ce9"
     }
   ],
   "outstanding_assessments": [
@@ -922,13 +946,17 @@
       "description_payloads_matching": 7
     },
     "bounds": {
-      "job_minutes": 20,
-      "install_seconds": 810,
+      "job_minutes": 45,
+      "install_seconds": 1800,
       "install_kill_grace_seconds": 10,
       "probe_seconds": 210,
       "probe_kill_grace_seconds": 10,
       "retained_bytes_per_install_log": 8388608,
-      "artifact_retention_days": 14
+      "artifact_retention_days": 14,
+      "install_step_minutes": 31,
+      "checkout_step_minutes": 2,
+      "uv_step_minutes": 2,
+      "configured_step_caps_minutes": 42
     },
     "limits": [
       "Existing public repositories are not a frozen transitive binary lock; unchanged strict installed-byte checks remain required.",
@@ -940,7 +968,24 @@
       "workflow_sha256": "3f79f87f2d6c9bd43fdd27e3014e816cfd2c7f1251b067af6196f72b03e6739c",
       "decision": "No blocking source finding. Original installation failures remain failed; bounded retention failure also skips the unchanged probe. Actual installed-runtime qualification pending."
     },
-    "actual_installed_probe": "pending"
+    "actual_installed_probe": "The 7508b24 attempt timed out during provisioning and never executed the probe; revised-capacity qualification pending.",
+    "prior_bounds": [
+      {
+        "candidate_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+        "job_minutes": 20,
+        "install_seconds": 810,
+        "install_kill_grace_seconds": 10,
+        "probe_seconds": 210,
+        "probe_kill_grace_seconds": 10,
+        "retained_bytes_per_install_log": 8388608,
+        "artifact_retention_days": 14
+      }
+    ],
+    "capacity_revision_review": {
+      "reviewer": "/root/native_profile_repair",
+      "workflow_sha256": "24c15b77bd445c344f5e1bbf714be02dad7416a32c813c95a1206b1a3982e812",
+      "decision": "No blocking native-budget source finding. The 31-minute install step accommodates 1800 seconds plus 10 seconds kill grace; configured step caps total 42 minutes under the 45-minute job. Image/driver, strict 210-second probe, 13 installed-file/eight-function pins, log limits and failure semantics are unchanged. This changes public provisioning capacity only, not scientific thresholds, private 65-minute limits or EN07 bounds."
+    }
   },
   "diagnostics_implementation_first_hosted_observation": {
     "candidate_revision": "e9a52be93932b578ee70ff925479ad760b727367",
@@ -1073,5 +1118,170 @@
     "production_replacement": false,
     "standalone_adoption": false,
     "default_changed": false
+  },
+  "corrected_consumer_hosted_observation": {
+    "candidate_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+    "tested_merge_revision": "26c1e59e7c0cf7575e60d12c37f8b5ef2ccd7e8d",
+    "base_revision": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "focused": {
+      "run_id": 52771624808,
+      "job_id": 163337589133,
+      "conclusion": "success",
+      "focused_tests": 121,
+      "performance_regressions": 31,
+      "replay_regressions": 48,
+      "total_tests": 200,
+      "coverage_percent": 98,
+      "consumer_coverage_percent": 97,
+      "diagnostics_coverage_percent": 99,
+      "inputs_coverage_percent": 98,
+      "runtime_coverage_percent": 97,
+      "performance_helper_coverage_percent": 100,
+      "ruff": "passed",
+      "formatted_files": 14,
+      "pyright_errors": 0,
+      "pyright_warnings": 0,
+      "owned_paths": 37,
+      "t07_conflict_errors": [],
+      "t08_conflict_errors": [],
+      "artifact_id": 18251225039,
+      "artifact_bytes": 96031,
+      "artifact_verified_sha256": "243a2dbd1c069729f2f2c42ec9115b53082cd11e51670dd36e1bfcedb9b51e65",
+      "original_job_log_bytes": 80604,
+      "original_job_log_sha256": "181272afced4077261113ff8c5386adaf2e241814881e42b6d552dff77d030a9",
+      "reviewer": "/root/engineering_review"
+    },
+    "deterministic": {
+      "run_id": 52771624988,
+      "job_id": 163337581941,
+      "conclusion": "success",
+      "artifact_id": 18249657337,
+      "artifact_bytes": 43138,
+      "artifact_reported_sha256": "afa1fee4c11b48f43eca6e8ec45380d6c5e43235488277c8e3568106ecf1d5f5"
+    },
+    "repository_assurance": {
+      "run_id": 52771625368,
+      "successful_substantive_jobs": 10,
+      "conditional_diagnostic_skipped": 1
+    },
+    "strict": {
+      "run_id": 52771624824,
+      "job_id": 163337587300,
+      "conclusion": "failure",
+      "native_hook_checks_passed": 42,
+      "native_hook_checks_total": 44,
+      "failed_checks": [
+        "harness-tests",
+        "history-secrets"
+      ],
+      "standalone_strict_step": "skipped",
+      "harness_tests": 3951,
+      "harness_failures": 1,
+      "harness_skips": 5,
+      "harness_elapsed_seconds": 583.379,
+      "failing_test": "test_kabuki_input_ownership.InputOwnershipTests.test_route_scopes_cover_both_workflow_events",
+      "finding": "Six actual workflow dependency paths were absent from production ROUTE_PATHS; the existing exact event comparison failed.",
+      "python_types_errors": 0,
+      "publisher_tests_passed": 792,
+      "patch_coverage_percent": 97,
+      "patch_changed_lines": 961,
+      "patch_missing_lines": 24,
+      "artifact_id": 18252421150,
+      "artifact_bytes": 573473,
+      "artifact_verified_sha256": "a8e3d84e298d27dbc4e3f2ace4722adf51db91dec83018f2b7ae927165cf7c75",
+      "original_receipt_sha256": "1aed28b9c694187ba92d859f16273c840866077249e11eb75ee456e87171a45e"
+    },
+    "privacy": {
+      "job_id": 163337586853,
+      "conclusion": "failure",
+      "commit_range_blockers": 1,
+      "full_history_detections": 9,
+      "full_history_reviewed_nonsecrets": 8,
+      "full_history_blockers": 1,
+      "remaining_finding": "Previously recorded generic-api-key artifact-checksum finding at qualification.json line 171; central reviewed-producer receiving remains required.",
+      "presidio_selected_files": 37,
+      "presidio_findings": 0,
+      "dependency_review": "success"
+    },
+    "gate_reviewer": "/root/empirical_contract",
+    "local_project_execution": false
+  },
+  "route_scope_repair": {
+    "path": "scripts/kabuki_input_ownership.py",
+    "sha256": "047196784f61593b911008070144b4b98c54901e1698d467bafea2c33017fab4",
+    "exact_route_scopes": 23,
+    "added_paths": [
+      "scripts/kabuki_enrichment_diagnostics.py",
+      "scripts/performance_profile.py",
+      "scripts/tests/replay_technical_array_repair.py",
+      "scripts/tests/qualify_reference.R",
+      "scripts/tests/test_kabuki_enrichment_diagnostics.py",
+      "scripts/tests/test_kabuki_enrichment_resources.py"
+    ],
+    "unchanged_tests": "scripts/tests/test_kabuki_input_ownership.py",
+    "unchanged_test_sha256": "b327ef15d965ac78c24ff159178ec84bce922dbc29d22676e628d5064b450b30",
+    "test_methods": 5,
+    "reviewer": "/root/empirical_contract",
+    "source_review": "Both event path lists exactly match the 23 route scopes plus RECORD. Explicit active ownership, exact nonduplicated coverage and all record-transfer refusal rules are unchanged. Existing per-route refusal tests include the six additions without expectation changes.",
+    "focused_workflow_step": "Run the five existing ownership tests before exact ownership with frozen Python 3.15.2, pipefail, a one-minute bound and a separate always-retained log.",
+    "fresh_hosted_verification": "pending"
+  },
+  "native_setup_timeout_observation": {
+    "candidate_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+    "tested_merge_revision": "26c1e59e7c0cf7575e60d12c37f8b5ef2ccd7e8d",
+    "run_id": 52771624808,
+    "job_id": 163343465204,
+    "conclusion": "failure",
+    "artifact_id": 18250748667,
+    "artifact_bytes": 24499,
+    "artifact_verified_sha256": "413edebf0c52a93c0f7779dc538a5c1dad1d748699770847a53ff33838421a83",
+    "original_job_log_bytes": 43847,
+    "original_job_log_sha256": "66804e8f5ae7e8b05db1a500dde9b8bdb10e20bb3a376f7ff17a5bd70675b302",
+    "started_utc": "2026-12-30T14:53:46Z",
+    "elapsed_seconds": 810,
+    "exit_code": 124,
+    "both_setup_streams_complete": true,
+    "observed": "The timeout terminated an unfinished source installation of IlluminaHumanMethylationEPICv2anno.20a1.hg38. EPICv2 annotation and missMethyl lack DONE markers; these markers record installation progress only.",
+    "strict_probe": "skipped",
+    "runtime_artifact_created": false,
+    "installed_identity_verdict": "unobserved",
+    "compiled_closure_verdict": "unobserved",
+    "private_inputs_accessed": false,
+    "successful_p1_comparison": {
+      "run_id": 52754788624,
+      "job_id": 163283028443,
+      "driver_bytes": 65517,
+      "driver_sha256": "6b152e1a31e86d43a0c77aeffbf2d11051ccc6647309c0b3684a159250b735e9",
+      "ordered_requested_urls_matching": 133,
+      "ordered_repository_lines_matching": 7,
+      "headers_matching": [
+        "R 4.5.2",
+        "Bioconductor 3.22",
+        "BiocManager 1.30.27"
+      ],
+      "same_epicv2_source_tarball": true,
+      "successful_p1_done_markers": 133,
+      "current_done_markers": 131,
+      "interpretation": "No repository, requested-source URL or restored R-library cache difference was observed. The evidence establishes the provisioning timeout, not its underlying performance cause. P1 had explicit Docker resource caps; the job container did not have identical explicit caps."
+    },
+    "reviewer": "/root/native_profile_repair"
+  },
+  "private_runtime_wiring_source_audit": {
+    "reviewer": "/root/native_profile_repair",
+    "private_workflow_sha256": "70355e03bd07da324a129450f97c0330043e7826a6aced470aa19fdbae51617c",
+    "observed": "The private workflow currently provisions uv/Python only. The empirical helper requires same-filesystem Rscript and cargo, a strict R preflight, and a 600-second Rust 1.95.0 locked offline build.",
+    "reusable_routes": [
+      "Existing P1 public Rust installation/build",
+      "Existing pinned Reactome contract and bounded exact-identity fetch",
+      "Existing public reference installation and compiled R closure probe"
+    ],
+    "remaining": [
+      "Prospective public same-filesystem R/Rust/Python smoke qualification, including checkout trust and the offline build",
+      "Bind actual private compiled R identities to received qualification",
+      "Revise or reallocate the private job budget with its evidence lifecycle; current declared steps total 61 minutes within 65 before adding provisioning",
+      "Configure governed archive delivery and detailed private retention before activation"
+    ],
+    "private_workflow_changed": false,
+    "private_execution_enabled": false
   }
 }
