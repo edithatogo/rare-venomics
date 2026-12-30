@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Verify source order and complete replicate membership in the existing synthetic mapping comparison. Keep the installed method and all three selection rules unchanged.",
+  "objective": "Use the verified R repository choice in the public HM450 technical array comparator. Check package installation before each of its three R consumers and preserve failure propagation.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,7 +10,7 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "test/verify-ordered-replicates-20261230",
+  "branch": "fix/apply-qc-package-selection-20261230",
   "pull_request": null,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
@@ -63,7 +63,8 @@
     "Require agreement with the frozen R reference on 1,018 invented rows in each compiler and feature run. Check the fresh R table independently against the same method and frozen bytes. Preserve missingness, masks and expected errors. Report any failure.",
     "Freeze the source files and protocol. Verify exact results across all ten output columns for both complete families at each study size. Check equal-size masks, singular designs, changing calls and residual degrees of freedom. Record warmups, all four ordered pairs, input digests, resource limits, failure status and completion. Receive the protected PR and main archives separately and evaluate each job under F04.",
     "Retain the failed 13-of-16 patch coverage result. Check the original synthetic fixture with both compilers. Reject a line-ending change that the table parser accepts. Require the pinned R job to match the frozen bytes. Verify patch coverage against the repair base and the last accepted tree. Keep all standard protection, publisher, numerical, performance and scientific gates.",
-    "Check all 64 status combinations on an invented triple and an independent singleton. Verify values, missingness, counts and reasons. Retain the two previously missed changes. Repeat the 14 individual substitutions with clean restoration. Verify the added test on each Linux architecture and keep the earlier rank trial inconclusive."
+    "Check all 64 status combinations on an invented triple and an independent singleton. Verify values, missingness, counts and reasons. Retain the two previously missed changes. Repeat the 14 individual substitutions with clean restoration. Verify the added test on each Linux architecture and keep the earlier rank trial inconclusive.",
+    "On the pull request and main, verify the fresh R installation, all 16 input hashes, the summary and array comparisons, the canary and the existing resource limits. Reject a missing consumer or a hidden install failure."
   ],
   "context": [
     "AGENTS.md",
@@ -216,7 +217,8 @@
         "tools/sesame-rs/crates/meth-preprocess/tests/fixtures/dpb-stage-reference.tsv",
         "_typos.toml",
         "conductor/work-packages/WP-ASSURANCE-01.json",
-        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs"
+        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs",
+        "scripts/tests/test_native_methylaid_workflow.py"
       ]
     },
     {
@@ -565,7 +567,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/native-methylaid-qc.yml",
-      "sha256": "88d655bb6e30540e5d4ef2f8063622c41877dd9d6a7ad1493465b114a25c2d38"
+      "sha256": "b62034de6c5422fbee49d3b5ab893d0f3444a24f41753de927d27d37dfc00aa8"
     },
     {
       "kind": "implementation",
@@ -756,6 +758,11 @@
       "kind": "implementation",
       "path": "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs",
       "sha256": "5c039b2cf795ffd9e3a4223bab3937326617f06a03be54c68ef60aad08f2b575"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_native_methylaid_workflow.py",
+      "sha256": "a570411dfed80e31037de960a45c7a1626758619fbbbc7a46f7c11227f4f8176"
     }
   ],
   "exclusions": [
@@ -853,6 +860,7 @@
     "The live R comparison remains on x86-64. The portable test covers only the authored synthetic fixture and allows the original numerical tolerance. It supplies no raw-array or scientific admission.",
     "The test applies the patch to a disposable copy. Keep the production consumer and all admission decisions unchanged. Only synthetic fixtures are eligible. Repeated commands on a single runner provide no independent replication.",
     "Receive only the spelling configuration from the biomedical package and the Assurance record from T08. Recognize the exact two-arm order identifier in the frozen rank protocol, driver and plan. Refresh only the Assurance digest for that file. No model, catalogue, control or route change follows from this transfer.",
-    "Root receives the existing measured mapping test from the completed Rare Disease parity and foundation packages. The synthetic test changes no production mapping, analysis family, runner requirement, private path or admission status."
+    "Root receives the existing measured mapping test from the completed Rare Disease parity and foundation packages. The synthetic test changes no production mapping, analysis family, runner requirement, private path or admission status.",
+    "This change connects a second consumer to the shared installer from PR #558. It preserves the native method, technical inputs, participant restrictions, scientific holds and release decisions."
   ]
 }
