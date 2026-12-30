@@ -1,10 +1,62 @@
 """Structural regression for the fixed publisher work-directory binding."""
 
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 
 class PublisherWorkdirTests(unittest.TestCase):
+    def test_pipeline_rechecks_latest_strict_before_preparing_inputs(self):
+        path = Path(__file__).resolve().parents[2] / ".github/workflows/publish-hf.yml"
+        jobs = yaml.load(path.read_text(), Loader=yaml.BaseLoader)["jobs"]
+        pipeline = jobs["hosted-pipeline"]
+        self.assertEqual(pipeline["needs"], "strict-gate")
+        checkout, installer, gate, prepare, *_ = pipeline["steps"]
+        self.assertEqual(checkout["with"]["ref"], "${{ github.sha }}")
+        self.assertTrue(installer["uses"].startswith("astral-sh/setup-uv@"))
+        self.assertEqual(prepare["id"], "environment")
+        self.assertEqual(gate["id"], "gate")
+        self.assertEqual(gate["timeout-minutes"], "3")
+        self.assertNotIn("continue-on-error", gate)
+        self.assertNotIn("if", gate)
+        self.assertEqual(gate["env"]["GH_TOKEN"], "${{ github.token }}")
+        self.assertNotIn("HF_OIDC_RESOURCE", gate["env"])
+        self.assertEqual(pipeline["env"]["SOURCE_REVISION"], "${{ github.sha }}")
+        script = gate["run"]
+        self.assertIn("set -euo pipefail", script)
+        self.assertNotIn("gh api", script)
+        # Exercise the actual shell boundary without a token or network access.
+        stub = 'uv() { printf "%s\\n" "$@" > "$PIPELINE_WORK/args"; return "$RESULT"; }\n'
+        for status in (0, 1):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as temp:
+                revision = "1" * 40
+                result = subprocess.run(
+                    ["bash", "-eo", "pipefail", "-c", stub + script],
+                    cwd=temp,
+                    env={"PIPELINE_WORK": temp, "SOURCE_REVISION": revision, "RESULT": str(status)},
+                    capture_output=True,
+                    timeout=10,
+                )
+                self.assertEqual(result.returncode, status)
+                self.assertEqual(
+                    (Path(temp) / "args").read_text().splitlines(),
+                    [
+                        "run",
+                        "--no-project",
+                        "--python",
+                        "3.15.2",
+                        "python",
+                        "scripts/publisher_strict_gate.py",
+                        "--source-revision",
+                        revision,
+                        "--receipt",
+                        f"{temp}/receipts/bronze-strict-gate.json",
+                    ],
+                )
+
     def test_serial_publication_reserves_time_to_inventory_and_reconcile(self):
         path = Path(__file__).resolve().parents[2] / ".github/workflows/publish-hf.yml"
         job = path.read_text().split("\n  hosted-pipeline:\n")[1].split("\n  hosted-v01:\n")[0]
