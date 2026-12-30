@@ -191,6 +191,18 @@
       "kind": "implementation",
       "path": "scripts/kabuki_hosted_runtime.py",
       "sha256": "cd2f9ee1896fe2973ec7a6868dc5b09a12e5ad8da43ae54bafb7a61ee519dbb1"
+    },
+    {
+      "baseline_revision": "9a7da1f9bb0af7b2bd63d41213459437509224e7",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "134ad5c9194e58eb46de6c7b528d53099fd2929b5f34aa4f1c30fa1a047c10aa"
+    },
+    {
+      "baseline_revision": "9a7da1f9bb0af7b2bd63d41213459437509224e7",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "98ca1b327bc818dbffaf55dafe36c5f596aaf613a6625d3b40e669ea09a43b12"
     }
   ],
   "outstanding_assessments": [
@@ -542,6 +554,13 @@
       "native_scan_passed": false,
       "admission_changed": false,
       "observed": "The original native helper attributes the first row to 8752582b1f6b9456514360ae518046ef7327627c line171 and the second row to actual temporary merge 9954f021cb2614a5b189100b5d228fce3af10be4 line207. Both full source blobs and hashes match. No identity was inferred from a display line or substituted parent."
+    },
+    "coordination": {
+      "url": "https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8222114915",
+      "scope": "Exact-native identities, whole-source and artifact proof handed to existing integrator; no central acceptance or ownership agreement claimed.",
+      "latest_consumer_run": 52757177759,
+      "latest_consumer_job": 163288647351,
+      "observed": "One historical checksum blocker at line 171. Separate identifier scan completed over 32 selected changed text files with zero configured findings. Required privacy job failed."
     }
   },
   "focused_runtime_qualification": {
@@ -577,7 +596,22 @@
       "scope": "Post-shape casts and separate length checks; acceptance, bounds, pins and runtime behavior unchanged.",
       "reviewer": "/root/native_profile_repair",
       "review_decision": "No blocking source finding; fresh hosted type and execution evidence required.",
-      "tests_unchanged_sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb"
+      "tests_unchanged_sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb",
+      "hosted_confirmation": {
+        "candidate_revision": "9a7da1f9bb0af7b2bd63d41213459437509224e7",
+        "tested_merge_revision": "3355371306117371b057944fdbb99dcbf6f6bac5",
+        "run_id": 52757177939,
+        "job_id": 163288465308,
+        "conclusion": "success",
+        "tests_passed": 70,
+        "coverage_percent": 97,
+        "pyright_errors": 0,
+        "ruff": "passed",
+        "ownership": "passed",
+        "artifact_id": 18243802076,
+        "artifact_reported_sha256": "cf992188db1f4492ea9af17c24afb1c06d2317b3fa959443529d801ed4728ede",
+        "actual_private_execution": false
+      }
     },
     "private_inputs_accessed": false,
     "native_runtime_executed": false,
@@ -591,6 +625,29 @@
     "conclusion": "success",
     "observed": "All deterministic A01-A08 steps passed, including work-package evidence identity and the A04/A06 REUSE/SPDX audit. The earlier failed receipts remain unchanged.",
     "artifact_id": 18241864858,
-    "artifact_reported_sha256": "3bc00aec69f758989a3abd3d5b2f1b59474859138b964ba6cc3ae31c882c72cd"
+    "artifact_reported_sha256": "3bc00aec69f758989a3abd3d5b2f1b59474859138b964ba6cc3ae31c882c72cd",
+    "fresh_confirmation": {
+      "run_id": 52757177778,
+      "job_id": 163288465389,
+      "conclusion": "success",
+      "artifact_id": 18244665283,
+      "artifact_reported_sha256": "d20b7ea7df12e85f83ccc1234c078de8fdbbbaa037b68b42d5f9b04f06cbd60e"
+    }
+  },
+  "native_runtime_checkout_failure": {
+    "run_id": 52757177939,
+    "job_id": 163292112734,
+    "conclusion": "failure",
+    "observed": "Git rejected the exact container checkout as dubious ownership before uv, Python or R ran. Upload then failed because the output directory did not exist; no runtime artifact was produced.",
+    "probe_executed": false,
+    "installed_reference_evaluated": false,
+    "provider_image_pull": "success",
+    "provider_digest": "sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
+    "image_configuration_identity": "not exposed by original setup log",
+    "repair": "Invocation-scoped safe.directory for exact GITHUB_WORKSPACE; same HEAD equality check; no global or wildcard trust.",
+    "reviewer": "/root/native_profile_repair",
+    "source_review": "No blocking finding; no module, runtime or pin change.",
+    "workflow_sha256": "1b8a18f492f2374683c9aa64137381b8fa81b26d2d560e7895441d1f5a7847c3",
+    "native_runtime_admitted": false
   }
 }
