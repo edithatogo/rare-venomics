@@ -152,11 +152,16 @@ class HostedNativeRuntime(unittest.TestCase):
             path.write_bytes(f"invented software bytes: {path.name}\n".encode())
         self.reported_paths = [str(path) for path in self.installed]
         self.ldd_text = None
+        self.library_ldd_text = None
+        self.loader_path = str(self.software / "lib")
+        self.require_loader_context = False
         self.process_error = None
         self.native_capacity_failure = False
         self.after_preflight = None
         self.after_ldd = None
         self.commands = []
+        self.child_environments = []
+        self.parent_environments = []
         self.enterContext(
             patch.dict(
                 os.environ,
@@ -211,11 +216,26 @@ class HostedNativeRuntime(unittest.TestCase):
             path.write_bytes(f"invented software bytes: {name}\n".encode())
             self.libraries.append({"name": name, "path": str(path)})
 
+    def directory_at_length(self, length):
+        path = self.software
+        while len(str(path)) < length:
+            remaining = length - len(str(path))
+            size = min(128, remaining - 1)
+            if remaining - size - 1 == 1:
+                size -= 1
+            self.assertGreater(size, 0)
+            path /= "d" * size
+            path.mkdir(exist_ok=True)
+        self.assertEqual(len(str(path)), length)
+        return path
+
     def software_process(self, command, folder, label, seconds, **kwargs):
         self.assertGreater(seconds, 0)
         self.assertLessEqual(seconds, 180)
         self.assertEqual(folder, self.output)
         self.commands.append(command)
+        self.child_environments.append(copy.deepcopy(kwargs.get("child_environment")))
+        self.parent_environments.append(dict(os.environ))
         stdout = folder / f"{label}.stdout"
         stderr = folder / f"{label}.stderr"
         stdout.write_text("", encoding="utf-8")
@@ -260,6 +280,10 @@ class HostedNativeRuntime(unittest.TestCase):
                 encoding="utf-8",
             )
             (folder / "session-info.txt").write_text("R version 4.5.2; invented session\n")
+            (folder / "loader-environment.tsv").write_text(
+                table(["key", "value"], [["LD_LIBRARY_PATH", self.loader_path]]),
+                encoding="utf-8",
+            )
             (folder / "builtin-dlls.tsv").write_text(
                 table(["name", "path"], [["base", "base"]]), encoding="utf-8"
             )
@@ -304,14 +328,22 @@ class HostedNativeRuntime(unittest.TestCase):
             self.assertEqual(command[0], str(self.executables["ldd"]))
             self.assertEqual(len(command), 2)
             self.assertTrue(Path(command[1]).is_file())
+            library_target = command[1] != str(self.executables["Rscript"])
+            library_output = (
+                "\tlinux-vdso.so.1 (0x00007fff00000000)\n"
+                f"\tlibc.so.6 => {self.dependencies[0]} (0x00007fff00000001)\n"
+                f"\t{self.dependencies[1]} (0x00007fff00000002)\n"
+            )
+            if self.require_loader_context and library_target:
+                if kwargs.get("child_environment") == {"LD_LIBRARY_PATH": self.loader_path}:
+                    libr = next(row["path"] for row in self.libraries if row["name"] == "libR")
+                    library_output += f"\tlibR.so => {libr} (0x00007fff00000003)\n"
+                else:
+                    library_output += "\tlibR.so => not found\n"
+            if self.library_ldd_text is not None and library_target:
+                library_output = self.library_ldd_text
             stdout.write_text(
-                self.ldd_text
-                if self.ldd_text is not None
-                else (
-                    "\tlinux-vdso.so.1 (0x00007fff00000000)\n"
-                    f"\tlibc.so.6 => {self.dependencies[0]} (0x00007fff00000001)\n"
-                    f"\t{self.dependencies[1]} (0x00007fff00000002)\n"
-                ),
+                self.ldd_text if self.ldd_text is not None else library_output,
                 encoding="utf-8",
             )
             if self.after_ldd is not None:
@@ -547,6 +579,7 @@ class HostedNativeRuntime(unittest.TestCase):
             "r-preflight-execution.json",
             "installed-package-versions.tsv",
             "session-info.txt",
+            "loader-environment.tsv",
             "builtin-dlls.tsv",
             "dll-counts.tsv",
             "loaded-libR-maps.txt",
@@ -559,9 +592,9 @@ class HostedNativeRuntime(unittest.TestCase):
             for index in range(129)
             for suffix in (".stdout", ".stderr", "-execution.json")
         }
-        self.assertEqual(len(fixed), 21)
+        self.assertEqual(len(fixed), 22)
         self.assertEqual(set(result["evidence"]), fixed | ldd)
-        self.assertEqual(len(result["evidence"]), 408)
+        self.assertEqual(len(result["evidence"]), 409)
         for name, identity in result["evidence"].items():
             self.assertEqual(identity, pin(self.output / name))
         self.assertEqual(len(self.commands), 130)
@@ -641,6 +674,191 @@ class HostedNativeRuntime(unittest.TestCase):
         with self.assertRaises(ValueError):
             probe.validate_receipt(result)
 
+    def test_each_ldd_child_uses_the_observed_r_loader_context_without_parent_mutation(self):
+        extra = self.software / "extra"
+        extra.mkdir()
+        self.loader_path = f"{extra}:{self.software / 'lib'}:{extra}"
+        self.require_loader_context = True
+        with patch.dict(os.environ, {"LD_LIBRARY_PATH": "/invented/parent", "UNRELATED": "keep"}):
+            parent = dict(os.environ)
+            result = self.attempt()
+            self.assertTrue(dict(os.environ) == parent, "parent environment changed")
+        self.assertEqual(result["status"], "passed")
+        probe.validate_receipt(result)
+        self.assertIsNone(self.child_environments[0])
+        self.assertEqual(
+            self.child_environments[1:],
+            [{"LD_LIBRARY_PATH": self.loader_path}] * (len(self.libraries) + 1),
+        )
+        self.assertTrue(all(environment == parent for environment in self.parent_environments))
+        libr = next(row for row in result["loaded_libraries"] if row["name"] == "libR")
+        dependency = next(
+            row for row in result["shared_dependencies"] if row["path"] == libr["path"]
+        )
+        self.assertEqual(dependency, {key: libr[key] for key in ("path", "bytes", "sha256")})
+        context = self.output / "loader-environment.tsv"
+        self.assertEqual(
+            context.read_text(), table(["key", "value"], [["LD_LIBRARY_PATH", self.loader_path]])
+        )
+        self.assertEqual(result["evidence"][context.name], pin(context))
+        self.private_receiver.assert_not_called()
+        self.archive.assert_not_called()
+        self.download.assert_not_called()
+
+    def test_emitted_r_program_captures_only_the_named_loader_variable(self):
+        program = probe.R_PROBE
+        self.assertRegex(program, r'Sys.getenv\(\s*"LD_LIBRARY_PATH"\s*\)')
+        self.assertLess(program.index('"loader-environment.tsv"'), program.index("getLoadedDLLs()"))
+        self.assertNotRegex(program, r"Sys.getenv\(\s*\)")
+        self.assertNotIn("LD_PRELOAD", program)
+
+    def test_invalid_loader_context_is_refused_before_any_ldd_child(self):
+        good = self.loader_path
+        cases = [
+            ("unexpected key", [["PATH", good]]),
+            ("additional key", [["LD_LIBRARY_PATH", good], ["LD_PRELOAD", good]]),
+            ("duplicate key", [["LD_LIBRARY_PATH", good], ["LD_LIBRARY_PATH", good]]),
+            ("empty", [["LD_LIBRARY_PATH", ""]]),
+            ("relative", [["LD_LIBRARY_PATH", "relative"]]),
+            ("empty first component", [["LD_LIBRARY_PATH", f":{good}"]]),
+            ("empty last component", [["LD_LIBRARY_PATH", f"{good}:"]]),
+            ("empty middle component", [["LD_LIBRARY_PATH", f"{good}::{good}"]]),
+            ("parent traversal", [["LD_LIBRARY_PATH", f"{good}/../lib"]]),
+            ("whitespace", [["LD_LIBRARY_PATH", f"{good} "]]),
+            ("nul", [["LD_LIBRARY_PATH", f"{good}\x00"]]),
+            ("newline", [["LD_LIBRARY_PATH", f"{good}\n{good}"]]),
+            ("tab", [["LD_LIBRARY_PATH", f"{good}\t{good}"]]),
+            ("missing directory", [["LD_LIBRARY_PATH", str(self.software / "absent")]]),
+            ("file", [["LD_LIBRARY_PATH", str(self.executables["Rscript"])]]),
+        ]
+        parent = dict(os.environ)
+        for label, rows in cases:
+
+            def change(folder, values=rows):
+                (folder / "loader-environment.tsv").write_text(table(["key", "value"], values))
+
+            self.after_preflight = change
+            before = len(self.commands)
+            with self.subTest(context=label):
+                result = self.attempt()
+                self.failure(result, "dependencies")
+                self.assertEqual(len(self.commands), before + 1)
+                self.assertEqual(result["shared_dependencies"], [])
+                self.assertTrue(dict(os.environ) == parent, "parent environment changed")
+            self.reset_output()
+
+    def test_missing_or_linked_loader_context_is_refused_before_dependency_execution(self):
+        for linked in (False, True):
+
+            def change(folder, use_link=linked):
+                context = folder / "loader-environment.tsv"
+                context.unlink()
+                if use_link:
+                    context.symlink_to(folder / "platform.tsv")
+
+            self.after_preflight = change
+            before = len(self.commands)
+            with self.subTest(linked=linked):
+                self.failure(self.attempt(), "dependencies")
+                self.assertEqual(len(self.commands), before + 1)
+            self.reset_output()
+
+    def test_loader_context_accepts_64_directories_and_refuses_65(self):
+        directory = str(self.software / "lib")
+        for count in (64, 65):
+            self.loader_path = ":".join([directory] * count)
+            self.assertLessEqual(len(self.loader_path.encode()), 4096)
+            before = len(self.commands)
+            with self.subTest(count=count):
+                result = self.attempt()
+                if count == 64:
+                    self.assertEqual(result["status"], "passed")
+                    self.assertEqual(
+                        self.child_environments[-1], {"LD_LIBRARY_PATH": self.loader_path}
+                    )
+                else:
+                    self.failure(result, "dependencies")
+                    self.assertEqual(len(self.commands), before + 1)
+            self.reset_output()
+
+    def test_loader_context_accepts_4096_bytes_and_refuses_4097(self):
+        first = self.directory_at_length(2000)
+        for length in (4096, 4097):
+            second = self.directory_at_length(length - 2001)
+            self.loader_path = f"{first}:{second}"
+            self.assertEqual(len(self.loader_path.encode()), length)
+            before = len(self.commands)
+            with self.subTest(bytes=length):
+                result = self.attempt()
+                if length == 4096:
+                    self.assertEqual(result["status"], "passed")
+                    self.assertEqual(
+                        self.child_environments[-1], {"LD_LIBRARY_PATH": self.loader_path}
+                    )
+                else:
+                    self.failure(result, "dependencies")
+                    self.assertEqual(len(self.commands), before + 1)
+            self.reset_output()
+
+    def test_loader_context_evidence_is_rechecked_after_dependency_inspection(self):
+        self.require_loader_context = True
+
+        def change(folder, command):
+            if command[1] == str(self.executables["Rscript"]):
+                context = folder / "loader-environment.tsv"
+                context.write_bytes(context.read_bytes() + b"\n")
+
+        self.after_ldd = change
+        parent = dict(os.environ)
+        result = self.attempt()
+        self.failure(result, "recheck")
+        self.assertTrue(dict(os.environ) == parent, "parent environment changed")
+        self.assertTrue(all(environment == parent for environment in self.parent_environments))
+        self.assertEqual(
+            self.child_environments[1:],
+            [{"LD_LIBRARY_PATH": self.loader_path}] * (len(self.libraries) + 1),
+        )
+
+    def test_ldd_libr_soname_must_resolve_to_the_r_observed_binary(self):
+        observed = Path(next(row["path"] for row in self.libraries if row["name"] == "libR"))
+        alternate = self.software / "alternate"
+        alternate.mkdir()
+        parent = dict(os.environ)
+        for name in ("libR.so", "different-name.so"):
+            wrong = alternate / name
+            wrong.write_bytes(observed.read_bytes())
+            self.library_ldd_text = f"libR.so => {wrong} (0x123)\n"
+            with self.subTest(filename=name):
+                result = self.attempt()
+                self.failure(result, "dependencies")
+                self.assertTrue(dict(os.environ) == parent, "parent environment changed")
+                self.assertIn(str(wrong), (self.output / "ldd-001.stdout").read_text())
+            self.reset_output()
+
+    def test_ldd_libr_alias_can_resolve_to_the_same_r_observed_binary(self):
+        observed = Path(next(row["path"] for row in self.libraries if row["name"] == "libR"))
+        alias = self.software / "alias-for-R.so"
+        alias.symlink_to(observed)
+        self.library_ldd_text = f"libR.so => {alias} (0x123)\n"
+        result = self.attempt()
+        self.assertEqual(result["status"], "passed")
+        dependency = next(
+            row for row in result["shared_dependencies"] if row["path"] == str(observed)
+        )
+        self.assertEqual(dependency, {"path": str(observed), **pin(observed)})
+        self.assertNotIn(str(alias), {row["path"] for row in result["shared_dependencies"]})
+
+    def test_ldd_libr_bytes_must_match_the_observed_library_identity(self):
+        observed = Path(next(row["path"] for row in self.libraries if row["name"] == "libR"))
+        self.library_ldd_text = f"libR.so => {observed} (0x123)\n"
+
+        def change(_folder, command):
+            if command[1] == self.libraries[0]["path"]:
+                observed.write_bytes(observed.read_bytes() + b"changed after capture\n")
+
+        self.after_ldd = change
+        self.failure(self.attempt(), "dependencies")
+
     def test_ldd_parser_accepts_resolved_library_and_loader_rows(self):
         value = (
             "\tlinux-vdso.so.1 (0x00007fff00000000)\n"
@@ -669,12 +887,18 @@ class HostedNativeRuntime(unittest.TestCase):
                 probe.parse_ldd(text)
 
     def test_missing_shared_dependency_fails_and_keeps_original_ldd_output(self):
-        self.ldd_text = "libnotinstalled.so => not found\n"
-        result = self.attempt()
-        self.failure(result, "dependencies")
-        logs = [path.read_text() for path in self.output.glob("ldd-*.stdout")]
-        self.assertTrue(any("libnotinstalled.so => not found" in text for text in logs))
-        self.assertEqual(json.loads((self.output / "receipt.json").read_text()), result)
+        parent = dict(os.environ)
+        for name in ("libnotinstalled.so", "libR.so"):
+            self.ldd_text = f"{name} => not found\n"
+            with self.subTest(library=name):
+                result = self.attempt()
+                self.failure(result, "dependencies")
+                logs = [path.read_text() for path in self.output.glob("ldd-*.stdout")]
+                self.assertTrue(any(f"{name} => not found" in text for text in logs))
+                self.assertEqual(json.loads((self.output / "receipt.json").read_text()), result)
+                self.assertEqual(self.child_environments[-1], {"LD_LIBRARY_PATH": self.loader_path})
+                self.assertTrue(dict(os.environ) == parent, "parent environment changed")
+            self.reset_output()
 
     def test_dependency_links_are_resolved_to_content_and_deduplicated(self):
         target = self.dependencies[0]

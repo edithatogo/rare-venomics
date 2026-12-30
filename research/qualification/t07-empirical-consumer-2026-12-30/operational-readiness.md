@@ -224,12 +224,12 @@ private dispatch, private input receiving or empirical scientific execution.
 [private-workflow]: ../../../.github/workflows/kabuki-private-inputs.yml
 [reference-workflow]: ../../../.github/workflows/performance-rust-qualification.yml
 
-## Public mixed-runtime test-first follow-up
+## Original public mixed-runtime tests-first boundary
 
 Hosted tests-first run `52787556447` ran 126 tests with one failure and two
 errors at the old library/evidence limits and missing early count output.
-The narrow repair is independently source reviewed; fresh native qualification
-remains pending. All original failures and reference pins are preserved.
+The narrow repair was independently source reviewed. Its hosted result is
+recorded below; all original failures and reference pins are preserved.
 
 The public workflow adds a real preparation/build smoke using the unchanged
 `prepare_runtime()` helper. It records actual Rscript, Cargo, rustup and Python
@@ -244,6 +244,56 @@ Declared public step caps total 58 minutes within a 60-minute job. The native
 probe remains 210 seconds. The artifact retains at most 32 source files plus
 a manifest, each capped at 64 KiB, with original sizes/hashes and truncation
 indicators. It records `candidate_executed=false`; preparation is not empirical
-execution. Actual smoke results remain pending. Host/Docker provisioning
-will follow observed evidence through the same package. The private workflow,
-its 65-minute budget and disabled opt-ins remain unchanged.
+execution. These are the source limits at candidate `1d6e09e`; the subsequent
+actual outcomes are recorded below. The private workflow, its 65-minute budget
+and disabled opt-ins remain unchanged.
+
+## Capacity repair: actual hosted outcomes
+
+At candidate `1d6e09eee56ec0beaae833b178b3a87e87f06ca5`, tested merge
+`f763249e535299f7bcd97d5692c5990f755d15b0`,
+[run 52791091221](https://github.com/edithatogo/rare-venomics/actions/runs/52791091221)
+passed all 210 focused, performance, replay and ownership controls with 98%
+coverage. Ruff, formatting, types and both ownership receipts passed.
+
+The actual native job installed the reference successfully in 1,057 seconds.
+R preflight then completed in 10.380 seconds. The early count output records
+one builtin and 76 non-builtin DLLs; the captured inventory has 77 libraries
+including explicitly observed `libR`. All 13 installed-input and eight retained
+function comparisons matched the fixed reference.
+
+External dependency inspection then failed: `ldd` exited zero for `methods.so`
+but reported `libR.so => not found`, although R had observed `libR` at
+`/usr/local/lib/R/lib/libR.so`. The strict unresolved-dependency refusal remains
+correct. The attempt did not capture R's loader environment, so no particular
+search-path value is inferred. Complete dependency closure, final identity
+rechecks and accepted evidence collection did not execute.
+
+The independent shared-runtime smoke ran and failed at its tool-availability
+guard in 0.701 seconds. Python 3.15.2 and Rscript were available; Cargo and
+rustup were absent. Initial source identity and fresh default target passed.
+Runtime preparation did not reach its R or Cargo commands. Its false final
+source-recheck field means that check was not reached, not that source drift
+was observed. Original statuses and all untruncated smoke evidence are retained.
+No private input or candidate enrichment execution occurred.
+
+The source-bound Strict run `52791091190` passed 43 of 44 installed-hook checks,
+including 3,956 shared-harness tests with five skips and 792 publisher tests.
+The historical checksum finding remained the sole failed hook check. Later
+standalone Strict, locked inventory and coverage publication were skipped.
+All ten substantive repository-assurance jobs and deterministic gates passed.
+These successes do not change the overall failed Strict result or permit merge.
+
+The next bounded changes capture and validate the actual R loader context for
+each dependency-inspection child, and provision Rust in the existing public
+qualification job. The loader-context change is being developed tests first;
+the missing-tool provisioning repair follows the actual hosted red above.
+Neither change enables private execution or modifies scientific acceptance.
+
+The central registry consolidation was received through PR836, but source
+inspection at `df3b5b84294ae60b335ee0bc41d8e2fd9e0fe16d` still found neither exact
+Kabuki finding among 1,006 reviewed findings or 568 reviewed merge copies.
+The [existing handoff was carried forward](https://github.com/edithatogo/repository-standards/pull/836#issuecomment-8228403261)
+to its existing privacy integrator. A producer version update alone cannot
+resolve absent records. The consumer pin remains unchanged; exact review,
+qualification and ordinary receiving remain prerequisites.

@@ -12,8 +12,11 @@ import textwrap
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SCRIPTS))
+import kabuki_empirical_enrichment as empirical
 
 CHILD = """
 import os
@@ -68,6 +71,11 @@ from kabuki_empirical_enrichment import run_private
 root = Path(sys.argv[2])
 mode = sys.argv[3]
 role = sys.argv[4]
+child_environment = None
+if mode.startswith("environment-"):
+    mode = mode.removeprefix("environment-")
+    child_environment = {"LD_LIBRARY_PATH": str(root)}
+parent_environment = dict(os.environ)
 os.umask(0o077)
 folder = root / role
 folder.mkdir(mode=0o700)
@@ -84,7 +92,9 @@ else:
     grace = 1 if mode == "timeout" or role == "inner" else 2
 outcome = {"exception": None}
 try:
-    run_private(command, folder, "invented", seconds, termination_grace_seconds=grace)
+    overrides = {} if child_environment is None else {"child_environment": child_environment}
+    run_private(command, folder, "invented", seconds,
+                termination_grace_seconds=grace, **overrides)
 except BaseException as exc:
     outcome["exception"] = type(exc).__name__
 finally:
@@ -93,6 +103,10 @@ finally:
         for signum in (signal.SIGINT, signal.SIGTERM)
     )
     (root / f"{role}-result.json").write_text(json.dumps(outcome), encoding="utf-8")
+    if child_environment is not None:
+        (root / f"{role}-environment.json").write_text(
+            json.dumps({"unchanged": dict(os.environ) == parent_environment}), encoding="utf-8"
+        )
 """
 
 
@@ -254,6 +268,115 @@ class EmpiricalProcessControls(unittest.TestCase):
         self.assertEqual(inner["status"], "interrupted")
         self.assertEqual(inner["exit_code"], -signal.SIGKILL)
         self.assertEqual(inner["termination_grace_seconds"], 1)
+        self.assert_group_stopped(folder)
+
+    def test_child_environment_is_explicit_and_does_not_leak_to_the_next_child(self):
+        inherited = self.root / "inherited"
+        captured = self.root / "captured"
+        inherited.mkdir()
+        captured.mkdir()
+        observed_value = f"{captured}:{inherited}:{captured}"
+        override = {"LD_LIBRARY_PATH": observed_value}
+        command = [
+            sys.executable,
+            "-c",
+            "import json,os; print(json.dumps({k:os.environ.get(k) for k in "
+            "('LD_LIBRARY_PATH','RUSTUP_AUTO_INSTALL','KABUKI_INVENTED_ENV')}))",
+        ]
+        with (
+            patch.dict(
+                os.environ,
+                {
+                    "LD_LIBRARY_PATH": str(inherited),
+                    "RUSTUP_AUTO_INSTALL": "1",
+                    "KABUKI_INVENTED_ENV": "inherited-value",
+                },
+            ),
+            patch.object(empirical.subprocess, "Popen", wraps=subprocess.Popen) as spawn,
+        ):
+            original = dict(os.environ)
+            for label, kwargs, expected_value in (
+                ("explicit", {"child_environment": override}, observed_value),
+                ("default", {}, str(inherited)),
+            ):
+                folder = self.root / label
+                folder.mkdir(mode=0o700)
+                empirical.run_private(command, folder, label, 5, **kwargs)
+                self.assertTrue(dict(os.environ) == original, "parent environment changed")
+                self.assertEqual(override, {"LD_LIBRARY_PATH": observed_value})
+                self.assertTrue(
+                    spawn.call_args.kwargs["env"]
+                    == {**original, "LD_LIBRARY_PATH": expected_value, "RUSTUP_AUTO_INSTALL": "0"},
+                    "child environment differs from the exact permitted overlay",
+                )
+                observed = json.loads((folder / f"{label}.stdout").read_text())
+                self.assertEqual(
+                    observed,
+                    {
+                        "LD_LIBRARY_PATH": expected_value,
+                        "RUSTUP_AUTO_INSTALL": "0",
+                        "KABUKI_INVENTED_ENV": "inherited-value",
+                    },
+                )
+                receipt = json.loads((folder / f"{label}-execution.json").read_text())
+                self.assertEqual(receipt["status"], "succeeded")
+                self.assertEqual(receipt["exit_code"], 0)
+                self.assertTrue("environment" not in receipt, "receipt contains environment data")
+                self.assertTrue(
+                    "child_environment" not in receipt, "receipt contains child environment data"
+                )
+            self.assertEqual(spawn.call_count, 2)
+
+    def test_child_environment_rejects_unknown_keys_and_unbounded_values_before_spawn(self):
+        valid = str(self.root)
+        invalid = [
+            [],
+            [("LD_LIBRARY_PATH", valid)],
+            {},
+            {"PATH": valid},
+            {"LD_LIBRARY_PATH": valid, "LD_PRELOAD": valid},
+            {"LD_LIBRARY_PATH": valid, "RUSTUP_AUTO_INSTALL": "1"},
+            {"LD_LIBRARY_PATH": None},
+            {"LD_LIBRARY_PATH": 1},
+            {"LD_LIBRARY_PATH": False},
+            {"LD_LIBRARY_PATH": ""},
+            {"LD_LIBRARY_PATH": "/" + "x" * 4096},
+            {"LD_LIBRARY_PATH": "/" + "\N{LATIN SMALL LETTER E WITH ACUTE}" * 2048},
+            *({"LD_LIBRARY_PATH": valid + character} for character in ("\x00", "\n", "\t", "\x7f")),
+        ]
+        before = dict(os.environ)
+        for index, value in enumerate(invalid):
+            folder = self.root / f"invalid-environment-{index}"
+            folder.mkdir(mode=0o700)
+            with (
+                self.subTest(value=value),
+                patch.object(empirical.subprocess, "Popen") as spawn,
+                self.assertRaises(ValueError),
+            ):
+                empirical.run_private(
+                    [sys.executable, "-c", "raise SystemExit(0)"],
+                    folder,
+                    "invalid",
+                    5,
+                    child_environment=value,
+                )
+            self.assertEqual(spawn.call_count, 0, "invalid override reached process creation")
+            self.assertTrue(dict(os.environ) == before, "invalid override changed parent state")
+
+    def test_child_environment_preserves_nonzero_failure_and_parent_state(self):
+        folder, controller = self.start("environment-nonzero")
+        self.finish(folder, controller, "ValueError", "failed", 7)
+        self.assertEqual(
+            json.loads((folder / "outer-environment.json").read_text()), {"unchanged": True}
+        )
+
+    def test_child_environment_preserves_timeout_and_descendant_cleanup(self):
+        folder, controller = self.start("environment-timeout")
+        self.wait_for(folder / "ready", controller)
+        self.finish(folder, controller, "TimeoutExpired", "timed_out", -signal.SIGKILL)
+        self.assertEqual(
+            json.loads((folder / "outer-environment.json").read_text()), {"unchanged": True}
+        )
         self.assert_group_stopped(folder)
 
 
