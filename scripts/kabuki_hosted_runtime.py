@@ -22,9 +22,9 @@ OUTPUT = "artifacts/verification/kabuki-native-runtime"
 SCOPE = "public_software_only_loaded_R_DLLs_and_ldd_dependencies"
 MAX_TEXT = 65536
 MAX_BINARY = 512 * 1024**2
-MAX_DLLS = 64
+MAX_DLLS = 128
 MAX_DEPENDENCIES = 256
-MAX_EVIDENCE_FILES = 256
+MAX_EVIDENCE_FILES = 512
 REQUIRED_EVIDENCE = {"session-info.txt", "compiler-info.txt", "platform.tsv"}
 STAGES = {
     "guard",
@@ -250,8 +250,12 @@ paths <- vapply(loaded,function(dll) dll[["path"]],character(1))
 builtin <- names(paths)=="base" & paths %in% c("","base")
 write.table(data.frame(name=names(paths)[builtin],path=unname(paths[builtin])),
     file.path(args[3],"builtin-dlls.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
+dll_counts <- c(builtin=sum(builtin),non_builtin=sum(!builtin),
+    non_builtin_limit=127L,total_library_limit=128L)
+write.table(data.frame(key=names(dll_counts),value=unname(dll_counts)),
+    file.path(args[3],"dll-counts.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
 paths <- paths[!builtin]
-stopifnot(length(paths)>0L,length(paths)<=63L,!anyNA(paths),
+stopifnot(length(paths)>0L,length(paths)<=127L,!anyNA(paths),
     all(grepl("^/",paths)),all(file.exists(paths)))
 paths <- vapply(paths,normalizePath,character(1),mustWork=TRUE)
 maps <- readLines("/proc/self/maps",n=4097L,warn=FALSE)

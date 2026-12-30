@@ -127,7 +127,7 @@ credentials and signed source URLs out of chat, source and public output.
    match the fixed reference, but the thirteen installed-file hash comparisons
    and compiled dependency closure did not execute. The failed receipt and
    original artifacts remain preserved.
-   A tests-first repair proposes a fixed total capacity of 128 libraries,
+   The independently reviewed repair implements a fixed capacity of 128 libraries,
    including explicit `libR`, and 512 evidence files. Its complete successful
    evidence shape uses at most 408 files. An early count TSV will preserve the
    actual counts before any overflow refusal. All other byte, dependency,
@@ -223,3 +223,27 @@ private dispatch, private input receiving or empirical scientific execution.
 [consumer-decision]: ../t07-supported-domain-2026-12-28/consumer-decision.md
 [private-workflow]: ../../../.github/workflows/kabuki-private-inputs.yml
 [reference-workflow]: ../../../.github/workflows/performance-rust-qualification.yml
+
+## Public mixed-runtime test-first follow-up
+
+Hosted tests-first run `52787556447` ran 126 tests with one failure and two
+errors at the old library/evidence limits and missing early count output.
+The narrow repair is independently source reviewed; fresh native qualification
+remains pending. All original failures and reference pins are preserved.
+
+The public workflow adds a real preparation/build smoke using the unchanged
+`prepare_runtime()` helper. It records actual Rscript, Cargo, rustup and Python
+availability, requires Python 3.15.2 and clean source identity, and refuses an
+existing or redirected Cargo target. `RUSTUP_AUTO_INSTALL=0` preserves the
+offline boundary. Successful setup is required; native probe and smoke retain
+separate outcomes. No private input is read.
+
+The smoke's 810-second command plus ten-second kill grace fits its 14-minute
+step. Two additional one-minute steps bound and retain its public evidence.
+Declared public step caps total 58 minutes within a 60-minute job. The native
+probe remains 210 seconds. The artifact retains at most 32 source files plus
+a manifest, each capped at 64 KiB, with original sizes/hashes and truncation
+indicators. It records `candidate_executed=false`; preparation is not empirical
+execution. Actual smoke results remain pending. Host/Docker provisioning
+will follow observed evidence through the same package. The private workflow,
+its 65-minute budget and disabled opt-ins remain unchanged.

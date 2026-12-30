@@ -344,7 +344,7 @@ jobs:
   native-runtime:
     needs: qualify
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     container:
       image: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
     defaults:
@@ -370,6 +370,7 @@ jobs:
           version: '0.13.15'
           enable-cache: false
       - name: Install the existing public reference dependencies
+        id: install_reference
         timeout-minutes: 31
         run: |
           set -euo pipefail
@@ -395,6 +396,7 @@ jobs:
             > "$setup/install-status.txt"
           exit "$INSTALL_EXIT"
       - name: Retain bounded public setup logs and original status
+        id: setup_evidence
         if: always()
         timeout-minutes: 1
         run: |
@@ -453,6 +455,7 @@ jobs:
           raise SystemExit(0 if complete else 1)
           PY
       - name: Inspect installed bytes with the unchanged strict native probe
+        id: native_probe
         timeout-minutes: 4
         run: |
           set -euo pipefail
@@ -461,6 +464,227 @@ jobs:
             scripts/kabuki_hosted_runtime.py \
             --out artifacts/verification/kabuki-native-runtime \
             --image "$REFERENCE_IMAGE"
+      - name: Exercise the unchanged offline consumer runtime with public software only
+        id: shared_runtime_smoke
+        if: >-
+          always() && steps.install_reference.outcome == 'success' &&
+          steps.setup_evidence.outcome == 'success'
+        timeout-minutes: 14
+        env:
+          RUSTUP_AUTO_INSTALL: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$GITHUB_WORKSPACE/artifacts/verification/kabuki-shared-runtime"
+          mkdir "$output"
+          export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory
+          export GIT_CONFIG_VALUE_0="$GITHUB_WORKSPACE"
+          SMOKE_STARTED_UTC="$(date -u +%FT%TZ)"
+          smoke_started_seconds="$SECONDS"
+          set +e
+          timeout --signal=TERM --kill-after=10s 810s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 python - \
+            > "$output/smoke.stdout" 2> "$output/smoke.stderr" <<'PY'
+          import json
+          import os
+          import shutil
+          import sys
+          import time
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          import kabuki_empirical_enrichment as empirical
+
+          root = Path.cwd().resolve(strict=True)
+          output = root / "artifacts/verification/kabuki-shared-runtime"
+          started = time.monotonic()
+          stage = "guard"
+          receipt = {
+              "schema": "kabuki-public-shared-runtime-smoke-v1",
+              "status": "failed",
+              "failure_stage": stage,
+              "source_revision": None,
+              "source_tree": None,
+              "run_id": None,
+              "run_attempt": None,
+              "python_version": sys.version.split()[0],
+              "observed_tools": {},
+              "fresh_target": False,
+              "runtime_prepared": False,
+              "source_unchanged": False,
+              "candidate_executed": False,
+              "empirical_inputs_accessed": False,
+              "scientific_admission": False,
+              "replacement": False,
+              "production_adoption": False,
+              "publication": False,
+          }
+          try:
+              expected = {
+                  "GITHUB_ACTIONS": "true",
+                  "GITHUB_REPOSITORY": "edithatogo/rare-venomics",
+                  "GITHUB_REPOSITORY_ID": "1467227964",
+                  "RUNNER_ENVIRONMENT": "github-hosted",
+                  "RUNNER_OS": "Linux",
+                  "RUNNER_ARCH": "X64",
+                  "RUSTUP_AUTO_INSTALL": "0",
+              }
+              empirical.check(all(os.environ.get(key) == value for key, value in expected.items()))
+              empirical.check(os.environ.get("GITHUB_EVENT_NAME") in {
+                  "pull_request", "push", "workflow_dispatch"})
+              empirical.check(output.resolve() == output and output.is_dir())
+              for key, variable in (("run_id", "GITHUB_RUN_ID"),
+                                    ("run_attempt", "GITHUB_RUN_ATTEMPT")):
+                  value = os.environ.get(variable)
+                  empirical.check(empirical.inputs.matches(value, r"[1-9][0-9]{0,19}"))
+                  receipt[key] = value
+              for name in ("Rscript", "cargo", "rustup"):
+                  observed = shutil.which(name)
+                  receipt["observed_tools"][name] = {
+                      "available": observed is not None,
+                      "path": str(Path(observed).resolve(strict=True)) if observed else None,
+                  }
+              receipt["observed_tools"]["python"] = {
+                  "available": True,
+                  "path": str(Path(sys.executable).resolve(strict=True)),
+              }
+              empirical.check(receipt["python_version"] == "3.15.2")
+              stage = "source"
+              source = empirical.source_identity(root)
+              receipt.update({key: source[key] for key in ("source_revision", "source_tree")})
+              stage = "contract"
+              contract = empirical.load_contract(root)
+              inventory, functions = empirical.reference_inventory(root, contract)
+              stage = "target"
+              target = root / "tools/sesame-rs/target"
+              empirical.check(not os.environ.get("CARGO_TARGET_DIR"))
+              empirical.check(not target.exists() and not target.is_symlink())
+              receipt["fresh_target"] = True
+              stage = "runtime"
+              empirical.prepare_runtime(root, output, inventory, functions)
+              receipt["runtime_prepared"] = True
+              stage = "recheck"
+              empirical.check(empirical.source_identity(root) == source)
+              receipt["source_unchanged"] = True
+              receipt.update(status="passed", failure_stage=None)
+          except Exception:
+              receipt["failure_stage"] = stage
+          except BaseException:
+              receipt["failure_stage"] = stage
+              raise
+          finally:
+              receipt["elapsed_seconds"] = time.monotonic() - started
+              empirical.inputs.qc.private_json(output / "smoke-receipt.json", receipt)
+          print("Public shared runtime preparation: " + receipt["status"])
+          raise SystemExit(0 if receipt["status"] == "passed" else 1)
+          PY
+          SMOKE_EXIT="$?"
+          SMOKE_ELAPSED_SECONDS="$((SECONDS - smoke_started_seconds))"
+          set -e
+          printf '%s\n' "$SMOKE_STARTED_UTC" "$SMOKE_ELAPSED_SECONDS" "$SMOKE_EXIT" \
+            > "$output/smoke-status.txt"
+          exit "$SMOKE_EXIT"
+      - name: Bound the public mixed-runtime result and original failure evidence
+        id: shared_runtime_evidence
+        if: >-
+          always() && steps.install_reference.outcome == 'success' &&
+          steps.setup_evidence.outcome == 'success'
+        timeout-minutes: 1
+        env:
+          SMOKE_STEP_OUTCOME: ${{ steps.shared_runtime_smoke.outcome }}
+          NATIVE_PROBE_OUTCOME: ${{ steps.native_probe.outcome }}
+        run: |
+          set -euo pipefail
+          umask 077
+          uv run --project tools/hf-release --frozen --python 3.15.2 python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          folder = Path("artifacts/verification/kabuki-shared-runtime")
+          if folder.is_symlink():
+              raise SystemExit("Public software evidence directory is invalid")
+          folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+          retained = folder / "retained"
+          retained.mkdir(mode=0o700)
+          entries = sorted(path for path in folder.rglob("*") if not path.is_relative_to(retained))
+          paths = [path for path in entries if not path.is_dir() or path.is_symlink()]
+          valid = (len(paths) <= 32 and all(not path.is_symlink() for path in entries)
+                   and all(path.is_file() for path in paths))
+          evidence = {}
+          if valid:
+              for path in paths:
+                  relative = path.relative_to(folder).as_posix()
+                  if not re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?", relative):
+                      valid = False
+                      break
+                  digest = hashlib.sha256()
+                  size = 0
+                  with path.open("rb") as stream:
+                      while block := stream.read(1024 * 1024):
+                          digest.update(block)
+                          size += len(block)
+                  with path.open("rb") as stream:
+                      raw = stream.read(65536)
+                  destination = retained / relative
+                  destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                  with destination.open("xb") as stream:
+                      stream.write(raw)
+                  evidence[relative] = {
+                      "original_bytes": size,
+                      "original_sha256": digest.hexdigest(),
+                      "retained_bytes": len(raw),
+                      "retained_sha256": hashlib.sha256(raw).hexdigest(),
+                      "truncated": size > 65536,
+                  }
+          status = folder / "smoke-status.txt"
+          started = elapsed = code = None
+          if status.is_file() and not status.is_symlink() and status.stat().st_size <= 1024:
+              fields = status.read_text(encoding="utf-8").splitlines()
+              if len(fields) == 3 and fields[1].isdigit() and fields[2].isdigit():
+                  started, elapsed, code = fields[0], int(fields[1]), int(fields[2])
+          required = {"smoke-receipt.json", "smoke.stdout", "smoke.stderr", "smoke-status.txt"}
+          complete = (valid and required <= evidence.keys() and code is not None
+                      and not any(row["truncated"] for row in evidence.values()))
+          receipt = {
+              "schema": "kabuki-public-shared-runtime-evidence-v1",
+              "source_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "status": "complete" if complete else "incomplete",
+              "smoke_step_outcome": os.environ["SMOKE_STEP_OUTCOME"],
+              "native_probe_outcome": os.environ["NATIVE_PROBE_OUTCOME"],
+              "started_utc": started,
+              "elapsed_seconds": elapsed,
+              "exit_code": code,
+              "files": evidence,
+              "max_source_files": 32,
+              "max_retained_files": 33,
+              "max_retained_bytes_per_file": 65536,
+              "empirical_inputs_accessed": False,
+              "scientific_admission": False,
+              "production_adoption": False,
+          }
+          raw = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode("utf-8")
+          if len(raw) > 65536:
+              raise SystemExit("Public software evidence receipt exceeds its limit")
+          (retained / "evidence-receipt.json").write_bytes(raw)
+          print("Public shared runtime evidence: " + receipt["status"])
+          raise SystemExit(0 if complete else 1)
+          PY
+      - name: Retain bounded public mixed-runtime preparation evidence
+        if: >-
+          always() && steps.install_reference.outcome == 'success' &&
+          steps.setup_evidence.outcome == 'success'
+        timeout-minutes: 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-shared-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/verification/kabuki-shared-runtime/retained/
+          if-no-files-found: error
+          retention-days: 14
       - name: Retain bounded public installation evidence
         if: always()
         timeout-minutes: 1

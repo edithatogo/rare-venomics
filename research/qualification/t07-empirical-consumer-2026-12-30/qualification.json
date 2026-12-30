@@ -16,7 +16,7 @@
     "strict_job_id": 163211436665,
     "python_red_observed": "Original native-hook diagnostics report ModuleNotFoundError for kabuki_empirical_enrichment before the implementation existed."
   },
-  "candidate_qualification": "Current a64 focused controls and shared harness pass; Strict retains historical-checksum failure. Installed native preflight hit its DLL inventory cap; bounded capacity repair is tests first.",
+  "candidate_qualification": "Native inventory repair independently reviewed after observed tests-first failures; public shared-runtime preparation smoke awaits actual baseline. Full gates and protected receiving remain pending.",
   "independent_review": "initial changes-requested reviews preserved; affected-source repair reviews conditionally accept observed focused scope, subject to full gates and exact receiving",
   "actual_private_execution": false,
   "empirical_scientific_qualification": "unexecuted",
@@ -347,6 +347,30 @@
       "kind": "implementation",
       "path": "scripts/tests/test_kabuki_enrichment_runtime.py",
       "sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb"
+    },
+    {
+      "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "24c15b77bd445c344f5e1bbf714be02dad7416a32c813c95a1206b1a3982e812"
+    },
+    {
+      "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "b9239e1b70fe8cf7141f4d59e8030702ce13ed537c157ecdc7b8989cb64e346a"
+    },
+    {
+      "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "a660d514f22e7ca5d45b6cb8c38d529bb1da6d8429452d715a50b849293c6b8d"
+    },
+    {
+      "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "kind": "implementation",
+      "path": "scripts/kabuki_hosted_runtime.py",
+      "sha256": "0911cc03489fbff773986129802cbfd9e8b2676fb6212f6b739a3b5ca94cb6ca"
     }
   ],
   "outstanding_assessments": [
@@ -1391,7 +1415,25 @@
       "dependency_review": "success"
     },
     "gate_reviewer": "/root/empirical_contract",
-    "local_project_execution": false
+    "local_project_execution": false,
+    "other_completed_workflows": [
+      {
+        "run_id": 52779322387,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52779322424,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52779322411,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52779322591,
+        "conclusion": "success"
+      }
+    ]
   },
   "installed_native_capacity_failure": {
     "candidate_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
@@ -1448,7 +1490,7 @@
   },
   "native_inventory_capacity_tests_first": {
     "baseline_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
-    "status": "independently reviewed tests-only candidate; hosted red pending",
+    "status": "original hosted red retained; narrow implementation independently reviewed; fresh hosted results pending",
     "proposed_total_library_capacity": 128,
     "proposed_non_builtin_library_capacity": 127,
     "proposed_evidence_file_capacity": 512,
@@ -1476,7 +1518,40 @@
     "implementation_sha256": "0911cc03489fbff773986129802cbfd9e8b2676fb6212f6b739a3b5ca94cb6ca",
     "independent_review": "No blocking source findings. Tests isolate 128 inclusive libraries versus 129, exact 408-file real evidence shape, 512 versus 513 collector/receipt bounds, early counts and original failed execution. Static emitted-R and mocked controls do not establish actual R evaluation.",
     "reviewer": "/root/capacity_review",
-    "local_formatter_applied_as_edit": true
+    "local_formatter_applied_as_edit": true,
+    "red_execution": {
+      "candidate_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "tested_merge_revision": "a0379cbe8770ff255ef033ee6d7e66a1e9458f17",
+      "run_id": 52787556447,
+      "job_id": 163392064330,
+      "conclusion": "failure",
+      "tests": 126,
+      "failures": 1,
+      "errors": 2,
+      "elapsed_seconds": 14.199,
+      "failure_cases": [
+        "128-library success refused by existing 64 capacity",
+        "emitted R has no early count TSV",
+        "512 evidence files refused by existing 256 capacity"
+      ],
+      "native_job": "skipped",
+      "artifact_id": 18257516719,
+      "artifact_bytes": 4593,
+      "artifact_verified_sha256": "382b8299d69f50267a9286d20499246bf8f287f6160852eed43267f301011c13",
+      "original_synthetic_log_bytes": 26238,
+      "original_synthetic_log_sha256": "8e3326302de58361066d2573e983df212938b9c51e02a2a36a8e8d91179f2bd2",
+      "original_job_log_bytes": 58783,
+      "original_job_log_sha256": "113b3c7fd630999e1a98a50bb4f825af141f7c7c2d2bf693f998f5de6453f247",
+      "independent_evidence_reviewer": "/root/capacity_review"
+    },
+    "implementation_candidate": {
+      "path": "scripts/kabuki_hosted_runtime.py",
+      "sha256": "3c3796bd442e13534da0e35684a0ccabab4d5d96f53579a61d887ed7ac00d439",
+      "test_sha256_unchanged": "bfbc05bbba1ecf41d53dd51bf03e18eadc19fa56ddd53b81262d114483a832f9",
+      "reviewer": "/root/capacity_review",
+      "review": "No blocking findings. Only 128 inclusive DLL capacity, 512 evidence capacity, 127 ordinary DLL guard and early-count TSV changed. Counts precede filtering/refusal; explicit unique libR adds one. Other bounds, schema, false flags and reference pins remain unchanged.",
+      "actual_postrepair_runtime": "pending"
+    }
   },
   "central_checksum_successor_observation": {
     "historical_handoff": "https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8222114915",
@@ -1491,5 +1566,42 @@
     "reviewer": "/root/receiving_watch",
     "scope": "Exact two historical checksum identities still require central adoption, qualification and protected receiving; repinning to the currently observed producer alone would not resolve the finding.",
     "forwarded_handoff": "https://github.com/edithatogo/repository-standards/pull/831#issuecomment-8226647166"
+  },
+  "public_shared_runtime_test_first": {
+    "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+    "workflow_path": ".github/workflows/kabuki-inputs-qualification.yml",
+    "workflow_sha256": "8ff9e76d95d184f7da02a2b9e2c3462b158d1fbbfacbe641a2be05338858dc31",
+    "source_writer": "/root/receiving_watch",
+    "independent_reviewer": "/root/capacity_review",
+    "status": "reviewed actual preparation/build smoke; native execution pending",
+    "existing_helper": "scripts/kabuki_empirical_enrichment.py::prepare_runtime",
+    "existing_helper_source_sha256": "72906d50a6d0e9daa3d1d18859cff2b8ee7c75677fce53abad9fa3771c20a5b7",
+    "observations": [
+      "actual Rscript/cargo/rustup/Python availability and paths",
+      "Python 3.15.2 and clean source/commit/tree before and after preparation",
+      "fresh default target; no alternate CARGO_TARGET_DIR",
+      "RUSTUP_AUTO_INSTALL=0; unchanged 180-second R preflight and 600-second offline Cargo build",
+      "separate probe/smoke outcomes; original outer exit/status retained"
+    ],
+    "outer_command_seconds": 810,
+    "kill_grace_seconds": 10,
+    "smoke_step_minutes": 14,
+    "evidence_step_minutes": 1,
+    "smoke_upload_step_minutes": 1,
+    "existing_step_caps_minutes": 42,
+    "declared_step_caps_minutes": 58,
+    "public_job_minutes": 60,
+    "strict_probe_seconds_unchanged": 210,
+    "max_source_evidence_files": 32,
+    "max_retained_evidence_files": 33,
+    "max_retained_bytes_per_file": 65536,
+    "retention_days": 14,
+    "native_artifact_layout_unchanged": true,
+    "host_docker_provisioning_implemented": false,
+    "candidate_executed": false,
+    "empirical_inputs_accessed": false,
+    "private_workflow_changed": false,
+    "local_project_execution": false,
+    "review": "No blocking findings. Successful install/setup conditions allow the smoke after probe failure; fresh target and disabled auto-install retain the baseline. Evidence capture preserves both outcomes and does not relabel build as execution."
   }
 }
