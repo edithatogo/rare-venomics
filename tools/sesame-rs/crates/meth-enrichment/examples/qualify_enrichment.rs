@@ -23,6 +23,173 @@ const MAX_FILE_BYTES: u64 = 512 * 1024 * 1024;
 const MAX_LINE_BYTES: usize = 4096;
 const MAX_ROWS: usize = 10_000_000;
 
+#[derive(Clone, Copy)]
+enum ExchangeProfile {
+    Synthetic,
+    KabukiPrimary,
+    KabukiSensitivity,
+}
+
+impl ExchangeProfile {
+    fn kabuki(family: &str) -> Result<Self> {
+        match family {
+            "primary" => Ok(Self::KabukiPrimary),
+            "sensitivity" => Ok(Self::KabukiSensitivity),
+            _ => Err(failure("unknown frozen Kabuki family")),
+        }
+    }
+
+    fn family(self) -> Option<&'static str> {
+        match self {
+            Self::Synthetic => None,
+            Self::KabukiPrimary => Some("primary"),
+            Self::KabukiSensitivity => Some("sensitivity"),
+        }
+    }
+
+    fn counts(self) -> (usize, usize) {
+        match self {
+            Self::Synthetic => (4000, 200),
+            Self::KabukiPrimary => (385_605, 283),
+            Self::KabukiSensitivity => (401_271, 272),
+        }
+    }
+
+    fn label(self) -> &'static str {
+        match self {
+            Self::Synthetic => "HM450_4000_CpGs_200_selected_GO_Reactome_v98",
+            Self::KabukiPrimary => "Kabuki_primary",
+            Self::KabukiSensitivity => "Kabuki_sensitivity",
+        }
+    }
+
+    fn validate_counts(self, probes: usize, selected: usize) -> Result<()> {
+        ensure((probes, selected) == self.counts(), "frozen input axis drift")
+    }
+
+    fn validate_metadata(self, metadata: &BTreeMap<String, String>) -> Result<()> {
+        let expected = if let Some(family) = self.family() {
+            vec![
+                ("schema", "kabuki-enrichment-exchange-v1"),
+                ("input_family", family),
+                ("reference_origin", "current_pinned_native"),
+                ("original_source_qualified", "not_applicable"),
+                ("native_family_received", "true"),
+                ("container_digest", "not_asserted"),
+            ]
+        } else {
+            vec![
+                ("schema", "meth-enrichment-exchange-v1"),
+                ("original_source_qualified", "true"),
+            ]
+        };
+        for (key, value) in expected {
+            ensure(
+                metadata.get(key).map(String::as_str) == Some(value),
+                format!("unqualified profile metadata: {key}"),
+            )?;
+        }
+        if self.family().is_some() {
+            ensure(
+                metadata
+                    .get("runtime_R")
+                    .and_then(|value| value.strip_prefix("4.5."))
+                    .and_then(|value| value.parse::<u64>().ok())
+                    .is_some(),
+                "missing or incompatible native R runtime",
+            )?;
+            ensure(
+                metadata.get("runtime_platform").is_some_and(|value| {
+                    !value.is_empty()
+                        && value
+                            .bytes()
+                            .all(|byte| byte.is_ascii_alphanumeric() || b"-_.".contains(&byte))
+                }),
+                "missing native platform identity",
+            )?;
+        }
+        Ok(())
+    }
+}
+
+const QUALIFICATION_METRICS: [&str; 19] = [
+    "native_mapping_pwf_family_receiver",
+    "qualified_fixture",
+    "numeric_comparisons",
+    "maximum_absolute_error",
+    "tested_sets",
+    "empty_sets_retained",
+    "diagnostic_terms",
+    "diagnostic_errors",
+    "native_tail_mismatches",
+    "precise_tail_mismatches",
+    "diagnostic_bh_mismatches",
+    "diagnostic_decision_changes",
+    "native_exact_zero_fallbacks",
+    "native_urn_cases",
+    "native_urn_mismatches",
+    "native_urn_errors",
+    "diagnostic_native_tail_parity",
+    "standalone_native_replacement_qualified",
+    "scientific_admission",
+];
+
+fn write_kabuki_summary(
+    output: &mut impl Write,
+    profile: ExchangeProfile,
+    metrics: &[(&str, String)],
+) -> Result<()> {
+    let family = profile
+        .family()
+        .ok_or_else(|| failure("synthetic exchange cannot issue a Kabuki summary"))?;
+    ensure(
+        metrics.iter().map(|(key, _)| *key).eq(QUALIFICATION_METRICS),
+        "incomplete aggregate summary",
+    )?;
+    let mut fields = Vec::new();
+    for (key, value) in metrics {
+        let encoded = match *key {
+            "native_mapping_pwf_family_receiver" => {
+                ensure(value == "passed", "incomplete native-input comparison")?;
+                format!("\"{value}\"")
+            }
+            "qualified_fixture" => {
+                ensure(value == profile.label(), "aggregate profile drift")?;
+                format!("\"{value}\"")
+            }
+            "maximum_absolute_error" => {
+                let error = number(value)?;
+                ensure(error >= 0.0, "invalid aggregate error")?;
+                format!("{error:.17e}")
+            }
+            "diagnostic_native_tail_parity" => {
+                ensure(
+                    matches!(value.as_str(), "true" | "false"),
+                    "invalid aggregate decision",
+                )?;
+                value.clone()
+            }
+            "standalone_native_replacement_qualified" | "scientific_admission" => {
+                ensure(value == "false", "empirical profile cannot issue admission")?;
+                value.clone()
+            }
+            _ => {
+                let count = integer(value)?;
+                ensure(count.to_string() == *value, "noncanonical aggregate count")?;
+                value.clone()
+            }
+        };
+        fields.push(format!("  \"{key}\": {encoded}"));
+    }
+    write!(
+        output,
+        "{{\n  \"schema\": \"kabuki-enrichment-comparison-summary-v1\",\n  \
+         \"input_family\": \"{family}\",\n{}\n}}\n",
+        fields.join(",\n")
+    )?;
+    Ok(())
+}
+
 fn failure(message: impl Into<String>) -> Box<dyn Error> {
     std::io::Error::other(message.into()).into()
 }
@@ -274,7 +441,7 @@ impl Collection {
     }
 }
 
-fn run(directory: &Path, strict_tail: bool) -> Result<()> {
+fn run(directory: &Path, strict_tail: bool, profile: ExchangeProfile) -> Result<()> {
     let started = Instant::now();
     verify_hashes(directory)?;
     let mut checks = Comparisons::default();
@@ -287,8 +454,8 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             "duplicate metadata key",
         )
     })?;
+    profile.validate_metadata(&metadata)?;
     for (key, value) in [
-        ("schema", "meth-enrichment-exchange-v1"),
         ("platform", "450K"),
         ("build", "hg19"),
         (
@@ -300,7 +467,6 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             "3ca88f7dada1aece92cf3f9776eaf50ac010471e",
         ),
         ("scientific_admission", "false"),
-        ("original_source_qualified", "true"),
         (
             "tail_convergence_requested_precisions",
             "default=1e-7;precise=1e-12;tighter=1e-14;finest=1e-16",
@@ -367,10 +533,16 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             Ok(())
         },
     )?;
-    ensure(
-        probes.len() == 4000 && selected.len() == 200,
-        "fixture axis drift",
-    )?;
+    profile.validate_counts(probes.len(), selected.len())?;
+    for (key, expected) in [
+        ("tested_probes", probes.len()),
+        ("selected_probes", selected.len()),
+    ] {
+        ensure(
+            metadata.get(key).map(String::as_str) == Some(expected.to_string().as_str()),
+            format!("frozen input count metadata drift: {key}"),
+        )?;
+    }
     let mut pairs = Vec::new();
     let mut pair_weights = Vec::new();
     rows(
@@ -989,12 +1161,9 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         && urn_errors == 0;
     let mut report = File::create(directory.join("rust-qualification.tsv"))?;
     writeln!(report, "metric\tvalue")?;
-    for (key, value) in [
+    let metrics = [
         ("native_mapping_pwf_family_receiver", "passed".to_owned()),
-        (
-            "qualified_fixture",
-            "HM450_4000_CpGs_200_selected_GO_Reactome_v98".to_owned(),
-        ),
+        ("qualified_fixture", profile.label().to_owned()),
         ("numeric_comparisons", checks.count.to_string()),
         (
             "maximum_absolute_error",
@@ -1021,7 +1190,8 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             "false".to_owned(),
         ),
         ("scientific_admission", "false".to_owned()),
-    ] {
+    ];
+    for (key, value) in &metrics {
         writeln!(report, "{key}\t{value}")?;
     }
     writeln!(
@@ -1037,6 +1207,13 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         ensure(
             tail_parity,
             "full-family native tail parity failed; see unfiltered diagnostics",
+        )?;
+    }
+    if profile.family().is_some() {
+        write_kabuki_summary(
+            &mut File::create(directory.join("summary.json"))?,
+            profile,
+            &metrics,
         )?;
     }
     Ok(())
@@ -1172,14 +1349,30 @@ fn main() -> ExitCode {
             }
         };
     }
-    if !(args.len() == 2 || (args.len() == 3 && args[2] == "--require-native-tail-parity")) {
+    let empirical = args.len() == 4 && args[1] == "--kabuki-family";
+    if !(args.len() == 2
+        || (args.len() == 3 && args[2] == "--require-native-tail-parity")
+        || empirical)
+    {
         eprintln!("usage: qualify_enrichment EXCHANGE_DIR [--require-native-tail-parity]");
         eprintln!("   or: qualify_enrichment --synthetic-benchmark ITERATIONS");
         eprintln!("   or: qualify_enrichment --known-truth EXCHANGE_DIR");
+        eprintln!("   or: qualify_enrichment --kabuki-family FAMILY EXCHANGE_DIR");
         return ExitCode::FAILURE;
     }
-    let directory = PathBuf::from(&args[1]);
-    match run(&directory, args.len() == 3) {
+    let profile = if empirical {
+        match ExchangeProfile::kabuki(&args[2]) {
+            Ok(profile) => profile,
+            Err(_) => {
+                eprintln!("Unknown frozen Kabuki family");
+                return ExitCode::FAILURE;
+            }
+        }
+    } else {
+        ExchangeProfile::Synthetic
+    };
+    let directory = PathBuf::from(&args[if empirical { 3 } else { 1 }]);
+    match run(&directory, args.len() == 3, profile) {
         Ok(()) => ExitCode::SUCCESS,
         Err(error) => {
             let message = error.to_string().replace(['\t', '\r', '\n'], " ");
@@ -1199,7 +1392,10 @@ mod tests {
 
     #[test]
     fn kabuki_profiles_keep_the_two_frozen_axes_separate() {
-        for (name, probes, selected) in [("primary", 385_605, 283), ("sensitivity", 401_271, 272)] {
+        for (name, probes, selected) in [
+            ("primary", 385_605, 283),
+            ("sensitivity", 401_271, 272),
+        ] {
             let profile = ExchangeProfile::kabuki(name).unwrap();
             assert_eq!(profile.counts(), (probes, selected));
             profile.validate_counts(probes, selected).unwrap();
@@ -1210,8 +1406,14 @@ mod tests {
         for name in ["synthetic", "Primary", "", "primary\tsensitivity"] {
             assert!(ExchangeProfile::kabuki(name).is_err());
         }
-        ExchangeProfile::Synthetic.validate_counts(4000, 200).unwrap();
-        assert!(ExchangeProfile::Synthetic.validate_counts(385_605, 283).is_err());
+        ExchangeProfile::Synthetic
+            .validate_counts(4000, 200)
+            .unwrap();
+        assert!(
+            ExchangeProfile::Synthetic
+                .validate_counts(385_605, 283)
+                .is_err()
+        );
     }
 
     #[test]
@@ -1231,11 +1433,17 @@ mod tests {
         .collect();
         let primary = ExchangeProfile::kabuki("primary").unwrap();
         primary.validate_metadata(&metadata).unwrap();
-        assert!(ExchangeProfile::Synthetic.validate_metadata(&metadata).is_err());
-        assert!(ExchangeProfile::kabuki("sensitivity")
-            .unwrap()
-            .validate_metadata(&metadata)
-            .is_err());
+        assert!(
+            ExchangeProfile::Synthetic
+                .validate_metadata(&metadata)
+                .is_err()
+        );
+        assert!(
+            ExchangeProfile::kabuki("sensitivity")
+                .unwrap()
+                .validate_metadata(&metadata)
+                .is_err()
+        );
         for (key, value) in [
             ("schema", "meth-enrichment-exchange-v1"),
             ("reference_origin", "historical_synthetic"),
@@ -1256,8 +1464,53 @@ mod tests {
         .into_iter()
         .map(|(key, value)| (key.to_owned(), value.to_owned()))
         .collect();
-        ExchangeProfile::Synthetic.validate_metadata(&synthetic).unwrap();
+        ExchangeProfile::Synthetic
+            .validate_metadata(&synthetic)
+            .unwrap();
         assert!(primary.validate_metadata(&synthetic).is_err());
+    }
+
+    #[test]
+    fn kabuki_summary_is_complete_aggregate_only_and_never_admits_replacement() {
+        let profile = ExchangeProfile::kabuki("primary").unwrap();
+        let mut metrics: Vec<(&str, String)> = QUALIFICATION_METRICS
+            .iter()
+            .map(|&key| {
+                let value = match key {
+                    "native_mapping_pwf_family_receiver" => "passed",
+                    "qualified_fixture" => "Kabuki_primary",
+                    "diagnostic_native_tail_parity"
+                    | "standalone_native_replacement_qualified"
+                    | "scientific_admission" => "false",
+                    _ => "0",
+                };
+                (key, value.to_owned())
+            })
+            .collect();
+        let mut output = Vec::new();
+        write_kabuki_summary(&mut output, profile, &metrics).unwrap();
+        let summary = String::from_utf8(output).unwrap();
+        assert!(summary.contains("\"input_family\": \"primary\""));
+        assert!(summary.contains("\"standalone_native_replacement_qualified\": false"));
+        assert!(summary.contains("\"scientific_admission\": false"));
+        for (key, invalid) in [
+            ("qualified_fixture", "cg12345678"),
+            ("maximum_absolute_error", "NaN"),
+            ("tested_sets", "-1"),
+            ("standalone_native_replacement_qualified", "true"),
+            ("scientific_admission", "true"),
+        ] {
+            let item = metrics.iter_mut().find(|item| item.0 == key).unwrap();
+            let original = std::mem::replace(&mut item.1, invalid.to_owned());
+            let mut failed = Vec::new();
+            assert!(write_kabuki_summary(&mut failed, profile, &metrics).is_err());
+            assert!(failed.is_empty());
+            metrics.iter_mut().find(|item| item.0 == key).unwrap().1 = original;
+        }
+        assert!(write_kabuki_summary(&mut Vec::new(), profile, &metrics[..18]).is_err());
+        assert!(
+            write_kabuki_summary(&mut Vec::new(), ExchangeProfile::Synthetic, &metrics).is_err()
+        );
     }
 
     fn collection() -> Collection {

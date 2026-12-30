@@ -19,7 +19,7 @@ jobs:
       vars.KABUKI_PRIVATE_INPUTS_ENABLED == 'true'
     runs-on: ${{ fromJSON('["self-hosted","Linux","X64","rare-omics-local"]') }}
     environment: rare-omics-private
-    timeout-minutes: 20
+    timeout-minutes: 65
     defaults:
       run:
         shell: bash
@@ -165,6 +165,80 @@ jobs:
               )
           raise SystemExit(status)
           PY
+      - name: Compare the frozen empirical families within the private workspace
+        id: empirical
+        if: steps.receive.outcome == 'success' && vars.KABUKI_EMPIRICAL_ENRICHMENT_ENABLED == 'true'
+        timeout-minutes: 42
+        working-directory: ${{ steps.prepare.outputs.checkout }}
+        env:
+          KABUKI_EMPIRICAL_ENRICHMENT_ENABLED: ${{ vars.KABUKI_EMPIRICAL_ENRICHMENT_ENABLED }}
+          KABUKI_ENRICHMENT_REACTOME_FILE: ${{ vars.KABUKI_ENRICHMENT_REACTOME_FILE }}
+          PUBLIC_RECEIPT_DIR: ${{ steps.prepare.outputs.public }}
+        run: |
+          umask 077
+          uv run --project tools/hf-release --frozen --python 3.15.2 python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          from kabuki_empirical_enrichment import failure_receipt, run_private, validate_public_receipt
+
+          identity = {
+              "source_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+          }
+          public = Path(os.environ["PUBLIC_RECEIPT_DIR"])
+          receipt = failure_receipt("receipt", identity)
+          status = 1
+          try:
+              private = Path("data/silver")
+              process_ok = False
+              try:
+                  run_private(
+                      [
+                          sys.executable,
+                          "scripts/kabuki_empirical_enrichment.py",
+                          "--inputs", str((private / "inputs").resolve()),
+                          "--reactome", os.environ["KABUKI_ENRICHMENT_REACTOME_FILE"],
+                          "--out", str((private / "enrichment").resolve()),
+                      ],
+                      private, "empirical", 2400,
+                      termination_grace_seconds=15,
+                  )
+                  process_ok = True
+              except Exception:
+                  pass
+              with (private / "empirical.stdout").open("rb") as handle:
+                  raw = handle.read(16385)
+              if len(raw) > 16384:
+                  raise ValueError("Aggregate receipt limit")
+              candidate = json.loads(raw)
+              validate_public_receipt(candidate)
+              if any(candidate[key] != value for key, value in identity.items()):
+                  raise ValueError("Execution identity differs")
+              contract = Path("research/contracts/kabuki-enrichment-empirical-v1.json")
+              if candidate["status"] == "completed" and candidate["contract_sha256"] != (
+                  hashlib.sha256(contract.read_bytes()).hexdigest()
+              ):
+                  raise ValueError("Protocol identity differs")
+              if process_ok and candidate["status"] == "completed":
+                  status = 0
+              elif candidate["status"] != "failed":
+                  raise ValueError("Process and receipt disagree")
+              receipt = candidate
+          except Exception:
+              pass
+          finally:
+              validate_public_receipt(receipt)
+              (public / "empirical-receipt.json").write_text(
+                  json.dumps(receipt, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+              )
+          raise SystemExit(status)
+          PY
       - name: Remove this attempt's private workspace
         timeout-minutes: 2
         if: always() && steps.prepare.outputs.fresh == 'true'
@@ -239,6 +313,7 @@ jobs:
           name: kabuki-private-inputs-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ steps.prepare.outputs.public }}/receiver-receipt.json
+            ${{ steps.prepare.outputs.public }}/empirical-receipt.json
             ${{ steps.prepare.outputs.public }}/route-execution.json
           if-no-files-found: error
           retention-days: 14

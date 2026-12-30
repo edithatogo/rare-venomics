@@ -689,6 +689,8 @@ jobs:
             -v "$RUNNER_TEMP/atlas-reference-input:/input:ro" \
             -v "$output:/output" "$REFERENCE_IMAGE" bash -euc '
               mkdir -p /tmp/atlas-reference
+              Rscript --vanilla /production-scripts/tests/meth_enrichment_reference.R \
+                --kabuki-profile-self-test
               for stage in install technical limma; do
                 /native-tools/time -v -o "/output/$stage-resource.txt" \
                   Rscript --vanilla /qualification.R /input /output "$stage" /tmp/atlas-reference

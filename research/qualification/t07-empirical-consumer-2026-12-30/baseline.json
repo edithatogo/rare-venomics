@@ -1,0 +1,176 @@
+{
+  "schema": "t07-empirical-baseline-v1",
+  "recorded_at_utc": "2026-12-30T10:45:19Z",
+  "repository": "edithatogo/rare-venomics",
+  "scope": "Read-only source, public execution evidence and configuration observations. No project tests, scientific execution, private input access or configuration writes were performed for this record.",
+  "main": {
+    "commit": "8bd359707be951416840888db37f2359d639400b",
+    "tree": "4fa48033dc8b66c85882342e3feb7b7df60dc2ce",
+    "strict": {
+      "run_id": 52730488816,
+      "attempt": 1,
+      "job_id": 163198496830,
+      "conclusion": "success",
+      "passed_checks_counted_in_job_log": 44,
+      "failed_check_entries": 0,
+      "artifact_id": 18233910366,
+      "source": "https://github.com/edithatogo/rare-venomics/actions/runs/52730488816"
+    },
+    "prior_native_hook": {
+      "pull_request": 565,
+      "head": "e1e6d2e05df32e946ecc342c23e88b5cd0f57b76",
+      "tree_matches_main": true,
+      "run_id": 52726247961,
+      "job_id": 163184192473,
+      "installed_hook_step": "success",
+      "passed_checks_counted_in_job_log": 44,
+      "source": "https://github.com/edithatogo/rare-venomics/actions/runs/52726247961"
+    },
+    "provider_patch_coverage": {
+      "state": "success",
+      "observed_percent": 100.0,
+      "required_percent": 90.0,
+      "source": "https://api.github.com/repos/edithatogo/rare-venomics/commits/8bd359707be951416840888db37f2359d639400b/status"
+    },
+    "repository_assurance": {
+      "run_id": 52730489658,
+      "attempt": 2,
+      "conclusion": "success",
+      "prior_attempt_not_reclassified": true,
+      "source": "https://github.com/edithatogo/rare-venomics/actions/runs/52730489658/attempts/2"
+    }
+  },
+  "received_increment": {
+    "pull_request": 562,
+    "source": "https://github.com/edithatogo/rare-venomics/pull/562",
+    "branch": "fix/apply-qc-package-selection-20261230",
+    "head": "d330e3419056cd1e1d9fca87175a30127a57a831",
+    "receiving_commit": "7cfd1cc4326eaf5056ef817c7a60b1fd748d64ba",
+    "candidate_and_receiving_tree": "947fe221835e4e184dd7ad9447648eb4044ae8ca",
+    "verification": "PR file inventory and Git objects independently agree. All three changed blobs also remain identical at the observed main revision.",
+    "changed_blobs": {
+      ".github/workflows/native-methylaid-qc.yml": "bff91aff4e9d113114015908cdcee5d72494f276",
+      "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json": "4867a2bdae9f08046b5d432d2557500734f44641",
+      "scripts/tests/test_native_methylaid_workflow.py": "bef38bfb2c49fb63ff40e0a247f8d4d459a9e3a1"
+    },
+    "pr_strict": {
+      "run_id": 52687269242,
+      "job_id": 163055320745,
+      "installed_hook_step": "success",
+      "passed_checks_counted_in_job_log": 44,
+      "source": "https://github.com/edithatogo/rare-venomics/actions/runs/52687269242"
+    },
+    "main_strict": {
+      "run_id": 52690692765,
+      "job_id": 163066502237,
+      "conclusion": "success",
+      "passed_checks_counted_in_job_log": 44,
+      "source": "https://github.com/edithatogo/rare-venomics/actions/runs/52690692765"
+    },
+    "focused_runs": [
+      {
+        "scope": "PR public HM450 comparator",
+        "run_id": 52687269368,
+        "conclusion": "success"
+      },
+      {
+        "scope": "Main public HM450 comparator",
+        "run_id": 52690692711,
+        "conclusion": "success"
+      },
+      {
+        "scope": "PR invented-input route qualification",
+        "run_id": 52687269329,
+        "conclusion": "success"
+      },
+      {
+        "scope": "Main invented-input route qualification",
+        "run_id": 52690692773,
+        "conclusion": "success"
+      }
+    ],
+    "acceptance_boundary": "The bounded shared-package-installer increment is source-received. The broader T07 programme and all independent scientific and operational holds remain open. These observations permit serial reconciliation of this increment's three reservations; they do not release unrelated reservations."
+  },
+  "historical_private_route": {
+    "pull_request": 534,
+    "source": "https://github.com/edithatogo/rare-venomics/pull/534",
+    "independently_checked_metadata": {
+      "merged": true,
+      "receiving_commit": "72923beecb2091f5160fe8ccfc4b7b0494d81f4d",
+      "tree": "baf5a38f78b488f0b86ba187af488282e1b2a5f6"
+    },
+    "historical_claims_not_reverified_by_this_record": {
+      "basis": "Owner-supplied baseline and the received PR description; historical source qualification is retained without rerunning it.",
+      "matching_changed_files": 13,
+      "synthetic_receiver_tests_passed": 17,
+      "receiver_coverage_percent": 98,
+      "pyright_errors": 0,
+      "ownership_checks_passed": 2,
+      "pr_native_hook_checks_passed": 44,
+      "receiving_main_strict_checks_passed": 44,
+      "executed_assurance_jobs_passed": 10,
+      "patch_coverage_percent": 97.54,
+      "patch_coverage_requirement_percent": 90.0,
+      "receiving_workflows_succeeded": 9
+    },
+    "actual_private_execution_established": false
+  },
+  "medallion": {
+    "historical_run": {
+      "run_id": 52230350412,
+      "attempt": 1,
+      "head": "72923beecb2091f5160fe8ccfc4b7b0494d81f4d",
+      "conclusion": "cancelled",
+      "observed_job_count": 0,
+      "publication_evidence": false,
+      "source": "https://github.com/edithatogo/rare-venomics/actions/runs/52230350412"
+    },
+    "main_run": {
+      "run_id": 52730488637,
+      "attempt": 1,
+      "head": "8bd359707be951416840888db37f2359d639400b",
+      "status_at_recording": "in_progress",
+      "conclusion_at_recording": null,
+      "source": "https://github.com/edithatogo/rare-venomics/actions/runs/52730488637"
+    },
+    "boundary": "This record neither approves a release nor establishes the contents of every historical medallion object. No restricted Kabuki output was accessed or introduced by this reconciliation."
+  },
+  "operational_observation": {
+    "date": "2026-12-30",
+    "timezone": "Australia/Brisbane",
+    "method": "Read-only repository settings pages",
+    "self_hosted_runners_configured": 0,
+    "environments_configured": 0,
+    "repository_secrets_configured": 0,
+    "environment_secrets_configured": 0,
+    "kabuki_private_inputs_enabled_variable_present": false,
+    "kabuki_opt_in_effective": false,
+    "settings_changed": false,
+    "sources": [
+      "https://github.com/edithatogo/rare-venomics/settings/actions/runners",
+      "https://github.com/edithatogo/rare-venomics/settings/environments",
+      "https://github.com/edithatogo/rare-venomics/settings/secrets/actions",
+      "https://github.com/edithatogo/rare-venomics/settings/variables/actions"
+    ],
+    "private_dispatch_observation": {
+      "matching_runs": 0,
+      "returned_manual_runs": 100,
+      "total_manual_runs": 153,
+      "oldest_returned_run_created_at": "2026-12-26T10:36:30Z",
+      "private_workflow_created_at": "2026-12-28T05:17:12Z",
+      "coverage": "The inspected history covers the private workflow's entire existence at this observation.",
+      "source": "https://api.github.com/repos/edithatogo/rare-venomics/actions/runs?event=workflow_dispatch&per_page=100"
+    }
+  },
+  "governance": {
+    "current_use_institutional_basis": "The repository records the owner's 8 December confirmation of an institutional determination for existing T01 and V01 use. This record does not reopen that determination.",
+    "source": "https://github.com/edithatogo/rare-venomics/blob/8bd359707be951416840888db37f2359d639400b/research/source-access-ethics.md",
+    "approved_private_host_established": false,
+    "approved_new_processing_architecture_established": false,
+    "required_decision": "Establish the approved execution environment and any material architecture or access-control change before configuring or enabling restricted-input execution.",
+    "scientific_admission": false,
+    "empirical_replacement": false,
+    "production_adoption": false,
+    "publication_admission": false
+  }
+}

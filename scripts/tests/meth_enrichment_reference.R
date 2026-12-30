@@ -1,8 +1,54 @@
 #!/usr/bin/env Rscript
 # SPDX-License-Identifier: GPL-2.0-only
 # Independent native intermediate export for the meth-enrichment Rust boundary.
-# Run only in the pinned public-reference GitHub Actions container, after the
-# unchanged qualify_reference.R enrichment stage has produced its original files.
+# The default profile follows the pinned public-reference Actions stage.
+# The explicit Kabuki profile is invoked only by the approved private orchestrator.
+kabuki_counts <- function(family) {
+    switch(family,primary=c(385605L,283L),sensitivity=c(401271L,272L),
+        stop("Unknown frozen Kabuki family"))
+}
+validate_kabuki_inputs <- function(universe,foreground,expected) {
+    stopifnot(is.data.frame(universe),is.data.frame(foreground),
+        identical(names(universe),"probe"),
+        identical(names(foreground),c("probe","selected")),
+        length(expected)==2L,all(is.finite(expected)),all(expected>0L),
+        all(expected==floor(expected)),nrow(universe)==expected[1L],
+        nrow(foreground)==expected[2L],!anyNA(universe),!anyNA(foreground),
+        is.character(universe$probe),is.character(foreground$probe),
+        is.character(foreground$selected),!anyDuplicated(universe$probe),
+        !anyDuplicated(foreground$probe),all(grepl("^cg[0-9]{8}$",universe$probe)),
+        all(grepl("^cg[0-9]{8}$",foreground$probe)),
+        all(foreground$selected=="TRUE"),
+        identical(universe$probe[universe$probe %in% foreground$probe],foreground$probe))
+    list(universe=universe$probe,selected=foreground$probe)
+}
+# Same zero-DE receiving policy as qualify_reference.R. Native probabilities
+# remain preserved separately; no candidate value enters this reference receipt.
+receive_zero_count_tails <- function(native) {
+    stopifnot(nrow(native)>0L,!anyDuplicated(rownames(native)),
+        all(c("N","DE","P.DE","FDR") %in% colnames(native)),
+        all(is.finite(native$N)),all(native$N>0),all(native$N==floor(native$N)),
+        all(is.finite(native$DE)),all(native$DE>=0),
+        all(native$DE==floor(native$DE)),all(native$DE<=native$N),
+        all(is.finite(native$P.DE)),all(is.finite(native$FDR)),
+        all(native$FDR>=0 & native$FDR<=1))
+    zero <- native$DE==0
+    stopifnot(all(abs(native$P.DE[zero]-1)<=1e-12),
+        all(native$P.DE[!zero]>=0 & native$P.DE[!zero]<=1),
+        isTRUE(all.equal(native$FDR,p.adjust(native$P.DE,"BH"),
+            tolerance=1e-12,check.attributes=FALSE)))
+    received <- native
+    received$P.DE[zero] <- 1
+    received$FDR <- p.adjust(received$P.DE,"BH")
+    stopifnot(identical(rownames(received),rownames(native)),
+        identical(received$N,native$N),identical(received$DE,native$DE),
+        identical(received$P.DE[!zero],native$P.DE[!zero]),
+        all(received$P.DE>=0 & received$P.DE<=1),
+        all(received$FDR>=0 & received$FDR<=1),
+        max(abs(received$FDR-native$FDR))<=1e-12,
+        identical(received$FDR<=0.05,native$FDR<=0.05))
+    received
+}
 test_kabuki_profile <- function() {
     stopifnot(identical(kabuki_counts("primary"),c(385605L,283L)),
         identical(kabuki_counts("sensitivity"),c(401271L,272L)))
@@ -70,13 +116,18 @@ if(identical(commandArgs(trailingOnly=TRUE),"--kabuki-profile-self-test")) {
     quit(save="no",status=0L)
 }
 args <- commandArgs(trailingOnly=TRUE)
-if(length(args)!=4L) stop(paste(
+empirical <- length(args)==6L && identical(args[1L],"--kabuki-family")
+if(length(args)!=4L && !empirical) stop(paste(
     "usage: meth_enrichment_reference.R UNIVERSE_FILE REACTOME_FILE",
-    "ORIGINAL_OUTPUT_DIR EXCHANGE_DIR"))
-universe_path <- normalizePath(args[1L],mustWork=TRUE)
-reactome_path <- normalizePath(args[2L],mustWork=TRUE)
-original <- normalizePath(args[3L],mustWork=TRUE)
-output <- args[4L]
+    "ORIGINAL_OUTPUT_DIR EXCHANGE_DIR; or --kabuki-family FAMILY",
+    "UNIVERSE_TSV FOREGROUND_TSV REACTOME_FILE EXCHANGE_DIR"))
+family <- if(empirical) args[2L] else "synthetic"
+expected <- if(empirical) kabuki_counts(family) else c(4000L,200L)
+universe_path <- normalizePath(args[if(empirical) 3L else 1L],mustWork=TRUE)
+foreground_path <- if(empirical) normalizePath(args[4L],mustWork=TRUE) else NULL
+reactome_path <- normalizePath(args[if(empirical) 5L else 2L],mustWork=TRUE)
+original <- if(empirical) NULL else normalizePath(args[3L],mustWork=TRUE)
+output <- args[if(empirical) 6L else 4L]
 if(dir.exists(output) && length(list.files(output,all.files=TRUE,no..=TRUE)))
     stop("Exchange output must be empty; refuse to mix qualification runs")
 dir.create(output,recursive=TRUE,showWarnings=FALSE)
@@ -107,6 +158,8 @@ emit <- function(x,name) {
 }
 read_tsv <- function(path) read.delim(path,check.names=FALSE,quote="",
     comment.char="",colClasses="character",na.strings=character())
+input_pins <- c(universe=sha256(universe_path),
+    if(empirical) c(foreground=sha256(foreground_path)) else NULL)
 near <- function(x,y) {
     length(x)==length(y) && all(is.finite(x)) && all(is.finite(y)) &&
         all(abs(x-y)<=1e-12 | abs(x-y)<=1e-12*pmax(abs(x),abs(y)))
@@ -141,11 +194,18 @@ function_hashes <- vapply(names(functions),function(name) {
 },character(1))
 emit(data.frame(name=names(function_hashes),sha256=unname(function_hashes)),
     "native-function-hashes.tsv")
-universe <- readLines(universe_path,warn=FALSE)
-stopifnot(length(universe)==4000L,!anyNA(universe),!anyDuplicated(universe),
-    all(grepl("^cg[0-9]{8}$",universe)))
-selected <- universe[seq.int(1L,length(universe),by=20L)]
-stopifnot(length(selected)==200L)
+if(empirical) {
+    inputs <- validate_kabuki_inputs(read_tsv(universe_path),
+        read_tsv(foreground_path),expected)
+    universe <- inputs$universe
+    selected <- inputs$selected
+} else {
+    universe <- readLines(universe_path,warn=FALSE)
+    stopifnot(length(universe)==4000L,!anyNA(universe),!anyDuplicated(universe),
+        all(grepl("^cg[0-9]{8}$",universe)))
+    selected <- universe[seq.int(1L,length(universe),by=20L)]
+    stopifnot(length(selected)==200L)
+}
 anno <- minfi::getAnnotation(
     IlluminaHumanMethylation450kanno.ilmn12.hg19::IlluminaHumanMethylation450kanno.ilmn12.hg19)
 stopifnot(!anyDuplicated(rownames(anno)))
@@ -257,21 +317,29 @@ for(collection in names(collections)) {
     # Missing/invalid original receipt becomes NA and a failing exit status,
     # never a locally reconstructed substitute for the historical receiver.
     received <- tryCatch({
-        raw <- read_tsv(file.path(original,paste0(prefixes[[collection]],"-raw.tsv")))
-        candidate <- read_tsv(file.path(original,paste0(prefixes[[collection]],"-received.tsv")))
-        stopifnot(identical(raw[[1L]],expected_ids),identical(candidate[[1L]],expected_ids),
-            identical(as.integer(raw$N),as.integer(native$N)),
-            identical(as.integer(raw$DE),as.integer(native$DE)),
-            identical(raw$N,candidate$N),identical(raw$DE,candidate$DE),
-            near(as.numeric(raw$P.DE),native$P.DE),near(as.numeric(raw$FDR),native$FDR),
-            identical(as.numeric(raw$FDR)<=0.05,native$FDR<=0.05))
-        candidate
+        if(empirical) {
+            accepted <- receive_zero_count_tails(native)
+            emit(data.frame(set_id=rownames(accepted),N=accepted$N,DE=accepted$DE,
+                P.DE=fmt(accepted$P.DE),FDR=fmt(accepted$FDR)),
+                paste0("current-",collection,"-received.tsv"))
+            data.frame(P.DE=fmt(accepted$P.DE),FDR=fmt(accepted$FDR))
+        } else {
+            raw <- read_tsv(file.path(original,paste0(prefixes[[collection]],"-raw.tsv")))
+            candidate <- read_tsv(file.path(original,paste0(prefixes[[collection]],"-received.tsv")))
+            stopifnot(identical(raw[[1L]],expected_ids),identical(candidate[[1L]],expected_ids),
+                identical(as.integer(raw$N),as.integer(native$N)),
+                identical(as.integer(raw$DE),as.integer(native$DE)),
+                identical(raw$N,candidate$N),identical(raw$DE,candidate$DE),
+                near(as.numeric(raw$P.DE),native$P.DE),near(as.numeric(raw$FDR),native$FDR),
+                identical(as.numeric(raw$FDR)<=0.05,native$FDR<=0.05))
+            candidate
+        }
     },error=function(error) {
         source_failures <<- c(source_failures,paste(collection,conditionMessage(error)))
         data.frame(P.DE=rep("NA",nrow(native)),FDR=rep("NA",nrow(native)))
     })
-    # The accepted probabilities come from the untouched historical receiver.
-    # This exporter never manufactures replacement golden values.
+    # The default profile keeps the historical receiver. The explicit private
+    # profile receives this invocation's original native probabilities.
     all_sets[[collection]] <- data.frame(collection=collection,set_id=names(sets),
         source_genes=lengths(sets),eligible_genes=sizes,
         disposition=ifelse(sizes>0L,"tested","no_gene_in_tested_universe"))
@@ -315,6 +383,8 @@ for(collection in names(collections)) {
         direct <- BiasedUrn::pWNCHypergeo(as.integer(fractional)-1L,sizes[i],
             length(mapped$universe)-sizes[i],length(mapped$sig.eg),odds,
             precision=1e-12,lower.tail=FALSE)
+        if(empirical && native$DE[tested]==0L) stopifnot(
+            fractional>=0,fractional<1,direct==1)
         # Distinguish native approximation precision from p-plus-density
         # arithmetic on the same unrounded original parameters. No Rust output
         # participates in any of these independent native calculations.
@@ -384,13 +454,18 @@ emit(data.frame(metric=c("elapsed_seconds","user_seconds","system_seconds"),
     value=fmt(elapsed[c("elapsed","user.self","sys.self")])),"native-resource-observations.tsv")
 emit(data.frame(status=if(length(source_failures)) "failed" else "passed",
     reason=if(length(source_failures)) gsub("[\t\r\n]"," ",paste(source_failures,collapse="; "))
+        else if(empirical) "both current pinned native families received"
         else "both original full-family outputs received"),
-    "original-source-qualification.tsv")
+    if(empirical) "native-source-qualification.tsv" else "original-source-qualification.tsv")
 source_hash <- function(name) {
+    if(empirical) return("not_applicable")
     path <- file.path(original,name)
     if(file.exists(path)) sha256(path) else "MISSING"
 }
-metadata <- c(schema="meth-enrichment-exchange-v1",platform="450K",build="hg19",
+stopifnot(identical(sha256(universe_path),unname(input_pins["universe"])))
+if(empirical) stopifnot(identical(sha256(foreground_path),unname(input_pins["foreground"])))
+metadata <- c(schema=if(empirical) "kabuki-enrichment-exchange-v1"
+    else "meth-enrichment-exchange-v1",platform="450K",build="hg19",
     annotation_release="IlluminaHumanMethylation450kanno.ilmn12.hg19@0.6.1",
     universe_sha256=sha256(universe_path),annotation_rds_sha256=annotation_sha,
     reactome_sha256=sha256(reactome_path),generator_sha256=sha256(
@@ -400,7 +475,8 @@ metadata <- c(schema="meth-enrichment-exchange-v1",platform="450K",build="hg19",
     native_gsameth_blob="3fd70d39460b2248f7063bc8ac03ff890d9c549a",
     native_mapping_blob="ab5cf5b864a224f2e7acb8f74e993b641e2f73e2",
     limma_revision="1c4b97114f1fd662b4a4b609cba4ebab72654822",
-    container_digest="sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
+    container_digest=if(empirical) "not_asserted" else
+        "sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
     tested_probes=length(universe),selected_probes=length(selected),
     genes=length(mapped$universe),selected_genes=length(mapped$sig.eg),
     original_go_raw_sha256=source_hash("enrichment-raw.tsv"),
@@ -411,8 +487,14 @@ metadata <- c(schema="meth-enrichment-exchange-v1",platform="450K",build="hg19",
         "IlluminaHumanMethylation450kanno.ilmn12.hg19",fields="License")),reactome_license="CC0-1.0",
     thread_policy="OMP=1;OPENBLAS=1;MKL=1",
     tail_convergence_requested_precisions="default=1e-7;precise=1e-12;tighter=1e-14;finest=1e-16",
-    original_source_qualified=if(length(source_failures)) "false" else "true",
+    original_source_qualified=if(empirical) "not_applicable"
+        else if(length(source_failures)) "false" else "true",
     scientific_admission="false")
+if(empirical) metadata <- c(metadata,input_family=family,
+    reference_origin="current_pinned_native",
+    native_family_received=if(length(source_failures)) "false" else "true",
+    foreground_sha256=sha256(foreground_path),runtime_R=as.character(getRversion()),
+    runtime_platform=R.version$platform)
 emit(data.frame(key=names(metadata),value=unname(metadata)),"metadata.tsv")
 # Retain source descriptions and database provenance, separately from payloads.
 # Missing source dates remain missing; package versions are not source dates.
@@ -489,4 +571,6 @@ cat("Native enrichment intermediate exchange complete: ",
     length(universe)," CpGs; ",length(mapped$universe)," genes; ",
     sum(vapply(natives,nrow,integer(1)))," tested sets in separate GO/Reactome families.\n",sep="")
 
-if(length(source_failures)) stop("Original native stage could not be qualified; complete independent evidence retained")
+if(length(source_failures)) stop(if(empirical)
+    "Current native family receiving failed; independent evidence retained" else
+    "Original native stage could not be qualified; complete independent evidence retained")

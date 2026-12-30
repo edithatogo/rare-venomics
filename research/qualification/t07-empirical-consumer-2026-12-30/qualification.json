@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "scope": "Dormant empirical consumer engineering; no restricted input execution",
+  "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+  "pull_request": 566,
+  "test_first": {
+    "candidate_revision": "a8310e7d53547c15b84405aeaad6272e35a689a6",
+    "merge_revision": "715cc24153797cc50e3a8b6fec426e33b50dfd4f",
+    "run_id": 52734316542,
+    "job_id": 163211435712,
+    "artifact_id": 18233733776,
+    "archive_sha256": "920b98c6ce7eb16b45fef1e513c0913474d9656d987b147b4c30b09b444d44de",
+    "log_sha256": "9320426cf0b1fccee69b9648b68c3018b2768cc44481393341f479a45a4f7441",
+    "observed": "Eight Rust E0433 compiler errors: ExchangeProfile does not yet exist. This is an expected test-first failure, not accepted source."
+  },
+  "candidate_qualification": "pending",
+  "independent_review": "changes_requested; repair verification pending",
+  "actual_private_execution": false,
+  "empirical_scientific_qualification": "unexecuted",
+  "production_replacement": false,
+  "clinical_or_publication_suitability": false,
+  "prior_implementation_pins": [
+    {
+      "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "5a585179f61298aec0b3fe7cd32d3fc86a940d3a181e2480ebe9526bf1b32b81"
+    },
+    {
+      "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "0ca77039442d3c48507e13977e3ffe111f9e6d3e326e280bc8afa6bbe6a3e6e2"
+    },
+    {
+      "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+      "kind": "implementation",
+      "path": ".github/workflows/performance-rust-qualification.yml",
+      "sha256": "e0ca0d8988375ef9f5acd9fb3a6ab5cf0231247b8e7a4cd15fa4586be657bbfc"
+    }
+  ],
+  "outstanding_assessments": [
+    "actual private receiving and both empirical comparisons",
+    "ranking assessment",
+    "resource profiling and paired performance",
+    "compiled native runtime identity and approved host",
+    "governed detailed private evidence retention and review",
+    "independent empirical scientific assessment"
+  ]
+}

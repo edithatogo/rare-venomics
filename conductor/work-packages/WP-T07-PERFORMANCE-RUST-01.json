@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Use the verified R repository choice in the public HM450 technical array comparator. Check package installation before each of its three R consumers and preserve failure propagation.",
+  "objective": "Implement and qualify the dormant named Kabuki empirical enrichment consumer on the accepted frozen inputs, preserving private execution controls and all independent scientific and production holds.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,8 +10,8 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "fix/apply-qc-package-selection-20261230",
-  "pull_request": null,
+  "branch": "feat/kabuki-empirical-consumer-20261230",
+  "pull_request": 566,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
@@ -64,7 +64,11 @@
     "Freeze the source files and protocol. Verify exact results across all ten output columns for both complete families at each study size. Check equal-size masks, singular designs, changing calls and residual degrees of freedom. Record warmups, all four ordered pairs, input digests, resource limits, failure status and completion. Receive the protected PR and main archives separately and evaluate each job under F04.",
     "Retain the failed 13-of-16 patch coverage result. Check the original synthetic fixture with both compilers. Reject a line-ending change that the table parser accepts. Require the pinned R job to match the frozen bytes. Verify patch coverage against the repair base and the last accepted tree. Keep all standard protection, publisher, numerical, performance and scientific gates.",
     "Check all 64 status combinations on an invented triple and an independent singleton. Verify values, missingness, counts and reasons. Retain the two previously missed changes. Repeat the 14 individual substitutions with clean restoration. Verify the added test on each Linux architecture and keep the earlier rank trial inconclusive.",
-    "On the pull request and main, verify the fresh R installation, all 16 input hashes, the summary and array comparisons, the canary and the existing resource limits. Reject a missing consumer or a hidden install failure."
+    "On the pull request and main, verify the fresh R installation, all 16 input hashes, the summary and array comparisons, the canary and the existing resource limits. Reject a missing consumer or a hidden install failure.",
+    "Receive the completed PR562 increment at 7cfd1cc4326eaf5056ef817c7a60b1fd748d64ba, identical tree 947fe221835e4e184dd7ad9447648eb4044ae8ca and three unchanged blobs on current main. Preserve its successful native-hook, Strict44 and HM450 receiving evidence without rerunning unchanged source.",
+    "Freeze the named computational comparison before private empirical execution. Reuse the exact two frozen CpG families, native method and source identities, complete GO and Reactome collections, original 1e-12 comparisons, inclusive BH boundary and explicit diagnostic recurrence limits. Preserve the synthetic route and inconclusive EN07 endpoint.",
+    "Require same-job private input/source/annotation closure, bounded native and Rust execution, exact aggregate receipt validation and cleanup. Keep execution disabled while environment, approved host and governed archive access are absent; engineering tests do not grant these approvals.",
+    "Preserve the initial red and independent changes-requested reviews. Receive actual hosted tests for complete empirical orchestration and process timeout/cancellation. Keep ranking/resource-performance assessment, compiled native runtime closure and governed detailed private evidence preservation explicitly outstanding; the disabled source implementation grants no empirical or scientific acceptance."
   ],
   "context": [
     "AGENTS.md",
@@ -106,7 +110,12 @@
     "scripts/tests/test_replay_technical_array_repair.py",
     "scripts/tests/test_qualify_technical_arrays.py",
     "tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs",
-    "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs"
+    "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs",
+    "research/contracts/kabuki-enrichment-empirical-v1.json",
+    "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+    "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+    "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+    "research/qualification/t07-empirical-consumer-2026-12-30/baseline.json"
   ],
   "writers": [
     {
@@ -218,7 +227,12 @@
         "_typos.toml",
         "conductor/work-packages/WP-ASSURANCE-01.json",
         "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs",
-        "scripts/tests/test_native_methylaid_workflow.py"
+        "scripts/tests/test_native_methylaid_workflow.py",
+        "scripts/kabuki_empirical_enrichment.py",
+        "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+        "research/contracts/kabuki-enrichment-empirical-v1.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+        "research/qualification/t07-empirical-consumer-2026-12-30/README.md"
       ]
     },
     {
@@ -232,14 +246,12 @@
       "owner": "tail_gate",
       "paths": [
         "scripts/tests/test_meth_enrichment_contract.py",
-        "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
         "tools/sesame-rs/crates/meth-enrichment/README.md"
       ]
     },
     {
       "owner": "preservation_gate",
       "paths": [
-        "scripts/tests/meth_enrichment_reference.R",
         "research/qualification/t07-native-reference-attribution-2026-12-20/",
         "LICENSES/Artistic-2.0.txt",
         "LICENSES/CC-BY-4.0.txt",
@@ -256,6 +268,34 @@
       "paths": [
         "scripts/kabuki_enrichment_inputs.py",
         "scripts/tests/test_kabuki_enrichment_inputs.py"
+      ]
+    },
+    {
+      "owner": "scientific_profile",
+      "paths": [
+        "scripts/tests/meth_enrichment_reference.R",
+        "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs"
+      ]
+    },
+    {
+      "owner": "empirical_contract",
+      "paths": [
+        "scripts/tests/test_kabuki_empirical_enrichment.py",
+        "scripts/tests/test_kabuki_empirical_enrichment_processes.py"
+      ]
+    },
+    {
+      "owner": "operational_reconciliation",
+      "paths": [
+        "research/qualification/t07-empirical-consumer-2026-12-30/baseline.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-initial.json"
+      ]
+    },
+    {
+      "owner": "engineering_review",
+      "paths": [
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-initial.json"
       ]
     }
   ],
@@ -542,7 +582,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/kabuki-inputs-qualification.yml",
-      "sha256": "5a585179f61298aec0b3fe7cd32d3fc86a940d3a181e2480ebe9526bf1b32b81"
+      "sha256": "fb939275d20534c698d51a7973687811a5ad1dab9005e83ed111e0de869b0128"
     },
     {
       "kind": "acceptance",
@@ -552,7 +592,7 @@
     {
       "kind": "implementation",
       "path": "scripts/kabuki_input_ownership.py",
-      "sha256": "0ca77039442d3c48507e13977e3ffe111f9e6d3e326e280bc8afa6bbe6a3e6e2"
+      "sha256": "fb5c2ca434137f47eaede8400520370731ca730efd28699be15d59956a80a024"
     },
     {
       "kind": "acceptance",
@@ -572,7 +612,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/performance-rust-qualification.yml",
-      "sha256": "e0ca0d8988375ef9f5acd9fb3a6ab5cf0231247b8e7a4cd15fa4586be657bbfc"
+      "sha256": "411a493e6ca22a8d9b099d3723d1bb97c94dfcd8b8bcfcc20f97a2c8a6cc5fc3"
     },
     {
       "kind": "implementation",
@@ -763,6 +803,71 @@
       "kind": "acceptance",
       "path": "scripts/tests/test_native_methylaid_workflow.py",
       "sha256": "a570411dfed80e31037de960a45c7a1626758619fbbbc7a46f7c11227f4f8176"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-private-inputs.yml",
+      "sha256": "ee2b3fdad461cee9850b6037e3753efd2c5d9c4ebcec517752164fadbde2d9de"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/contracts/kabuki-enrichment-empirical-v1.json",
+      "sha256": "084f2acb177309d9d8ad72e0160d182a0af9e17ea5e366959ed0e1a78631bf77"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+      "sha256": "51af98e681a954d26f62cbc4a020ff5cc59368b9105fd2e89b2c7bbf4ca8e612"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/baseline.json",
+      "sha256": "bdebd37e5a65d858a31e8cfb2a44763a851789f9eabfbcc77e4200a8ac1b7087"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "09434de1000b085afbea91c05767cbc05a5bcba824e2539f05d2f714f02fba0c"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+      "sha256": "6b992ab89aa942072f3138c13bfd29ab556db85eb630307897426cfc89968180"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "0c19da9f6dc4415895e27caeb0555c1f0b10717cfb5a94eb1362ff3c08bf66df"
+    },
+    {
+      "kind": "review",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-initial.json",
+      "sha256": "3cbbe3af556b33e03ba491dc641970bbaa5b25c333ee2d5244caa47b9dfbe50e"
+    },
+    {
+      "kind": "review",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-initial.json",
+      "sha256": "ac909fa31e0912e1926f529773b89f36a9c85ccb8a9f7c622601d39b61e5afb6"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/kabuki_empirical_enrichment.py",
+      "sha256": "6dc1d31a8616a82479c34c06f8fa2b498e9fb4212f5c59ebd2c53a80ca8a37a0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/meth_enrichment_reference.R",
+      "sha256": "79e14992c4153ad4bcb8f981409d1afcf36882127fb302a5d31052ee7e5326b8"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "sha256": "1807c395c07fd0a69cb9a5d4ce4ec490f7a6e50093a6ffbb22144081def05b30"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
+      "sha256": "6d43ee9fa3e026b2258509e0ae3c80833ccb90fd0cd8b2dac40f49dfca7e9230"
     }
   ],
   "exclusions": [
@@ -861,6 +966,9 @@
     "The test applies the patch to a disposable copy. Keep the production consumer and all admission decisions unchanged. Only synthetic fixtures are eligible. Repeated commands on a single runner provide no independent replication.",
     "Receive only the spelling configuration from the biomedical package and the Assurance record from T08. Recognize the exact two-arm order identifier in the frozen rank protocol, driver and plan. Refresh only the Assurance digest for that file. No model, catalogue, control or route change follows from this transfer.",
     "Root receives the existing measured mapping test from the completed Rare Disease parity and foundation packages. The synthetic test changes no production mapping, analysis family, runner requirement, private path or admission status.",
-    "This change connects a second consumer to the shared installer from PR #558. It preserves the native method, technical inputs, participant restrictions, scientific holds and release decisions."
+    "This change connects a second consumer to the shared installer from PR #558. It preserves the native method, technical inputs, participant restrictions, scientific holds and release decisions.",
+    "30 December continuation reconciles received PR562 before extending the existing T07 package. Root serially assigns only the existing native exporter and Rust example to scientific_profile from preservation_gate and tail_gate; all other reservations remain unchanged. New contract, evidence and consumer paths have explicit disjoint writers. Root remains sole integrator.",
+    "The current 8 December institutional determination is retained. No runner registration, environment creation, archive secret provisioning, opt-in activation or private companion architecture change is included. Actual restricted-data processing remains held pending the specifically approved host and access arrangement.",
+    "All qualification executes through GitHub Actions. The current-main baseline 52730488816 passed all44 checks at source8bd359707be951416840888db37f2359d639400b; API staging requires actual current-base hosted native-hook replay and fresh receiving verification. Transient development copies contain public source only."
   ]
 }

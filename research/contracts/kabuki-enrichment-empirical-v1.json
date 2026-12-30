@@ -1,0 +1,74 @@
+{
+  "schema": "kabuki-enrichment-empirical-v1",
+  "inputs": {
+    "path": "research/contracts/kabuki-enrichment-inputs-v1.json",
+    "sha256": "e9982e170b64a074b771b4335749de68a0cd637f9e56418ce910ac14d59c7834"
+  },
+  "reference_companion": {
+    "path": "research/qualification/t07-native-reference-attribution-2026-12-20/archive-companion.json",
+    "sha256": "0cfe22ea7b3d66e2f3d5e90da85bef31bb859aef82a6158621f383d6ff78a014"
+  },
+  "reactome": {
+    "bytes": 97248132,
+    "sha256": "272ca73c16eb285be1698e07c81912335a1d3804e125f789f5160dff150be243"
+  },
+  "families": {
+    "primary": {
+      "tested": 385605,
+      "selected": 283
+    },
+    "sensitivity": {
+      "tested": 401271,
+      "selected": 272
+    }
+  },
+  "collections": [
+    "GO",
+    "Reactome"
+  ],
+  "tolerance": {
+    "absolute": 1e-12,
+    "relative": 1e-12,
+    "rule": "absolute_or_relative",
+    "bh_threshold": 0.05,
+    "bh_inclusive": true
+  },
+  "protocol": {
+    "path": "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+    "sha256": "6b992ab89aa942072f3138c13bfd29ab556db85eb630307897426cfc89968180"
+  },
+  "packages": {
+    "missMethyl": "1.44.0",
+    "BiasedUrn": "2.0.12",
+    "limma": "3.66.0",
+    "minfi": "1.56.0",
+    "GO.db": "3.22.0",
+    "org.Hs.eg.db": "3.22.0",
+    "IlluminaHumanMethylation450kanno.ilmn12.hg19": "0.6.1"
+  },
+  "r_runtime": {
+    "minimum": "4.5.0",
+    "maximum_exclusive": "4.6.0"
+  },
+  "native_options": {
+    "array.type": "450K",
+    "genomic.features": "ALL",
+    "prior.prob": true,
+    "equiv.cpg": true,
+    "fract.counts": true,
+    "sig.genes": false,
+    "plot.bias": false
+  },
+  "diagnostic_recurrence": {
+    "max_draws": 1000,
+    "incomplete_family_bh": "unavailable",
+    "replacement": false
+  },
+  "decisions": {
+    "scientific_admission": false,
+    "replacement": false,
+    "production_adoption": false,
+    "clinical_use": false,
+    "publication": false
+  }
+}

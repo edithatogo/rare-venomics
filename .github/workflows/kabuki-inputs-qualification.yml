@@ -6,6 +6,10 @@ on:
       - '.github/workflows/kabuki-inputs-qualification.yml'
       - '.github/workflows/kabuki-private-inputs.yml'
       - 'scripts/kabuki_enrichment_inputs.py'
+      - 'scripts/kabuki_empirical_enrichment.py'
+      - 'scripts/tests/test_kabuki_empirical_enrichment.py'
+      - 'research/contracts/kabuki-enrichment-empirical-v1.json'
+      - 'research/qualification/t07-empirical-consumer-2026-12-30/**'
       - 'scripts/kabuki_input_ownership.py'
       - 'scripts/tests/test_kabuki_enrichment_inputs.py'
       - 'scripts/tests/test_kabuki_input_ownership.py'
@@ -19,6 +23,10 @@ on:
       - '.github/workflows/kabuki-inputs-qualification.yml'
       - '.github/workflows/kabuki-private-inputs.yml'
       - 'scripts/kabuki_enrichment_inputs.py'
+      - 'scripts/kabuki_empirical_enrichment.py'
+      - 'scripts/tests/test_kabuki_empirical_enrichment.py'
+      - 'research/contracts/kabuki-enrichment-empirical-v1.json'
+      - 'research/qualification/t07-empirical-consumer-2026-12-30/**'
       - 'scripts/kabuki_input_ownership.py'
       - 'scripts/tests/test_kabuki_enrichment_inputs.py'
       - 'scripts/tests/test_kabuki_input_ownership.py'
@@ -60,12 +68,12 @@ jobs:
             -m coverage run --branch \
             --data-file=artifacts/verification/kabuki-inputs/.coverage \
             -m unittest discover -s scripts/tests \
-            -p test_kabuki_enrichment_inputs.py -v \
+            -p 'test_kabuki*enrichment*.py' -v \
             2>&1 | tee artifacts/verification/kabuki-inputs/synthetic.log
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             -m coverage report \
             --data-file=artifacts/verification/kabuki-inputs/.coverage \
-            --include='*/scripts/kabuki_enrichment_inputs.py' \
+            --include='*/scripts/kabuki_enrichment_inputs.py,*/scripts/kabuki_empirical_enrichment.py' \
             --show-missing | tee artifacts/verification/kabuki-inputs/coverage.txt
       - name: Check exact candidate ownership
         run: |
@@ -104,15 +112,20 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 ruff check \
             scripts/kabuki_enrichment_inputs.py \
             scripts/kabuki_input_ownership.py \
+            scripts/kabuki_empirical_enrichment.py \
+            scripts/tests/test_kabuki_empirical_enrichment.py \
             scripts/tests/test_kabuki_enrichment_inputs.py \
             scripts/tests/test_kabuki_input_ownership.py
           uv run --project tools/hf-release --frozen --python 3.15.2 ruff format --diff \
             scripts/kabuki_enrichment_inputs.py \
             scripts/kabuki_input_ownership.py \
+            scripts/kabuki_empirical_enrichment.py \
+            scripts/tests/test_kabuki_empirical_enrichment.py \
             scripts/tests/test_kabuki_enrichment_inputs.py \
             scripts/tests/test_kabuki_input_ownership.py
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
-            -m pyright scripts/kabuki_enrichment_inputs.py scripts/kabuki_input_ownership.py
+            -m pyright scripts/kabuki_enrichment_inputs.py scripts/kabuki_input_ownership.py \
+              scripts/kabuki_empirical_enrichment.py
       - name: Retain public synthetic qualification
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

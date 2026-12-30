@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "review_id": "t07-empirical-consumer-r04-r06-source-2026-12-30",
+  "candidate_revision": {
+    "base": "8bd359707be951416840888db37f2359d639400b",
+    "state": "uncommitted candidate inspected before workflow integration"
+  },
+  "scope": [
+    "scripts/kabuki_empirical_enrichment.py",
+    "scripts/tests/test_kabuki_empirical_enrichment.py",
+    "scripts/tests/meth_enrichment_reference.R",
+    "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
+    "research/contracts/kabuki-enrichment-empirical-v1.json",
+    "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md"
+  ],
+  "execution_mode": "One actual separate read-only agent context applying R04 and R06 perspectives; not two reviewers, no project execution and no private data access.",
+  "reviewers": [
+    {
+      "agent": "operational_reconciliation",
+      "roles": [
+        "R04",
+        "R06"
+      ],
+      "authored_scope_excluded": [
+        "research/qualification/t07-empirical-consumer-2026-12-30/baseline.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Private process termination and truthful cleanup",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py::run_private",
+        "scripts/kabuki_empirical_enrichment.py::run_family"
+      ],
+      "observation": "Direct subprocess timeout without complete descendant lifecycle management.",
+      "interpretation": "Private work can outlive its controlling process or cleanup.",
+      "recommended_action": "Manage and wait for owned process groups, including cancellation and outer-timeout paths; qualify with invented hosted controls.",
+      "status": "open"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Actual command, outcome and elapsed-time provenance",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py::run_private",
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md"
+      ],
+      "observation": "No structured private invocation receipt is produced.",
+      "interpretation": "A stage-only failure receipt omits required execution provenance.",
+      "recommended_action": "Write bounded private invocation receipts and preserve fixed public disclosure limits.",
+      "status": "open"
+    },
+    {
+      "id": "R04-01",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Prospectively declared ranking assessment",
+      "evidence": [
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+        "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs"
+      ],
+      "observation": "Ranking diagnostics are declared but neither implemented nor explicitly represented as unavailable.",
+      "interpretation": "The declared assessment exceeds the implemented summary.",
+      "recommended_action": "Implement the descriptive assessment or retain an explicit unavailable/outstanding disposition.",
+      "status": "open"
+    },
+    {
+      "id": "R06-03",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Qualification of empirical orchestration boundaries",
+      "evidence": [
+        "scripts/tests/test_kabuki_empirical_enrichment.py"
+      ],
+      "observation": "Four inspected tests do not exercise receiving, runtime, family execution or final rechecks.",
+      "interpretation": "Core provenance and failure-propagation behavior remains unqualified.",
+      "recommended_action": "Add and execute meaningful invented-input orchestration controls in Actions.",
+      "status": "open"
+    },
+    {
+      "id": "R06-04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Governed preservation for empirical scientific review",
+      "evidence": [
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+        ".github/workflows/kabuki-private-inputs.yml"
+      ],
+      "observation": "The current cleanup removes detailed exchanges and private logs; aggregate counters do not preserve them.",
+      "interpretation": "Later empirical discrepancy investigation requires a separately approved same-boundary preservation/review arrangement.",
+      "recommended_action": "Retain an operational hold until that arrangement is established; keep empirical execution disabled.",
+      "status": "held"
+    }
+  ],
+  "decision": "changes_requested; private execution and empirical qualification remain held",
+  "adversarial_findings": [
+    "R06-01",
+    "R06-02",
+    "R04-01",
+    "R06-03",
+    "R06-04"
+  ],
+  "strongest_alternative_explanation": "A successful native-input Rust comparison could establish consistency of the receiving implementation with the pinned reference, while leaving independent recurrence validity, calibration, biological meaning and replacement suitability unresolved.",
+  "attempted_falsification": {
+    "mode": "source inspection only",
+    "executed_project_tests": false,
+    "private_data_access": false,
+    "challenges": [
+      "changed run/source/input identities",
+      "reordered or regenerated foreground",
+      "incomplete multiple-testing family",
+      "altered zero-DE receiving",
+      "diagnostic success promoted to replacement",
+      "timeout or cancellation followed by cleanup",
+      "declared ranking and invocation provenance absent from retained receipt"
+    ]
+  },
+  "decision_impact": "The source preserves the principal frozen scientific contracts but needs the identified lifecycle, provenance and qualification repairs. No empirical numerical, scientific or replacement acceptance follows.",
+  "limitations": [
+    "Workflow integration was not reviewed.",
+    "No hosted execution result for this candidate was inspected.",
+    "No private empirical outputs were available or inspected.",
+    "Changes after the inspected source hashes require affected re-review.",
+    "This is agent review, not human scientific peer review."
+  ],
+  "evidence": {
+    "scripts/kabuki_empirical_enrichment.py": "a37c3a22cd43af5a8ba4cee843788b7fdc98a9630933f506e7a12e01209346e9",
+    "scripts/tests/test_kabuki_empirical_enrichment.py": "eae0132575a84ff51812d33551aff623c67b02aca12cf4a0d3453066c47292ba",
+    "scripts/tests/meth_enrichment_reference.R": "79e14992c4153ad4bcb8f981409d1afcf36882127fb302a5d31052ee7e5326b8",
+    "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs": "6d43ee9fa3e026b2258509e0ae3c80833ccb90fd0cd8b2dac40f49dfca7e9230",
+    "research/contracts/kabuki-enrichment-empirical-v1.json": "5b4090b46c443f8657e9ac3fd2280c4c82395d09ae4e876668008cd7e64babcd",
+    "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md": "872778302dabf4447695cd6b95aadd2387863a7d4ed837698321e9dbd5b60624"
+  }
+}
