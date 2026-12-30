@@ -297,3 +297,53 @@ The [existing handoff was carried forward](https://github.com/edithatogo/reposit
 to its existing privacy integrator. A producer version update alone cannot
 resolve absent records. The consumer pin remains unchanged; exact review,
 qualification and ordinary receiving remain prerequisites.
+
+## Loader and shared-runtime implementation candidate
+
+The original tests-first loader run `52800386773` at `2bf36629ea0d50d2392645e8aedcdb51022872f0`
+executed 140 tests in 15.149 seconds, with 31 failed assertions and 17 errors.
+The errors and failures exposed the absent child-environment argument, missing
+R context capture and missing context/identity enforcement. The original ZIP
+and decoded job log were independently verified and retained. The native job
+was skipped; this was a regression baseline, not a runtime qualification.
+
+The prepared repair captures only R's observed `LD_LIBRARY_PATH`, retaining
+its exact value and consumed evidence bytes. It accepts at most 4,096 bytes
+and 64 existing absolute directory entries, preserves order and duplicates,
+and passes that context only to the dependency-inspection children. Parent
+state and later default children remain unchanged. The shared parser retains
+dependency names so a resolved `libR.so` must match the canonical binary and
+bytes already observed by R. Missing dependencies still fail. The context is
+rechecked before accepting evidence. The reviewed tests remain unchanged.
+
+The public provisioning repair reuses the P1 host-plus-container arrangement.
+Host preparation supplies Rust 1.95.0, a fresh locked dependency cache and
+managed Python 3.15.2. Only the existing pinned Reactome input is fetched.
+One container uses the unchanged pinned R image and installer, a read-only
+checkout and software mounts, and a fresh empty default build target. The
+unchanged `prepare_runtime()` performs its strict R preflight and locked offline
+Rust build inside that same filesystem. Preparation still records
+`candidate_executed=false`.
+
+The 18 declared public step limits total 77 minutes inside an 80-minute job.
+This prospective accounting includes preparation, container startup, both
+existing smoke-evidence steps, container cleanup, working-state cleanup and
+bounded provisioning-evidence retention. The installer remains bounded to
+1,800 seconds, the native probe to 210 seconds and the smoke to 810 seconds;
+outer transport limits and kill grace fit the step caps. The container uses
+two CPUs, 256 PIDs and 85% of observed available memory, requiring at least
+6,144 MiB. These are configured limits, not new performance observations.
+
+Both workflow event filters and the route ownership inventory now include
+33 dependency scopes plus the work-package record. The ten additions cover
+the reused reference acquisition helpers, Reactome contract, Rust workspace
+and Python project/lock inputs. The five existing ownership tests remain
+unchanged, including every record-transfer refusal. Shared dependencies and
+writer allocations were not edited by this inventory update.
+
+Independent source review accepted the two helpers and provisioning workflow
+after repairing a missing import, then accepted the final trigger-only delta.
+The combined source still requires fresh hosted checks. The private workflow,
+65-minute private budget, archive access, detailed-evidence destination and
+disabled opt-ins remain unchanged. Successful public software qualification
+will not itself qualify a future private runtime or empirical scientific result.

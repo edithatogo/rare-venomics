@@ -8,6 +8,7 @@ import io
 import json
 import math
 import os
+import re
 import resource
 import shutil
 import signal
@@ -256,6 +257,7 @@ def run_private(
     seconds: int,
     *,
     termination_grace_seconds: int = 5,
+    child_environment: dict[str, str] | None = None,
 ) -> None:
     """Bound and reap this process group; retain commands and outcomes privately."""
 
@@ -263,6 +265,17 @@ def run_private(
         raise KeyboardInterrupt
 
     check(1 <= termination_grace_seconds <= 30)
+    environment = dict(os.environ)
+    if child_environment is not None:
+        check(type(child_environment) is dict)
+        check(child_environment.keys() == {"LD_LIBRARY_PATH"})
+        value = cast(object, child_environment["LD_LIBRARY_PATH"])
+        check(isinstance(value, str))
+        value = cast(str, value)
+        check(0 < len(value.encode("utf-8")) <= 4096)
+        check(re.search(r"[\x00-\x1f\x7f]", value) is None)
+        environment["LD_LIBRARY_PATH"] = value
+    environment["RUSTUP_AUTO_INSTALL"] = "0"
     before_usage: resource.struct_rusage | None = None
     try:
         before_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
@@ -284,7 +297,7 @@ def run_private(
                 stdout=stdout,
                 stderr=stderr,
                 start_new_session=True,
-                env={**os.environ, "RUSTUP_AUTO_INSTALL": "0"},
+                env=environment,
             )
             try:
                 returncode = process.wait(timeout=seconds)

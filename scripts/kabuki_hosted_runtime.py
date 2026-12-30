@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import io
 import json
 import os
@@ -25,6 +26,8 @@ MAX_BINARY = 512 * 1024**2
 MAX_DLLS = 128
 MAX_DEPENDENCIES = 256
 MAX_EVIDENCE_FILES = 512
+MAX_LOADER_BYTES = 4096
+MAX_LOADER_DIRECTORIES = 64
 REQUIRED_EVIDENCE = {"session-info.txt", "compiler-info.txt", "platform.tsv"}
 STAGES = {
     "guard",
@@ -77,12 +80,31 @@ def software_identity(path: Path) -> Record:
     return {"path": str(canonical), **empirical.inputs.file_pin(canonical)}
 
 
-def parse_ldd(value: str) -> list[str]:
-    """Receive glibc's resolved paths; retain the original output separately."""
+def loader_context(path: Path) -> tuple[dict[str, str], Record]:
+    """Receive only R's observed search path and bind its original evidence bytes."""
+    check(path.is_file() and not path.is_symlink() and path.stat().st_size <= MAX_TEXT)
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_TEXT + 1)
+    check(len(raw) <= MAX_TEXT)
+    rows = list(empirical.inputs.qc.tsv_rows(io.StringIO(raw.decode("utf-8")), ["key", "value"]))
+    check(len(rows) == 1 and rows[0][0] == "LD_LIBRARY_PATH")
+    value = rows[0][1]
+    check(0 < len(value.encode("utf-8")) <= MAX_LOADER_BYTES)
+    directories = value.split(":")
+    check(0 < len(directories) <= MAX_LOADER_DIRECTORIES)
+    check(all(absolute_path(directory).is_dir() for directory in directories))
+    return {"LD_LIBRARY_PATH": value}, {
+        "bytes": len(raw),
+        "sha256": hashlib.sha256(raw).hexdigest(),
+    }
+
+
+def ldd_rows(value: str) -> list[tuple[str, str]]:
+    """Receive glibc's names and resolved paths through one strict parser."""
     check(0 < len(value.encode("utf-8")) <= MAX_TEXT)
     lines = [line.strip() for line in value.splitlines() if line.strip()]
     check(0 < len(lines) <= 129)
-    paths: list[str] = []
+    rows: list[tuple[str, str]] = []
     names: set[str] = set()
     for line in lines:
         if re.fullmatch(r"linux-vdso\.so\.[0-9]+ \(0x[0-9a-fA-F]+\)", line):
@@ -99,9 +121,14 @@ def parse_ldd(value: str) -> list[str]:
         name = matched[1] or path.name
         check(name not in names)
         names.add(name)
-        paths.append(str(path))
-    check(0 < len(paths) <= 128)
-    return paths
+        rows.append((name, str(path)))
+    check(0 < len(rows) <= 128)
+    return rows
+
+
+def parse_ldd(value: str) -> list[str]:
+    """Receive glibc's resolved paths; retain the original output separately."""
+    return [path for _name, path in ldd_rows(value)]
 
 
 def failure_receipt(stage: str = "guard") -> Record:
@@ -245,6 +272,8 @@ tryCatch({
     + r"""
 },error=function(error) preflight_error <<- conditionMessage(error))
 capture.output(sessionInfo(),file=file.path(args[3],"session-info.txt"))
+write.table(data.frame(key="LD_LIBRARY_PATH",value=Sys.getenv("LD_LIBRARY_PATH")),
+    file.path(args[3],"loader-environment.tsv"),sep="\t",quote=FALSE,row.names=FALSE)
 loaded <- getLoadedDLLs()
 paths <- vapply(loaded,function(dll) dll[["path"]],character(1))
 builtin <- names(paths)=="base" & paths %in% c("","base")
@@ -413,21 +442,33 @@ def run(root: Path, output: Path, declared_image: str) -> Record:
                 {"name": name, **software_identity(absolute_path(path))}
             )
         stage = "dependencies"
+        context_file = output / "loader-environment.tsv"
+        child_environment, context_pin = loader_context(context_file)
+        empirical.inputs.checked_file(context_file, context_pin)
+        observed_libr = next(row for row in receipt["loaded_libraries"] if row["name"] == "libR")
+        libr_identity = {key: observed_libr[key] for key in ("path", "bytes", "sha256")}
         dependencies: dict[str, Record] = {}
         aliases: dict[str, str] = {}
         targets = [receipt["executables"]["Rscript"], *receipt["loaded_libraries"]]
         for index, target in enumerate(targets):
             label = f"ldd-{index:03d}"
             empirical.run_private(
-                [receipt["executables"]["ldd"]["path"], target["path"]], output, label, 10
+                [receipt["executables"]["ldd"]["path"], target["path"]],
+                output,
+                label,
+                10,
+                child_environment=child_environment,
             )
-            for path in parse_ldd(text_file(output / f"{label}.stdout")):
+            for name, path in ldd_rows(text_file(output / f"{label}.stdout")):
                 identity = software_identity(absolute_path(path))
+                if name == "libR.so":
+                    check(identity == libr_identity)
                 aliases[path] = identity["path"]
                 previous = dependencies.setdefault(identity["path"], identity)
                 check(previous == identity and len(dependencies) <= MAX_DEPENDENCIES)
         receipt["shared_dependencies"] = list(dependencies.values())
         stage = "recheck"
+        empirical.inputs.checked_file(context_file, context_pin)
         for path, expected_pin in sources.items():
             empirical.inputs.checked_file(path, expected_pin)
         identities = [

@@ -125,7 +125,16 @@
     "scripts/tests/test_kabuki_enrichment_runtime.py",
     "scripts/tests/test_kabuki_enrichment_diagnostics.py",
     "scripts/tests/test_kabuki_enrichment_resources.py",
-    "scripts/kabuki_enrichment_diagnostics.py"
+    "scripts/kabuki_enrichment_diagnostics.py",
+    "scripts/acquisition_batch.py",
+    "scripts/qualify_preprocessing.py",
+    "scripts/qualify_limma.py",
+    "scripts/bootstrap.py",
+    "research/contracts/reactome-v98.json",
+    "tools/hf-release/pyproject.toml",
+    "tools/hf-release/uv.lock",
+    "tools/sesame-rs/Cargo.toml",
+    "tools/sesame-rs/Cargo.lock"
   ],
   "writers": [
     {
@@ -608,7 +617,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/kabuki-inputs-qualification.yml",
-      "sha256": "8ff9e76d95d184f7da02a2b9e2c3462b158d1fbbfacbe641a2be05338858dc31"
+      "sha256": "e92dd5d518a309ae14a7c18c2a4e9c4144c36c12bedb935cb1cdd17650388035"
     },
     {
       "kind": "acceptance",
@@ -618,7 +627,7 @@
     {
       "kind": "implementation",
       "path": "scripts/kabuki_input_ownership.py",
-      "sha256": "047196784f61593b911008070144b4b98c54901e1698d467bafea2c33017fab4"
+      "sha256": "eb3bd3327c7db28f10498b6472308e734450b9c6fdca6f44f0a4d8bf39db3f54"
     },
     {
       "kind": "acceptance",
@@ -853,7 +862,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
-      "sha256": "fd9fc7ddccad0f48f371883b310130cf2e3596c76268a53579eb6c6f5f2456b5"
+      "sha256": "740d465489abda976c479afd54e1e3fd5813fb9be5a2a5d8043fc47121919320"
     },
     {
       "kind": "implementation",
@@ -863,7 +872,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
-      "sha256": "40a5383c40c25df70aa709fcc2bd112aca7e4b1ec30c6b47d8c55fd933c71460"
+      "sha256": "1c6c876b228cdd6a2a279fb7a9b6d4aeb259adf1331ce668c7594ed2c59ac8a9"
     },
     {
       "kind": "acceptance",
@@ -878,7 +887,7 @@
     {
       "kind": "implementation",
       "path": "scripts/kabuki_empirical_enrichment.py",
-      "sha256": "72906d50a6d0e9daa3d1d18859cff2b8ee7c75677fce53abad9fa3771c20a5b7"
+      "sha256": "1393ebdef8bd328af9a7c18ca8df33864404283f3590ce2701ef02557d17fa32"
     },
     {
       "kind": "implementation",
@@ -968,7 +977,7 @@
     {
       "kind": "implementation",
       "path": "scripts/kabuki_hosted_runtime.py",
-      "sha256": "3c3796bd442e13534da0e35684a0ccabab4d5d96f53579a61d887ed7ac00d439"
+      "sha256": "e976d7659355956f0baaaa0dbe98db6da7e94aef708cdb7aca67e527cf53181a"
     },
     {
       "kind": "implementation",
