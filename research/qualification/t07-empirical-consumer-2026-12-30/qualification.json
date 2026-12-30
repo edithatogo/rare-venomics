@@ -203,6 +203,18 @@
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
       "sha256": "98ca1b327bc818dbffaf55dafe36c5f596aaf613a6625d3b40e669ea09a43b12"
+    },
+    {
+      "baseline_revision": "03e5f41b75a4e641f68319212bfd62f85d6d914a",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "1c462c22127728e98c336a6f1e2a24b64f9b5d8f96059d8ee9aa8cf2b3d35929"
+    },
+    {
+      "baseline_revision": "03e5f41b75a4e641f68319212bfd62f85d6d914a",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "sha256": "4471c51aa09dda701e487cf6c08edf92f16eb2cba802db593c42ff71fb678cff"
     }
   ],
   "outstanding_assessments": [
@@ -649,5 +661,62 @@
     "source_review": "No blocking finding; no module, runtime or pin change.",
     "workflow_sha256": "1b8a18f492f2374683c9aa64137381b8fa81b26d2d560e7895441d1f5a7847c3",
     "native_runtime_admitted": false
+  },
+  "descriptive_diagnostics_test_first": {
+    "phase": "tests authored; hosted red pending; implementation absent",
+    "tests": 38,
+    "path": "scripts/tests/test_kabuki_enrichment_diagnostics.py",
+    "sha256": "41814b074ad917140147d25bd71f35c82f37171ec9204fc3c811db2a9d30a17a",
+    "reviewer": "/root/native_profile_repair",
+    "decision": "No blocking source finding after count-authority, nested-layout, raw-versus-received tie and native-manifest-superset repairs.",
+    "scope": "Private full-family exact-tie ranks and primary/sensitivity descriptions; original BH denominators and unavailable cases preserved; no acceptance cutoff."
+  },
+  "resource_observation_test_first": {
+    "phase": "tests authored; hosted red pending; implementation absent",
+    "helper_methods": 9,
+    "consumer_methods": 2,
+    "helper_path": "scripts/tests/test_kabuki_enrichment_resources.py",
+    "helper_sha256": "2650bbc20dfae55ee9e402106e8953683651922a7a16693e246e00cf6302c647",
+    "consumer_path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+    "consumer_sha256": "6f7bf7dbbaa2c7e56876f024a55d92df6d6767b00bd2e794c1e55a5612afc724",
+    "reviewer": "/root/empirical_contract",
+    "decision": "No blocking finding after reaping/RUSAGE_CHILDREN checks and original timeout-identity controls.",
+    "scope": "Pure shared serial waited-child observations; no new runner, deadline or extra command; no paired-performance acceptance."
+  },
+  "clean_image_native_observation": {
+    "candidate_revision": "03e5f41b75a4e641f68319212bfd62f85d6d914a",
+    "tested_merge_revision": "445082e322e62dab6a3e7a174e8d80bf50ca7b8c",
+    "run_id": 52759991122,
+    "job_id": 163300995499,
+    "conclusion": "failure",
+    "artifact_id": 18244289259,
+    "artifact_bytes": 6473,
+    "artifact_verified_sha256": "cd4752cc9227d12f2ba56938690b9bbc13e14a678ac1ce8715a87ee8497da912",
+    "reviewer": "/root/native_profile_repair",
+    "observed": "R 4.5.2 starts, but all seven required enrichment packages are MISSING. Preflight exits 1; no 13-file, eight-function or compiled-dependency comparison ran. Missing installation is not an installed-byte mismatch.",
+    "private_inputs_accessed": false,
+    "native_runtime_admitted": false
+  },
+  "native_preservation_repair_observation": {
+    "candidate_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+    "tested_merge_revision": "400ba9d53fb87618b58b79d67c1f51628eaebd6d",
+    "run_id": 52754788624,
+    "job_id": 163283028443,
+    "conclusion": "success",
+    "artifact_id": 18244812079,
+    "artifact_bytes": 11088581,
+    "artifact_verified_sha256": "3755b05b53b96c86073a2bdedbbf7d396c7e506dd71a45b6ae59bc7806e8bf9c",
+    "preservation_tests_passed": 45,
+    "preservation_log_sha256": "b6b74d67ff1be9f0987c5b66ace2f3bcfd5f5002ebaad7c437edccdbd57d0db5",
+    "numeric_comparisons": 96165,
+    "maximum_absolute_error": 4.440892098500626e-16,
+    "tested_sets": 15995,
+    "native_tail_mismatches": 1474,
+    "precise_tail_mismatches": 122,
+    "diagnostic_tail_parity": false,
+    "replacement": false,
+    "scientific_admission": false,
+    "scope": "Public synthetic replay at the stated older source. Relevant R and preservation blobs unchanged on 03e5f41b; fresh current-head receiving still required.",
+    "reviewer": "/root/empirical_contract"
   }
 }

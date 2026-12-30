@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import os
+import resource
 import signal
 import stat
 import subprocess
@@ -14,6 +15,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from test_kabuki_enrichment_inputs import invented_fixture, tsv
@@ -1042,6 +1044,100 @@ class EmpiricalReceiving(unittest.TestCase):
             self.assertEqual(code, 0 if name == "completed" else 1)
             run.assert_called_once_with(self.root, self.private, self.reference, self.output)
             self.assertNotIn("invented forbidden", output.getvalue())
+
+
+class CommandResourceControls(unittest.TestCase):
+    def usage(self, user, system, reads, writes, rss=9000):
+        return SimpleNamespace(
+            ru_utime=user,
+            ru_stime=system,
+            ru_inblock=reads,
+            ru_oublock=writes,
+            ru_maxrss=rss,
+        )
+
+    def execute(self, folder, *, code=0, samples=None, timeout=False):
+        child = MagicMock(pid=700001, returncode=None)
+        original = subprocess.TimeoutExpired(["invented"], 1)
+        waits = 0
+        reads = 0
+        values = iter(samples)
+
+        def waited(timeout):
+            nonlocal waits
+            waits += 1
+            if waits == 1 and original_timeout:
+                raise original
+            child.returncode = -signal.SIGTERM if original_timeout else code
+            return child.returncode
+
+        def sampled(who):
+            nonlocal reads
+            self.assertEqual(who, resource.RUSAGE_CHILDREN)
+            reads += 1
+            if reads > 1:
+                self.assertIsNotNone(child.returncode)
+            value = next(values)
+            if isinstance(value, BaseException):
+                raise value
+            return value
+
+        original_timeout = timeout
+        child.wait.side_effect = waited
+        with (
+            patch.object(empirical.subprocess, "Popen", return_value=child),
+            patch.object(empirical.os, "killpg"),
+            patch("resource.getrusage", side_effect=sampled),
+        ):
+            if timeout:
+                with self.assertRaises(subprocess.TimeoutExpired) as caught:
+                    empirical.run_private(["invented"], folder, "command", 1)
+                self.assertIs(caught.exception, original)
+            elif code:
+                with self.assertRaises(ValueError):
+                    empirical.run_private(["invented"], folder, "command", 1)
+            else:
+                empirical.run_private(["invented"], folder, "command", 1)
+        return json.loads((folder / "command-execution.json").read_text())
+
+    def test_serial_counters_preserve_success_failure_timeout_and_lifetime_peak(self):
+        for code, timeout, status in (
+            (0, False, "succeeded"),
+            (7, False, "failed"),
+            (0, True, "timed_out"),
+        ):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as temporary:
+                receipt = self.execute(
+                    Path(temporary),
+                    code=code,
+                    timeout=timeout,
+                    samples=[self.usage(12.0, 2.0, 10, 20), self.usage(13.5, 2.25, 12, 23)],
+                )
+                self.assertEqual(receipt["status"], status)
+                self.assertIsNone(receipt["resource_unavailable_reason"])
+                observed = receipt["resource_observation"]
+                self.assertEqual(observed["user_cpu_seconds"], 1.5)
+                self.assertEqual(observed["system_cpu_seconds"], 0.25)
+                self.assertEqual(observed["filesystem_input_operations"], 2)
+                self.assertEqual(observed["filesystem_output_operations"], 3)
+                self.assertEqual(observed["children_lifetime_max_rss_kib_linux"], 9000)
+                self.assertFalse(observed["performance_acceptance"])
+
+    def test_unavailable_accounting_preserves_original_process_outcome(self):
+        for samples in (
+            [OSError("invented accounting failure"), self.usage(1.0, 1.0, 1, 1)],
+            [self.usage(2.0, 1.0, 1, 1), self.usage(1.0, 1.0, 1, 1)],
+            [self.usage(1.0, 1.0, 1, 1), OSError("invented late accounting failure")],
+        ):
+            for code, timeout in ((0, False), (7, False), (0, True)):
+                with self.subTest(code=code), tempfile.TemporaryDirectory() as temporary:
+                    receipt = self.execute(
+                        Path(temporary), code=code, samples=samples, timeout=timeout
+                    )
+                    status = "timed_out" if timeout else "succeeded" if code == 0 else "failed"
+                    self.assertEqual(receipt["status"], status)
+                    self.assertIsNone(receipt["resource_observation"])
+                    self.assertEqual(receipt["resource_unavailable_reason"], "unavailable")
 
 
 if __name__ == "__main__":

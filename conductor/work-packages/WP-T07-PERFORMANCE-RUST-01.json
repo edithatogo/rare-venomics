@@ -118,7 +118,9 @@
     "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
     "research/qualification/t07-empirical-consumer-2026-12-30/baseline.json",
     "scripts/kabuki_hosted_runtime.py",
-    "scripts/tests/test_kabuki_enrichment_runtime.py"
+    "scripts/tests/test_kabuki_enrichment_runtime.py",
+    "scripts/tests/test_kabuki_enrichment_diagnostics.py",
+    "scripts/tests/test_kabuki_enrichment_resources.py"
   ],
   "writers": [
     {
@@ -148,7 +150,6 @@
         "research/qualification/t07-platform-transport-2026-12-27/mapping-review.json",
         "research/qualification/t07-platform-transport-2026-12-27/review.json",
         "scripts/epic_reference.py",
-        "scripts/performance_profile.py",
         "scripts/qualify_mapping_comparators.py",
         "scripts/qualify_preprocessing.py",
         "scripts/tests/performance_harness_canary.py",
@@ -168,7 +169,6 @@
         "research/qualification/resource-counter-scope-2026-12-27/README.md",
         "research/qualification/resource-counter-scope-2026-12-27/qualification.json",
         "research/qualification/resource-counter-scope-2026-12-27/review.json",
-        "scripts/tests/replay_technical_array_repair.py",
         "scripts/tests/test_replay_technical_array_repair.py",
         "research/qualification/resource-counter-scope-2026-12-27/controls.json",
         "research/qualification/resource-counter-scope-2026-12-27/reproduced.json",
@@ -276,7 +276,10 @@
       "paths": [
         "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-native-profile-split.json",
         "scripts/kabuki_hosted_runtime.py",
-        "scripts/tests/test_kabuki_enrichment_runtime.py"
+        "scripts/tests/test_kabuki_enrichment_runtime.py",
+        "scripts/performance_profile.py",
+        "scripts/tests/replay_technical_array_repair.py",
+        "scripts/tests/test_kabuki_enrichment_resources.py"
       ]
     },
     {
@@ -292,7 +295,9 @@
       "paths": [
         "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-initial.json",
         "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-repairs.json",
-        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-native-profile-split.json"
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-native-profile-split.json",
+        "scripts/kabuki_enrichment_diagnostics.py",
+        "scripts/tests/test_kabuki_enrichment_diagnostics.py"
       ]
     },
     {
@@ -843,7 +848,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
-      "sha256": "1c462c22127728e98c336a6f1e2a24b64f9b5d8f96059d8ee9aa8cf2b3d35929"
+      "sha256": "c59a70bd976fce6b2450a13d525da3154ded7e22087a5a8a2123ca7479b2a2f7"
     },
     {
       "kind": "acceptance",
@@ -868,7 +873,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
-      "sha256": "4471c51aa09dda701e487cf6c08edf92f16eb2cba802db593c42ff71fb678cff"
+      "sha256": "6f7bf7dbbaa2c7e56876f024a55d92df6d6767b00bd2e794c1e55a5612afc724"
     },
     {
       "kind": "implementation",
@@ -954,6 +959,16 @@
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/historical-checksum-capture.json",
       "sha256": "aeae2f46f1ea52825643e469786fd3929c1555b0bfa65a8017abe9e26ac64ad1"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_diagnostics.py",
+      "sha256": "41814b074ad917140147d25bd71f35c82f37171ec9204fc3c811db2a9d30a17a"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_resources.py",
+      "sha256": "2650bbc20dfae55ee9e402106e8953683651922a7a16693e246e00cf6302c647"
     }
   ],
   "exclusions": [
