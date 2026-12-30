@@ -139,15 +139,11 @@ follow [Conductor](conductor/index.md) and the
 
    Evidence and remaining limitation: [Rust
    catalogue](tools/catalogue/README.md) and [source-bound
-   publisher](tools/hf-release/README.md). At [PR203][pr203-receiving], the
-   publisher verified the 30 inputs then registered. Of the 29 core
-   accessions, 25 had selected original files registered and four retained
-   rights, source-link or metadata-only dispositions. The [30 December
-   Bronze receipt][bronze-dec30] covers 67 registered releases across all
-   three streams. Coverage applies to the exact manifest
-   objects. Whole studies, private copies and scientific use have separate
-   requirements. See [automatic pickup][bronze-pickup] for how to register
-   the next reviewed release.
+   publisher](tools/hf-release/README.md). [PR203 receiving][pr203-receiving]
+   verifies all 30 registered input releases. Of the 29 core accessions, 25
+   have selected original-file registrations; four retain explicit
+   rights, source-link or metadata-only dispositions. Registration is not
+   scientific admission or a claim that every original file is mirrored.
 
 2. Capability: Molecular preprocessing and inference
 
@@ -267,14 +263,13 @@ readback. The [source dispositions](research/experiments/source-dispositions.jso
 distinguish selected originals, source-linked material and holds; [publication
 receiving evidence][published-inputs] records the files verified on the Hub.
 
-[Bronze, Silver and Gold][medallion-status] have operating workflows.
-Bronze records selected sources and checksums. Silver publishes reviewed
-tables and metadata within each release's permissions. The Gold catalogue
-records which analyses are eligible or held. A catalogue entry alone cannot
-supply an effect estimate. The [expansion plan][medallion-track] tracks the
-remaining backup, feature, graph and analysis work. Quantitative analyses
-read immutable files directly. Native molecular matrices retain their
-assay formats. The existing
+The [medallion expansion](conductor/tracks/t08-graphrag-factorial/index.md)
+is planned. Its [canonical milestones](conductor/dependencies.json) cover
+complete eligible dataset backup, a harmonized Silver feature lake, layered
+hybrid GraphRAG and modular factorial analysis workflows. The planned graph
+will guide discovery and routing; quantitative analyses will read immutable
+files directly. Native molecular matrices stay in suitable formats rather
+than being forced into a clinical CDM. The existing
 [limma-rust](https://github.com/edithatogo/limma-rust) fork owns its numerical
 implementation; this repository owns exact input and receiving qualification.
 See the [integration contract](research/repository-integration.md) and the
@@ -431,10 +426,6 @@ continuity.
 [n1-status]: conductor/tracks/t07-backend-qualification/n1.md
 [canonical-history]: research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 [t09-receiving]: research/qualification/t09-estate-schedule-2026-12-08.md
-[medallion-status]: research/medallion-layout.md#current-scientific-and-operational-status
-[medallion-track]: conductor/tracks/t08-graphrag-factorial/index.md
-[bronze-pickup]: research/medallion-layout.md#automatic-bronze-pickup
-[bronze-dec30]: https://github.com/edithatogo/rare-venomics/actions/runs/52655891305
 [published-inputs]: research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json
 [cpg-results]: research/qualification/kabuki-cpg-completion-2026-12-10.md
 [pr203-receiving]: <https://github.com/edithatogo/rare-venomics/pull/203>
