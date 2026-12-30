@@ -4,7 +4,11 @@ set -euo pipefail
 umask 077
 test "$#" = 1 || { echo 'Usage: setup.sh NEW_RUNTIME_DIRECTORY' >&2; exit 2; }
 test "$(uname -sm)" = "Linux x86_64"
-[[ "$(uv --version)" =~ ^uv\ 0\.13\.15(\ |$) ]]
+required="uv 0.13.15"
+if ! version="$(uv --version)" || [[ "$version" != "$required" && "$version" != "$required "* ]]; then
+  printf 'Nextflow setup requires %s. Check the version input in nextflow-qualification.yml.\n' "$required" >&2
+  exit 1
+fi
 here="$(cd "$(dirname "$0")" && pwd -P)"
 # Refuse an existing prefix, including partially installed or linked directories.
 mkdir -- "$1"
