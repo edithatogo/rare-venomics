@@ -8,6 +8,7 @@ import io
 import json
 import math
 import os
+import resource
 import shutil
 import signal
 import subprocess
@@ -16,7 +17,9 @@ from pathlib import Path
 from types import FrameType
 from typing import Any, NoReturn, cast
 
+import kabuki_enrichment_diagnostics as diagnostics
 import kabuki_enrichment_inputs as inputs
+import performance_profile
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = "research/contracts/kabuki-enrichment-empirical-v1.json"
@@ -260,6 +263,11 @@ def run_private(
         raise KeyboardInterrupt
 
     check(1 <= termination_grace_seconds <= 30)
+    before_usage: resource.struct_rusage | None = None
+    try:
+        before_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    except Exception:
+        pass
     started = time.monotonic()
     outcome = "not_started"
     returncode: int | None = None
@@ -304,6 +312,16 @@ def run_private(
                 returncode = process.returncode
         check(returncode == 0)
     finally:
+        elapsed = time.monotonic() - started
+        observation: Record | None = None
+        if returncode is not None:
+            try:
+                observation = performance_profile.waited_child_observation(
+                    before_usage, resource.getrusage(resource.RUSAGE_CHILDREN)
+                )
+            except Exception:
+                # Descriptive accounting cannot replace a command's original outcome.
+                pass
         try:
             inputs.qc.private_json(
                 folder / f"{label}-execution.json",
@@ -313,7 +331,11 @@ def run_private(
                     "exit_code": returncode,
                     "timeout_seconds": seconds,
                     "termination_grace_seconds": termination_grace_seconds,
-                    "elapsed_seconds": time.monotonic() - started,
+                    "elapsed_seconds": elapsed,
+                    "resource_observation": observation,
+                    "resource_unavailable_reason": None
+                    if observation is not None
+                    else "unavailable",
                 },
             )
         finally:
@@ -333,6 +355,8 @@ def source_identity(root: Path) -> Record:
             NATIVE,
             RUST,
             "scripts/kabuki_empirical_enrichment.py",
+            "scripts/kabuki_enrichment_diagnostics.py",
+            "scripts/performance_profile.py",
             "tools/sesame-rs/Cargo.lock",
             ".github/workflows/kabuki-private-inputs.yml",
         )
@@ -617,13 +641,58 @@ def run(root: Path, folder: Path, reference: Path, output: Path) -> Record:
         inputs.checked_file(reference, contract["reactome"])
         receipt = failure_receipt("assessment", identity)
         receipt["families"] = families
+        diagnostic_pin: Record | None = None
         if all(family["status"] == "completed" for family in families.values()):
+            stage = "assessment"
+            exchanges = {family: output / family / "exchange" for family in inputs.FAMILIES}
+            expected: Record = {}
+            total_bytes = 0
+            try:
+                for family, exchange in exchanges.items():
+                    pins: Record = {}
+                    for name in diagnostics.FILES:
+                        path = exchange / name
+                        check(path.is_file() and not path.is_symlink())
+                        size = path.stat().st_size
+                        total_bytes += size
+                        check(0 < size <= diagnostics.MAX_FILE_BYTES)
+                        check(total_bytes <= diagnostics.MAX_TOTAL_BYTES)
+                        pins[name] = inputs.file_pin(path)
+                    expected[family] = {
+                        **contract["families"][family],
+                        "generator_sha256": source["empirical_files"][NATIVE],
+                        "universe_sha256": received["outputs"][f"{family}-universe.tsv"]["sha256"],
+                        "foreground_sha256": received["outputs"][f"{family}-foreground.tsv"][
+                            "sha256"
+                        ],
+                        "files": pins,
+                    }
+                diagnostic_path = output / "diagnostics.json"
+                diagnostics.write_diagnostics(
+                    exchanges, diagnostic_path, identity=identity, expected=expected
+                )
+                diagnostic_pin = inputs.file_pin(diagnostic_path)
+            except Exception as error:
+                inputs.qc.private_json(
+                    output / "diagnostics-failure.json",
+                    {
+                        "stage": stage,
+                        "error_type": type(error).__name__,
+                        "error": str(error)[:16384],
+                    },
+                )
+                raise
             receipt.update(status="completed", failure_stage=None)
         stage = "receipt"
         validate_public_receipt(receipt)
         inputs.qc.private_json(
             output / "receipt.json",
-            {"public": receipt, "input_receiving": received, "source": source},
+            {
+                "public": receipt,
+                "input_receiving": received,
+                "source": source,
+                "diagnostics": diagnostic_pin,
+            },
         )
         return receipt
     except Exception:

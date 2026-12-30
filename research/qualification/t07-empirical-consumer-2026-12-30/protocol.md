@@ -116,13 +116,40 @@ to obtain a pass. An incomplete recurrence family cannot supply a complete BH
 comparison. Numerical disagreement requires recorded attribution; a diagnostic
 difference is not automatically a candidate error or native error.
 
-Ranking assessment remains unavailable in this implementation. The prospective
-extension is a descriptive comparison using average ranks for exact ties and
-an unavailable result for undefined cases. No rank-correlation acceptance
-cutoff is introduced. Existing numerical and significance checks do not imply
-that ranking assessment has been completed. Invocation receipts record elapsed
-wall time; resource profiling and a paired performance comparison also remain
-outstanding. Timing alone does not establish a speed or efficiency claim.
+Assess ranking descriptively with Spearman correlation using average ranks for
+exact ties. Rank the native received p-values and original complete-family
+adjusted p-values against their independent Rust recurrence counterparts.
+Do not rank the preserved raw native tails in place of received values or merge
+distinct values using numerical tolerance. Fewer than two pairs and constant
+vectors are explicitly undefined. If any recurrence result in a collection is
+unavailable, its complete-family ranking and significance comparison are
+unavailable, including when the failed term lies outside a later intersection.
+No rank-correlation acceptance cutoff is introduced.
+
+Compare primary and sensitivity results by collection and set identifier.
+Preserve source-family adjusted p-values, unmatched terms and untested
+dispositions. Never recompute BH on the intersection. Record inclusive 0.05
+significance agreement and directional discordance without a numerical-tolerance
+exception. These are descriptive computational comparisons; they do not imply
+biological replication or additional independent observations.
+
+Bind the private diagnostics to the same source, tree, run, attempt and contract
+as the consumer. Require the authoritative input-contract tested and selected
+counts and the generator, universe and foreground identities. Pin all seven
+consumed exchange files by size and SHA-256 after the existing native/Rust
+validation. Validate consumed native manifest entries while preserving the full
+manifest identity, including unconsumed exports. Keep diagnostic aggregate
+results and failure details private; the public receipt schema is unchanged.
+
+Invocation receipts retain elapsed wall time and descriptive serial
+RUSAGE_CHILDREN observations after reaping the direct child. CPU seconds and
+filesystem operation counts are deltas. Linux RSS is the waited-child lifetime
+high-water mark, not a per-command or complete process-tree peak. Unavailable
+or invalid accounting remains unavailable and cannot replace the original
+command result or exception. These observations have no performance acceptance
+threshold. Detailed profiling and a paired comparison of equivalent workloads
+remain separate outstanding work; neither elapsed time nor these counters
+establish a speed or efficiency claim.
 
 ## Containment, review and interpretation
 

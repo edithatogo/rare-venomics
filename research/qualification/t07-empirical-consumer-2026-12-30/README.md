@@ -99,8 +99,11 @@ pooled DNA sample. GSE152427 requires qualified affected identifiers and
 mutation classes. None receives automatic acceptance from the Kabuki result.
 
 RNA datasets and unresolved methylation/RNA pairing are outside this selected-CpG
-consumer. Ranking diagnostics, resource profiling, paired performance and any
-broader observation window retain their explicit outstanding status. The native
+consumer. Private ranking diagnostics and descriptive waited-child resource
+accounting have a tests-first implementation candidate; current hosted
+qualification and actual empirical assessment remain outstanding. Detailed
+resource profiling, paired performance and any broader observation window
+retain their explicit outstanding status. The native
 reference remains in place; no default backend or consumer-admission record is
 changed by this package.
 

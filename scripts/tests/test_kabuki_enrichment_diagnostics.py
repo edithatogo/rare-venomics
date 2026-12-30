@@ -164,6 +164,23 @@ class SpearmanControls(unittest.TestCase):
             0.5,
         )
 
+    def test_large_integer_values_keep_exact_order_and_ties(self):
+        for base in (2**53, -(2**53) - 4):
+            with self.subTest(base=base):
+                result = diagnostics.spearman(
+                    [base, base + 1, base + 2], [base + 1, base, base + 2]
+                )
+                self.assertEqual(result["status"], "computed")
+                self.assertEqual(result["rho"], 0.5)
+        base = 2**53
+        self.assertEqual(
+            diagnostics.spearman(
+                [base, float(base), base + 1, base + 2],
+                [base + 1, base, float(base), base + 2],
+            )["rho"],
+            0.5,
+        )
+
     def test_undefined_and_incomplete_are_explicit(self):
         for left, right, status, reason, pairs in (
             ([], [], "undefined", "fewer_than_two_pairs", 0),

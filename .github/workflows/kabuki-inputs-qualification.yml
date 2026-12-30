@@ -8,6 +8,12 @@ on:
       - 'scripts/kabuki_enrichment_inputs.py'
       - 'scripts/kabuki_empirical_enrichment.py'
       - 'scripts/kabuki_hosted_runtime.py'
+      - 'scripts/kabuki_enrichment_diagnostics.py'
+      - 'scripts/performance_profile.py'
+      - 'scripts/tests/replay_technical_array_repair.py'
+      - 'scripts/tests/qualify_reference.R'
+      - 'scripts/tests/test_kabuki_enrichment_diagnostics.py'
+      - 'scripts/tests/test_kabuki_enrichment_resources.py'
       - 'scripts/tests/test_kabuki_enrichment_runtime.py'
       - 'scripts/tests/kabuki_enrichment_reference.R'
       - 'scripts/tests/test_kabuki_empirical_enrichment.py'
@@ -29,6 +35,12 @@ on:
       - 'scripts/kabuki_enrichment_inputs.py'
       - 'scripts/kabuki_empirical_enrichment.py'
       - 'scripts/kabuki_hosted_runtime.py'
+      - 'scripts/kabuki_enrichment_diagnostics.py'
+      - 'scripts/performance_profile.py'
+      - 'scripts/tests/replay_technical_array_repair.py'
+      - 'scripts/tests/qualify_reference.R'
+      - 'scripts/tests/test_kabuki_enrichment_diagnostics.py'
+      - 'scripts/tests/test_kabuki_enrichment_resources.py'
       - 'scripts/tests/test_kabuki_enrichment_runtime.py'
       - 'scripts/tests/kabuki_enrichment_reference.R'
       - 'scripts/tests/test_kabuki_empirical_enrichment.py'
@@ -231,10 +243,17 @@ jobs:
             -m unittest discover -s scripts/tests \
             -p 'test_kabuki*enrichment*.py' -v \
             2>&1 | tee artifacts/verification/kabuki-inputs/synthetic.log
+          for pattern in test_performance_profile.py test_replay_technical_array_repair.py; do
+            uv run --project tools/hf-release --frozen --python 3.15.2 python \
+              -m coverage run --branch --append \
+              --data-file=artifacts/verification/kabuki-inputs/.coverage \
+              -m unittest discover -s scripts/tests -p "$pattern" -v \
+              2>&1 | tee -a artifacts/verification/kabuki-inputs/resource-regressions.log
+          done
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             -m coverage report \
             --data-file=artifacts/verification/kabuki-inputs/.coverage \
-            --include='*/scripts/kabuki_enrichment_inputs.py,*/scripts/kabuki_empirical_enrichment.py,*/scripts/kabuki_hosted_runtime.py' \
+            --include='*/scripts/kabuki_enrichment_inputs.py,*/scripts/kabuki_empirical_enrichment.py,*/scripts/kabuki_hosted_runtime.py,*/scripts/kabuki_enrichment_diagnostics.py,*/scripts/performance_profile.py' \
             --show-missing | tee artifacts/verification/kabuki-inputs/coverage.txt
       - name: Check exact candidate ownership
         run: |
@@ -275,6 +294,11 @@ jobs:
             scripts/kabuki_input_ownership.py \
             scripts/kabuki_empirical_enrichment.py \
             scripts/kabuki_hosted_runtime.py \
+            scripts/kabuki_enrichment_diagnostics.py \
+            scripts/performance_profile.py \
+            scripts/tests/replay_technical_array_repair.py \
+            scripts/tests/test_kabuki_enrichment_diagnostics.py \
+            scripts/tests/test_kabuki_enrichment_resources.py \
             scripts/tests/test_kabuki_enrichment_runtime.py \
             scripts/tests/test_kabuki_empirical_enrichment.py \
             scripts/tests/test_kabuki_empirical_enrichment_processes.py \
@@ -285,6 +309,11 @@ jobs:
             scripts/kabuki_input_ownership.py \
             scripts/kabuki_empirical_enrichment.py \
             scripts/kabuki_hosted_runtime.py \
+            scripts/kabuki_enrichment_diagnostics.py \
+            scripts/performance_profile.py \
+            scripts/tests/replay_technical_array_repair.py \
+            scripts/tests/test_kabuki_enrichment_diagnostics.py \
+            scripts/tests/test_kabuki_enrichment_resources.py \
             scripts/tests/test_kabuki_enrichment_runtime.py \
             scripts/tests/test_kabuki_empirical_enrichment.py \
             scripts/tests/test_kabuki_empirical_enrichment_processes.py \
@@ -293,7 +322,8 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             -m pyright scripts/kabuki_enrichment_inputs.py scripts/kabuki_input_ownership.py \
               scripts/kabuki_empirical_enrichment.py \
-            scripts/kabuki_hosted_runtime.py
+              scripts/kabuki_hosted_runtime.py \
+              scripts/kabuki_enrichment_diagnostics.py scripts/performance_profile.py
       - name: Retain public synthetic qualification
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -315,6 +345,10 @@ jobs:
     env:
       PYTHONWARNINGS: error
       REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+      MAKEFLAGS: -j2
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -325,16 +359,115 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
-      - name: Inspect the unchanged public native image before any R installation
+      - name: Install the existing public reference dependencies
+        timeout-minutes: 14
         run: |
           set -euo pipefail
           test "$(git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s  %s\n' \
+            '6b152e1a31e86d43a0c77aeffbf2d11051ccc6647309c0b3684a159250b735e9' \
+            'scripts/tests/qualify_reference.R' | sha256sum --check --status
+          umask 077
+          setup="$GITHUB_WORKSPACE/artifacts/verification/kabuki-native-setup"
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/verification"
+          mkdir "$setup" "$setup/inputs" "$setup/output" "$setup/scratch"
+          INSTALL_STARTED_UTC="$(date -u +%FT%TZ)"
+          install_started_seconds="$SECONDS"
+          set +e
+          timeout --signal=TERM --kill-after=10s 810s \
+            Rscript --vanilla scripts/tests/qualify_reference.R \
+            "$setup/inputs" "$setup/output" install "$setup/scratch" \
+            > "$setup/install.stdout" 2> "$setup/install.stderr"
+          INSTALL_EXIT="$?"
+          INSTALL_ELAPSED_SECONDS="$((SECONDS - install_started_seconds))"
+          set -e
+          printf '%s\n' "$INSTALL_STARTED_UTC" "$INSTALL_ELAPSED_SECONDS" "$INSTALL_EXIT" \
+            > "$setup/install-status.txt"
+          exit "$INSTALL_EXIT"
+      - name: Retain bounded public setup logs and original status
+        if: always()
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          umask 077
+          uv run --project tools/hf-release --frozen --python 3.15.2 python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          folder = Path("artifacts/verification/kabuki-native-setup")
+          folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+          limit = 8 * 1024 * 1024
+          evidence = {}
+          for name in ("install.stdout", "install.stderr"):
+              path = folder / name
+              if not path.is_file() or path.is_symlink():
+                  evidence[name] = {"missing": True, "truncated": False}
+                  continue
+              digest = hashlib.sha256()
+              size = 0
+              with path.open("rb") as stream:
+                  while block := stream.read(1024 * 1024):
+                      digest.update(block)
+                      size += len(block)
+              row = {"original_bytes": size, "original_sha256": digest.hexdigest(),
+                     "missing": False, "truncated": size > limit}
+              with path.open("rb") as stream:
+                  retained = stream.read(limit)
+              (folder / (name + ".retained")).write_bytes(retained)
+              row["retained_sha256"] = hashlib.sha256(retained).hexdigest()
+              row["retained_bytes"] = len(retained)
+              evidence[name] = row
+          status = folder / "install-status.txt"
+          started = elapsed = code = None
+          if status.is_file() and not status.is_symlink() and status.stat().st_size <= 1024:
+              fields = status.read_text().splitlines()
+              if len(fields) == 3 and fields[1].isdigit() and fields[2].isdigit():
+                  started, elapsed, code = fields[0], int(fields[1]), int(fields[2])
+          complete = code == 0 and not any(
+              row["truncated"] or row["missing"] for row in evidence.values())
+          receipt = {"schema": "kabuki-public-runtime-setup-v1",
+                     "source_revision": os.environ["GITHUB_SHA"],
+                     "run_id": os.environ["GITHUB_RUN_ID"],
+                     "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                     "declared_image": os.environ["REFERENCE_IMAGE"],
+                     "started_utc": started,
+                     "elapsed_seconds": elapsed,
+                     "elapsed_scope": "Integer shell provisioning clock; no performance acceptance",
+                     "exit_code": code, "status": "completed" if complete else "failed",
+                     "logs": evidence, "empirical_inputs_accessed": False,
+                     "scientific_admission": False, "production_adoption": False}
+          (folder / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print("Public reference setup: " + receipt["status"])
+          raise SystemExit(0 if complete else 1)
+          PY
+      - name: Inspect installed bytes with the unchanged strict native probe
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=10s 210s \
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             scripts/kabuki_hosted_runtime.py \
             --out artifacts/verification/kabuki-native-runtime \
             --image "$REFERENCE_IMAGE"
+      - name: Retain bounded public installation evidence
+        if: always()
+        timeout-minutes: 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-native-setup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/verification/kabuki-native-setup/receipt.json
+            artifacts/verification/kabuki-native-setup/install.stdout.retained
+            artifacts/verification/kabuki-native-setup/install.stderr.retained
+            artifacts/verification/kabuki-native-setup/output/repositories.tsv
+            artifacts/verification/kabuki-native-setup/output/installed-packages.tsv
+          if-no-files-found: error
+          retention-days: 14
       - name: Retain software-only runtime evidence and failure diagnostics
         if: always()
+        timeout-minutes: 1
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: kabuki-native-runtime-${{ github.run_id }}-${{ github.run_attempt }}

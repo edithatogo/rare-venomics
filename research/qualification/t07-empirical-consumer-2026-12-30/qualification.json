@@ -16,7 +16,7 @@
     "strict_job_id": 163211436665,
     "python_red_observed": "Original native-hook diagnostics report ModuleNotFoundError for kabuki_empirical_enrichment before the implementation existed."
   },
-  "candidate_qualification": "pending",
+  "candidate_qualification": "Implementation source reviewed; fresh hosted focused/full qualification pending",
   "independent_review": "initial changes-requested reviews preserved; affected-source repair reviews conditionally accept observed focused scope, subject to full gates and exact receiving",
   "actual_private_execution": false,
   "empirical_scientific_qualification": "unexecuted",
@@ -215,13 +215,73 @@
       "kind": "implementation",
       "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
       "sha256": "4471c51aa09dda701e487cf6c08edf92f16eb2cba802db593c42ff71fb678cff"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "c59a70bd976fce6b2450a13d525da3154ded7e22087a5a8a2123ca7479b2a2f7"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/performance_profile.py",
+      "sha256": "47cfe4412cd593cda0c30798ee6bfdbb4124c9f74b1ef5851070f473e8d9e749"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/tests/replay_technical_array_repair.py",
+      "sha256": "9539135488fb1ffc92efe13195c9dcad9d7dff072f7761f0051e2338ebec23cc"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "1b8a18f492f2374683c9aa64137381b8fa81b26d2d560e7895441d1f5a7847c3"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "research/contracts/kabuki-enrichment-empirical-v1.json",
+      "sha256": "7a499c529feee6b8574b30d0a9f65a85ecd4cbe9b8f5b9981302fb4e73a98e2d"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+      "sha256": "e2fc9f845b786008bdda77aa320caa89525b8db3d83d736a3dd2ad14b4518ff3"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+      "sha256": "d9640fb24b1eec85de5bb86f5fd1b0a15b64bff8fa6a911cbe37b3646f3e3cc7"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/kabuki_empirical_enrichment.py",
+      "sha256": "5bbced59e48e65614fd4976370bd4182cd6066f14413c311bd0904368ce1932e"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "sha256": "6f7bf7dbbaa2c7e56876f024a55d92df6d6767b00bd2e794c1e55a5612afc724"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_diagnostics.py",
+      "sha256": "41814b074ad917140147d25bd71f35c82f37171ec9204fc3c811db2a9d30a17a"
     }
   ],
   "outstanding_assessments": [
     "actual private receiving and both empirical comparisons",
-    "ranking assessment",
-    "resource profiling and paired performance",
-    "compiled native runtime identity and qualified hosted execution route",
+    "hosted qualification and empirical execution of private ranking diagnostics and descriptive resource accounting",
+    "detailed resource profiling and paired performance of equivalent workloads",
+    "compiled native runtime identity after the existing installation route and qualified hosted execution route",
     "governed detailed private evidence retention and review",
     "independent empirical scientific assessment"
   ],
@@ -663,7 +723,7 @@
     "native_runtime_admitted": false
   },
   "descriptive_diagnostics_test_first": {
-    "phase": "tests authored; hosted red pending; implementation absent",
+    "phase": "Actual hosted red observed; implementation candidate ready for independent source review and hosted green",
     "tests": 38,
     "path": "scripts/tests/test_kabuki_enrichment_diagnostics.py",
     "sha256": "41814b074ad917140147d25bd71f35c82f37171ec9204fc3c811db2a9d30a17a",
@@ -672,7 +732,7 @@
     "scope": "Private full-family exact-tie ranks and primary/sensitivity descriptions; original BH denominators and unavailable cases preserved; no acceptance cutoff."
   },
   "resource_observation_test_first": {
-    "phase": "tests authored; hosted red pending; implementation absent",
+    "phase": "Actual hosted red observed; shared extraction and private integration candidate await hosted green",
     "helper_methods": 9,
     "consumer_methods": 2,
     "helper_path": "scripts/tests/test_kabuki_enrichment_resources.py",
@@ -718,5 +778,128 @@
     "scientific_admission": false,
     "scope": "Public synthetic replay at the stated older source. Relevant R and preservation blobs unchanged on 03e5f41b; fresh current-head receiving still required.",
     "reviewer": "/root/empirical_contract"
+  },
+  "diagnostics_and_resources_red_observation": {
+    "candidate_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+    "tested_merge_revision": "009b6ba0e23839e06e20596dd029152b5d371f5e",
+    "run_id": 52763229496,
+    "job_id": 163309035165,
+    "conclusion": "failure",
+    "tests_executed": 82,
+    "errors": 84,
+    "error_categories": {
+      "missing_diagnostics_module": 1,
+      "missing_waited_child_observation": 69,
+      "missing_child_snapshot": 2,
+      "missing_resource_unavailable_reason": 3,
+      "missing_resource_observation": 9
+    },
+    "artifact_id": 18246391349,
+    "artifact_bytes": 5092,
+    "artifact_verified_sha256": "273de5f5397ad84ce759ab40f8d8edf7f3e4d40e00c26b214d6fdba45121720f",
+    "original_test_log_bytes": 94386,
+    "original_test_log_sha256": "47be5ba2ba9305eafc3963dc5c0d96eabf31bc03f0e9c6397d500486108d534a",
+    "reviewer": "/root/engineering_review",
+    "interpretation": "Expected missing capabilities, observed before implementation. The test count excludes the 38 diagnostics methods whose module could not import; subtest errors are not independent tests."
+  },
+  "tests_first_receiving_gates": {
+    "candidate_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+    "deterministic": {
+      "run_id": 52763229516,
+      "job_id": 163309034208,
+      "conclusion": "success",
+      "artifact_id": 18246211622,
+      "artifact_reported_sha256": "e31373fca44c0ae460a456bc073a02b1470282b5d31fd4c682097708946db038"
+    },
+    "repository_assurance": {
+      "run_id": 52763230063,
+      "executed_jobs": 10,
+      "all_executed_jobs": "success",
+      "separate_finding_identity_job": "skipped"
+    },
+    "privacy": {
+      "run_id": 52763229371,
+      "job_id": 163309191462,
+      "conclusion": "failure",
+      "historical_checksum_findings": 1,
+      "finding_line": 171,
+      "reviewed_nonsecret_count": 0,
+      "identifier_files_scanned": 34,
+      "identifier_files_selected": 34,
+      "supported_identifier_findings": 0,
+      "coverage_complete": true
+    },
+    "dependency_review": {
+      "run_id": 52763229371,
+      "job_id": 163309192270,
+      "conclusion": "success"
+    },
+    "scope": "Original tests-first revision only; not qualification of later implementation."
+  },
+  "private_retention_clarification": {
+    "owner_reply": "I don't have them",
+    "interpretation": "No existing enrichment results or failed-attempt logs need to be supplied; they will be generated. No approved private retention destination has been configured.",
+    "archive_delivery_configured": false,
+    "private_retention_configured": false,
+    "execution_opt_ins_enabled": false,
+    "next_dependency": "An approved workflow-writable archive source and private retention arrangement are required before actual private receiving and empirical execution."
+  },
+  "descriptive_diagnostics_source_review": {
+    "mode": "Independent source inspection only; hosted implementation qualification pending",
+    "integration_reviewers": [
+      "/root/engineering_review",
+      "/root/empirical_contract"
+    ],
+    "consumer_sha256": "72906d50a6d0e9daa3d1d18859cff2b8ee7c75677fce53abad9fa3771c20a5b7",
+    "consumer_test_sha256": "2209013c2d007618fe4a3d7c9dba9a78416851e11519c8ab8c5f2ed0177d93be",
+    "integration_decision": "No blocking or major source finding in same-job private diagnostics orchestration, public-schema preservation or waited-child accounting.",
+    "helper_reviewer": "/root/native_profile_repair",
+    "helper_decision": "No blocking behavior-preservation issue in shared extraction; sampling, process ownership, units and original failure precedence unchanged.",
+    "performance_helper_sha256": "a83357c242d2cbae6b7fd191a360d0acfc91ecc2e28bc144a3a0c98e4a989969",
+    "technical_replay_sha256": "42b3daf65dc01c9e8fdc48015d2488feebf07a6098abec3d577e325d5d9e5e84",
+    "diagnostics_review_correction": "Preserve validated exact integer values while sorting ranks; float conversion previously could manufacture ties above 2**53. Actual received probability domain remains unchanged. Focused regression added before first implementation qualification.",
+    "diagnostics_sha256": "640d6cefeb2c93970ba01968ef195713d919310ec1ffabfe413ebd6b0d96253d",
+    "diagnostics_test_sha256": "e02c034487f4d9f3c55472b26a392d082a5320659d4d0d15defa051171e3ad63",
+    "diagnostics_test_methods": 39,
+    "diagnostics_final_review": {
+      "reviewer": "/root/native_profile_repair",
+      "decision": "No blocking source issue after exact-integer ranking correction. Actual native/Rust schemas, full-family unavailable handling, original-q comparisons, private paths/pins/rechecks and exclusive output independently inspected."
+    },
+    "local_execution": "source reading, editing, generic artifact hashing and formatting only; no tests, lint, type checks or scientific execution"
+  },
+  "installed_runtime_qualification_candidate": {
+    "scope": "Public software installation followed by the unchanged strict native probe; no private data or private workflow activation",
+    "installer": "scripts/tests/qualify_reference.R",
+    "installer_sha256": "6b152e1a31e86d43a0c77aeffbf2d11051ccc6647309c0b3684a159250b735e9",
+    "reuse_evidence": {
+      "run_id": 52754788624,
+      "job_id": 163283028443,
+      "install_exit_code": 0,
+      "install_elapsed_seconds": 757.54,
+      "install_resource_sha256": "47420bf5be5a5333edd678e767a0610ea4c093775aa49fe009e8cac9aea7a7b8",
+      "installed_records_matching": 13,
+      "native_function_payloads_matching": 8,
+      "description_payloads_matching": 7
+    },
+    "bounds": {
+      "job_minutes": 20,
+      "install_seconds": 810,
+      "install_kill_grace_seconds": 10,
+      "probe_seconds": 210,
+      "probe_kill_grace_seconds": 10,
+      "retained_bytes_per_install_log": 8388608,
+      "artifact_retention_days": 14
+    },
+    "limits": [
+      "Existing public repositories are not a frozen transitive binary lock; unchanged strict installed-byte checks remain required.",
+      "Retained software inventories are not a reusable installed runtime and do not cover libraries first loaded by later empirical analysis.",
+      "Missing command status or truncated logs fail setup qualification; original clean-image missing-package failure remains preserved."
+    ],
+    "independent_workflow_review": {
+      "reviewer": "/root/native_profile_repair",
+      "workflow_sha256": "3f79f87f2d6c9bd43fdd27e3014e816cfd2c7f1251b067af6196f72b03e6739c",
+      "decision": "No blocking source finding. Original installation failures remain failed; bounded retention failure also skips the unchanged probe. Actual installed-runtime qualification pending."
+    },
+    "actual_installed_probe": "pending"
   }
 }

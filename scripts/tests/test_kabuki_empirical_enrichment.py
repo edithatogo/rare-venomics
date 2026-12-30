@@ -18,6 +18,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+import test_kabuki_enrichment_diagnostics as diagnostic_fixture
 from test_kabuki_enrichment_inputs import invented_fixture, tsv
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -46,12 +47,15 @@ class EmpiricalReceiving(unittest.TestCase):
         self.reference = self.root / "reactome.tsv"
         self.reference.write_bytes(b"invented public reference\n")
         self.payload, self.input_contract, _ = invented_fixture()
+        self.diagnostic_rows = diagnostic_fixture.invented_rows()
         for name in (
             *empirical.inputs.SOURCE_FILES,
             empirical.PROTOCOL,
             empirical.NATIVE,
             empirical.RUST,
             "scripts/kabuki_empirical_enrichment.py",
+            "scripts/kabuki_enrichment_diagnostics.py",
+            "scripts/performance_profile.py",
             "tools/sesame-rs/Cargo.lock",
             ".github/workflows/kabuki-private-inputs.yml",
         ):
@@ -244,7 +248,7 @@ class EmpiricalReceiving(unittest.TestCase):
             "diagnostic_native_tail_parity": True,
             "standalone_native_replacement_qualified": False,
             "scientific_admission": False,
-            "tested_sets": 11,
+            "tested_sets": 7,
             "empty_sets_retained": 2,
             "numeric_comparisons": 100,
             "diagnostic_errors": 0,
@@ -252,7 +256,7 @@ class EmpiricalReceiving(unittest.TestCase):
             "precise_tail_mismatches": 0,
             "diagnostic_bh_mismatches": 0,
             "diagnostic_decision_changes": 0,
-            "diagnostic_terms": 11,
+            "diagnostic_terms": 7,
             "native_exact_zero_fallbacks": 0,
             "native_urn_cases": 0,
             "native_urn_mismatches": 0,
@@ -269,17 +273,75 @@ class EmpiricalReceiving(unittest.TestCase):
         metadata = {
             "schema": "kabuki-enrichment-exchange-v1",
             "input_family": family,
+            "platform": "450K",
+            "build": "hg19",
+            "annotation_release": "IlluminaHumanMethylation450kanno.ilmn12.hg19@0.6.1",
+            "reactome_sha256": file_pin(self.reference)["sha256"],
             "reference_origin": "current_pinned_native",
             "original_source_qualified": "not_applicable",
             "native_family_received": "true",
+            "scientific_admission": "false",
             "container_digest": "not_asserted",
             "runtime_R": "4.5.2",
-            "runtime_platform": "invented-no-native-execution",
+            "runtime_platform": "x86_64-pc-linux-gnu",
+            "tested_probes": self.contract["families"][family]["tested"],
+            "selected_probes": self.contract["families"][family]["selected"],
             "universe_sha256": file_pin(self.private / f"{family}-universe.tsv")["sha256"],
             "foreground_sha256": file_pin(self.private / f"{family}-foreground.tsv")["sha256"],
             "generator_sha256": file_pin(self.root / empirical.NATIVE)["sha256"],
         }
         (folder / "metadata.tsv").write_bytes(tsv(["key", "value"], metadata.items()))
+        indices, intermediates = [], []
+        for collection, rows in self.diagnostic_rows[family].items():
+            for row in rows:
+                set_id, p, q = row["set_id"], row["p"], row["q"]
+                if p is None:
+                    disposition = "no_gene_in_tested_universe"
+                    indices.append([collection, set_id, 3, 0, disposition])
+                    intermediates.append(
+                        [collection, set_id, disposition, 0, "NA", "NA", 1, *(["NA"] * 7)]
+                    )
+                else:
+                    indices.append([collection, set_id, 3, 2, "tested"])
+                    intermediates.append(
+                        [collection, set_id, "tested", 2, 1, 1, 1, 0.2, 0.1, 2, p, p, q, q]
+                    )
+        (folder / "set-index.tsv").write_bytes(tsv(diagnostic_fixture.INDEX, indices))
+        (folder / "set-intermediates.tsv").write_bytes(
+            tsv(diagnostic_fixture.INTERMEDIATES, intermediates)
+        )
+        (folder / "sha256sums.txt").write_text(
+            "".join(
+                f"{file_pin(folder / name)['sha256']}  {name}\n"
+                for name in diagnostic_fixture.FILES[:3]
+            ),
+            encoding="utf-8",
+        )
+
+    def rust_exchange(self, folder, family):
+        tails, recurrence = [], []
+        for collection, rows in self.diagnostic_rows[family].items():
+            for row in rows:
+                if row["p"] is None:
+                    continue
+                tails.append(
+                    [
+                        collection,
+                        row["set_id"],
+                        row["p"],
+                        row["p"],
+                        row["rust_p"],
+                        row["p"],
+                        "false",
+                        "computed",
+                    ]
+                )
+                recurrence.append([collection, row["set_id"], row["rust_q"], "computed"])
+        (folder / "rust-tail-diagnostics.tsv").write_bytes(tsv(diagnostic_fixture.TAILS, tails))
+        (folder / "rust-recurrence-family.tsv").write_bytes(
+            tsv(diagnostic_fixture.RECURRENCE, recurrence)
+        )
+        write_json(folder / "summary.json", self.summary(family))
 
     def fake_process(self, command, **kwargs):
         self.assertEqual(kwargs["cwd"], self.root)
@@ -332,7 +394,7 @@ class EmpiricalReceiving(unittest.TestCase):
             elif event[0] == "native":
                 self.exchange(Path(command[-1]), event[1])
             else:
-                write_json(Path(command[-1]) / "summary.json", self.summary(event[1]))
+                self.rust_exchange(Path(command[-1]), event[1])
             if self.after_process is not None:
                 self.after_process(event, command)
             process.returncode = 0
@@ -361,7 +423,7 @@ class EmpiricalReceiving(unittest.TestCase):
                 "failure_stage": None,
                 "native_receiver_match": True,
                 "diagnostic_tail_parity": False,
-                "tested_sets": 11,
+                "tested_sets": 7,
                 "empty_sets_retained": 2,
                 "numeric_comparisons": 100,
                 "diagnostic_errors": 1,
@@ -630,9 +692,19 @@ class EmpiricalReceiving(unittest.TestCase):
             source["empirical_files"][empirical.NATIVE],
             file_pin(self.root / empirical.NATIVE)["sha256"],
         )
-        self.assertEqual(len(source["empirical_files"]), 8)
-        (self.root / empirical.RUST).write_bytes(b"changed candidate source\n")
-        self.assertNotEqual(empirical.source_identity(self.root), source)
+        self.assertEqual(len(source["empirical_files"]), 10)
+        for name in (
+            empirical.RUST,
+            "scripts/performance_profile.py",
+            "scripts/kabuki_enrichment_diagnostics.py",
+        ):
+            path = self.root / name
+            original = path.read_bytes()
+            self.assertEqual(source["empirical_files"][name], file_pin(path)["sha256"])
+            path.write_bytes(b"changed candidate source\n")
+            with self.subTest(source=name):
+                self.assertNotEqual(empirical.source_identity(self.root), source)
+            path.write_bytes(original)
         self.git.return_value = " M scripts/kabuki_empirical_enrichment.py"
         with self.assertRaises(ValueError):
             empirical.source_identity(self.root)
@@ -760,9 +832,37 @@ class EmpiricalReceiving(unittest.TestCase):
         self.assertEqual(self.handlers, self.original_handlers)
         private = json.loads((self.output / "receipt.json").read_text())
         self.assertEqual(private["public"], result)
+        self.assertEqual(set(private), {"public", "input_receiving", "source", "diagnostics"})
+        self.assertNotIn("diagnostics", result)
         self.assertEqual(
             private["input_receiving"]["receipt"], file_pin(self.private / "receipt.json")
         )
+        diagnostic_path = self.output / "diagnostics.json"
+        self.assertEqual(private["diagnostics"], file_pin(diagnostic_path))
+        diagnostics = json.loads(diagnostic_path.read_text())
+        self.assertEqual(diagnostics["schema"], "kabuki-enrichment-diagnostics-v1")
+        self.assertEqual(diagnostics["identity"], self.identity)
+        self.assertTrue(all(diagnostics[key] is False for key in empirical.DECISIONS))
+        for family in empirical.inputs.FAMILIES:
+            exchange = self.output / family / "exchange"
+            self.assertEqual(
+                diagnostics["sources"][family],
+                {
+                    **self.contract["families"][family],
+                    "generator_sha256": file_pin(self.root / empirical.NATIVE)["sha256"],
+                    "universe_sha256": file_pin(self.private / f"{family}-universe.tsv")["sha256"],
+                    "foreground_sha256": file_pin(self.private / f"{family}-foreground.tsv")[
+                        "sha256"
+                    ],
+                    "files": {name: file_pin(exchange / name) for name in diagnostic_fixture.FILES},
+                },
+            )
+            self.assertEqual(set(diagnostics["families"][family]), {"GO", "Reactome"})
+            for collection, count in (("GO", 4), ("Reactome", 3)):
+                observed = diagnostics["families"][family][collection]
+                self.assertEqual(observed["tested_sets"], count)
+                self.assertEqual(observed["untested_sets"], 1)
+                self.assertEqual(observed["native_received_vs_rust_recurrence"]["p"]["rho"], 1.0)
         for path in (self.output, *self.output.rglob("*")):
             expected = 0o700 if path.is_dir() else 0o600
             self.assertEqual(stat.S_IMODE(path.stat().st_mode), expected, str(path))
@@ -894,31 +994,70 @@ class EmpiricalReceiving(unittest.TestCase):
         )
         self.assertFalse((self.output / "primary").exists())
 
-    def test_failed_or_timed_out_primary_does_not_discard_sensitivity(self):
+    def test_failed_or_timed_out_family_retains_other_family_without_diagnostics(self):
         for index, (event, failure) in enumerate(
             (
                 (("native", "primary"), 7),
                 (("native", "primary"), subprocess.TimeoutExpired("invented native", 540)),
                 (("rust", "primary"), 9),
+                (("native", "sensitivity"), 7),
+                (("rust", "sensitivity"), 9),
             )
         ):
             self.process_outcomes = {event: failure}
             start = len(self.processes)
             result = self.run_attempt(f"family-failure-{index}")
             self.assert_failure(result, "assessment")
-            self.assertEqual(result["families"]["primary"], empirical.failed_family(event[0]))
-            self.assertEqual(result["families"]["sensitivity"]["status"], "completed")
-            self.assertIn(("rust", "sensitivity"), [p["event"] for p in self.processes[start:]])
+            other = "sensitivity" if event[1] == "primary" else "primary"
+            self.assertEqual(result["families"][event[1]], empirical.failed_family(event[0]))
+            self.assertEqual(result["families"][other]["status"], "completed")
+            self.assertIn(("rust", other), [p["event"] for p in self.processes[start:]])
             self.assertEqual(self.handlers, self.original_handlers)
-            execution = json.loads(
-                (
-                    self.root
-                    / f"data/silver/family-failure-{index}/primary"
-                    / f"{event[0]}-execution.json"
-                ).read_text()
-            )
+            attempt = self.root / f"data/silver/family-failure-{index}"
+            self.assertFalse((attempt / "diagnostics.json").exists())
+            self.assertIsNone(json.loads((attempt / "receipt.json").read_text())["diagnostics"])
+            execution = json.loads((attempt / event[1] / f"{event[0]}-execution.json").read_text())
             expected = "timed_out" if isinstance(failure, subprocess.TimeoutExpired) else "failed"
             self.assertEqual(execution["status"], expected)
+
+    def test_malformed_diagnostic_exchange_fails_assessment_without_public_text(self):
+        forbidden = "invented forbidden diagnostic detail"
+
+        def corrupt_probability(event, command):
+            if event == ("rust", "primary"):
+                path = Path(command[-1]) / "rust-tail-diagnostics.tsv"
+                rows = [line.split("\t") for line in path.read_text().splitlines()]
+                rows[1][diagnostic_fixture.TAILS.index("recurrence_p")] = forbidden
+                path.write_bytes(tsv(rows[0], rows[1:]))
+
+        self.after_process = corrupt_probability
+        with (
+            contextlib.redirect_stdout(io.StringIO()) as stdout,
+            contextlib.redirect_stderr(io.StringIO()) as stderr,
+        ):
+            code = empirical.main(
+                [
+                    "--inputs",
+                    str(self.private),
+                    "--reactome",
+                    str(self.reference),
+                    "--out",
+                    str(self.output),
+                ]
+            )
+        self.assertEqual(code, 1)
+        self.assert_failure(json.loads(stdout.getvalue()), "assessment")
+        self.assertNotIn(forbidden, stdout.getvalue())
+        self.assertNotIn("GO:0000001", stdout.getvalue())
+        self.assertEqual(stderr.getvalue(), "")
+        self.assertIn(("rust", "sensitivity"), [p["event"] for p in self.processes])
+        self.assertFalse((self.output / "diagnostics.json").exists())
+        failure_path = self.output / "diagnostics-failure.json"
+        failure = json.loads(failure_path.read_text())
+        self.assertEqual(failure["stage"], "assessment")
+        self.assertEqual(failure["error_type"], "ValueError")
+        self.assertLessEqual(len(failure["error"]), 16384)
+        self.assertEqual(stat.S_IMODE(failure_path.stat().st_mode), 0o600)
 
     def test_native_identity_and_post_candidate_exchange_are_both_checked(self):
         def changed_metadata(event, command):
@@ -972,6 +1111,8 @@ class EmpiricalReceiving(unittest.TestCase):
             (
                 self.private / "receipt.json",
                 self.root / empirical.NATIVE,
+                self.root / "scripts/performance_profile.py",
+                self.root / "scripts/kabuki_enrichment_diagnostics.py",
                 self.private / "primary-universe.tsv",
                 self.reference,
             )
@@ -988,6 +1129,9 @@ class EmpiricalReceiving(unittest.TestCase):
                 self.assert_failure(result, "recheck")
                 self.assertEqual(result["families"], {})
                 self.assertFalse((self.root / f"data/silver/recheck-{index}/receipt.json").exists())
+                self.assertFalse(
+                    (self.root / f"data/silver/recheck-{index}/diagnostics.json").exists()
+                )
             path.write_bytes(original)
 
     def test_final_receipt_and_attempt_reuse_cannot_overwrite_prior_bytes(self):
