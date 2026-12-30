@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Keep incomplete observations visible in assurance reports. Require observed run completions, check four T05 source totals and qualify the rights and version of an optional offline inventory export.",
+  "objective": "Keep workflow uv version changes under review and diagnose a broken Nextflow installation before downloading its runtime.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -14,7 +14,7 @@
     "T05.results"
   ],
   "integrator": "root",
-  "branch": "fix/qualify-coverage-and-inventory-evidence-20261230",
+  "branch": "fix/nextflow-runtime-update-review-20261230",
   "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
@@ -45,7 +45,7 @@
     "17 December receiving correction: qualify live issue/PR visibility with explicit read scopes; retain the initial limited sample and observation-only authority.",
     "GLiNER title pilot: preserve the existing observer and 17-label vocabulary; validate the exact local model assets and isolated hash-locked CPU runtime; compare rules and model on source-bound agent-adjudicated development cases, retaining abstention, exclusions, failures and resource measurements. Provisional scores and a small exposed reference do not admit automatic labels.",
     "17 December routing continuation: preserve the existing deterministic observer and add a separate read-only, source-bound route evaluation with residual-only CPU inference, pinned model bytes, bounded inputs, controlled outputs and explicit uncalibrated suggestions. Synthetic controls qualify software behavior only; real labelled holdout accuracy and advisory label activation remain separate incomplete gates.",
-    "Preserve the existing A02 and A07 workflow pinning checks when adopting GitHub commit-bound self-repository references. Recognize valid $/ paths, reject malformed paths and ref suffixes, and retain unpinned external-reference findings.",
+    "Preserve the existing A02 and A07 workflow pinning checks when adopting GitHub commit-bound self-repository references. Recognize valid $/ paths, reject malformed paths and ref suffixes, and retain unpinned external-reference findings. Verify Renovate's separate uses-with entry for astral-sh/uv. Keep earlier workflow groups. Test the exact setup script against a wrong version and a failed version command. Require both synthetic tables, cache checks, failure cases and restart on the PR and main.",
     "Repair all seven Python URL-substring fixture findings in the latest observed main SARIF: use exact parsed HTTPS endpoint identities, retain response and failure controls, add regression tests, and obtain fresh current-base CodeQL and required hosted checks without suppression. Provider alert-number state requires independent readback.",
     "Retain exact historical release manifest and source identities when current test fixtures are repaired; verify the two reviewed historical sources from the pinned pre-repair Git tree, preserving ordinary current-file integrity checks and read-only reuse of already complete historical Hub releases.",
     "20 December diagnostic continuation preserves the GLiNER 0.8 advisory threshold, model/runtime/source bounds and no-write contract while retaining every configured valid label score. The actual changed-source hosted comparison must distinguish score availability from model usefulness.",
@@ -399,7 +399,11 @@
         "research/qualification/release-metadata-readback-2026-12-27/inventory-context-2026-12-29.json",
         "research/qualification/release-metadata-readback-2026-12-27/inventory-context-2026-12-29.md",
         "scripts/a07_ops_telemetry_audit.py",
-        "scripts/tests/test_a07_ops_telemetry_audit.py"
+        "scripts/tests/test_a07_ops_telemetry_audit.py",
+        "renovate.json",
+        "research/qualification/nextflow-runtime-2026-12-30/README.md",
+        "scripts/tests/test_nextflow_qualification.py",
+        "tools/nextflow/setup.sh"
       ]
     },
     {
@@ -1061,6 +1065,26 @@
       "kind": "implementation",
       "path": "scripts/a07_workflow_health_monitor.py",
       "sha256": "601b92b4add5ecd1595ffdeb9befd2a6fe662e8b82198439b17656dd9a79c628"
+    },
+    {
+      "kind": "implementation",
+      "path": "renovate.json",
+      "sha256": "9146348562742cc8b1a78320cc9719fbca0352da33685b28b4aae8bf24b1ee7f"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/nextflow-runtime-2026-12-30/README.md",
+      "sha256": "c3c62f62d3c570315112c772c3131a2d2963a28a5de2e6aee7f313b5d6473959"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_nextflow_qualification.py",
+      "sha256": "4b96a08787f4157f2cfdff7c7193a88fd0281116e3faef03c76c467fb5f498ab"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/nextflow/setup.sh",
+      "sha256": "3db17a5ee549a1119ba8e19a25f394d34b2af383a58c250e70e12eee6cbae514"
     }
   ],
   "exclusions": [
@@ -1170,6 +1194,7 @@
     "The retrieval comparison takes the two advisory reader files to align the package size limit. Keep all entry limits, text views, the four MiB advisory budget and the read-only boundary.",
     "Return the T08 plan to its integrator for public gene name lookup. Retain the independent Silver and Gold receiving decisions, and refresh the current plan digest from 5a9ba665e6e55add97f05c8d73ae1b85ea371bbcf45ca28eedfd8f33431d2f62.",
     "The Assurance owner resumes both advisory reader paths after the package reader replay. The new record and registry bounds remain in force.",
-    "The optional inventory context is for offline verification. It grants no source rights, permission to expose participant data, A08 completion or approval to publish an export. The operational summaries grant no reliability or recovery target. Source totals cannot establish identity, independence, biological pairing or admission."
+    "The optional inventory context is for offline verification. It grants no source rights, permission to expose participant data, A08 completion or approval to publish an export. The operational summaries grant no reliability or recovery target. Source totals cannot establish identity, independence, biological pairing or admission.",
+    "Check version reporting and review rules only. Preserve the runtime pins, existing hosted executor, public release permissions and source restrictions. A configuration test does not establish bot activity or production adoption."
   ]
 }

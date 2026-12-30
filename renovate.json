@@ -5,6 +5,21 @@
   ],
   "packageRules": [
     {
+      "description": "Review workflow uv updates with the exact version required by strict verification and Nextflow setup",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepTypes": [
+        "uses-with"
+      ],
+      "matchPackageNames": [
+        "astral-sh/uv"
+      ],
+      "groupName": "pinned workflow uv runtime",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
       "description": "Review molecular-source workflow dependency changes before creating a PR that can execute source processing",
       "matchFileNames": [
         ".github/workflows/molecular-source.yml"

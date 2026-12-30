@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+
+import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import nextflow_qualification as nf
@@ -81,6 +84,96 @@ class Qualification(unittest.TestCase):
         self.out.mkdir()
         self.reference = {"a.json": b"one\n", "checks.sha256": b"test\n"}
         self.calls = []
+
+    def test_workflow_pin_and_runtime_update_review(self):
+        workflow = nf.ROOT / ".github/workflows/nextflow-qualification.yml"
+        steps = yaml.load(workflow.read_text(), Loader=yaml.BaseLoader)["jobs"]["nextflow"]["steps"]
+        [installer] = [s for s in steps if s.get("uses", "").startswith("astral-sh/setup-uv@")]
+        self.assertEqual(installer["with"]["version"], "0.13.15")
+        rules = json.loads((nf.ROOT / "renovate.json").read_bytes())["packageRules"]
+        runtime, *later = rules
+        self.assertIs(runtime.pop("dependencyDashboardApproval"), True)
+        self.assertIs(runtime.pop("automerge"), False)
+        self.assertEqual(
+            {key: value for key, value in runtime.items() if key != "description"},
+            {
+                "matchManagers": ["github-actions"],
+                "matchDepTypes": ["uses-with"],
+                "matchPackageNames": ["astral-sh/uv"],
+                "groupName": "pinned workflow uv runtime",
+            },
+        )
+        # Renovate merges matching rules in order. Only literal exclusions
+        # prove a later selector disjoint here. Leave patterns under review.
+        workflows = {p.relative_to(nf.ROOT).as_posix() for p in workflow.parent.iterdir()}
+
+        def disjoint(names, expected):
+            # Renovate globs ignore case and collapse repeated path separators.
+            return (
+                bool(names)
+                and all(re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*", n, re.ASCII) for n in names)
+                and {e.casefold() for e in expected}.isdisjoint(n.casefold() for n in names)
+            )
+
+        self.assertFalse(disjoint(["ASTRAL-SH/UV"], {"astral-sh/uv"}))
+        self.assertFalse(disjoint(["astral-sh//uv"], {"astral-sh/uv"}))
+        self.assertTrue(disjoint(["astral-sh/setup-uv"], {"astral-sh/uv"}))
+        for rule in later:
+            for field, expected in (
+                ("matchManagers", {"github-actions"}),
+                ("matchDepTypes", {"uses-with"}),
+                ("matchPackageNames", {"astral-sh/uv"}),
+                ("matchFileNames", workflows),
+            ):
+                names = rule.get(field, [])
+                if disjoint(names, expected):
+                    break
+            else:
+                self.assertIs(rule.get("dependencyDashboardApproval", True), True, rule)
+                self.assertIs(rule.get("automerge", False), False, rule)
+
+    def test_setup_checks_uv_before_creating_the_runtime_or_downloading(self):
+        setup = nf.PROJECT / "setup.sh"
+        # Stop at the first fetch on valid input. No actual installer or network.
+        stub = """
+            uname() { printf 'Linux x86_64\\n'; }
+            uv() {
+                [[ "$*" == --version ]] || return 85
+                printf '%s\\n' "$REPORTED"
+                return "$UV_STATUS"
+            }
+            curl() { return 73; }
+            source "$0"
+        """
+        for index, (reported, status, accepted) in enumerate(
+            [
+                ("uv 0.13.15", 0, True),
+                ("uv 0.13.15 (fixture)", 0, True),
+                ("uv 0.13.15", 1, False),
+                ("uv 0.14.0", 0, False),
+                ("uv 0.13.150", 0, False),
+                ("", 0, False),
+            ]
+        ):
+            with self.subTest(reported=reported, status=status):
+                prefix = self.work / str(index)
+                result = subprocess.run(
+                    ["bash", "-c", stub, setup, prefix],
+                    env={
+                        "PATH": os.environ["PATH"],
+                        "REPORTED": reported,
+                        "UV_STATUS": str(status),
+                    },
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=10,
+                )
+                self.assertEqual(result.returncode, 73 if accepted else 1)
+                self.assertEqual(prefix.exists(), accepted)
+                if not accepted:
+                    self.assertIn("Nextflow setup requires uv 0.13.15", result.stderr)
+                    self.assertIn("nextflow-qualification.yml", result.stderr)
 
     def test_trace_requires_every_task_and_exact_failure(self):
         for name, state in TRIALS.items():
