@@ -291,24 +291,29 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
       - name: Require successful Strict CI on the exact current main
         id: gate
+        timeout-minutes: 3
         env:
           PIPELINE_WORK: ${{ runner.temp }}/atlas-pipeline
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
-          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
-          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$SOURCE_REVISION&event=push&status=success&per_page=20" \
-            | jq -e --arg sha "$SOURCE_REVISION" 'any(.workflow_runs[]; .head_sha == $sha and .head_branch == "main" and .event == "push" and .conclusion == "success" and .head_repository.id == 1467227964)' >/dev/null
           umask 077
           mkdir -p "$PIPELINE_WORK/receipts" "$PIPELINE_WORK/inputs"
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
-        with:
-          version: '0.13.15'
-          enable-cache: false
+          receipt="$PIPELINE_WORK/receipts/bronze-strict-gate.json"
+          if ! uv run --no-project --python 3.15.2 python scripts/publisher_strict_gate.py \
+            --source-revision "$SOURCE_REVISION" --receipt "$receipt"; then
+            if [[ -f "$receipt" ]]; then
+              jq -c '{failure_type, reason}' "$receipt"
+            fi
+            exit 1
+          fi
       - name: Prepare the locked client and pinned evidence validator
         id: environment
         env:
