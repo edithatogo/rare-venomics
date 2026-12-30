@@ -179,6 +179,18 @@
       "kind": "implementation",
       "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
       "sha256": "2683806b2d76da321d380f7734b7c7d3a411c720388b111bb5c1c892f1658819"
+    },
+    {
+      "baseline_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "c80341075d01107a73b038dad214813821228d2ee053f8398c9f8d5335d90e93"
+    },
+    {
+      "baseline_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+      "kind": "implementation",
+      "path": "scripts/kabuki_hosted_runtime.py",
+      "sha256": "cd2f9ee1896fe2973ec7a6868dc5b09a12e5ad8da43ae54bafb7a61ee519dbb1"
     }
   ],
   "outstanding_assessments": [
@@ -489,7 +501,7 @@
     ]
   },
   "historical_checksum_capture": {
-    "status": "implemented; original hosted capture pending",
+    "status": "Original native capture received; central reviewed-finding acceptance remains pending",
     "producer_revision": "8008037eb6c2d96091d7aa3c693f09c28ca1b516",
     "base_revision": "c242957ab42e2873a72521159a048ef3e2fffc2f",
     "failed_merge_revision": "9954f021cb2614a5b189100b5d228fce3af10be4",
@@ -512,6 +524,73 @@
       "jobs_executed": 0,
       "observed": "Original GitHub run annotation rejects runner.temp at job-level env, line58 column20. No focused tests, native probe or checksum capture ran in this workflow.",
       "correction": "Move the capture directory expression to the execution step env and use runner.temp in the artifact step with input. Preserve all fixed native capture inputs and required rejection."
+    },
+    "observed_capture": {
+      "candidate_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+      "workflow_revision": "3d4b2a870ded3527da2ddbd0d45610fcf807422e",
+      "run_id": 52755170999,
+      "job_id": 163281773674,
+      "attempt": 1,
+      "artifact_id": 18243570784,
+      "artifact_bytes": 883,
+      "artifact_verified_sha256": "ba36bed60fe46654b3b00035336f92ef413d00f9c421c80519b22d488ed14f58",
+      "receipt_path": "research/qualification/t07-empirical-consumer-2026-12-30/historical-checksum-capture.json",
+      "receipt_bytes": 1653,
+      "receipt_sha256": "aeae2f46f1ea52825643e469786fd3929c1555b0bfa65a8017abe9e26ac64ad1",
+      "reviewer": "/root/engineering_review",
+      "native_scan_exit_code": 1,
+      "native_scan_passed": false,
+      "admission_changed": false,
+      "observed": "The original native helper attributes the first row to 8752582b1f6b9456514360ae518046ef7327627c line171 and the second row to actual temporary merge 9954f021cb2614a5b189100b5d228fce3af10be4 line207. Both full source blobs and hashes match. No identity was inferred from a display line or substituted parent."
     }
+  },
+  "focused_runtime_qualification": {
+    "candidate_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+    "tested_merge_revision": "3d4b2a870ded3527da2ddbd0d45610fcf807422e",
+    "run_id": 52755170999,
+    "job_id": 163281772922,
+    "conclusion": "failure",
+    "tests_passed": 70,
+    "test_groups": {
+      "empirical_orchestration": 29,
+      "actual_invented_process_controls": 5,
+      "input_receiving": 18,
+      "runtime_probe": 18
+    },
+    "coverage_percent": {
+      "empirical": 97,
+      "inputs": 98,
+      "runtime": 97,
+      "total": 97
+    },
+    "ownership": "passed",
+    "ruff": "passed",
+    "formatted_files": 9,
+    "pyright_errors": 7,
+    "observed_failure": "Partially unknown list and dictionary types in the public runtime receipt validator; all behavioral tests passed. The native-runtime job was skipped after the typing failure.",
+    "artifact_id": 18243557074,
+    "artifact_bytes": 91240,
+    "artifact_reported_sha256": "2db909c6f2b7adfe3e64c2af4bffd726db8b97fbe07fd192553b11ff219efbf6",
+    "repair": {
+      "path": "scripts/kabuki_hosted_runtime.py",
+      "sha256": "0911cc03489fbff773986129802cbfd9e8b2676fb6212f6b739a3b5ca94cb6ca",
+      "scope": "Post-shape casts and separate length checks; acceptance, bounds, pins and runtime behavior unchanged.",
+      "reviewer": "/root/native_profile_repair",
+      "review_decision": "No blocking source finding; fresh hosted type and execution evidence required.",
+      "tests_unchanged_sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb"
+    },
+    "private_inputs_accessed": false,
+    "native_runtime_executed": false,
+    "local_project_execution": false
+  },
+  "deterministic_assurance_followup": {
+    "candidate_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+    "tested_merge_revision": "3d4b2a870ded3527da2ddbd0d45610fcf807422e",
+    "run_id": 52755171010,
+    "job_id": 163281782682,
+    "conclusion": "success",
+    "observed": "All deterministic A01-A08 steps passed, including work-package evidence identity and the A04/A06 REUSE/SPDX audit. The earlier failed receipts remain unchanged.",
+    "artifact_id": 18241864858,
+    "artifact_reported_sha256": "3bc00aec69f758989a3abd3d5b2f1b59474859138b964ba6cc3ae31c882c72cd"
   }
 }

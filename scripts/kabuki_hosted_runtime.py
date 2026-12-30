@@ -172,9 +172,11 @@ def validate_receipt(value: object) -> None:
     )
     for field, limit, extra, unique in inventories:
         rows = receipt[field]
-        check(isinstance(rows, list) and len(rows) <= limit)
+        check(isinstance(rows, list))
+        rows = cast(list[object], rows)
+        check(len(rows) <= limit)
         identities: set[str] = set()
-        for value in cast(list[object], rows):
+        for value in rows:
             row = validate_identity(value, extra)
             check(isinstance(row[unique], str) and row[unique] not in identities)
             identities.add(row[unique])
@@ -194,7 +196,9 @@ def validate_receipt(value: object) -> None:
     for row in receipt["executables"].values():
         validate_identity(row, set())
     evidence = receipt["evidence"]
-    check(isinstance(evidence, dict) and len(evidence) <= MAX_EVIDENCE_FILES)
+    check(isinstance(evidence, dict))
+    evidence = cast(Record, evidence)
+    check(len(evidence) <= MAX_EVIDENCE_FILES)
     for name, identity in evidence.items():
         check(empirical.inputs.matches(name, r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}"))
         validate_pin(identity, MAX_TEXT, empty=True)
