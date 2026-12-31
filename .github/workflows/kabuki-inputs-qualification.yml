@@ -674,6 +674,7 @@ jobs:
           INSTALL_STARTED_UTC="$(date -u +%FT%TZ)"
           install_started_seconds="$SECONDS"
           set +e
+          # shellcheck disable=SC2016 # Expanded inside the container by bash -euc
           timeout --signal=TERM --kill-after=10s 1835s \
             docker exec "$KABUKI_CONTAINER_NAME" bash -euc \
             'export PATH="$KABUKI_RUST_PROXY_DIR:$(dirname "$KABUKI_UV_PATH"):$PATH"; exec "$@"' \
@@ -757,6 +758,7 @@ jobs:
         timeout-minutes: 4
         run: |
           set -euo pipefail
+          # shellcheck disable=SC2016 # Expanded inside the container by bash -euc
           timeout --signal=TERM --kill-after=5s 230s \
             docker exec "$KABUKI_CONTAINER_NAME" bash -euc \
             'export PATH="$KABUKI_RUST_PROXY_DIR:$(dirname "$KABUKI_UV_PATH"):$PATH"; exec "$@"' \
@@ -781,6 +783,7 @@ jobs:
           SMOKE_STARTED_UTC="$(date -u +%FT%TZ)"
           smoke_started_seconds="$SECONDS"
           set +e
+          # shellcheck disable=SC2016 # Expanded inside the container by bash -euc
           timeout --signal=TERM --kill-after=5s 825s \
             docker exec -i "$KABUKI_CONTAINER_NAME" bash -euc \
             'export PATH="$KABUKI_RUST_PROXY_DIR:$(dirname "$KABUKI_UV_PATH"):$PATH"; exec "$@"' \
