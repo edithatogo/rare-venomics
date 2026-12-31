@@ -9,7 +9,7 @@ on:
       source:
         description: Review a fixed source without retaining raw payloads
         type: choice
-        options: [pubmed, qisu]
+        options: [pubmed, qisu, who-reference]
         default: pubmed
         required: true
 
@@ -47,6 +47,46 @@ jobs:
         with:
           name: qisu-review-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/qisu-review.json
+          if-no-files-found: error
+          retention-days: 14
+
+  who-reference:
+    name: Public WHO documentation and source identity
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.source == 'who-reference' &&
+      github.repository == 'edithatogo/rare-venomics' && github.repository_id == '1467227964' &&
+      github.ref == 'refs/heads/main' && github.ref_protected
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Test the reference check and read only the supporting files
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          export HF_HOME="$RUNNER_TEMP/who-reference-cache"
+          run=(uv run --project tools/hf-release --frozen --no-dev --python 3.15.2 python -B)
+          "${run[@]}" -m unittest scripts/tests/test_who_mortality_reference.py
+          "${run[@]}" scripts/who_mortality_reference.py --output "$RUNNER_TEMP/who-reference.json"
+      - name: Preserve the reference checks without source payloads
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: who-reference-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/who-reference.json
           if-no-files-found: error
           retention-days: 14
 

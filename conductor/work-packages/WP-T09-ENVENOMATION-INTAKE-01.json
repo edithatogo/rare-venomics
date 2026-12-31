@@ -1,6 +1,6 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Receive both ZIP checks on 15df16c9 and address the confirmed timeout for ZIP 0 within the existing job. Preserve earlier failures, content limits, cleanup and release decisions.",
+  "objective": "Check the existing public WHO Mortality Database reference for issue 461. Verify the directory and manifest, then only the four documentation and coverage packages. Keep the fixed 18 and all clinical use decisions unchanged.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
@@ -12,7 +12,7 @@
     "T06.pgx_reference"
   ],
   "integrator": "root",
-  "branch": "fix/bound-partial-zip-check-20261230",
+  "branch": "review/public-mortality-source-reference-20261230",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
@@ -52,7 +52,7 @@
     "Freeze the partial run and reconcile every job, prior match and failed attempt. Recover only unresolved identities or documents needing the additional administrative checks on current main. Require fresh publisher checksum matches and separately bound receipts before any file can be considered for publication.",
     "Repeat the affected technical workflow using the same eleven source sizes and SHA-256 identities. Keep the historical intake unchanged and reject redirects from the replacement Bioconductor mirror.",
     "Keep all 85 completed recovery receipts on their original revision and account for all 74 missing receipts. Resume only the remaining fixed jobs on current main. Preserve job numbering, digest checks and the original disclosure and publication boundaries.",
-    "Keep all 18 source records and historical manifests. Require individual byte evidence and disclosure decisions, including linked-only objects. Bind the two public study inventories and exclusions to received main. Verify the same original files in the full plan and the fixed manual archive batch at immutable Hub revisions.",
+    "Keep all 18 source records and historical manifests. Require individual byte evidence and disclosure decisions, including linked-only objects. Bind the two public study inventories and exclusions to received main. Verify the same original files in the full plan and the fixed manual archive batch at immutable Hub revisions. Use only the existing public archive on a protected manual run. Record directory agreement separately from the four support checks. Preserve any hold and exclude source text and clinical tables.",
     "PR 488 merged at 9571dc4e885f96c14c38b1b21ed569aad0936f66. All 46 changed files matched. PR hook 51952187808 and main Strict 51956372377 passed 44 checks each. Discovery receipts matched in 51952187726 and 51956586385. The former matrix was cancelled with 41 cases unexecuted. The main run completed all 41 metadata cases, with 302 holds and 107 inapplicable cases.",
     "Preserve both failures in publisher run 51956372408. Attempt 1 published 23 originals and four control files at 1c14a793ae7dd5bf785bf771985ec2df1ec17669, then encountered HTTP 429. Attempt 2 verified all 51 inventory entries but lacked its own publication receipt. Its 354 Bronze objects include 31 originals in the fixed selection. Neither attempt satisfies the publisher gate. Require fresh protected verification and keep all 18 whole-source decisions open.",
     "Keep the existing file selection and preserve the public measurement history. Bind the 20 text slots to the original recovery order, reject incomplete layouts, emit counts only and require explicit evidence for a source-unavailable designation. Preserve every numeric recovery suffix. Recheck only those 20 text files on protected main.",
@@ -303,7 +303,10 @@
         "scripts/tests/test_pxd021561_recovery.py",
         "tools/hf-release/tests/test_pxd021561_matrix_receiving.py",
         ".github/opengrep-reviewed-findings.json",
-        "scripts/tests/qualify_reference.R"
+        "scripts/tests/qualify_reference.R",
+        "research/qualification/who-public-reference-2026-12-30/README.md",
+        "scripts/tests/test_who_mortality_reference.py",
+        "scripts/who_mortality_reference.py"
       ]
     }
   ],
@@ -1959,6 +1962,26 @@
       "kind": "execution",
       "path": "research/qualification/t09-source-integration-2026-12-27/study-bronze-2026-12-30.json",
       "sha256": "d56dfc36c58519442f516bbf15e028b981c7175bc78ca737e13ee47c72fc6d22"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/v01-public-source.yml",
+      "sha256": "b97b7029a1075bd955e99e27ca35123c9ee6796c2e0296c1acb917a359411e32"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/who-public-reference-2026-12-30/README.md",
+      "sha256": "b40e8c89f0fb358c4793f3db4be1a73571c4e8f969514e7f6d4e3c4024233fe4"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_who_mortality_reference.py",
+      "sha256": "d63d8394819a9021ad52d45d10fbfa004c3a793a1228c6b3b070d675473bfda0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/who_mortality_reference.py",
+      "sha256": "70e929eede0d69752d102f78375c675c80969babc6d0145ac3942e150e25c873"
     }
   ],
   "exclusions": [
@@ -2057,7 +2080,7 @@
     "R05 and R06 independently reviewed the technical envelope. Both identified the prior reader digest in the publisher inventory. Update that one file identity and the two package pins with all decisions unchanged. The regression check requires every one of the 41 distinct metadata inputs.",
     "The MassIVE and iProX observations retain the HTTPS, size and inventory holds. The failed header request earned no data credit. The current work changes no workflow, source selection, release, publisher authority, participant processing or scientific decision.",
     "The 30 December ZIP 0 recovery does not change the two retries, file or job limits, eligible sources, simultaneous selections or default. No new publication, scientific admission, disclosure or complete backup credit.",
-    "Member and count receipts do not approve container retention, disclosure, publication, complete deposit backup or scientific use. Preserve both investigation holds and the earlier timeout."
+    "Member and count receipts do not approve container retention, disclosure, publication, complete deposit backup or scientific use. Preserve both investigation holds and the earlier timeout. Retain the prior workflow pin from the read-only Bronze prerequisite. Keep WHO outside the fixed 18. No additional dataset, downloader, schedule, publisher or mortality analysis."
   ],
   "pull_request": null
 }
