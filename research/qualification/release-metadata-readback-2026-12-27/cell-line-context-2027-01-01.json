@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "observed_on": "2027-01-01",
+  "base_revision": "247beeb9f16e5cdb4bc0ab1506214503b64ff39f",
+  "scope": "Optional local GSE299394 Silver table metadata. The command rechecks reviewed source identities before writing or comparing one file.",
+  "sources": {
+    "research/qualification/release-metadata-readback-2026-12-27/cell-line-review.json": "d766c552b8fcee892019316892cb7d5f1bbb6339a267eae60794b6485ce35c3f",
+    "research/qualification/release-metadata-readback-2026-12-27/cell-line-metadata.json": "f141374b3d7c7718215d736a7174dd924f467f0b6e28d386d91b9056cfc68efe",
+    "research/qualification/release-metadata-readback-2026-12-27/cell-line-publication-2027-01-01.json": "0645522f27dcf93500efd50cada84a5155581b4e0f2f6673ea32f5dcd212724b",
+    "scripts/assurance_metadata.py": "0cb93007c130f3a146c3f6aafb1374ec7f6b0f109fbf5803e74958b0e9dc15f8",
+    "scripts/tests/test_cell_line_export.py": "3c82c85d1dc5c1e45526b3988e5b238582f5c13c183238c1aaefd973fdbf8857",
+    "scripts/tests/test_methylation_release_metadata.py": "f01527a7459f9916c41af0461ce516de7faacb8239879074ae98661e9dbb74a7",
+    "research/qualification/release-metadata-readback-2026-12-27/cell-line-context-2027-01-01.md": "cc0db1233143cd4f74901d12e85c32b387ed188b62952a1bc81f04255f66edb1"
+  },
+  "release": "silver-methylation-e3dc8fe686638211a99181445e784689",
+  "release_date": "2026-12-26",
+  "output": {
+    "name": "croissant.json",
+    "size_bytes": 6658,
+    "sha256": "c79dbdd6c7cd46ff5f11c74a47a087c5945067ea8ac1e73a59ebd39d8c736ac4",
+    "version": "1.0.0+sha256.41255e05a49f4d5e3ff8df56c652548425dc3b7809aecb2503cee71932213128",
+    "rows": 3,
+    "inline_values": 9,
+    "project_terms": 12,
+    "typed_terms_including_date": 5,
+    "original_rows_preserved": true
+  },
+  "verification": {
+    "command": "python -B -W error -m unittest scripts.tests.test_assurance_metadata scripts.tests.test_a08_biocroissant_validator scripts.tests.test_methylation_release_metadata scripts.tests.test_cell_line_export",
+    "python": "3.15.2",
+    "focused_tests": 43,
+    "source_comparisons": {
+      "command_inputs": 10,
+      "missing_linked_or_changed_rejected": 30,
+      "preserved_historical_references": 10
+    },
+    "coverage": {
+      "scripts/assurance_metadata.py": {
+        "num_statements": 118,
+        "covered_lines": 118,
+        "num_branches": 36,
+        "covered_branches": 36
+      },
+      "scripts/tests/test_cell_line_export.py": {
+        "num_statements": 149,
+        "covered_lines": 149,
+        "num_branches": 20,
+        "covered_branches": 20
+      }
+    },
+    "offline_readers": {
+      "python": "3.12.16",
+      "versions": {
+        "PyLD": "3.3.0",
+        "mlcroissant": "1.1.1",
+        "rdflib": "7.6.0"
+      },
+      "profiles": {
+        "context": {
+          "documents": 34,
+          "expanded": 34,
+          "metadata_equal": 34,
+          "missing_date": 34,
+          "missing_version": 0,
+          "rdflib_deprecations": 34,
+          "rows": 2278,
+          "rows_equal": 34,
+          "values": 18224
+        },
+        "default": {
+          "documents": 34,
+          "expanded": 34,
+          "metadata_equal": 34,
+          "missing_date": 34,
+          "missing_version": 34,
+          "rdflib_deprecations": 34,
+          "rows": 2278,
+          "rows_equal": 34,
+          "values": 18224
+        },
+        "new": {
+          "documents": 1,
+          "expanded": 1,
+          "metadata_equal": 1,
+          "missing_date": 0,
+          "missing_version": 0,
+          "rdflib_deprecations": 1,
+          "rows": 3,
+          "rows_equal": 1,
+          "values": 9
+        },
+        "old": {
+          "documents": 1,
+          "expanded": 1,
+          "metadata_equal": 1,
+          "missing_date": 1,
+          "missing_version": 0,
+          "rdflib_deprecations": 1,
+          "rows": 3,
+          "rows_equal": 1,
+          "values": 9
+        }
+      },
+      "totals": {
+        "documents": 70,
+        "expanded": 70,
+        "metadata_equal": 70,
+        "missing_date": 69,
+        "missing_version": 34,
+        "rdflib_deprecations": 70,
+        "rows": 4562,
+        "rows_equal": 70,
+        "values": 36466
+      },
+      "loopback_probe_blocked_on_import": true,
+      "external_documents_or_outbound_requests": 0
+    },
+    "controls": {
+      "reversioned": 55,
+      "expanded_by_pyld": 55,
+      "mlcommons_round_trips": 55,
+      "mlcommons_warnings_for_altered_profiles": 2,
+      "exact_rejections": 55,
+      "unchanged_before_and_after": 2
+    },
+    "history": {
+      "workflow": "publish-hf.yml",
+      "first_run_number": 425,
+      "last_run_number": 487,
+      "runs": 63,
+      "attempts": 66,
+      "attempt_outcomes": {
+        "cancelled without inventory": 1,
+        "complete verified": 34,
+        "incomplete registered": 9,
+        "no inventory artifact": 21,
+        "separate archive batch": 1
+      },
+      "paired_archives": 45,
+      "verified_archives": 90,
+      "distinct_source_revisions": 45,
+      "distinct_revisions_with_paired_archives": 36,
+      "distinct_revisions_with_inventory": 35,
+      "registered_manifests_per_source": 67,
+      "paired_reconciliations_equal": 45,
+      "paired_inventories_and_publication_records_equal": 44,
+      "distinct_inventories": 44,
+      "earlier_formats": 2,
+      "files_reproduced": 136,
+      "earlier_inline_values": 36448,
+      "cli_calls": 176,
+      "expected_refusals": 40,
+      "default_strict_gaps": 7,
+      "inventory_context_strict_gaps": 3
+    },
+    "diagnostics": [
+      "The original command did not accept a single-series source. The first date check omitted its dated input and stopped before export.",
+      "An early test edit invalidated a historical digest. The new test module is separate and all historical references pass.",
+      "The first reader audit rejected an attempted local IPv6 bind at import. The repeat blocked and recorded that probe separately. No external document or outbound network request was observed."
+    ]
+  },
+  "restrictions": {
+    "participant_measurements": false,
+    "table_payloads_retrieved": false,
+    "hub_upload": false,
+    "external_certification": false,
+    "scientific_admission": false,
+    "promotes_a08": false
+  }
+}

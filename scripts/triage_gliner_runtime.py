@@ -53,6 +53,12 @@ class RuntimeFailure(RuntimeError):
     """A bounded diagnostic that contains no source or dependency exception text."""
 
 
+def require_model_python() -> None:
+    """Match the Python identity required by the title adapter before acquiring or using a model."""
+    if re.fullmatch(r"3\.12\.[0-9]+", platform.python_version()) is None:
+        raise RuntimeFailure("model_requires_python_3_12")
+
+
 def _hex_digest(value: Any, length: int) -> bool:
     return isinstance(value, str) and re.fullmatch(rf"[0-9a-f]{{{length}}}", value) is not None
 
@@ -177,6 +183,7 @@ def fetch_assets(model_dir: Path | str, contract: dict[str, Any]) -> list[dict[s
     Downloads are bounded by the manifest and verified before atomic promotion.
     """
     try:
+        require_model_python()
         assets = _assets(contract)
         directory = Path(model_dir)
         _asset_path(directory, "config.json")
@@ -390,6 +397,7 @@ def _project(raw: Any, title: str, index: int, contract: dict[str, Any]) -> dict
 def predict(titles: list[str], model_dir: Path | str, contract: dict[str, Any]) -> dict[str, Any]:
     """Run bounded CPU inference and return source-free, indexed predictions."""
     try:
+        require_model_python()
         _validate_inputs(titles, contract)
         verify_assets(model_dir, contract)
         with _quiet_dependencies():

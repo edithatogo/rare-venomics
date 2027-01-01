@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import contextlib
+import copy
 import hashlib
 import io
 import json
@@ -13,6 +14,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest import mock
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[1]
@@ -403,6 +405,278 @@ class TestQualifyEndToEndAndGuards(unittest.TestCase):
             self.assertEqual(receipt["stage_count"], 8)
             self.assertEqual(receipt["passed_stage_count"], 8)
             self.assertTrue(receipt["all_stages_passed"])
+
+    def test_synthetic_claims_cannot_be_hidden_in_supplementary_results(self) -> None:
+        for flag in ("admits_real_cohorts", "real_clinical_data"):
+            checked, errors = runner.find_promotion_violations({"nested": [{flag: True}]})
+            self.assertEqual(checked, 0)
+            self.assertEqual(errors, [f"synthetic_scope_violation:nested[0].{flag}"])
+            self.assertEqual(runner.find_promotion_violations({flag: False}), (0, []))
+
+    def test_registered_reports_require_the_full_synthetic_design(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "all"
+            rc, result = runner.run_qualify(folder)
+            self.assertEqual(rc, 0)
+            for stage in result["stages"]:
+                name = stage["stage"]
+                source: dict[str, Any] = {
+                    p.name: json.loads(p.read_bytes()) for p in (folder / name).glob("*.json")
+                }
+                self._check_synthetic_design(name, source)
+
+    def _check_synthetic_design(self, name: str, source: dict[str, Any]) -> None:
+        (main,) = (k for k in source if k != "method-spec.json")
+        primary = source[main]
+        group = next(
+            k for k in ("scenarios", "checks", "regimes", "funnel_regimes") if k in primary
+        )
+        promoted = next(k for k in primary if k.startswith("promotes_"))
+        scope = "real_clinical_data" if "real_clinical_data" in primary else "admits_real_cohorts"
+
+        def check(
+            path: tuple[str | int, ...], value: Any, *, file: str = main, ok: bool = False
+        ) -> None:
+            edited = copy.deepcopy(source)
+            target = edited[file]
+            for key in path[:-1]:
+                target = target[key]
+            target[path[-1]] = value
+            with self.subTest(stage=name, path=path, document=file):
+                self.assertEqual(not runner.validate_stage_outcomes(name, edited), ok)
+
+        for key, value in [
+            ("seed", 0),
+            ("schema_version", True),
+            (scope, True),
+            (promoted, None),
+        ]:
+            check((key,), value)
+        with self.subTest(stage=name, nested=True):
+            self.assertTrue(
+                runner.validate_stage_outcomes(name, {**source, "nested/" + main: primary})
+            )
+        if "method-spec.json" in source:
+            with self.subTest(stage=name, missing=True):
+                self.assertTrue(runner.validate_stage_outcomes(name, {main: primary}))
+            check(("schema_version",), 2, file="method-spec.json")
+        rows = primary[group]
+        if group == "scenarios" and name == "t03_provenance_adapter":
+            clean = "clean_independent_concordant"
+            check((group,), {clean: rows[clean]})
+            check((group, clean, "scenario_name"), "other")
+            check((group, clean, "observed_disposition"), "other")
+            check((group, clean, "observed_independent_cohorts"), [])
+            check((group, clean, "provenance_graph", "admits_real_cohorts"), True)
+            pair = "shared_control_overlap"
+            for key, value in (
+                ("admits_real_cohorts", True),
+                ("disposition", "p1_extension"),
+                ("n_joint_model_cohorts", 0),
+                ("n_blocked_cohorts", 0),
+                ("n_tested_regions", 0),
+                ("e5_e6_handoff_eligible", True),
+            ):
+                check((group, pair, "n2_decision", key), value)
+            check((group, clean, "n2_decision"), None)
+            for case, scenario in rows.items():
+                decision = scenario["n2_decision"]
+                for gate in (
+                    "coverage_gate_passed",
+                    "independent_provenance_gate_passed",
+                    "joint_covariance_gate_passed",
+                ):
+                    check((group, case, "n2_decision", gate), not decision[gate])
+                check((group, case, "n2_decision", "reference_region_coverage"), True)
+                zeros = dict.fromkeys(
+                    (
+                        "n_tested_regions",
+                        "n_shared_concordant",
+                        "n_disease_divergent",
+                        "n_unresolved",
+                    ),
+                    0,
+                )
+                check((group, case, "n2_decision"), {**decision, **zeros})
+                check((group, case, "provenance_graph", "cohort_nodes"), [])
+            renamed = copy.deepcopy(rows[clean])
+            for key in ("expected_independent_cohorts", "observed_independent_cohorts"):
+                renamed[key][0] = "SYN_UNKNOWN"
+            renamed["provenance_graph"]["independent_cohort_ids"][0] = "SYN_UNKNOWN"
+            check((group, clean), renamed)
+            check((group, pair, "provenance_graph", "joint_model_required_cohort_ids"), ["X", "Y"])
+            return
+        check((group,), rows[:-1])
+        check((group,), rows + [rows[0]])
+        check((group,), [*rows[:-1], rows[0]])
+        check((group,), rows[::-1], ok=True)
+        if name == "t03_cross_disease_inference":
+            check((group, 0, "comparison", "counts", "shared_concordant"), True)
+            check((group, 3, "comparison", "counts", "shared_concordant"), False)
+            check((group, 0, "comparison", "regions", 0, "classification"), "unresolved")
+            check(
+                (group, 0, "comparison", "regions", 0, "region_id"),
+                rows[0]["comparison"]["regions"][1]["region_id"],
+            )
+            check((group, 0, "comparison", "regions", 0, "region_id"), "different")
+            check((group, 0, "comparison", "bh_summary", "tested_count"), 0)
+            check((group, 0, "comparison", "bh_shared_summary", "results"), [])
+            check((group, 2, "reciprocal_dosage", "counts", "reciprocal_mirror"), 24)
+            check((group, 2, "reciprocal_dosage", "bh_mirror_summary", "family_size"), 24)
+        elif name == "t03_shared_control_contrasts":
+            check(("reciprocal_panel", "tested_count"), 60)
+            check(("three_arm_panel_pooled", "family_size"), 10)
+            check(("three_arm_panel_welch", "loci"), [])
+            check(("three_arm_panel_pooled",), primary["three_arm_panel_welch"])
+            pooled = primary["three_arm_panel_pooled"]
+            check(("three_arm_panel_pooled", "bh_omnibus"), None)
+            check(("three_arm_panel_pooled", "bh_omnibus", "entries", 0, "locus_id"), "X")
+            check(("three_arm_panel_pooled", "bh_omnibus", "entries", 0, "q_bh"), None)
+            check(("three_arm_panel_pooled", "bh_omnibus", "entries", 0, "p_value"), 0.9)
+            exact_f = ("three_arm_panel_pooled", "loci", 0, "omnibus")
+            check((*exact_f, "df_denom"), 0)
+            check((*exact_f, "hotelling_f_exact"), -1.0)
+            check((*exact_f, "p_hotelling_f_exact"), 0.5)
+            check((*exact_f, "p_hotelling_f_exact"), 1.1)
+            check(("three_arm_panel_welch", "bh_omnibus"), pooled["bh_omnibus"])
+            for panel in ("three_arm_panel_pooled", "three_arm_panel_welch", "reciprocal_panel"):
+                loci = copy.deepcopy(primary[panel]["loci"])
+                check((panel, "loci"), loci[::-1], ok=True)
+                check((panel, "loci", 0, "locus_id"), "other")
+                check((panel, "loci", 0, "variance_mode"), "other")
+                omnibus = (panel, "loci", 0, "omnibus")
+                check((*omnibus, "df_num"), True)
+                for key in ("df_denom", "hotelling_f_exact", "p_hotelling_f_exact"):
+                    check((*omnibus, key), None if panel == "three_arm_panel_pooled" else 1.0)
+                    without = loci[0]["omnibus"].copy()
+                    del without[key]
+                    check(omnibus, without)
+                check((panel, "loci", len(loci) - 1, "omnibus"), loci[0]["omnibus"])
+                check((panel, "loci", 0, "tested"), 1)
+                loci[0]["tested"], loci[-1]["tested"] = False, True
+                check((panel, "loci"), loci)
+        elif name == "t04_hierarchical_calibration":
+            for number in (-1, 10**400, True, None):
+                check((group, 2, "selective_loso_rmse"), number)
+            check((group, 0, "k"), 1)
+            check((group, 0, "pm_loso_rmse"), -1)
+            check((group, 1, "holdout", "models", "complete_pooling"), None)
+            check((group, 1, "holdout", "models", "selective_pooling", "rmse"), 0.0)
+        elif name == "t04_incremental_refit_sensitivity":
+            region = (group, 0, "refit_check", "regions", "reg_stable_1")
+            check(region, None)
+            for field, value in (
+                ("joint_theta_hat", 44),
+                ("abs_diff_var", -1),
+                ("order_permutation_diff", 1),
+                ("region_id", "other"),
+            ):
+                check((*region, field), value)
+            check((group, 0, "sensitivity_audit"), None)
+            for i, row in enumerate(rows):
+                check((group, i, "refit_check", "naive_pooling_drift_detected"), False)
+                if i:
+                    substitute = rows[i % 3 + 1]
+                    check(
+                        (group, i),
+                        {**row, **{k: substitute[k] for k in ("refit_check", "sensitivity_audit")}},
+                    )
+            outlier = (group, 2, "sensitivity_audit", "regions", "reg_outlier")
+            check((*outlier, "most_influential_study_id"), "other")
+            check((*outlier, "loso_sign_flip_count"), True)
+            check(
+                (
+                    group,
+                    1,
+                    "sensitivity_audit",
+                    "regions",
+                    "reg_prior_conflict",
+                    "prior_sign_flip_count",
+                ),
+                0,
+            )
+            check(
+                (
+                    group,
+                    3,
+                    "sensitivity_audit",
+                    "regions",
+                    "reg_borderline",
+                    "interval_exclusion_stable",
+                ),
+                True,
+            )
+            for key, value in (
+                ("n_regions", 0),
+                ("regions", {}),
+                ("max_abs_diff", 1),
+                ("max_order_permutation_diff", -1),
+                ("tol", 1.0),
+            ):
+                check((group, 0, "refit_check", key), value)
+        elif name == "t04_negative_transfer_guard":
+            for case, control in primary["outcome_edge_guard_controls"].items():
+                path = ("outcome_edge_guard_controls", case, "violations")
+                check(path, None)
+                check(path, [{"violation_type": "different"}])
+                if control["violations"]:
+                    check(path, [])
+                    check(path, control["violations"] * 2)
+                    check((*path, 0, "subject_id"), "other")
+                    check((*path, 0, "path"), [])
+                for invalid in (None, int(control["fail_closed"]), str(control["fail_closed"]), []):
+                    check(("outcome_edge_guard_controls", case, "fail_closed"), invalid)
+                absent = copy.deepcopy(source)
+                del absent[main]["outcome_edge_guard_controls"][case]["fail_closed"]
+                with self.subTest(missing_fail_closed=case):
+                    self.assertTrue(runner.validate_stage_outcomes(name, absent))
+            predictions = (group, 0, "arms", "drop_go", "predictions")
+            check(predictions, [])
+            check((*predictions, 0), None)
+            check((*predictions, 0, "study_id"), "other")
+            check((group, 0, "arms", "full_prior", "negative_transfer_detected"), True)
+            check((group, 1, "arms", "drop_regulatory", "negative_transfer_detected"), True)
+            check(
+                ("outcome_edge_guard_controls", "provenance_cycle_control", "cycle_detected"), False
+            )
+            check(("outcome_edge_guard_controls",), {})
+            check(
+                ("outcome_edge_guard_controls", "clean_version_bound_graph", "passed"),
+                False,
+            )
+            check(
+                (
+                    "outcome_edge_guard_controls",
+                    "transitive_aggregator_leak_control",
+                    "fail_closed",
+                ),
+                False,
+            )
+            check((group, 1, "negative_transfer_detected"), False)
+            check((group, 0, "expected_negative_transfer"), True)
+            check((group, 0, "arms"), {})
+            check((group, 1, "n_holdouts"), 7)
+            check((group, 0, "arms", "drop_go", "n_holdouts"), 7)
+        elif name == "t04_sbc_gradient_audit":
+            for audit in ("sbc_audit", "gradient_audit", "ppc_audit"):
+                check((group, 0, audit), None)
+            check((group, 1, "sbc_audit", "calibrated"), True)
+            check((group, 0, "sbc_audit", "parameters", "mu"), None)
+            check((group, 2, "sbc_audit", "n_parameters_passed"), 7)
+            check((group, 0, "expected_status"), "other")
+            check((group, 2, "observed_status"), "admitted_offline_qualified")
+            for i, j in ((2, 3), (3, 2)):
+                check((group, i, "ppc_audit"), rows[j]["ppc_audit"])
+                for key in ("variance_ratio", "chi2_ratio"):
+                    check((group, i, "ppc_audit", key), None)
+                    check((group, i, "ppc_audit", key), 10**400)
+            check((group, 2, "ppc_audit", "variance_ratio"), 2.5)
+            check((group, 3, "ppc_audit", "chi2_ratio"), 1)
+            check((group, 0, "ppc_audit", "ratio_low"), 0.2)
+        else:
+            check((group, 0, "observed_winner"), "centered")
+            check((group, 1, "centered", "derivative_audit_passed"), False)
+            check((group, 1, "expected_winner"), "non_centered")
 
     def test_t04_hierarchical_calibration_failed_refit_invariance_fails_stage(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

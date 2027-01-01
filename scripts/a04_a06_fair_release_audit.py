@@ -34,6 +34,8 @@ METH_ENRICHMENT_NOTICE_SHA256 = "ebb6a44b1ad9e9dbd10560ecdd7471f852aa5da524c76ae
 EXPECTED_REPOSITORY_URL = "https://github.com/edithatogo/rare-venomics"
 EXPECTED_TITLE = "Rare Venomics"
 PUBLICATION_PATH = "research/qualification/software-release-2026-12-16/publication.json"
+# The published archive and a later preview share a version. Pin the reviewed receipt bytes.
+REVIEWED_PUBLICATION_SHA256 = "6550bcc3fda2e24647bee29be8de63b072e9307e20de4052adfc69062b780821"
 SPDX_SCAN_LINE_LIMIT = 15
 
 GIT_SHA_RE = re.compile(r"[0-9a-f]{40}")
@@ -176,6 +178,7 @@ def _audit_publication_receipt(repo_root: Path) -> dict[str, Any]:
     repository = "edithatogo/rare-venomics"
     archive_key = f"{repository}-{tag}.zip"
     checks = {
+        "reviewed_receipt": result["sha256"] == REVIEWED_PUBLICATION_SHA256,
         "schema_and_repository": type(data.get("schema_version")) is int
         and data["schema_version"] == 1
         and data.get("repository") == repository,

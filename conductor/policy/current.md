@@ -184,9 +184,12 @@ not predict acceptance.
 
 ## 18 December — hosted-only medallion and graph-first policy
 
-All workflows run on GitHub Actions and all eligible datasets are archived to
-Hugging Face Hub (`edithatogo/rare-venomics`) via OIDC, with zero local
-repository or dataset retention. Follow a strict medallion-first order:
+All workflows run on GitHub Actions in `edithatogo/rare-venomics`.
+The [registered plan](../../research/experiments/pipeline.json) and
+[trusted publisher](../../.github/workflows/publish-hf.yml) archive eligible
+datasets to Hugging Face Hub (`edithatogo/rare-omics-atlas`) via OIDC,
+with zero local repository or dataset retention.
+Follow a strict medallion-first order:
 complete Bronze dataset backup (`T09.complete_dataset_backup`), harmonized
 Silver Parquet tables (`T08.silver_feature_lake`), and Layers 0–2 of the
 Layered Hybrid GraphRAG (`T08.layered_hybrid_graphrag`) before scaling

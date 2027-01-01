@@ -29,12 +29,19 @@ OUT_DIR_DEFAULT = "research/qualification/t05-sotos-adnp-reconciliation-2026-12-
 
 COHORT_PAIRS = (
     ("Sotos", "GSE191276", "GSE191274", "GSE191277"),
-    ("ADNP", "GSE152427", "GSE152421", ""),
+    ("ADNP", "GSE152427", "GSE152421", "GSE152428"),
 )
 
 # Distinct GSM totals from the 13 December pairing report in OUT_DIR_DEFAULT.
-# Matching counts cannot establish unchanged membership or biological pairing.
 EXPECTED_GSM_TOTALS = {"GSE191276": 7, "GSE191274": 25, "GSE152427": 57, "GSE152421": 36}
+# SHA-256 of sorted distinct GSM accessions, one per line with a final LF.
+# Tests rederive all four sets from the registered 8 December assay catalogue.
+EXPECTED_GSM_MEMBERSHIP = {
+    "GSE152421": "56345072a6c89b2a9105d619eb0675cbebbdb35c5dfdf90c29f03a35906a9cc6",
+    "GSE152427": "3e0e186fb50c7eefede409c2100ec3f743997c64f874fcdee12ebd49f3b57934",
+    "GSE191274": "23000ad480af2a910796038ba0ad7d1426dd07987a4eaf20dc7df68c9329973c",
+    "GSE191276": "002a52f69c07ee2a8239d4b4631274571abb1080cd9517e8a475fed5793167d8",
+}
 
 OLS_QUERIES = (
     ("mondo", "Sotos syndrome", "MONDO:0019349"),
@@ -100,6 +107,11 @@ def default_fetcher(url: str, *, timeout: int = 30) -> FetchResult:
 
 def parse_geo_soft_biosamples(soft_text: str) -> tuple[int, int, set[str]]:
     """Count distinct GSMs and covered GSMs separately from distinct BioSamples."""
+    return _geo_inventory(soft_text)[:3]
+
+
+def _geo_inventory(soft_text: str) -> tuple[int, int, set[str], str]:
+    """Bind coverage to a source list without returning individual GSM identifiers."""
     gsms: set[str] = set()
     covered: set[str] = set()
     biosamples: set[str] = set()
@@ -135,7 +147,8 @@ def parse_geo_soft_biosamples(soft_text: str) -> tuple[int, int, set[str]]:
             biosamples.add(relation[1])
     if not gsms:
         raise RuntimeError("GEO SOFT response contained zero ^SAMPLE records")
-    return len(gsms), len(covered), biosamples
+    membership = hashlib.sha256(("\n".join(sorted(gsms)) + "\n").encode("ascii")).hexdigest()
+    return len(gsms), len(covered), biosamples, membership
 
 
 def _fetch(
@@ -251,17 +264,19 @@ def run_reconciliation(
         r_res = _fetch(active_fetcher, provenance, f"geo_soft:{rna_gse}", rna_url)
         if m_res.status != 200 or r_res.status != 200:
             raise RuntimeError(f"GEO fetch failed for {cohort}: {m_res.status}/{r_res.status}")
-        m_cnt, m_covered, m_bio = parse_geo_soft_biosamples(
+        m_cnt, m_covered, m_bio, m_members = _geo_inventory(
             m_res.body.decode("utf-8", errors="replace")
         )
-        r_cnt, r_covered, r_bio = parse_geo_soft_biosamples(
+        r_cnt, r_covered, r_bio, r_members = _geo_inventory(
             r_res.body.decode("utf-8", errors="replace")
         )
         shared_biosamples = len(m_bio & r_bio)
         expected_m = EXPECTED_GSM_TOTALS[meth_gse]
         expected_r = EXPECTED_GSM_TOTALS[rna_gse]
         changed = (m_cnt, r_cnt) != (expected_m, expected_r)
-        complete = not changed and m_covered == m_cnt and r_covered == r_cnt
+        m_match = m_members == EXPECTED_GSM_MEMBERSHIP[meth_gse]
+        r_match = r_members == EXPECTED_GSM_MEMBERSHIP[rna_gse]
+        complete = not changed and m_match and r_match and m_covered == m_cnt and r_covered == r_cnt
         if shared_biosamples:
             overlap = "observed_shared" if complete else "observed_shared_partial"
         elif complete:
@@ -271,7 +286,7 @@ def run_reconciliation(
         pair_rows.append(
             {
                 "cohort": cohort,
-                "parent_gse": parent_gse or None,
+                "parent_gse": parent_gse,
                 "methylation_gse": meth_gse,
                 "expected_methylation_gsm_count": expected_m,
                 "methylation_gsm_count": m_cnt,
@@ -282,6 +297,8 @@ def run_reconciliation(
                 "rna_gsm_count": r_cnt,
                 "rna_gsms_with_biosample": r_covered,
                 "rna_biosample_count": len(r_bio),
+                "methylation_membership_match": m_match,
+                "rna_membership_match": r_match,
                 "source_total_review_required": changed,
                 "biosample_overlap": overlap,
                 "observed_shared_biosample_count": shared_biosamples,
@@ -317,7 +334,7 @@ def run_reconciliation(
     reactome_entries = [_chromatin_pathway(r_res.body)]
 
     pairing_report = {
-        "schema_version": 3,
+        "schema_version": 4,
         "scope": "T05.01/T05.02 aggregate GEO pairing reconciliation; zero sample IDs emitted",
         "cohorts": pair_rows,
     }
@@ -349,8 +366,10 @@ def run_reconciliation(
         "## Cohort pairing summary",
         "",
         "GSM coverage is records with a BioSample accession / total records.",
-        "With incomplete coverage, observed matches are a lower bound and zero",
-        "leaves overlap unknown. Neither shared nor disjoint identifiers establish",
+        "A complete count needs the reviewed lists and a BioSample link for every record.",
+        "Observed matches describe only the responses. If membership changes,",
+        "they may include records outside the reviewed cohort.",
+        "Neither shared nor disjoint BioSample identifiers establish",
         "biological pairing or independence. No sample-wise inference is admitted.",
         "",
         "| Cohort | Methylation | RNA-seq | Observed shared IDs | BioSample overlap |",
@@ -366,10 +385,15 @@ def run_reconciliation(
         [
             "",
             "Coverage shows linked records over distinct observed records.",
-            "Matching totals cannot establish unchanged membership or participant pairing.",
+            "The distinct GSM identifiers must match each list in the 8 December catalogue.",
         ]
     )
     for row in pair_rows:
+        for arm in ("methylation", "rna"):
+            if not row[f"{arm}_membership_match"]:
+                readme_lines.append(
+                    f"- Review required for {row[f'{arm}_gse']}. The GSM membership changed."
+                )
         if row["source_total_review_required"]:
             readme_lines.append(
                 f"- Review required for {row['cohort']}. The 13 December reference has "

@@ -13,6 +13,7 @@ import sys
 import tempfile
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any, Final, cast
 
@@ -1870,6 +1871,13 @@ def build_review_document(
     }
 
 
+def _audit_day(value: str) -> str:
+    """Bind the reproduction command to the original calendar date."""
+    if date.fromisoformat(value).isoformat() != value:
+        raise ValueError("Expected an audit date in YYYY-MM-DD format")
+    return value
+
+
 def render_readme(receipt: dict[str, Any]) -> str:
     """Render an MD013/MD022/MD047-compliant README.md summary of the A01 audit."""
     summary = cast(dict[str, Any], receipt["summary"])
@@ -1960,29 +1968,37 @@ def render_readme(receipt: dict[str, Any]) -> str:
             lines.append(f"- `{item['code']}` (`{item['subject']}`)")
             lines.append(f"  `{item['path']}`")
 
-    repro_lines: list[str] = []
-    if ruleset["provided"]:
-        src_path = Path(str(ruleset["source"]))
-        repro_lines.append(f"RULESET_DIR={src_path.parent.as_posix()}")
-    repro_lines.extend(
-        [
-            "python3 scripts/a01_registry_policy_audit.py audit-repo \\",
-            "  --repo-root . \\",
-            "  --out-dir research/qualification/a01-registry-policy-audit-2026-12-15 \\",
-        ]
-    )
-    if ruleset["provided"]:
-        src_path = Path(str(ruleset["source"]))
-        repro_lines.append(f'  --ruleset-json "$RULESET_DIR/{src_path.name}" \\')
-    repro_lines.append("  --overwrite")
-
+    day = _audit_day(receipt["audit_date"])
     lines.extend(
         [
             "",
             "## Reproduction",
             "",
+            "Start from a clean checkout of the recorded revision. Set `AUDIT_OUT`",
+            "to a fresh absolute path outside the checkout for hosted receipts.",
+            "For local receipts inside the repository, use the original relative path",
+            "in a clean copy to preserve the review's receipt binding.",
+        ]
+    )
+    command = [
+        "python3 scripts/a01_registry_policy_audit.py audit-repo",
+        "  --repo-root .",
+        f"  --audit-date {day}",
+    ]
+    if ruleset["provided"]:
+        lines.extend(
+            [
+                "Set `RULESET_JSON` to the recorded snapshot. Preserve the file name",
+                "and its location relative to the checkout. Check its SHA-256 above.",
+            ]
+        )
+        command.append('  --ruleset-json "${RULESET_JSON:?Set RULESET_JSON to the snapshot}"')
+    command.append('  --out-dir "${AUDIT_OUT:?Set AUDIT_OUT to a fresh directory}"')
+    lines.extend(
+        [
+            "",
             "```sh",
-            *repro_lines,
+            " \\\n".join(command),
             "```",
             "",
             "## Scope and Non-Goals",
@@ -2046,7 +2062,7 @@ def run_audit_repo(
         "schema_version": SCHEMA_VERSION,
         "work_package_id": WORK_PACKAGE_ID,
         "milestone": MILESTONE_ID,
-        "audit_date": audit_date,
+        "audit_date": _audit_day(audit_date),
         "source_revision": resolved_revision,
         "offline_only": True,
         "promotes_a01": False,
@@ -2159,7 +2175,7 @@ def main(argv: list[str] | None = None) -> int:
             )
         )
         return code
-    except FileExistsError as exc:
+    except (FileExistsError, ValueError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
 

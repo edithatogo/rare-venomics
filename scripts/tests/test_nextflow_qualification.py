@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -103,34 +104,142 @@ class Qualification(unittest.TestCase):
                 "groupName": "pinned workflow uv runtime",
             },
         )
-        # Renovate merges matching rules in order. Only literal exclusions
-        # prove a later selector disjoint here. Leave patterns under review.
-        workflows = {p.relative_to(nf.ROOT).as_posix() for p in workflow.parent.iterdir()}
+        self.assert_review_retained(later, runtime)
+
+    def assert_review_retained(self, later, selectors):
+        # Renovate merges matching rules in order. Only disjoint literal
+        # selectors prove that a later exception cannot override a review.
+        protected = {k: v for k, v in selectors.items() if k.startswith("match")}
+        if "matchFileNames" not in protected and protected.get("matchManagers") == [
+            "github-actions"
+        ]:
+            protected["matchFileNames"] = {
+                p.relative_to(nf.ROOT).as_posix()
+                for folder in ("workflows", "actions")
+                for p in (nf.ROOT / ".github" / folder).rglob("*.y*ml")
+            }
 
         def disjoint(names, expected):
             # Renovate globs ignore case and collapse repeated path separators.
             return (
                 bool(names)
-                and all(re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*", n, re.ASCII) for n in names)
+                and all(
+                    re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*", n, re.ASCII) for n in (*names, *expected)
+                )
                 and {e.casefold() for e in expected}.isdisjoint(n.casefold() for n in names)
             )
 
         self.assertFalse(disjoint(["ASTRAL-SH/UV"], {"astral-sh/uv"}))
         self.assertFalse(disjoint(["astral-sh//uv"], {"astral-sh/uv"}))
         self.assertTrue(disjoint(["astral-sh/setup-uv"], {"astral-sh/uv"}))
+        self.assertFalse(
+            disjoint(["tools/triage-routing/sub/requirements.txt"], {"tools/triage-routing/**"})
+        )
         for rule in later:
-            for field, expected in (
-                ("matchManagers", {"github-actions"}),
-                ("matchDepTypes", {"uses-with"}),
-                ("matchPackageNames", {"astral-sh/uv"}),
-                ("matchFileNames", workflows),
-            ):
+            for field, expected in protected.items():
                 names = rule.get(field, [])
                 if disjoint(names, expected):
                     break
             else:
-                self.assertIs(rule.get("dependencyDashboardApproval", True), True, rule)
-                self.assertIs(rule.get("automerge", False), False, rule)
+                for update in ("major", "minor", "patch", "pin", "digest", "pinDigest"):
+                    effective = {**rule, **rule.get(update, {})}
+                    self.assertIs(effective.get("dependencyDashboardApproval", True), True, rule)
+                    self.assertIs(effective.get("automerge", False), False, rule)
+
+    def test_review_retention_rejects_overrides_of_project_and_directory_rules(self):
+        for scope, path in (
+            ({"matchDepTypes": ["requires-python"]}, "tools/document-intake/pyproject.toml"),
+            (
+                {"matchFileNames": ["tools/triage-routing/**"]},
+                "tools/triage-routing/sub/requirements.txt",
+            ),
+        ):
+            with self.subTest(path=path), self.assertRaises(AssertionError):
+                self.assert_review_retained(
+                    [{"matchFileNames": [path], "dependencyDashboardApproval": False}], scope
+                )
+
+    def test_review_the_interpreter_and_locked_inputs_before_updates(self):
+        rules = json.loads((nf.ROOT / "renovate.json").read_bytes())["packageRules"]
+        # A workspace member can update the shared Cargo.lock. Cover both
+        # lockfile matches and dashboard entries that only name a manifest.
+        cargo = "tools/sesame-rs"
+        workspace = tomllib.loads((nf.ROOT / cargo / "Cargo.toml").read_text())["workspace"]
+        expected = {
+            "pinned workflow python versions": {
+                "matchManagers": ["github-actions"],
+                "matchFileNames": [
+                    ".github/workflows/a05-fuzz-and-mutation.yml",
+                    ".github/workflows/a07-gliner-shadow.yml",
+                    ".github/workflows/a07-operational-telemetry.yml",
+                    ".github/workflows/advisory-triage.yml",
+                    ".github/workflows/colab-qualification-preflight.yml",
+                    ".github/workflows/dense-retrieval.yml",
+                    ".github/workflows/document-intake-qualification.yml",
+                ],
+            },
+            "pinned requires-python constraints": {"matchDepTypes": ["requires-python"]},
+            "python 3.12-bound tool dependencies": {
+                "matchFileNames": [
+                    "tools/document-intake/**",
+                    "tools/triage-routing/**",
+                    "tools/assurance-fair/howfairis-compat/**",
+                ],
+            },
+            "pinned workflow Python runtime": {
+                "matchManagers": ["github-actions"],
+                "matchDepTypes": ["uses-with"],
+                "matchPackageNames": ["actions/python-versions"],
+            },
+            "recorded storage environment": {
+                "matchFileNames": [
+                    "research/qualification/storage-evolution-2026-12-18/requirements-observed.txt",
+                ],
+            },
+            "FAIR derivative runtime": {
+                "matchFileNames": [
+                    "tools/assurance-fair/howfairis-compat/source-overlay/setup.py",
+                    "tools/assurance-fair/requirements.txt",
+                ],
+            },
+            "locked CPU projects": {
+                "matchFileNames": [
+                    "tools/document-intake/pyproject.toml",
+                    "tools/document-intake/uv.lock",
+                    "tools/triage-routing/pyproject.toml",
+                    "tools/triage-routing/uv.lock",
+                ],
+            },
+            "GLiNER CPU runtime": {
+                "matchFileNames": ["tools/triage-gliner/requirements.txt"],
+            },
+            "reviewed publisher environment": {
+                "matchFileNames": ["tools/hf-release/pyproject.toml", "tools/hf-release/uv.lock"],
+            },
+            "reviewed detection runtime": {
+                "matchFileNames": [
+                    f"{cargo}/Cargo.toml",
+                    f"{cargo}/Cargo.lock",
+                    *(f"{cargo}/{m}/Cargo.toml" for m in sorted(workspace["members"])),
+                ],
+            },
+        }
+        for group, selectors in expected.items():
+            with self.subTest(group=group):
+                [rule] = [r for r in rules if r.get("groupName") == group]
+                self.assert_review_retained(rules[rules.index(rule) + 1 :], selectors)
+                self.assertIs(rule["dependencyDashboardApproval"], True)
+                self.assertIs(rule["automerge"], False)
+                self.assertEqual(
+                    {k: v for k, v in rule.items() if k not in {"groupName", "description"}},
+                    {**selectors, "dependencyDashboardApproval": True, "automerge": False},
+                )
+        groups = [rule.get("groupName") for rule in rules]
+        # A frozen workflow keeps its existing review group when both rules match.
+        self.assertLess(
+            groups.index("pinned workflow Python runtime"),
+            groups.index("frozen work-package bound workflows"),
+        )
 
     def test_setup_checks_uv_before_creating_the_runtime_or_downloading(self):
         setup = nf.PROJECT / "setup.sh"

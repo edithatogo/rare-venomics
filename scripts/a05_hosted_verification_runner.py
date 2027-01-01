@@ -26,6 +26,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Final, Literal, NoReturn, TypedDict, cast
 
+import a05_statistical_mutation_audit as audit
+
 SCHEMA_VERSION: Final[int] = 1
 WORK_PACKAGE_ID: Final[str] = "WP-A05-HOSTED-VERIFICATION-01"
 MILESTONE_ID: Final[str] = "A05.advanced_verification"
@@ -79,6 +81,12 @@ DEFAULT_MUTATION_STEPS: Final[tuple[MutationStepSpec, ...]] = (
         require_kill_rate_one=True,
     ),
 )
+
+CONTROL_STEP, STATISTICAL_STEP = DEFAULT_MUTATION_STEPS
+CORPUS_BY_TARGET: Final = {
+    "fuzz/fuzz_intake_and_manifest_parsers.py": True,
+    "fuzz/fuzz_qualification_parsers.py": False,
+}
 
 EDGE_CASE_PAYLOADS: Final[tuple[tuple[str, bytes], ...]] = (
     ("empty", b""),
@@ -259,9 +267,20 @@ def _reject_json_constant(token: str) -> NoReturn:
     raise ValueError(f"Non-standard RFC 8259 JSON numeric token rejected: {token}")
 
 
+def _unique_fields(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("Duplicate JSON field")
+    return result
+
+
 def loads_strict_json(raw_text: str) -> object:
-    """Parse strict RFC 8259 JSON, rejecting NaN, Infinity, and -Infinity."""
-    return cast(object, json.loads(raw_text, parse_constant=_reject_json_constant))
+    """Require unique fields and finite numbers, including exponent overflow."""
+    result: object = json.loads(
+        raw_text, parse_constant=_reject_json_constant, object_pairs_hook=_unique_fields
+    )
+    dumps_strict_json(result)
+    return result
 
 
 def dumps_strict_json(payload: object) -> str:
@@ -336,8 +355,8 @@ def find_promotion_violations(
     return checked, violations
 
 
-def _is_finite_float(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+def _is_rate(value: object) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= 1
 
 
 def _validate_authoritative_flags(
@@ -369,7 +388,7 @@ def _validate_authoritative_flags(
 
     if require_kill_rate_one or "kill_rate" in parsed:
         raw_rate = parsed.get("kill_rate")
-        if not _is_finite_float(raw_rate) or not math.isclose(
+        if not _is_rate(raw_rate) or not math.isclose(
             float(cast(int | float, raw_rate)), 1.0, rel_tol=0.0, abs_tol=1e-9
         ):
             violations.append(f"authoritative_kill_rate_failed:{raw_rate!r}")
@@ -406,6 +425,128 @@ def _load_and_verify_json_artifact(
     checked_flags, promo_violations = find_promotion_violations(parsed_dict)
     prefixed = [f"{rel_path}:{item}" for item in promo_violations]
     return digest, parsed_dict, checked_flags, prefixed
+
+
+def _matches(record: object, **fields: object) -> bool:
+    """Compare required fields without accepting a boolean in place of a count."""
+    if not isinstance(record, dict):
+        return False
+    observed = cast(dict[str, object], record)
+    return all(
+        key in observed and type(observed[key]) is type(value) and observed[key] == value
+        for key, value in fields.items()
+    )
+
+
+def _checkout_revision(repo_root: Path) -> str:
+    """Record the checkout base. Per-file digests identify the actual tested inputs."""
+    if not (repo_root / ".git").exists():
+        raise ValueError("Missing Git checkout")
+    revision = subprocess.check_output(
+        ["git", "rev-parse", "--verify", "HEAD^{commit}"],
+        cwd=repo_root,
+        env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")},
+        text=True,
+        timeout=10,
+        stderr=subprocess.PIPE,
+    ).strip()
+    if not audit.COMMIT_SHA_RE.fullmatch(revision):
+        raise ValueError("Invalid Git revision")
+    return revision
+
+
+def _control_results_match(value: object) -> bool:
+    if not isinstance(value, dict):
+        return False
+    controls = cast(dict[str, object], value)
+    return (
+        _matches(
+            controls.get("invalid_anchor_counts_rejected"),
+            passed=True,
+            ambiguous_anchor_count=2,
+            missing_anchor_count=0,
+            errored=2,
+            all_killed=False,
+        )
+        and _matches(
+            controls.get("strict_overwrite_refusal"),
+            passed=True,
+            bytes_preserved_on_refusal=True,
+            refused_without_flag=True,
+            succeeded_with_overwrite_flag=True,
+        )
+        and _matches(
+            controls.get("surviving_mutant_flagged"),
+            passed=True,
+            survived=1,
+            exit_code=1,
+            all_killed=False,
+        )
+    )
+
+
+def _statistical_results_match(
+    record: Mapping[str, object], repo_root: Path, revision: str
+) -> bool:
+    """Bind the summary to each registered fault, expected source and in-memory change."""
+    specs = audit.MUTANT_BY_ID
+    rows = record.get("mutants")
+    if not isinstance(rows, list) or len(cast(list[object], rows)) != len(specs):
+        return False
+    modules = sorted({s.target_path for s in specs.values()})
+    sources = {p: (repo_root / p).read_bytes() for p in modules}
+    pins = {p: sha256_bytes(data) for p, data in sources.items()}
+    if not _matches(
+        record,
+        status="passed",
+        source_revision=revision,
+        execution_mode="isolated_subprocess_in_memory",
+        total_mutants=len(specs),
+        killed=len(specs),
+        survived=0,
+        errored=0,
+        kill_rate=1.0,
+        target_modules=modules,
+        source_sha256_before=pins,
+        source_sha256_after=pins,
+    ) or not _matches(
+        record.get("honesty_boundary"),
+        in_memory_only=True,
+        promotes_a05=False,
+        promotes_milestones=False,
+        admits_real_cohorts=False,
+    ):
+        return False
+    remaining = dict(specs)
+    for raw in cast(list[object], rows):
+        if not isinstance(raw, dict):
+            return False
+        row = cast(dict[str, object], raw)
+        key = row.get("mutant_id")
+        if not isinstance(key, str) or key not in remaining:
+            return False
+        spec = remaining.pop(key)
+        path = spec.target_path
+        source = sources[path].decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+        changed, _ = audit.apply_in_memory_mutation(
+            source, spec.before, spec.after, mutant_id=key, target_path=path
+        )
+        if not _matches(
+            row,
+            status="killed",
+            target_path=path,
+            invariant_category=spec.invariant_category,
+            baseline_detail="passed",
+            anchor_match_count=1,
+            baseline_passed=True,
+            bytes_unchanged=True,
+            mutant_killed=True,
+            target_sha256_before=pins[path],
+            target_sha256_after=pins[path],
+            mutated_sha256=sha256_bytes(changed.encode()),
+        ):
+            return False
+    return True
 
 
 def _build_mutation_command(
@@ -494,8 +635,12 @@ def run_mutation_stage(
             artifact_path,
             python_executable=python_executable,
         )
+        revision = ""
         started = time.monotonic()
         try:
+            if spec == STATISTICAL_STEP:
+                revision = _checkout_revision(repo_root)
+                cmd.extend(["--source-revision", revision])
             completed = subprocess.run(
                 cmd,
                 check=False,
@@ -506,7 +651,9 @@ def run_mutation_stage(
                 env=_stage_environment(repo_root),
             )
             exit_code = int(completed.returncode)
-        except (subprocess.TimeoutExpired, OSError) as exc:
+        except (subprocess.SubprocessError, OSError, ValueError) as exc:
+            if spec == STATISTICAL_STEP and not revision:
+                violations.append("unverified_source_revision")
             error_message = f"{type(exc).__name__}: {exc}"
             violations.append(f"step_execution_error:{type(exc).__name__}")
         runtime_s = round(time.monotonic() - started, 6)
@@ -536,21 +683,54 @@ def run_mutation_stage(
                         require_kill_rate_one=spec.require_kill_rate_one,
                     )
                 )
-                if isinstance(parsed.get("all_controls_passed"), bool):
+                if spec in DEFAULT_MUTATION_STEPS:
+                    if not _matches(
+                        parsed,
+                        schema_version=audit.SCHEMA_VERSION,
+                        work_package=audit.WORK_PACKAGE_ID,
+                        milestone=MILESTONE_ID,
+                        promotes_a05=False,
+                        promotes_milestones=False,
+                        admits_real_cohorts=False,
+                    ):
+                        violations.append("invalid_mutation_identity_or_scope")
+                    if spec == CONTROL_STEP:
+                        if parsed.keys() & {
+                            "total_mutants",
+                            "killed",
+                            "survived",
+                            "errored",
+                            "kill_rate",
+                            "mutants",
+                        }:
+                            violations.append("unexpected_statistical_totals")
+                        if not _control_results_match(parsed.get("controls")):
+                            violations.append("inconsistent_mutation_controls")
+                    else:
+                        if parsed.keys() & {"controls", "all_controls_passed"}:
+                            violations.append("unexpected_control_results")
+                        try:
+                            matches = _statistical_results_match(parsed, repo_root, revision)
+                        except (OSError, ValueError, audit.AnchorMatchError):
+                            matches = False
+                        if not matches:
+                            violations.append("inconsistent_statistical_results")
+                if spec != STATISTICAL_STEP and isinstance(parsed.get("all_controls_passed"), bool):
                     step_controls = cast(bool, parsed["all_controls_passed"])
                     controls_passed = step_controls
-                raw_total = parsed.get("total_mutants")
-                raw_killed = parsed.get("killed")
-                raw_rate = parsed.get("kill_rate")
-                if isinstance(raw_total, int) and not isinstance(raw_total, bool):
-                    step_total = raw_total
-                    total_mutants += raw_total
-                if isinstance(raw_killed, int) and not isinstance(raw_killed, bool):
-                    step_killed = raw_killed
-                    killed_mutants += raw_killed
-                if _is_finite_float(raw_rate):
-                    step_rate = float(cast(int | float, raw_rate))
-                    kill_rate = step_rate
+                if spec != CONTROL_STEP:
+                    raw_total = parsed.get("total_mutants")
+                    raw_killed = parsed.get("killed")
+                    raw_rate = parsed.get("kill_rate")
+                    if isinstance(raw_total, int) and not isinstance(raw_total, bool):
+                        step_total = raw_total
+                        total_mutants += raw_total
+                    if isinstance(raw_killed, int) and not isinstance(raw_killed, bool):
+                        step_killed = raw_killed
+                        killed_mutants += raw_killed
+                    if _is_rate(raw_rate):
+                        step_rate = float(cast(int | float, raw_rate))
+                        kill_rate = step_rate
 
         status: StageStatus
         if error_message is not None:
@@ -896,6 +1076,33 @@ def run_fuzz_stage(
                         require_kill_rate_one=False,
                     )
                 )
+                expected = iterations + len(EDGE_CASE_PAYLOADS)
+                if not _matches(
+                    parsed,
+                    schema_version=SCHEMA_VERSION,
+                    target=target_path.name,
+                    seed=seed,
+                    iterations=iterations,
+                    edge_case_inputs=len(EDGE_CASE_PAYLOADS),
+                    total_inputs=expected,
+                    inputs_executed=expected,
+                    crash_count=0,
+                    crashes=[],
+                    non_finite_leakage_count=0,
+                    error=None,
+                    promotes_a05=False,
+                    promotes_scientific_milestone=False,
+                ):
+                    violations.append("inconsistent_input_accounting")
+                if spec.script_relpath in CORPUS_BY_TARGET:
+                    if not _matches(
+                        parsed,
+                        entrypoint="fuzz_one_input",
+                        corpus_executed=CORPUS_BY_TARGET[spec.script_relpath],
+                    ):
+                        violations.append("inconsistent_worker_identity_or_corpus")
+                elif parsed.get("entrypoint") not in ("fuzz_one_input", "TestOneInput"):
+                    violations.append("invalid_worker_entrypoint")
                 raw_entry = parsed.get("entrypoint")
                 if isinstance(raw_entry, str):
                     entrypoint = raw_entry
