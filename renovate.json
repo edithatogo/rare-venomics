@@ -73,6 +73,44 @@
       "groupName": "pinned CI runtime setup actions",
       "dependencyDashboardApproval": true,
       "automerge": false
+    },
+    {
+      "description": "Hold automated workflow runtime bumps (including python-version inputs in 3.12-bound qualification workflows) until migrated intentionally with their lockfiles",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchFileNames": [
+        ".github/workflows/a05-fuzz-and-mutation.yml",
+        ".github/workflows/a07-gliner-shadow.yml",
+        ".github/workflows/a07-operational-telemetry.yml",
+        ".github/workflows/advisory-triage.yml",
+        ".github/workflows/colab-qualification-preflight.yml",
+        ".github/workflows/dense-retrieval.yml",
+        ".github/workflows/document-intake-qualification.yml"
+      ],
+      "groupName": "pinned workflow python versions",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Hold automated requires-python bumps until the matching workflows and uv.lock files are migrated together",
+      "matchDepTypes": [
+        "requires-python"
+      ],
+      "groupName": "pinned requires-python constraints",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Hold automated dependency bumps in 3.12-bound tools/ packages until migrated together with their uv.lock files",
+      "matchFileNames": [
+        "tools/document-intake/**",
+        "tools/triage-routing/**",
+        "tools/assurance-fair/howfairis-compat/**"
+      ],
+      "groupName": "python 3.12-bound tool dependencies",
+      "dependencyDashboardApproval": true,
+      "automerge": false
     }
   ]
 }
