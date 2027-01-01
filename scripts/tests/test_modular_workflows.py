@@ -64,6 +64,33 @@ PYTHON_QUALIFICATION_CALLERS: tuple[tuple[str, str, str, int, bool], ...] = (
 
 
 class TestModularWorkflows(unittest.TestCase):
+    def test_publisher_source_inventory_matches_tracked_modules(self):
+        review_path = ROOT / ".github/opengrep-reviewed-findings.json"
+        inventory = json.loads(review_path.read_bytes())
+        self.assertEqual(inventory["source_path"], "tools/hf-release")
+        tracked = subprocess.check_output(
+            [
+                "git",
+                "ls-files",
+                "-z",
+                "--",
+                "tools/hf-release/*.py",
+                ":(exclude)tools/hf-release/tests/",
+            ],
+            cwd=ROOT,
+            text=True,
+        ).split("\0")
+        expected = {}
+        for name in filter(None, tracked):
+            path = ROOT / name
+            self.assertFalse(path.is_symlink(), name)
+            expected[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertTrue(expected)
+        self.assertCountEqual((item["path"] for item in inventory["files"]), expected)
+        for item in inventory["files"]:
+            with self.subTest(path=item["path"]):
+                self.assertEqual(item["sha256"], expected[item["path"]])
+
     def test_consumers_share_exact_handoffs(self) -> None:
         jobs = yaml.safe_load((ROOT / MODULAR_WORKFLOWS[-1]).read_text())["jobs"]
         for producer, first, second in [
