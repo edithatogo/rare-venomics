@@ -669,10 +669,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bronze_checked_out_revision=$(git rev-parse HEAD)
-          bronze_current_main_revision=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
-          test "$bronze_checked_out_revision" = "$GITHUB_SHA"
-          test "$bronze_current_main_revision" = "$GITHUB_SHA"
+          fail_bronze_check() { echo "::error::Bronze source check failed at $1" >&2; exit 1; }
+          [[ ${GITHUB_SHA:-} =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check request_format
+          bronze_checked_out_revision=$(git rev-parse HEAD 2>/dev/null) || fail_bronze_check checkout_lookup
+          [[ $bronze_checked_out_revision =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check checkout_format
+          test "$bronze_checked_out_revision" = "$GITHUB_SHA" || fail_bronze_check checkout_mismatch
+          bronze_main=$(git ls-remote --exit-code origin refs/heads/main 2>/dev/null) || fail_bronze_check main_lookup
+          bronze_main_pattern=$'^([0-9a-f]{40})\trefs/heads/main$'
+          [[ $bronze_main =~ $bronze_main_pattern ]] || fail_bronze_check main_format
+          bronze_current_main_revision=${BASH_REMATCH[1]}
+          test "$bronze_current_main_revision" = "$GITHUB_SHA" || fail_bronze_check main_mismatch
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
@@ -810,10 +816,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bronze_checked_out_revision=$(git rev-parse HEAD)
-          bronze_current_main_revision=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
-          test "$bronze_checked_out_revision" = "$GITHUB_SHA"
-          test "$bronze_current_main_revision" = "$GITHUB_SHA"
+          fail_bronze_check() { echo "::error::Bronze source check failed at $1" >&2; exit 1; }
+          [[ ${GITHUB_SHA:-} =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check request_format
+          bronze_checked_out_revision=$(git rev-parse HEAD 2>/dev/null) || fail_bronze_check checkout_lookup
+          [[ $bronze_checked_out_revision =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check checkout_format
+          test "$bronze_checked_out_revision" = "$GITHUB_SHA" || fail_bronze_check checkout_mismatch
+          bronze_main=$(git ls-remote --exit-code origin refs/heads/main 2>/dev/null) || fail_bronze_check main_lookup
+          bronze_main_pattern=$'^([0-9a-f]{40})\trefs/heads/main$'
+          [[ $bronze_main =~ $bronze_main_pattern ]] || fail_bronze_check main_format
+          bronze_current_main_revision=${BASH_REMATCH[1]}
+          test "$bronze_current_main_revision" = "$GITHUB_SHA" || fail_bronze_check main_mismatch
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
@@ -861,10 +873,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bronze_checked_out_revision=$(git rev-parse HEAD)
-          bronze_current_main_revision=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
-          test "$bronze_checked_out_revision" = "$GITHUB_SHA"
-          test "$bronze_current_main_revision" = "$GITHUB_SHA"
+          fail_bronze_check() { echo "::error::Bronze source check failed at $1" >&2; exit 1; }
+          [[ ${GITHUB_SHA:-} =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check request_format
+          bronze_checked_out_revision=$(git rev-parse HEAD 2>/dev/null) || fail_bronze_check checkout_lookup
+          [[ $bronze_checked_out_revision =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check checkout_format
+          test "$bronze_checked_out_revision" = "$GITHUB_SHA" || fail_bronze_check checkout_mismatch
+          bronze_main=$(git ls-remote --exit-code origin refs/heads/main 2>/dev/null) || fail_bronze_check main_lookup
+          bronze_main_pattern=$'^([0-9a-f]{40})\trefs/heads/main$'
+          [[ $bronze_main =~ $bronze_main_pattern ]] || fail_bronze_check main_format
+          bronze_current_main_revision=${BASH_REMATCH[1]}
+          test "$bronze_current_main_revision" = "$GITHUB_SHA" || fail_bronze_check main_mismatch
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'
@@ -910,10 +928,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bronze_checked_out_revision=$(git rev-parse HEAD)
-          bronze_current_main_revision=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
-          test "$bronze_checked_out_revision" = "$GITHUB_SHA"
-          test "$bronze_current_main_revision" = "$GITHUB_SHA"
+          fail_bronze_check() { echo "::error::Bronze source check failed at $1" >&2; exit 1; }
+          [[ ${GITHUB_SHA:-} =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check request_format
+          bronze_checked_out_revision=$(git rev-parse HEAD 2>/dev/null) || fail_bronze_check checkout_lookup
+          [[ $bronze_checked_out_revision =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check checkout_format
+          test "$bronze_checked_out_revision" = "$GITHUB_SHA" || fail_bronze_check checkout_mismatch
+          bronze_main=$(git ls-remote --exit-code origin refs/heads/main 2>/dev/null) || fail_bronze_check main_lookup
+          bronze_main_pattern=$'^([0-9a-f]{40})\trefs/heads/main$'
+          [[ $bronze_main =~ $bronze_main_pattern ]] || fail_bronze_check main_format
+          bronze_current_main_revision=${BASH_REMATCH[1]}
+          test "$bronze_current_main_revision" = "$GITHUB_SHA" || fail_bronze_check main_mismatch
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           version: '0.13.15'

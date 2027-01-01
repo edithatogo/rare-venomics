@@ -177,15 +177,18 @@ class TestFactorialPipeline(unittest.TestCase):
                 )
             )
 
-        def refresh():
-            snap["snapshot_id"] = lhg._canonical_sha256(
-                {k: snap[k] for k in ("schema_version", "hub_repository", "layers")}
-            )
-            return fp.plan_factorial_cells(snap, cfg)
-
-        self.assertEqual(refresh()["status_counts"], plan["status_counts"])
+        snap["snapshot_id"] = lhg._canonical_sha256(
+            {k: snap[k] for k in ("schema_version", "hub_repository", "layers")}
+        )
+        with self.assertRaisesRegex(ValueError, "study evidence"):
+            fp.plan_factorial_cells(snap, cfg)
         cfg["tranches"][-1]["requires_graph_bridge"] = False
-        self.assertEqual(refresh()["status_counts"], plan["status_counts"])
+        with self.assertRaisesRegex(ValueError, "study evidence"):
+            fp.plan_factorial_cells(snap, cfg)
+        original = lhg.build_layered_graphrag(ROOT)
+        self.assertEqual(
+            fp.plan_factorial_cells(original, cfg)["status_counts"], plan["status_counts"]
+        )
         with self.assertRaisesRegex(ValueError, "Stale"):
             fp.execute_shard(snap, plan, tranche_id="all")
 

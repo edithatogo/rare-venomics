@@ -23,7 +23,7 @@ from urllib.error import HTTPError, URLError
 
 from httpx2 import Request, Response
 from huggingface_hub.errors import HfHubHTTPError
-from huggingface_hub.hf_api import RepoFile
+from huggingface_hub.hf_api import RepoFile, RepoFolder
 
 TOOL_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOL_ROOT))
@@ -237,6 +237,51 @@ class TransportTests(unittest.TestCase):
         self.sync()
         return row
 
+    def test_registered_plan_and_manifests_fit_the_study_reader(self):
+        import experiment_pipeline as consumer
+
+        manifest = self.root / "manifest.json"
+        config = self.root / "plan.json"
+        for size in (consumer.MAX_JSON, consumer.MAX_JSON + 1):
+            with self.subTest(manifest_size=size):
+                raw = encoded(self.manifest).ljust(size)
+                manifest.write_bytes(raw)
+                self.config["input_releases"][0]["manifest_sha256"] = transport.digest(raw)
+                config.write_bytes(encoded(self.config))
+                if size == consumer.MAX_JSON:
+                    self.assertEqual(
+                        transport.read_plan(self.root, "plan.json").releases[0].content, raw
+                    )
+                else:
+                    with self.assertRaises(pub.ReleaseError):
+                        transport.read_plan(self.root, "plan.json")
+        self.sync()
+        raw = encoded(self.config).ljust(consumer.MAX_JSON)
+        config.write_bytes(raw)
+        self.assertEqual(transport.read_plan(self.root, "plan.json").content, raw)
+        config.write_bytes(raw + b" ")
+        with self.assertRaises(pub.ReleaseError):
+            transport.read_plan(self.root, "plan.json")
+
+    def test_new_input_provenance_cannot_exceed_the_readback_limit(self):
+        build = pub.release_payloads
+
+        def padded(*args):
+            payloads = build(*args)
+            last = payloads[-1]
+            payloads[-1] = pub.bytes_payload(last.path_in_repo, last.content.ljust(size))
+            return payloads
+
+        with patch.object(pub, "release_payloads", side_effect=padded):
+            size = transport.MAX_RECORD + 1
+            with self.assertRaisesRegex(pub.ReleaseError, "provenance"):
+                self.publish()
+            self.assertEqual(self.hub.calls, [])
+            size -= 1
+            self.assertEqual(self.publish()["status"], "published_verified")
+            self.assertEqual(self.publish()["status"], "already_published_verified")
+        self.assertEqual(len(self.hub.calls), 1)
+
     def test_registered_plan_rejects_bad_identity_paths_pins_and_consumers(self):
         for change in (
             {"schema_version": True},
@@ -254,6 +299,125 @@ class TransportTests(unittest.TestCase):
         self.manifest["objects"].append({**self.row, "path_in_repo": "bronze/test/second.tsv"})
         with self.assertRaisesRegex(pub.ReleaseError, "duplicate local"):
             self.sync()
+
+    def test_publication_never_infers_permission_from_an_omitted_mode_or_reuse_pin(self):
+        entry = self.config["input_releases"][0]
+        no_mode = {key: value for key, value in entry.items() if key != "mode"}
+        for ambiguous in (
+            no_mode,
+            {**no_mode, "revision": self.hub.head},
+            {**entry, "revision": self.hub.head},
+        ):
+            (self.root / "plan.json").write_bytes(
+                encoded({**self.config, "input_releases": [ambiguous]})
+            )
+            with self.subTest(entry=ambiguous), self.assertRaises(pub.ReleaseError):
+                transport.read_plan(self.root, "plan.json")
+
+    def test_an_empty_plan_or_empty_reuse_pin_fails_before_any_hub_operation(self):
+        reuse = dict(self.config["input_releases"][0], mode="reuse", revision="0" * 40)
+        for entries in ([], [reuse]):
+            (self.root / "plan.json").write_bytes(
+                encoded({**self.config, "input_releases": entries})
+            )
+            for command in ("publish-inputs", "inventory-inputs", "download-input"):
+                with self.subTest(command=command, entries=entries):
+                    code, receipt = self.invoke(command)
+                    self.assertEqual((code, receipt["status"]), (1, "failed"))
+                    self.assertIn(
+                        "empty immutable revision" if entries else "empty registered",
+                        receipt["failure_message"],
+                    )
+        self.assertEqual(self.hub.calls, [])
+        self.assertEqual(self.hub.reads, [])
+
+    def test_invalid_explicit_or_discovered_batch_revision_cannot_start_a_release(self):
+        for command in ("publish-inputs", "inventory-inputs"):
+            for flags in (("--revision", ""), ("--revision", "0" * 40), ()):
+                with (
+                    self.subTest(command=command, flags=flags),
+                    patch.object(transport, "known_outputs", return_value=[]),
+                    patch.object(
+                        self.hub, "repo_info", return_value=SimpleNamespace(sha="0" * 40)
+                    ) as lookup,
+                    patch.object(transport, "inspect_input", return_value={}) as inspect,
+                    patch.object(transport, "publish_input", return_value={}) as publish,
+                ):
+                    code, receipt = self.invoke(command, *flags)
+                    self.assertEqual((code, receipt["status"]), (1, "failed"))
+                    self.assertEqual(lookup.call_count, 0 if flags else 1)
+                    self.assertIn("revision", receipt["failure_message"])
+                    self.assertNotIn("hub_revision", receipt)
+                    inspect.assert_not_called()
+                    publish.assert_not_called()
+
+    def test_metadata_replay_uses_pinned_receipts_without_replacing_live_files(self):
+        pinned = self.hub.head
+        self.config["input_releases"][0].update(mode="reuse", revision=pinned, consumer_stages=[])
+        self.sync()
+        self.hub.seed_payloads(self.payloads(source="b" * 40))
+        original = self.hub.snapshots[pinned]
+        self.hub.head = "2" * 40
+        self.hub.snapshots[self.hub.head] = {self.row["path_in_repo"]: b"superseded"}
+        code, receipt = self.invoke("publish-inputs", "--revision", pinned)
+        self.assertEqual((code, receipt["status"]), (0, "complete"))
+        self.assertEqual(receipt["hub_revision"], pinned)
+        self.assertEqual(receipt["plan_sha256"], self.plan.sha256)
+        self.assertEqual(receipt["source_revision"], SOURCE)
+        checked = transport.inspect_input(self.hub, self.plan, self.release, pinned, SOURCE)
+        self.assertEqual(receipt["releases"], [checked])
+        self.assertEqual(checked["status"], "remote_verified")
+        self.assertEqual(checked["hub_revision"], pinned)
+        self.assertEqual(len(checked["remote_objects"]), 2)
+
+        def verify(value, readback=checked):
+            transport.verify_publication_receipt(
+                json.dumps(value).encode(), self.plan, SOURCE, pinned, readback
+            )
+
+        verify(receipt)
+        for field in receipt:
+            with self.subTest(missing=field), self.assertRaises(pub.ReleaseError):
+                verify({k: v for k, v in receipt.items() if k != field})
+        for value in (True, 1.0):
+            with self.subTest(version=value), self.assertRaises(pub.ReleaseError):
+                verify({**receipt, "schema_version": value})
+            nested = copy.deepcopy(receipt)
+            nested["releases"][0]["schema_version"] = value
+            with self.subTest(inner=value), self.assertRaises(pub.ReleaseError):
+                verify(nested)
+        for change in (
+            {"record_type": "pipeline_inventory"},
+            {"source_revision": "c" * 40},
+            {"extra": None},
+            {"releases": [checked, checked]},
+        ):
+            with self.subTest(change=change), self.assertRaises(pub.ReleaseError):
+                verify({**receipt, **change})
+        for change in ({"status": "failed"}, {"hub_revision": self.hub.head}):
+            invalid = {**checked, **change}
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(pub.ReleaseError, "unverified metadata release"),
+            ):
+                verify({**receipt, "releases": [invalid]}, invalid)
+        for path in original:
+            for changed in (False, True):
+                with self.subTest(path=path, changed=changed):
+                    modified = original.copy()
+                    if changed:
+                        modified[path] = b"{}"
+                    else:
+                        del modified[path]
+                    self.hub.snapshots[pinned] = modified
+                    code, receipt = self.invoke("publish-inputs", "--revision", pinned)
+                    self.assertEqual((code, receipt["status"]), (1, "failed"))
+                    self.assertEqual(
+                        receipt["releases"][0]["status"], "failed" if changed else "unavailable"
+                    )
+        self.assertEqual(set(self.hub.reads), {pinned})
+        self.assertEqual(self.hub.calls, [])
+        self.assertEqual(self.hub.snapshots[self.hub.head][self.row["path_in_repo"]], b"superseded")
 
     def test_legacy_catalogue_can_only_be_reused_at_a_pinned_revision(self):
         self.manifest["stage_id"] = "2026-11-22-metadata-subset"
@@ -1837,6 +2001,36 @@ class TransportTests(unittest.TestCase):
     def study_plan(self):
         return transport.read_plan(TOOL_ROOT.parents[1], "research/experiments/pipeline.json")
 
+    def test_queued_bronze_manifests_are_registered(self):
+        # The plan reader already checks the ID, digest and any reuse revision.
+        # Also check in the other direction for releases missing from the plan.
+        plan = self.study_plan()
+        registered = {release.path for release in plan.releases}
+        for path in sorted((plan.root / "research/releases").glob("*/manifest.json")):
+            name = path.relative_to(plan.root).as_posix()
+            with self.subTest(manifest=name):
+                manifest = transport.load_json(pub.local_path(plan.root, name).read_bytes())
+                queued = (
+                    manifest.get("preparation_status") == "source_qualified_awaiting_publication"
+                )
+                if "release_registered" not in manifest and not queued:
+                    continue
+                if not any(
+                    obj.get("path_in_repo", "").startswith("bronze/")
+                    for obj in transport.records(manifest.get("objects"))
+                ):
+                    continue
+                if queued:
+                    self.assertTrue(
+                        name in registered, "Queued Bronze release missing from pipeline"
+                    )
+                if "release_registered" in manifest:
+                    self.assertIs(
+                        manifest["release_registered"],
+                        name in registered,
+                        "Bronze registration flag disagrees with pipeline",
+                    )
+
     def study_groups(self, plan):
         return [r for r in plan.releases if r.id.startswith("2026-12-27-mtbls5430-raw-batch-")]
 
@@ -2259,6 +2453,23 @@ class OutputTransportTests(unittest.TestCase):
             with self.subTest(field=field, value=value), self.assertRaises(pub.ReleaseError):
                 transport.output_rows({**manifest, "objects": rows})
 
+    def test_output_manifest_fits_the_inventory_reader_before_upload(self):
+        bundle, _ = self.bundle()
+        path = bundle / "output-manifest.json"
+        raw = path.read_bytes().ljust(transport.MAX_RECORD)
+        path.write_bytes(raw + b" ")
+        with patch.object(self.hub, "repo_info", wraps=self.hub.repo_info) as contact:
+            with self.assertRaises(pub.ReleaseError):
+                self.publish(bundle)
+            contact.assert_not_called()
+        self.assertEqual(self.hub.calls, [])
+        path.write_bytes(raw)
+        self.assertEqual(self.publish(bundle)["status"], "published_verified")
+        with patch.object(transport, "validate_semantics"):
+            known = transport.known_outputs(self.hub, self.plan, self.hub.head)
+        self.assertEqual(len(known), 1)
+        self.assertTrue(known[0]["completion_eligible"])
+
     def test_bundle_snapshots_are_bytes_and_require_current_semantic_validation(self):
         bundle, manifest = self.bundle()
         with patch.object(transport, "validate_semantics") as validate:
@@ -2310,6 +2521,24 @@ class OutputTransportTests(unittest.TestCase):
         self.assertEqual(known[0]["source_revision"], SOURCE)
         self.assertTrue(known[0]["completion_eligible"])
 
+    def test_output_failure_count_is_a_nonnegative_integer_before_publication(self):
+        for number, counts in enumerate(
+            (None, [], {}, {"failed": False}, {"failed": 0.0}, {"failed": -1}, {"failed": "0"})
+        ):
+            bundle, manifest = self.bundle(name=f"bad-count-{number}")
+            raw = encoded({"counts": counts})
+            (bundle / "result.json").write_bytes(raw)
+            row = next(r for r in manifest["objects"] if r["relative_path"] == "result.json")
+            row.update(size_bytes=len(raw), sha256=transport.digest(raw))
+            (bundle / "output-manifest.json").write_bytes(encoded(manifest))
+            with (
+                self.subTest(counts=counts),
+                self.assertRaisesRegex(pub.ReleaseError, "failure count"),
+            ):
+                self.publish(bundle)
+        self.assertEqual(self.hub.calls, [])
+        self.assertEqual(self.hub.reads, [])
+
     def test_failed_attempts_are_retained_separately_without_blocking_retry(self):
         failed, _ = self.bundle(failed=1)
         receipt = self.publish(failed)
@@ -2339,6 +2568,34 @@ class OutputTransportTests(unittest.TestCase):
                 transport.inspect_output(self.hub, self.plan, self.hub.head, prefix)
         self.assertEqual(len(self.hub.calls), 1)
 
+    def test_new_completed_output_cannot_overfill_the_receiving_inventory(self):
+        bundle, _ = self.bundle()
+        previous = self.publish(bundle)
+        self.hub.seed(
+            {
+                f"gold/experiments/test-experiment/{i:064x}/output-manifest.json": b"{}"
+                for i in range(99)
+            }
+        )
+        self.assertEqual(self.publish(bundle)["status"], "already_published_verified")
+        new, manifest = self.bundle(name="next-analysis")
+        self.assertNotEqual(previous["analysis_id"], "f" * 64)
+        (new / "output-manifest.json").write_bytes(encoded({**manifest, "analysis_id": "f" * 64}))
+        for upload in (False, True):
+            with self.subTest(upload=upload), self.assertRaisesRegex(pub.ReleaseError, "capacity"):
+                self.publish(new, upload=upload)
+        self.assertEqual(len(self.hub.calls), 1)
+        failed, _ = self.bundle(name="attempt", failed=1)
+        self.assertFalse(self.publish(failed)["completion_eligible"])
+        self.assertEqual(len(self.hub.calls), 2)
+        # The 100th addition remains within the original read bound.
+        del self.hub.snapshots[self.hub.head][
+            f"gold/experiments/test-experiment/{0:064x}/output-manifest.json"
+        ]
+        self.assertTrue(self.publish(new)["completion_eligible"])
+        with patch.object(transport, "_inspect_output_files", return_value={}):
+            self.assertEqual(len(transport.known_outputs(self.hub, self.plan, self.hub.head)), 100)
+
     def test_output_inventory_rejects_unregistered_paths_and_excessive_batches(self):
         self.hub.seed({"gold/experiments/test-experiment/foreign.txt": b"x"})
         with self.assertRaisesRegex(pub.ReleaseError, "unregistered"):
@@ -2352,6 +2609,63 @@ class OutputTransportTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(pub.ReleaseError, "bounded"):
             transport.known_outputs(self.hub, self.plan, self.hub.head)
+
+    def test_output_inventory_lists_once_and_verifies_every_analysis_at_that_revision(self):
+        bundle, manifest = self.bundle()
+        first = self.publish(bundle)
+        (bundle / "output-manifest.json").write_bytes(
+            encoded({**manifest, "analysis_id": "a" * 64})
+        )
+        second = self.publish(bundle)
+        revision = self.hub.head
+        self.hub.lfs.add(first["prefix"] + "/report.md")
+        self.hub.reads.clear()
+        self.hub.downloads.clear()
+        with (
+            patch.object(self.hub, "list_repo_tree", wraps=self.hub.list_repo_tree) as listing,
+            patch.object(transport, "validate_semantics") as validate,
+        ):
+            outputs = transport.known_outputs(self.hub, self.plan, revision)
+        listing.assert_called_once_with(
+            pub.HUB_REPOSITORY,
+            path_in_repo="gold/experiments/test-experiment",
+            recursive=True,
+            repo_type="dataset",
+            revision=revision,
+        )
+        self.assertEqual(self.hub.reads, [revision, revision])
+        self.assertEqual([o["prefix"] for o in outputs], [second["prefix"], first["prefix"]])
+        self.assertEqual([o["hub_revision"] for o in outputs], [revision, revision])
+        self.assertCountEqual(
+            self.hub.downloads, [(revision, p) for p in self.hub.snapshots[revision]]
+        )
+        self.assertEqual(validate.call_count, 2)
+
+    def test_output_inventory_rejects_bad_parent_entries_before_download(self):
+        bundle, manifest = self.bundle()
+        prefix = self.publish(bundle)["prefix"]
+        revision = self.hub.head
+        self.hub.downloads.clear()
+
+        def entry(path):
+            return RepoFile(path=path, size=0, oid="0" * 40)
+
+        row = entry(prefix + "/output-manifest.json")
+        for entries, error in (
+            ([], "empty"),
+            ([RepoFolder(path=prefix, oid="1" * 40)], "empty"),
+            ([entry(manifest["analysis_id"] + "/report.md")], "unregistered"),
+            ([entry(prefix + "/")], "unregistered"),
+            ([row, row], "missing or duplicate"),
+            ([entry(f"{prefix}/{i}") for i in range(602)], "bounded"),
+        ):
+            with (
+                self.subTest(error=error, count=len(entries)),
+                patch.object(self.hub, "list_repo_tree", return_value=iter(entries)),
+                self.assertRaisesRegex(pub.ReleaseError, error),
+            ):
+                transport.known_outputs(self.hub, self.plan, revision)
+        self.assertEqual(self.hub.downloads, [])
 
     def test_output_readback_reuses_single_immutable_inventory(self):
         bundle, manifest = self.bundle()
@@ -2534,6 +2848,7 @@ class RealValidatorTransportTests(unittest.TestCase):
             prefix = payloads[-1].path_in_repo.removesuffix("/output-manifest.json")
             with patch.object(pub, "public_download", side_effect=hub.download):
                 known = transport.inspect_output(hub, plan, hub.head, prefix)
+                self.assertEqual(transport.known_outputs(hub, plan, hub.head), [known])
             self.assertEqual(known["analysis_id"], manifest["analysis_id"])
             self.assertTrue(known["completion_eligible"])
             # Rehashing an invented analysis identity does not make a forged plan valid.

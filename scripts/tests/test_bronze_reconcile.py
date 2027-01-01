@@ -938,6 +938,79 @@ class ArchiveTests(unittest.TestCase):
                     self.assertNotIn("coverage", report)
                     self.assertFalse(report["whole_archive_complete"])
 
+    def test_next_registered_release_requires_its_own_disposition(self):
+        # Add only a synthetic, storage-only notice to the real registered plan.
+        inventory = archive.inventory_registry.INVENTORY_PATH
+        registry = json.loads((archive.ROOT / inventory).read_bytes())
+        notice = b"Synthetic registration test\n"
+        manifest = {
+            "schema_version": 1,
+            "repo_id": archive.pub.HUB_REPOSITORY,
+            "release_id": "test-next-registration",
+            "objects": [
+                {
+                    "kind": "metadata",
+                    "source_path": "notice.txt",
+                    "path_in_repo": "bronze/test-next-registration/notice.txt",
+                    "size_bytes": len(notice),
+                    "sha256": pipeline.digest(notice),
+                    "redistribution_basis": "synthetic fixture",
+                }
+            ],
+        }
+        raw = json.dumps(manifest).encode()
+        entry = {
+            "id": manifest["release_id"],
+            "manifest": "test-next-registration.json",
+            "manifest_sha256": pipeline.digest(raw),
+            "mode": "publish",
+        }
+        config = copy.deepcopy(self.plan.value)
+        config["input_releases"].append(
+            dict(entry, owner_milestone="T09.complete_dataset_backup", consumer_stages=[])
+        )
+        original = archive.pub.local_path
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            files = {
+                archive.CONFIG: "plan.json",
+                inventory: "registry.json",
+                entry["manifest"]: entry["manifest"],
+                "notice.txt": "notice.txt",
+            }
+            (root / files[archive.CONFIG]).write_text(json.dumps(config), encoding="utf-8")
+            (root / entry["manifest"]).write_bytes(raw)
+            (root / "notice.txt").write_bytes(notice)
+
+            def locate(base, path):
+                if base == archive.ROOT and path in files:
+                    return original(root, files[path])
+                return original(base, path)
+
+            with patch.object(archive.pub, "local_path", new=locate):
+                plan = pipeline.read_plan(archive.ROOT, archive.CONFIG)
+                payloads = pipeline.expectations(plan, plan.releases[-1], root)
+                self.assertEqual(payloads[0].sha256, pipeline.digest(notice))
+                receipts = fixtures(plan)
+                (root / files[inventory]).write_text(json.dumps(registry), encoding="utf-8")
+                held = archive.reconcile(plan, SOURCE, *receipts)
+                self.assertEqual(held["status"], "held")
+                self.assertEqual(held["failure_stage"], "source_coverage")
+                registry["disposition_index"]["additional_releases"].append(
+                    dict(entry, registered_objects=1, bronze_objects=1)
+                )
+                (root / files[inventory]).write_text(json.dumps(registry), encoding="utf-8")
+                report = archive.reconcile(plan, SOURCE, *receipts)
+                self.assertEqual(report["status"], "verified")
+                self.assertEqual(report["registered"], len(self.plan.releases) + 1)
+                self.assertEqual(report["verified_entries"], self.total + 1)
+                self.assertIn(entry["id"], report["coverage"]["supplemental_releases"])
+                self.assertFalse(report["whole_archive_complete"])
+                self.assertFalse(report["scientific_admission"])
+                self.assertEqual(
+                    archive.fixed_selection(plan, {}), archive.fixed_selection(self.plan, {})
+                )
+
     def test_complete_dispositions_require_the_historical_and_supplemental_rows(self):
         def supplement(d):
             return d["disposition_index"]["additional_releases"]
@@ -1015,7 +1088,10 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(
             coverage["outstanding"]["unknown_fixed_file_totals"], 18 - int(self.pxd_complete)
         )
-        self.assertEqual(report["registered"], 67)
+        self.assertEqual(
+            report["registered"],
+            coverage["historical_release_count"] + len(coverage["supplemental_releases"]),
+        )
         self.assertNotIn("scope_limit", json.dumps(observations))
         text = io.StringIO()
         with contextlib.redirect_stdout(text):

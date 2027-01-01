@@ -27,16 +27,14 @@ from huggingface_hub.hf_api import RepoFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rare_disease_evidence as evidence  # noqa: E402
+from bronze_registration import workflow_catalogue  # noqa: E402
 
 PRODUCER = "a" * 40
 PUBLISHER = "b" * 40
 TREE = "c" * 40
 HUB_PARENT = "d" * 40
 HUB_COMMIT = "e" * 40
-CATALOGUE = (
-    evidence.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json"
-)
+CATALOGUE = workflow_catalogue(evidence.ROOT)
 
 
 def profile_fixture():
@@ -326,7 +324,7 @@ class ProfileAndProviderTests(unittest.TestCase):
 
         def response(endpoint):
             if endpoint == "actions/runs/124/attempts/1":
-                return provider_run(id=124, run_attempt=1, conclusion="failure")
+                return provider_run(id=124, run_attempt=1, head_sha=PUBLISHER, conclusion="failure")
             return {"total_count": 4, "workflow_runs": runs}
 
         exclusions = []
@@ -342,6 +340,204 @@ class ProfileAndProviderTests(unittest.TestCase):
         self.assertIn("event=workflow_dispatch", endpoint)
         self.assertIn("created=%3E%3D2026-12-20T00%3A00%3A00Z", endpoint)
         self.assertIn("per_page=100", endpoint)
+
+    def test_discovery_binds_each_attempt_to_one_revision_and_integer_workflow(self):
+        valid = provider_run(id=124)
+        invalid = [
+            dict(valid, workflow_id=float(valid["workflow_id"])),
+            dict(valid, head_sha=PUBLISHER),
+            dict(valid, head_sha=PUBLISHER, conclusion="failure"),
+        ]
+        for i, row in enumerate(invalid):
+            for earlier in (False, True):
+                if not earlier and i:
+                    continue
+                latest = provider_run(id=124, run_attempt=2) if earlier else row
+                listing = {"total_count": 2, "workflow_runs": [provider_run(), latest]}
+                excluded = []
+                with (
+                    self.subTest(case=i, earlier=earlier),
+                    patch.object(evidence, "read_api", side_effect=[listing, row]),
+                ):
+                    with self.assertRaises(evidence.pub.ReleaseError):
+                        evidence.discover_runs(profile_fixture(), exclusions=excluded)
+                    self.assertFalse(excluded)
+
+    def test_zero_source_is_neither_a_success_nor_an_exclusion(self):
+        profile = profile_fixture()
+        for status, conclusion in (
+            ("completed", "success"),
+            ("completed", "failure"),
+            ("queued", None),
+        ):
+            with self.subTest(status=status, conclusion=conclusion):
+                invalid = provider_run(
+                    id=124, status=status, conclusion=conclusion, head_sha="0" * 40
+                )
+                listing = {"total_count": 2, "workflow_runs": [provider_run(), invalid]}
+                exclusions = []
+                with patch.object(evidence, "read_api", return_value=listing):
+                    with self.assertRaises(evidence.pub.ReleaseError):
+                        evidence.discover_runs(profile, exclusions=exclusions)
+                self.assertEqual(exclusions, [])
+
+    def test_frozen_exclusions_keep_failed_pending_unavailable_and_out_of_scope_runs(self):
+        discovery = profile_fixture()["discovery"]
+        selected = {(123, 1)}
+        failed = dict(
+            run_id=124,
+            run_attempt=1,
+            reason="producer_not_completed_successfully",
+            status="completed",
+            conclusion="failure",
+        )
+        pending = dict(failed, run_attempt=2, status="queued", conclusion=None)
+        outside = dict(
+            run_id=125,
+            run_attempt=1,
+            reason="producer_mode_outside_public_planning_profile",
+            retention="not_permitted_by_profile",
+        )
+        unavailable = dict(
+            run_id=126,
+            run_attempt=1,
+            reason="provider_requalification_required",
+            failure_type="ProviderUnavailable",
+            retention="unavailable",
+        )
+        dry = dict(hub_parent_commit=HUB_PARENT, retained_recoveries={}, coverage_complete=False)
+        for last in (
+            outside,
+            unavailable,
+            dict(unavailable, failure_type="TimeoutExpired"),
+            dict(unavailable, failure_type="CalledProcessError"),
+        ):
+            rows = [failed, pending, last]
+            with self.subTest(exclusion=last):
+                self.assertEqual(
+                    evidence.frozen_holds(dict(dry, exclusions=rows), selected, discovery),
+                    ({}, rows),
+                )
+        invalid = [
+            [dict(failed, conclusion="success")],
+            [dict(pending, conclusion="skipped")],
+            [dict(failed, run_id=123)],
+            [dict(failed, run_id=122)],
+            [dict(outside, run_id=123)],
+            [dict(outside, retention="unavailable")],
+            [dict(unavailable, retention="immutable_copy_available")],
+            [dict(unavailable, run_attempt=101)],
+            [failed, pending, outside, unavailable],
+        ]
+        for i, rows in enumerate(invalid):
+            with self.subTest(case=i), self.assertRaises(evidence.pub.ReleaseError):
+                evidence.frozen_holds(dict(dry, exclusions=rows), selected, discovery)
+
+    def test_frozen_attempts_cannot_drop_earlier_failures(self):
+        discovery = profile_fixture()["discovery"]
+        prior = dict(
+            run_id=124,
+            run_attempt=1,
+            reason="producer_not_completed_successfully",
+            status="completed",
+            conclusion="failure",
+        )
+        selected = {(123, 1), (124, 2)}
+        dry = dict(
+            hub_parent_commit=HUB_PARENT,
+            retained_recoveries={},
+            exclusions=[prior],
+            coverage_complete=False,
+        )
+        self.assertEqual(evidence.frozen_holds(dry, selected, discovery), ({}, [prior]))
+        for rows in ([], [dict(prior, run_id=125)], [dict(prior, run_attempt=3)]):
+            with self.subTest(rows=rows), self.assertRaises(evidence.pub.ReleaseError):
+                partial = dict(dry, exclusions=rows, coverage_complete=not rows)
+                evidence.frozen_holds(partial, selected, discovery)
+        with self.assertRaises(evidence.pub.ReleaseError):
+            evidence.frozen_holds(
+                dict(dry, exclusions=[prior, dict(prior, run_attempt=3)]), {(123, 1)}, discovery
+            )
+
+    def test_unreported_or_inconsistent_attempts_are_not_exclusions(self):
+        profile = profile_fixture()
+        partial = {"id": 124, "run_attempt": 1}
+        good = provider_run(id=124, conclusion="failure")
+        pending = provider_run(id=124, status="queued", conclusion=None)
+        invalid = [
+            partial,
+            {k: v for k, v in good.items() if k != "status"},
+            {k: v for k, v in good.items() if k != "conclusion"},
+            {k: v for k, v in pending.items() if k != "conclusion"},
+            dict(good, status=None),
+            dict(good, conclusion=None),
+            dict(good, conclusion="unknown"),
+            dict(good, status="in_progress"),
+            dict(pending, status="unspecified"),
+            dict(pending, status=[]),
+            dict(good, conclusion={}),
+            dict(good, workflow_id=100),
+            dict(good, head_repository=None),
+            dict(good, head_branch="review"),
+            dict(good, event="schedule"),
+            dict(good, head_sha="unknown"),
+        ]
+        for earlier in (False, True):
+            for n, row in enumerate(invalid):
+                latest = provider_run(id=124, run_attempt=2) if earlier else row
+                listing = {"total_count": 2, "workflow_runs": [provider_run(), latest]}
+                candidates = [listing, row] if earlier else [listing]
+                excluded = []
+                with (
+                    self.subTest(earlier=earlier, case=n),
+                    patch.object(evidence, "read_api", side_effect=candidates),
+                ):
+                    with self.assertRaises(evidence.pub.ReleaseError):
+                        evidence.discover_runs(profile, exclusions=excluded)
+                    self.assertFalse(excluded)
+
+    def test_explicit_pending_and_unsuccessful_attempts_keep_their_reported_disposition(self):
+        states = [(k, None) for k in ("queued", "in_progress", "requested", "waiting", "pending")]
+        states.extend(
+            ("completed", k)
+            for k in (
+                "failure",
+                "timed_out",
+                "cancelled",
+                "neutral",
+                "skipped",
+                "stale",
+                "action_required",
+                "startup_failure",
+            )
+        )
+        for status, conclusion in states:
+            for earlier in (False, True):
+                row = provider_run(id=124, status=status, conclusion=conclusion)
+                second = provider_run(id=124, run_attempt=2) if earlier else row
+                listing = {"total_count": 2, "workflow_runs": [provider_run(), second]}
+                excluded = []
+                with (
+                    self.subTest(status=status, conclusion=conclusion, earlier=earlier),
+                    patch.object(evidence, "read_api", side_effect=[listing, row]),
+                ):
+                    result = evidence.discover_runs(profile_fixture(), exclusions=excluded)
+                    self.assertEqual(
+                        [(x["id"], x["run_attempt"]) for x in result],
+                        [(123, 1), (124, 2)] if earlier else [(123, 1)],
+                    )
+                    self.assertEqual(
+                        excluded,
+                        [
+                            dict(
+                                run_id=124,
+                                run_attempt=1,
+                                status=status,
+                                conclusion=conclusion,
+                                reason="producer_not_completed_successfully",
+                            )
+                        ],
+                    )
 
     def test_discovery_never_silently_truncates_duplicates_or_admits_foreign_rows(self):
         invalid = (
@@ -365,6 +561,25 @@ class ProfileAndProviderTests(unittest.TestCase):
             with self.assertRaises(evidence.pub.ReleaseError):
                 evidence.discover_runs(profile_fixture())
 
+    def test_earlier_attempt_must_belong_to_the_requested_run_even_when_excluded(self):
+        listing = {
+            "total_count": 2,
+            "workflow_runs": [provider_run(), provider_run(id=124, run_attempt=2)],
+        }
+        for change in (
+            dict(id=123),
+            dict(run_attempt=2),
+            dict(id=125, conclusion="failure"),
+            dict(run_attempt=True, conclusion="failure"),
+        ):
+            earlier = provider_run(**{"id": 124, "run_attempt": 1, **change})
+            with (
+                self.subTest(change=change),
+                patch.object(evidence, "read_api", side_effect=[listing, earlier]),
+            ):
+                with self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.discover_runs(profile_fixture())
+
     def test_artifact_identity_is_complete_and_seed_cannot_be_replaced(self):
         profile = profile_fixture()
         with patch.object(
@@ -384,6 +599,21 @@ class ProfileAndProviderTests(unittest.TestCase):
             return_value={"total_count": 1, "artifacts": [provider_artifact(profile, future)]},
         ):
             self.assertEqual(evidence.source_artifact(future, profile)["run_id"], 124)
+
+    def test_artifact_listing_requires_valid_records_even_beside_a_matching_artifact(self):
+        profile = profile_fixture()
+        good = provider_artifact(profile)
+        for extra in (None, [], {}, {"name": None}, {"name": ""}):
+            listing = {"total_count": 2, "artifacts": [extra, good]}
+            with (
+                self.subTest(extra=extra),
+                patch.object(evidence, "read_api", return_value=listing),
+            ):
+                with self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.source_artifact(provider_run(), profile)
+        listing = {"total_count": 2, "artifacts": [{"name": "other"}, good]}
+        with patch.object(evidence, "read_api", return_value=listing):
+            self.assertEqual(evidence.source_artifact(provider_run(), profile)["artifact_id"], 456)
 
     def test_artifact_partial_listing_expiry_foreign_source_and_seed_drift_reject(self):
         profile = profile_fixture()
@@ -500,6 +730,23 @@ class SourcePinAndArchiveTests(unittest.TestCase):
                 self.assertRaises((ValueError, evidence.pub.ReleaseError)),
             ):
                 evidence.source_pins(frozen, code, profile_fixture())
+
+    def test_source_inventory_rejects_non_records_and_incomplete_file_identities(self):
+        for group in ("source_files", "code"):
+            for condition in ("not a row", "path", "sha256", "size"):
+                frozen, code = self.pins()
+                rows = frozen["source_files"] if group == "source_files" else code["code"]["files"]
+                if condition == "not a row":
+                    rows[0] = None
+                elif condition == "size":
+                    del rows[0]["bytes" if group == "source_files" else "size_bytes"]
+                else:
+                    del rows[0][condition]
+                with (
+                    self.subTest(group=group, condition=condition),
+                    self.assertRaises(evidence.pub.ReleaseError),
+                ):
+                    evidence.source_pins(frozen, code, profile_fixture())
 
     def test_metadata_size_limits_apply_to_unique_source_union(self):
         for size in (-1, True, evidence.MAX_MEMBER + 1):
@@ -999,12 +1246,15 @@ class BundleReceivingTests(PublicBundleFixture):
         with self.assertRaisesRegex(evidence.pub.ReleaseError, "profile"):
             evidence.source_pins(both, self.manifest, profile)
         # Exercise each earlier approved control triple and reject mixed editions.
-        for previous_name in (
+        registered = set(evidence.CATALOGUE_REVIEWS)
+        for retained in (
             "reconciliation-supplements.json",
             "reconciliation-storage.json",
             "reconciliation-inventory.json",
+            "reconciliation-metabolights-raw.json",
         ):
-            earlier = CATALOGUE.with_name(previous_name).relative_to(root).as_posix()
+            self.assertIn(CATALOGUE.with_name(retained).relative_to(root).as_posix(), registered)
+        for earlier in sorted(registered - {successor}):
             path, _ = evidence.CATALOGUE_REVIEWS[earlier]
             previous = evidence.read_json(root / path)["required_pins"]
             prior = copy.deepcopy(self.frozen)
@@ -1479,6 +1729,59 @@ class PublicationBoundaryTests(PublicBundleFixture):
         with self.assertRaises(evidence.pub.ReleaseError):
             self.preserve(upload=True)
 
+    def test_invalid_dry_run_identities_stop_before_provider_lookups(self):
+        dry = self.dry_receipt()
+        original = evidence.read_json(dry)
+        seed = original["selection"][0]
+
+        def unexpected(endpoint):
+            self.fail(f"Request before validating the complete dry selection: {endpoint}")
+
+        for row in (
+            None,
+            {},
+            dict(seed, run_id=True),
+            dict(seed, run_id=122),
+            dict(seed, run_attempt="1"),
+            dict(seed, run_attempt=False),
+            dict(seed, run_attempt=0),
+            dict(seed, run_attempt=101),
+            seed,
+        ):
+            write_json(dry, dict(original, selection=[seed, row]))
+            with self.subTest(row=row), self.assertRaises(evidence.pub.ReleaseError):
+                self.preserve(upload=True, expected=dry, api=unexpected)
+            self.assertFalse(self.work.exists())
+            self.assertEqual(self.commits, [])
+
+    def test_dry_selection_and_provider_attempt_must_match_before_artifact_lookup(self):
+        dry = self.dry_receipt()
+
+        def changed(endpoint):
+            if endpoint == "actions/runs/123/attempts/1":
+                return provider_run(id=124)
+            self.fail(f"Unexpected artifact lookup: {endpoint}")
+
+        with self.assertRaises(evidence.pub.ReleaseError):
+            self.preserve(upload=True, expected=dry, api=changed)
+        self.assertEqual(self.commits, [])
+        self.assertFalse(self.work.exists())
+
+    def test_incomplete_run_cannot_produce_a_verified_selection(self):
+        def partial(endpoint):
+            if endpoint.startswith("actions/workflows/"):
+                return {
+                    "total_count": 2,
+                    "workflow_runs": [provider_run(), {"id": 124, "run_attempt": 1}],
+                }
+            return self.api_response(endpoint)
+
+        with self.assertRaises(evidence.pub.ReleaseError):
+            self.preserve(api=partial)
+        self.assertFalse(self.transfers)
+        self.assertFalse(self.commits)
+        self.assertFalse(self.work.exists())
+
     def test_provider_change_since_dry_receiving_stops_before_a_writer(self):
         dry = self.dry_receipt()
 
@@ -1566,6 +1869,48 @@ class PublicationBoundaryTests(PublicBundleFixture):
         self.assertFalse(published["coverage_complete"])
         self.assertEqual(len(self.transfers), previous_downloads)
         self.assertFalse(published["scientific_admission"])
+
+    def test_frozen_recovery_requires_the_exact_provider_hold_before_lookup(self):
+        dry = self.dry_receipt()
+        self.preserve(upload=True, expected=dry)
+
+        def expired(endpoint):
+            response = self.api_response(endpoint)
+            if "artifacts?" in endpoint:
+                response["artifacts"][0]["expired"] = True
+            return response
+
+        receipt, *_ = self.preserve(api=expired)
+        hold = receipt["exclusions"][0]
+        pin = receipt["retained_recoveries"]["123-1"]
+        missing = {key: value for key, value in receipt.items() if key != "exclusions"}
+        recovery = "retained_recoveries"
+        altered = [
+            missing,
+            dict(receipt, exclusions=[], coverage_complete=True),
+            dict(receipt, exclusions=[]),
+            dict(receipt, coverage_complete=True),
+            dict(receipt, coverage_complete=0),
+            dict(receipt, exclusions=[hold, hold]),
+            dict(receipt, exclusions=[dict(hold, run_attempt=True)]),
+            dict(receipt, exclusions=[dict(hold, run_id=123.0)]),
+            dict(receipt, exclusions=[dict(hold, reason="other")]),
+            dict(receipt, exclusions=[dict(hold, retention="unavailable")]),
+            dict(receipt, exclusions=[dict(hold, failure_type="other")]),
+            {k: v for k, v in receipt.items() if k != recovery},
+            dict(receipt, retained_recoveries={}),
+            dict(receipt, retained_recoveries={"124-1": pin}),
+            dict(receipt, retained_recoveries={"123-1": dict(pin, hub_revision=HUB_PARENT)}),
+            dict(receipt, retained_recoveries={"123-1": dict(pin, hub_revision="0" * 40)}),
+            dict(receipt, retained_recoveries={"123-1": dict(pin, provider_status="success")}),
+            dict(receipt, hub_parent_commit="0" * 40),
+        ]
+        for i, value in enumerate(altered):
+            write_json(dry, value)
+            with self.subTest(case=i), self.assertRaises(evidence.pub.ReleaseError):
+                self.preserve(upload=True, expected=dry, api=lambda _: self.fail("provider lookup"))
+            self.assertFalse(self.work.exists())
+        self.assertEqual(len(self.commits), 1)
 
     def test_retained_seed_cannot_swap_its_zip_carrier_with_identical_member_bytes(self):
         dry = self.dry_receipt()

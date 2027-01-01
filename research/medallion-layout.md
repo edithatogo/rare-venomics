@@ -46,6 +46,13 @@ publisher's selection.
    path and exact SHA-256 in `input_releases` with mode `publish`. A
    storage-only release can have empty `consumer_stages`. Mode `reuse`
    checks a pinned existing release.
+   The publisher tests compare Bronze manifests in
+   `research/releases/<release>/manifest.json` with the reviewed register.
+   A manifest marked `release_registered: true` or
+   `preparation_status: source_qualified_awaiting_publication` needs a matching
+   path and release ID. The plan reader checks the file digest and any reuse
+   revision. Any explicit registration flag must agree with the register.
+   Correct inconsistencies before merge. Neither marker authorizes uploads.
    Merge the reviewed change through protected checks.
 3. The main push starts the [standard publisher](../.github/workflows/publish-hf.yml).
    After Strict CI succeeds on the exact current main, the default batch
@@ -90,6 +97,74 @@ already in Bronze. Neither ZIP was retained. The
 [investigation files](qualification/metabolights-investigation-diagnostics-2026-12-27/README.md)
 stay at source because their strict screens stopped early.
 
+## Receiving the registered experiment
+
+An empty `consumer_stages` list leaves a release available for archival.
+It means this experiment assigns no stage to that input. The discovery
+report counts these releases in `unpiped_release_count`. The register
+also includes planned stages that cannot execute.
+
+At [the 30 December inventory][reuse-inventory], all 67 releases verified.
+Of these, 64 had no assigned stage. E0 had four entries and stayed on hold.
+Only synthetic receiving and the catalogue audit received input snapshots,
+covering 30 and seven entries respectively. The [original run][reuse-original]
+passed both checks and held all 164 scientific cases. The later run
+verified the same analysis at its new Hub revision and wrote `skip.json`.
+It ran no additional cases. A bundle marked complete can contain holds.
+The original execution status was partial.
+
+For reuse, supply the existing publisher's current `inventory-inputs`
+receipt. Its source must match the checkout and its plan must match the
+experiment. Every known output must have been verified at that inventory's
+Hub revision under `gold/experiments/<experiment_id>/<analysis_id>`.
+The selected analysis must also match the plan. Reject unexpected fields
+before copying a result into the skip receipt. The producer verifies the
+output bundle and its input receipts. The reader checks the reported pins
+before deciding whether to skip. The original producer commit and input
+receipt digest can differ from those of the current run.
+
+The publisher lists the experiment directory recursively at one pinned
+Hub revision. It groups the files by analysis and checks each complete
+file list against its manifest. Each manifest and object still undergoes
+download, size and digest checks. Each bundle must pass semantic validation
+and match its immutable destination. A missing experiment directory
+means there are no prior results. An existing directory with no files
+stops reconciliation. The publisher and reader accept at most 100 analyses
+per inventory. Each analysis allows up to 600 objects plus its manifest.
+Crossing either limit stops reconciliation without selecting a subset.
+
+A new completed analysis must fit at the exact Hub revision used for the
+write. Once the hundredth slot is occupied, the publisher refuses a new
+analysis before upload. It can still verify an existing match. Failed
+attempts stay in their separate directory and consume no completed slot.
+
+A valid inventory without a match permits a fresh run. An inconsistent
+inventory stops the run before output creation. Keep earlier inventories
+with their own source revisions. When the receiving code changes, the
+analysis identity changes. The usual protected run must supply fresh
+evidence for that identity.
+
+The medallion workflow checks pull requests that change a file in the
+factorial code or environment hashes. The workflow test follows those
+path lists. On pull requests the factorial stage previews metadata only.
+Other jobs can verify public inputs, check synthetic fixtures and retain
+artifacts. The trusted publisher on protected main verifies the inputs
+and receives public outputs under the existing release rules.
+
+On 30 December, the [protected metadata run][reuse-gold-cold] on
+`c242957a` scheduled 41 cells in eight shards. The [standard publisher][reuse-gold-publish]
+verified eight Gold metadata files at Hub revision
+`1ebec97c6da709589d853266532592716ac3aab9`. The [next run][reuse-gold-warm]
+reused all 41 cells with zero shards. The other 302 cells stayed on hold
+and 107 were inapplicable. All 450 scientific decisions remained on hold.
+This evidence belongs to that checkout. A new reader changes the cache key.
+
+[reuse-gold-cold]: https://github.com/edithatogo/rare-venomics/actions/runs/52768192017
+[reuse-gold-publish]: https://github.com/edithatogo/rare-venomics/actions/runs/52780445719
+[reuse-gold-warm]: https://github.com/edithatogo/rare-venomics/actions/runs/52781217349
+[reuse-original]: https://github.com/edithatogo/rare-venomics/actions/runs/52730488637
+[reuse-inventory]: https://github.com/edithatogo/rare-venomics/actions/runs/52741574830
+
 ## Gold catalogue and current publication boundary
 
 The [26 December Gold guide][gold-catalogue] describes four public Silver
@@ -98,6 +173,15 @@ seven Bronze manifests. The decision index covers all 450 planned cells.
 The graph sidecar records 41 eligible metadata checks and two historical
 families. Consult the run manifest for executed and reused checks. All
 450 scientific decisions and all 93 protein mappings remain on hold.
+
+Before a public graph can supply neighbours, a file location or a Gold
+planning input, the reader rebuilds the study records from the reviewed
+catalogue. Layer 2 must match the pinned study plan, ordered nodes,
+directed links, evidence records and evidence count. A different record
+with a valid identifier cannot support the link. Requesting citations
+controls what a query displays. The reader always checks the sources.
+Search indexes have separate checks. A verified catalogue link does not
+establish a biological pairing or authorize scientific analysis.
 
 In `silver_tables.parquet`, `prefix_bytes` records the four signature bytes.
 The [Silver reader][silver-reader] sums the validated `Content-Length`

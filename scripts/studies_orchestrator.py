@@ -81,7 +81,7 @@ def write(path: Path, value: object) -> None:
     cohort_native_qc.private_json(path, cast(Record, value))
 
 
-def source_selection(root: Path) -> tuple[pipeline.Config, list[Record], dict[str, Record]]:
+def study_roles(root: Path) -> tuple[pipeline.Config, dict[str, Record]]:
     """Resolve roles from existing definitions, not ordinal study guesses."""
     config = pipeline.read_config(root / PLAN)
     stages = {stage.id: stage for stage in config.stages}
@@ -102,6 +102,12 @@ def source_selection(root: Path) -> tuple[pipeline.Config, list[Record], dict[st
         add(accession, "T02", accession == "GSE116300")
     add(pipeline.identifier(stages["E4"].parameters["primary_source"]), "T03", True)
     add(pipeline.identifier(stages["E4"].parameters["corroboration_candidate"]), "T03", False)
+    return config, roles
+
+
+def source_selection(root: Path) -> tuple[pipeline.Config, list[Record], dict[str, Record]]:
+    """Resolve the reviewed release objects for the study roles."""
+    config, roles = study_roles(root)
     dispositions = {row["accession"]: row for row in read(root / DISPOSITIONS)["datasets"]}
     rights = {row["accession"]: row for row in read(root / RIGHTS)["datasets"]}
     for accession, role in roles.items():
@@ -279,10 +285,7 @@ def catalogue_evidence(
         "catalogue": binding,
         "evidence_graph": graph,
         "evidence_definitions": definitions,
-        "evidence_designs": {
-            stage["id"]: evidence.prepare_study(graph, stage, root=root)
-            for stage in definitions["stages"]
-        },
+        "evidence_designs": evidence.prepare_studies(graph, definitions, root=root),
         "catalogue_cohorts": states,
     }
 

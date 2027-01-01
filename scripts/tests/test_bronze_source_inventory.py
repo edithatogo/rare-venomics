@@ -2758,16 +2758,33 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
 
         expected = "a" * 40
         changed = "b" * 40
+        current = expected + "\trefs/heads/main"
+        moved = changed + "\trefs/heads/main"
         cases = (
-            (expected, expected, "0", "0", True),
-            (changed, expected, "0", "0", False),
-            (expected, changed, "0", "0", False),
-            (expected, expected, "1", "0", False),
-            (expected, expected, "0", "1", False),
-            ("", expected, "0", "0", False),
-            (expected, "", "0", "0", False),
+            (expected, expected, current, "0", "0", None),
+            (expected, changed, current, "0", "0", "checkout_mismatch"),
+            (expected, expected, moved, "0", "0", "main_mismatch"),
+            (expected, changed, moved, "0", "0", "checkout_mismatch"),
+            (expected, expected, current, "1", "0", "checkout_lookup"),
+            (expected, expected, current, "0", "1", "main_lookup"),
+            (expected, "", current, "0", "0", "checkout_format"),
+            (expected, expected, "", "0", "0", "main_format"),
+            (expected, SYNTHETIC_OPAQUE_MARKER, current, "0", "0", "checkout_format"),
+            (expected, expected, SYNTHETIC_OPAQUE_MARKER, "0", "0", "main_format"),
+            (expected, expected, expected, "0", "0", "main_format"),
+            (expected, expected, expected + "\trefs/heads/other", "0", "0", "main_format"),
+            (expected, expected, current + "\textra", "0", "0", "main_format"),
+            (expected, expected, current + "\n" + moved, "0", "0", "main_format"),
+            ("", "", "", "0", "0", "request_format"),
+            ("short", "short", "short", "0", "0", "request_format"),
+            (None, expected, current, "0", "0", "request_format"),
         )
-        for job_id in ("bronze-source-metadata", "pride-search-evidence", "ena-source-metadata"):
+        for job_id in (
+            "bronze-source-metadata",
+            "pride-search-evidence",
+            "ena-source-metadata",
+            "proteomexchange-source-metadata",
+        ):
             _, job = self.workflow_job(job_id)
             gate = job.split("      - name: Require the exact current main checkout\n", 1)[1].split(
                 "\n      - ", 1
@@ -2778,10 +2795,14 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                 fake_git = directory / "git"
                 fake_git.write_text(
                     "#!/bin/sh\n"
+                    'printf "%s\\n" "$BRONZE_TEST_DIAGNOSTIC" >&2\n'
                     'case "$1" in\n'
-                    '  rev-parse) printf "%s\\n" "$BRONZE_TEST_HEAD"; '
+                    '  rev-parse) [ "$#" = 2 ] && [ "$2" = HEAD ] || exit 2\n'
+                    '    printf "%s\\n" "$BRONZE_TEST_HEAD"; '
                     'exit "$BRONZE_TEST_HEAD_STATUS" ;;\n'
-                    '  ls-remote) printf "%s\\trefs/heads/main\\n" "$BRONZE_TEST_REMOTE"; '
+                    '  ls-remote) [ "$#" = 4 ] && [ "$2" = --exit-code ] && '
+                    '[ "$3" = origin ] && [ "$4" = refs/heads/main ] || exit 2\n'
+                    '    printf "%s\\n" "$BRONZE_TEST_REMOTE"; '
                     'exit "$BRONZE_TEST_REMOTE_STATUS" ;;\n'
                     "  *) exit 2 ;;\n"
                     "esac\n",
@@ -2789,15 +2810,20 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                 )
                 fake_git.chmod(0o700)
                 sentinel = directory / "consumer-reached"
-                for head, remote, head_status, remote_status, accepted in cases:
+                for request, head, remote, head_status, remote_status, reason in cases:
                     with self.subTest(
                         job=job_id,
+                        expected_reason=reason,
                         head=head,
                         remote=remote,
                         head_status=head_status,
                         remote_status=remote_status,
                     ):
                         sentinel.unlink(missing_ok=True)
+                        env = os.environ.copy()
+                        env.pop("GITHUB_SHA", None)
+                        if request is not None:
+                            env["GITHUB_SHA"] = request
                         result = subprocess.run(
                             [
                                 "bash",
@@ -2806,9 +2832,9 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                             ],
                             cwd=directory,
                             env={
-                                **os.environ,
+                                **env,
                                 "PATH": str(directory) + os.pathsep + os.environ["PATH"],
-                                "GITHUB_SHA": expected,
+                                "BRONZE_TEST_DIAGNOSTIC": SYNTHETIC_OPAQUE_MARKER,
                                 "BRONZE_TEST_HEAD": head,
                                 "BRONZE_TEST_REMOTE": remote,
                                 "BRONZE_TEST_HEAD_STATUS": head_status,
@@ -2819,8 +2845,13 @@ class TestBronzeSourceWorkflowBoundaries(unittest.TestCase):
                             check=False,
                             timeout=10,
                         )
-                        self.assertEqual(result.returncode == 0, accepted)
-                        self.assertEqual(sentinel.exists(), accepted)
+                        expected_error = (
+                            f"::error::Bronze source check failed at {reason}\n" if reason else ""
+                        )
+                        self.assertEqual(result.stderr.decode(), expected_error)
+                        self.assertEqual(result.stdout, b"")
+                        self.assertEqual(result.returncode, int(reason is not None))
+                        self.assertEqual(sentinel.exists(), reason is None)
 
     def test_recovery_workflow_uses_only_fixed_choices_and_two_independent_workers(self):
         workflow, job = self.workflow_job("bronze-source-metadata")

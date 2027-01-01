@@ -54,6 +54,17 @@ SOURCE = {
     "sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
     "member_count": 102,
 }
+# Custody check only. This earlier archive is not the source of the selected release.
+ORIGINAL = {
+    **SOURCE,
+    "artifact_id": 15303996739,
+    "artifact_name": "native-reference-1a91b6568cdc63edfc27141c61b5e72d21571413",
+    "run_id": 46244370477,
+    "source_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+    "size_bytes": 39441568,
+    "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+    "member_count": 88,
+}
 # Comparison only. Neither the source contract nor its publication path accepts this ZIP.
 COMPARISON = {
     **SOURCE,
@@ -316,10 +327,7 @@ def verify_carrier(archive: Path, record: Record) -> None:
     )
 
 
-def qualify(
-    archive: Path, directory: Path, manifest: pub.Manifest, *, comparison: bool = False
-) -> tuple[list[pub.Payload], Record]:
-    record = COMPARISON if comparison else SOURCE
+def check_index(archive: Path, record: Record, *, comparison: bool = False) -> None:
     source = artifact_source(record)
     verify_carrier(archive, record)
     with zipfile.ZipFile(archive) as zipped:
@@ -328,6 +336,10 @@ def qualify(
             len(items) == record["member_count"]
             and all(0 <= item.file_size <= MAX_MEMBER for item in items),
             "reference archive resource bound differs",
+        )
+        require(
+            all(item.orig_filename == item.filename for item in items),
+            "reference archive member name changed",
         )
         source["zip_members"] = {item.filename: item.file_size for item in items}
     expanded = sum(item.file_size for item in items)
@@ -342,13 +354,18 @@ def qualify(
             require(
                 not item.is_dir()
                 and not stat.S_ISLNK(item.external_attr >> 16)
-                and not item.flag_bits & 1
-                and item.orig_filename == item.filename,
+                and not item.flag_bits & 1,
                 "unsafe comparison member",
             )
     else:
         require(expanded <= MAX_UNPACKED, "reference archive expansion exceeds limit")
         replay.validate_archive(archive, source)
+
+
+def qualify(
+    archive: Path, directory: Path, manifest: pub.Manifest, *, comparison: bool = False
+) -> tuple[list[pub.Payload], Record]:
+    check_index(archive, COMPARISON if comparison else SOURCE, comparison=comparison)
     directory.mkdir()
     payloads: list[pub.Payload] = []
     with zipfile.ZipFile(archive) as zipped:
@@ -464,32 +481,46 @@ def member_records(payloads: list[pub.Payload]) -> list[Record]:
     ]
 
 
-def private_readback(root: Path, work: Path, revision: str, archive: Path, receipt: Record) -> None:
+def private_readback(
+    root: Path, work: Path, revision: str, archive: Path, receipt: Record, *, original: bool = False
+) -> None:
     """Read a retained ZIP in place in approved private storage. Never acquire or publish."""
     receipt.update(publication=False, private_archive_verified=False, transfer_credit=0)
+    record = ORIGINAL if original else SOURCE
+    if original:
+        receipt.update(
+            artifact_id=record["artifact_id"],
+            archive_source_revision=record["source_revision"],
+            archive_run_id=record["run_id"],
+        )
     require(not os.getenv("GITHUB_ACTIONS") and not os.getenv("CI"), "private readback in CI")
     require_checkout(root, revision)
     archive = pub.local_path(archive.absolute().parent, archive.name)
     require(not archive.resolve().is_relative_to(root.resolve()), "archive inside checkout")
     work = pub.local_path(work.absolute().parent, work.name)
     require_empty_work(root, work)
-    manifest = inspection_manifest(root, receipt)
-    work.mkdir(mode=0o700)
-    try:
-        payloads, _ = qualify(archive, work / "selected", manifest)
-        verify_carrier(archive, SOURCE)
-        require_checkout(root, revision)
-    finally:
-        shutil.rmtree(work)
+    payloads: list[pub.Payload] | None = None
+    if original:
+        check_index(archive, record)
+    else:
+        manifest = inspection_manifest(root, receipt)
+        work.mkdir(mode=0o700)
+        try:
+            payloads, _ = qualify(archive, work / "selected", manifest)
+        finally:
+            shutil.rmtree(work)
+    verify_carrier(archive, record)
+    require_checkout(root, revision)
     receipt.update(
-        status="private_readback_verified",
+        status="private_original_readback_verified" if original else "private_readback_verified",
         private_archive_verified=True,
         checked_at_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        archive_sha256=SOURCE["sha256"],
-        archive_size_bytes=SOURCE["size_bytes"],
-        unique_members_crc_verified=SOURCE["member_count"],
-        members=member_records(payloads),
+        archive_sha256=record["sha256"],
+        archive_size_bytes=record["size_bytes"],
+        unique_members_crc_verified=record["member_count"],
     )
+    if payloads is not None:
+        receipt["members"] = member_records(payloads)
 
 
 def compare(root: Path, work: Path, revision: str, receipt: Record) -> None:
@@ -624,25 +655,38 @@ def main(argv: list[str] | None = None) -> int:
         metavar="ZIP",
         help="Offline verification of an owner-retained copy in an approved private environment",
     )
+    mode.add_argument(
+        "--private-original-readback",
+        type=Path,
+        metavar="ZIP",
+        help="Check the 88-member historical archive in private storage without extraction",
+    )
     args = parser.parse_args(argv)
     destination = receipt_path(args.receipt, args.work)
-    if args.private_readback is not None and destination.is_relative_to(
-        args.private_readback.resolve()
-    ):
+    archive = args.private_readback or args.private_original_readback
+    if archive is not None and destination.is_relative_to(archive.resolve()):
         return 1
     receipt: Record = {
         "schema_version": 1,
         "status": "failed",
-        "release_id": RELEASE_ID,
-        "source_revision": args.source_revision,
         "scientific_admission": False,
         "production_accepted": False,
         "consumer_stages": [],
         "whole_archive_publication": False,
     }
+    if args.private_original_readback is None:
+        receipt["release_id"] = RELEASE_ID
     try:
-        if args.private_readback is not None:
-            private_readback(ROOT, args.work, args.source_revision, args.private_readback, receipt)
+        receipt["source_revision"] = pipeline.hex_value(args.source_revision, 40)
+        if archive is not None:
+            private_readback(
+                ROOT,
+                args.work,
+                args.source_revision,
+                archive,
+                receipt,
+                original=args.private_original_readback is not None,
+            )
         elif args.compare_run:
             compare(ROOT, args.work, args.source_revision, receipt)
         else:

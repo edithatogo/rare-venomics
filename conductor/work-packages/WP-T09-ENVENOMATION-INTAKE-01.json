@@ -1,6 +1,6 @@
 {
   "id": "WP-T09-ENVENOMATION-INTAKE-01",
-  "objective": "Check the existing public WHO Mortality Database reference for issue 461. Verify the directory and manifest, then only the four documentation and coverage packages. Keep the fixed 18 and all clinical use decisions unchanged.",
+  "objective": "Contribute the reviewed Bronze registration and public planning checks to WP-T08-MEDALLION-CONTRACTS-01. Preserve the existing WHO reference decision, the fixed 18, source rights, archival and scientific holds.",
   "status": "active",
   "milestones": [
     "T08.api_catalogue",
@@ -77,7 +77,10 @@
     "Combine the independently reviewed publication and later source-check implementations on current main, preserving all unrelated entries. Require the actual installed native-hook replay, all applicable protected hosted checks and receiving-main evidence. Any changed SAST source pin or positional finding identity requires its own exact-source review and actual hosted diagnostic; no new scanner exemption or prospective acceptance.",
     "After protected receiving, use the existing publisher for the exact 224 independently qualified MetaboLights RAW additions and verify all immutable remote objects. Separately execute only reviewed default-off PRIDE recovery and iProX HEAD jobs on current main, preserving their exact source contracts and actual outcomes. Receive the complete PXD016503 recovery before any new PXD publication; do not repeat the unchanged bulk qualifier as a substitute. PXD021561 execution must use the independently received shared transfer behavior and its own fixed limits. Metadata, HEAD or workflow success alone cannot establish original-byte preservation, rights, full-source completion or scientific admission.",
     "Retain the first 101-path publication preflight and all actual failed gates. Resolve the independently observed inactive dependency, type, formatting and exact-source finding mismatches, and require fresh installed-hook, hosted and receiving-main evidence. A metadata-only source census or an unexecuted implementation is not successful qualification.",
-    "Receive two dated storage-only workbook identities for provider record 1405723 from the existing hosted CPIC job. Bind the exact provider identity and archive structure without adding to the 15-file clinical replay, changing existing pins or treating a filename as a licence. Reconcile all 30 selected identities and the two storage-only objects. Keep the 769 metadata-only records per edition separate. Require complete digest, size, count and join agreement on the public reference tables. Retain a separate protected live measurement, its individual failures and all scientific holds.\nReceive PR520 at b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4 using actual native replay, protected merge and complete main Strict evidence. Retain failed catalogue, publisher and original-qualification outcomes; engineering success is not whole-source preservation.\nUse existing hosted routes for fixed reviewed source selections. Retain failed attempts and require complete object groups, declared checksum checks, immutable readback, source-specific notices and immediate coverage predecessors. Inactive preparations grant no byte credit.\nAdopt the three reviewed PMC article versions only through the exact transition and actual immutable storage evidence. Retain historical unknowns and other source rows. Multiple logical datasets inside a ZIP do not create more external originals.\nBind six protected-main dispatches, eleven identity reports and 27 source pins. Preserve the five failed groups. Verify the count-only investigation pass and ZIP-only time policy with synthetic tests. Recheck real outcomes separately on a received revision. Require both mandatory reference jobs to exercise the revised CRAN selection with the same version pins. The first selection alone did not cover the fresh QC session. Keep both main failures for PR #557 and require the repaired cohort consumer to finish before continuing the study checks."
+    "Receive two dated storage-only workbook identities for provider record 1405723 from the existing hosted CPIC job. Bind the exact provider identity and archive structure without adding to the 15-file clinical replay, changing existing pins or treating a filename as a licence. Reconcile all 30 selected identities and the two storage-only objects. Keep the 769 metadata-only records per edition separate. Require complete digest, size, count and join agreement on the public reference tables. Retain a separate protected live measurement, its individual failures and all scientific holds.\nReceive PR520 at b8005e67cf08a6398e3fa2a9db58aeb35bebf9f4 using actual native replay, protected merge and complete main Strict evidence. Retain failed catalogue, publisher and original-qualification outcomes; engineering success is not whole-source preservation.\nUse existing hosted routes for fixed reviewed source selections. Retain failed attempts and require complete object groups, declared checksum checks, immutable readback, source-specific notices and immediate coverage predecessors. Inactive preparations grant no byte credit.\nAdopt the three reviewed PMC article versions only through the exact transition and actual immutable storage evidence. Retain historical unknowns and other source rows. Multiple logical datasets inside a ZIP do not create more external originals.\nBind six protected-main dispatches, eleven identity reports and 27 source pins. Preserve the five failed groups. Verify the count-only investigation pass and ZIP-only time policy with synthetic tests. Recheck real outcomes separately on a received revision. Require both mandatory reference jobs to exercise the revised CRAN selection with the same version pins. The first selection alone did not cover the fresh QC session. Keep both main failures for PR #557 and require the repaired cohort consumer to finish before continuing the study checks.",
+    "Prepare a single offline review diff for explicitly selected, already rights-cleared storage manifests across the three streams. Preserve earlier catalogues and fixed consumers. Verify the plan, Bronze dispositions, study controls, dry-run workflow and publisher profile together, including rejection of stale and mixed editions. Rehearsals grant no publication or scientific credit.",
+    "Extend the existing strict Python check to the public planning verifier. Retain the original files and thresholds.",
+    "Reject a storage-only proposal that would add an object to a reviewed study role, including a notice with a matching accession and no consumer stages."
   ],
   "context": [
     "AGENTS.md",
@@ -306,7 +309,9 @@
         "scripts/tests/qualify_reference.R",
         "research/qualification/who-public-reference-2026-12-30/README.md",
         "scripts/tests/test_who_mortality_reference.py",
-        "scripts/who_mortality_reference.py"
+        "scripts/who_mortality_reference.py",
+        "scripts/bronze_registration.py",
+        "scripts/tests/test_bronze_registration.py"
       ]
     }
   ],
@@ -671,12 +676,12 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/rare_disease_evidence.py",
-      "sha256": "e013d50aeb56fd4377fa562bb51805bb72f61856fc555f372962f8646fdb3ef5"
+      "sha256": "c3c8e81ee3ef97fd3169135b6ddae5207dc153ea400735a772244831ef6c0dce"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_rare_disease_evidence.py",
-      "sha256": "33397d04c870b2d25115ef5f91a4879cb08c33b324a88bf416f2ba99b2d4e043"
+      "sha256": "678c636b5ecb913e87660734961f956ab4ad8ca2a96d92947b58c2a38e46b2a1"
     },
     {
       "kind": "execution",
@@ -731,7 +736,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/publish-hf.yml",
-      "sha256": "ab9d6cef97c67efb61ceb68f726b32903bcb8c82f761207c012437855603167d"
+      "sha256": "f3da35d0a710f9e0f23d5ed28f5ec45430d625982b1ba6b58e74335b37bb3b6a"
     },
     {
       "kind": "execution",
@@ -781,12 +786,12 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/reference_evidence.py",
-      "sha256": "c951fc84b6206ba7ef9be53ec5db5873af76efb858a97e34b8f9a419e907ad5c"
+      "sha256": "30680cef8ae3eddbc4fd3f813b7ecc910ec6b4f6831fbbffa6f558fc91921e52"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_reference_evidence.py",
-      "sha256": "ecbf66a9a89c596b9f036446e360fc841bd77fc52e593b60b1b5a7a02241050d"
+      "sha256": "0ba49a21a281bf67e29c2cd28cbfcc42812c7bfdad2736218117c1d80f5a0a9d"
     },
     {
       "kind": "implementation",
@@ -976,12 +981,12 @@
     {
       "kind": "implementation",
       "path": "scripts/layered_hybrid_graphrag.py",
-      "sha256": "48a70fb41a7b129e4c14a888a2c80bc4a137b0619116fd60ef6643e78ee389a4"
+      "sha256": "7145c409ab2d03c3deece1f4ef4d867ccf009940ecc98c713baec903c41b30ec"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_reconcile.py",
-      "sha256": "9cbae787132c36ac0eb00afec49e8a80eab60277cd7253537e72429e819ade77"
+      "sha256": "a18b3ea5d92ace77dfe8a4bf55f73b0d97a08728e5186c46f15d13772c60b45a"
     },
     {
       "kind": "implementation",
@@ -991,7 +996,7 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/tests/test_envenomation_archive.py",
-      "sha256": "5f471002ce7b6ebc94708c20a5a61945fa4a8263a12e9368bd31338057b45e79"
+      "sha256": "c6e9d1bbed1154260e4ede4d2ec8a498c47862d1fb8a88c0aa1377927af9108e"
     },
     {
       "kind": "implementation",
@@ -1026,7 +1031,7 @@
     {
       "kind": "implementation",
       "path": ".github/workflows/reusable-discovery-intake.yml",
-      "sha256": "1ea2a587cab2e20606d97a8db955e70254ef431247a6a5be67c247595944eda6"
+      "sha256": "d3dd5a66a3874c5a7921268d3a0df40e48e370199ff7d70e765fdd06387d2f3d"
     },
     {
       "kind": "implementation",
@@ -1051,7 +1056,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "sha256": "bbf13d76928bb614c96bcde4bb10cd2c29a215aedc4b41566244c46a75f73bf1"
+      "sha256": "d6f169eaeec2d54b3d32b835987938ff4e9c47714bd605e3e25870bba1f820ea"
     },
     {
       "kind": "implementation",
@@ -1131,7 +1136,7 @@
     {
       "kind": "implementation",
       "path": "research/experiments/rare-disease-orchestration.md",
-      "sha256": "ff7c28379172f975b24ea37f267f70dbed0e88c0bc653d3f383f75d6c61937dd"
+      "sha256": "ae422d3187f9ebdb55b0bf45e2834632c151d41a14f19dd03363c06c2f61bdb1"
     },
     {
       "kind": "implementation",
@@ -1436,17 +1441,17 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_rare_disease_batch.py",
-      "sha256": "24c485633dfc797b3fb735a7a529ddc70ebb92774b029f9a6d0a84a9db306e19"
+      "sha256": "7d7e2ea7726b2d16b9085f8c35174d86a2b993d5bffaefb2bb94605841cf33a8"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_rare_disease_graph.py",
-      "sha256": "020fdc4eb734a401ee71a57271b70d48f8bb11522890c966421cc5e1c5aece4f"
+      "sha256": "b84af75724ec2020fd2a5b425086bb900f68c27c9999156055e29970cb90d1ce"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_rare_disease_integration.py",
-      "sha256": "542fecf5ec4c4e2bc75e73c4b0e1ac07f701e68ed1aed898b0ab3b0b2357f3dd"
+      "sha256": "a1c5982d04ecd6ca987cee106cf5af24b152b0091850776a608b3940b0213cbc"
     },
     {
       "kind": "implementation",
@@ -1982,6 +1987,41 @@
       "kind": "implementation",
       "path": "scripts/who_mortality_reference.py",
       "sha256": "70e929eede0d69752d102f78375c675c80969babc6d0145ac3942e150e25c873"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_medallion_live_checks.py",
+      "sha256": "b4d8bd1da12a450eb218558177531e46fe30c32bd318f34cd46c9b56683c843c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/bronze_registration.py",
+      "sha256": "d2e814f1c2ec34b654fde5f588a7bb47dedd51fd57b1c3b09fb4e99feee60384"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_bronze_registration.py",
+      "sha256": "4ede0a0c3f061ff02edda6d4df59bbd21da5029b07655d4713b72b3f95b52382"
+    },
+    {
+      "kind": "implementation",
+      "path": "pyproject.toml",
+      "sha256": "47f095a59138e15959e9258e3f317e9e660c39e0188f14808e94409500d2309c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/rare_disease_graph.py",
+      "sha256": "69f82977d5bdefa16aa9e600f48ee351d3f0b5770c3d4fbd879094fe2cc380ff"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/studies_orchestrator.py",
+      "sha256": "1347a92e8c8df098552dca2a3cbb4399ea245950c03ea0b1f0aae541c21bd092"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_studies_orchestrator.py",
+      "sha256": "6e8979e834e483ef8c596358fefacd9e34e8b84c4e6c733eda19a09cac7fa93c"
     }
   ],
   "exclusions": [
@@ -2080,7 +2120,8 @@
     "R05 and R06 independently reviewed the technical envelope. Both identified the prior reader digest in the publisher inventory. Update that one file identity and the two package pins with all decisions unchanged. The regression check requires every one of the 41 distinct metadata inputs.",
     "The MassIVE and iProX observations retain the HTTPS, size and inventory holds. The failed header request earned no data credit. The current work changes no workflow, source selection, release, publisher authority, participant processing or scientific decision.",
     "The 30 December ZIP 0 recovery does not change the two retries, file or job limits, eligible sources, simultaneous selections or default. No new publication, scientific admission, disclosure or complete backup credit.",
-    "Member and count receipts do not approve container retention, disclosure, publication, complete deposit backup or scientific use. Preserve both investigation holds and the earlier timeout. Retain the prior workflow pin from the read-only Bronze prerequisite. Keep WHO outside the fixed 18. No additional dataset, downloader, schedule, publisher or mortality analysis."
+    "Member and count receipts do not approve container retention, disclosure, publication, complete deposit backup or scientific use. Preserve both investigation holds and the earlier timeout. Retain the prior workflow pin from the read-only Bronze prerequisite. Keep WHO outside the fixed 18. No additional dataset, downloader, schedule, publisher or mortality analysis.",
+    "The branch field retains the earlier WHO review. Root receives this contribution with WP-T08-MEDALLION-CONTRACTS-01 on fix/receive-reviewed-medallion-20270101. Only reviewed entries in the merged input plan can activate automatic archival. Candidate discovery and the offline registration diff confer no authority to publish."
   ],
   "pull_request": null
 }

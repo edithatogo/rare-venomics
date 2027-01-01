@@ -446,6 +446,9 @@ class ReferenceEvidenceTests(unittest.TestCase):
             ["--compare-run", "12", "--upload"],
             ["--private-readback", "copy.zip", "--upload"],
             ["--private-readback", "copy.zip", "--compare-run", "12"],
+            ["--private-original-readback", "first.zip", "--upload"],
+            ["--private-original-readback", "first.zip", "--compare-run", "12"],
+            ["--private-original-readback", "first.zip", "--private-readback", "copy.zip"],
         ):
             with patch("sys.stderr", io.StringIO()), self.assertRaises(SystemExit):
                 ref.main(args + flags)
@@ -456,9 +459,116 @@ class ReferenceEvidenceTests(unittest.TestCase):
         self.api_factory.assert_not_called()
         self.commit.assert_not_called()
 
-    def private_args(self, carrier, out):
+    def private_args(self, carrier, out, *, original=False):
         args = ["--source-revision", REVISION, "--work", str(self.work), "--receipt", str(out)]
-        return args + ["--private-readback", str(carrier)]
+        mode = "--private-original-readback" if original else "--private-readback"
+        return args + [mode, str(carrier)]
+
+    def test_original_custody_uses_only_the_bound_archive_and_extracts_nothing(self):
+        self.network()
+        carrier = self.base / "retained-original.zip"
+        out = self.base / "original.json"
+        data = archive_bytes({"hidden-name.txt": b"PRIVATE SENTINEL"})
+        carrier.write_bytes(data)
+        original = dict(ref.ORIGINAL, size_bytes=len(data), sha256=digest(data), member_count=1)
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch.object(ref, "ROOT", self.root),
+            patch.object(ref, "ORIGINAL", original),
+            patch.object(ref, "require_checkout") as checked,
+            patch.object(ref, "inspection_manifest") as manifest,
+            patch.object(ref, "qualify") as selected,
+            patch.object(ref.replay, "validate_archive", wraps=ref.replay.validate_archive) as crc,
+        ):
+            self.assertEqual(ref.main(self.private_args(carrier, out, original=True)), 0)
+        self.assertEqual(checked.call_count, 2)
+        crc.assert_called_once()
+        manifest.assert_not_called()
+        selected.assert_not_called()
+        for op in (self.run, self.download, self.strict, self.api_factory, self.commit):
+            op.assert_not_called()
+        record = json.loads(out.read_bytes())
+        self.assertEqual(record["status"], "private_original_readback_verified")
+        self.assertTrue(record["private_archive_verified"])
+        self.assertEqual(record["artifact_id"], 15303996739)
+        self.assertEqual(record["archive_run_id"], 46244370477)
+        self.assertEqual(record["archive_source_revision"], original["source_revision"])
+        self.assertEqual(record["archive_size_bytes"], len(data))
+        self.assertEqual(record["archive_sha256"], digest(data))
+        self.assertEqual(record["unique_members_crc_verified"], 1)
+        self.assertEqual(record["transfer_credit"], 0)
+        self.assertFalse(record["publication"] or record["scientific_admission"])
+        self.assertFalse(record["whole_archive_publication"] or record["production_accepted"])
+        for key in ("release_id", "manifest_sha256", "members", "review_decision"):
+            self.assertNotIn(key, record)
+        for excluded in (carrier.name, str(self.base), "hidden-name", "SENTINEL"):
+            self.assertNotIn(excluded, out.read_text())
+        self.assertEqual(carrier.read_bytes(), data)
+        self.assertFalse(self.work.exists())
+
+    def test_private_receipt_never_echoes_an_invalid_revision(self):
+        carrier = self.base / "retained.zip"
+        for original in (False, True):
+            out = self.base / f"invalid-{original}.json"
+            args = self.private_args(carrier, out, original=original)
+            args[1] = str(carrier)
+            with patch.object(ref, "private_readback") as read:
+                self.assertEqual(ref.main(args), 1)
+                read.assert_not_called()
+            record = json.loads(out.read_bytes())
+            self.assertEqual(record["status"], "failed")
+            self.assertNotIn("source_revision", record)
+            self.assertNotIn(str(self.base), out.read_text())
+            self.assertEqual("release_id" in record, not original)
+
+    def test_original_readback_rejects_wrong_carrier_corruption_ci_and_changes(self):
+        carrier = self.base / "historical.zip"
+        self.assertEqual(ref.main(self.private_args(carrier, carrier, original=True)), 1)
+        self.assertFalse(carrier.exists())
+        data = archive_bytes({"hidden-name.txt": b"PRIVATE SENTINEL"})
+        corrupt = data.replace(b"SENTINEL", b"CORRUPT!")
+        renamed = data.replace(b"hidden-name.txt", b"hidden\x00name.txt")
+        self.assertNotEqual(corrupt, data)
+        self.assertNotEqual(renamed, data)
+        check = ref.check_index
+
+        def changed(*args):
+            check(*args)
+            carrier.write_bytes(b"changed")
+
+        for case, content, expected, count, env in (
+            ("other", self.archive, data, 1, {}),
+            ("corrupt", corrupt, corrupt, 1, {}),
+            ("truncated-name", renamed, renamed, 1, {}),
+            ("count", data, data, 2, {}),
+            ("actions", data, data, 1, {"GITHUB_ACTIONS": "true"}),
+            ("ci", data, data, 1, {"CI": "true"}),
+            ("changed", data, data, 1, {}),
+        ):
+            carrier.write_bytes(content)
+            out = self.base / f"{case}.json"
+            original = dict(
+                ref.ORIGINAL, size_bytes=len(expected), sha256=digest(expected), member_count=count
+            )
+            inspect = changed if case == "changed" else check
+            with (
+                self.subTest(case=case),
+                patch.dict(os.environ, env, clear=True),
+                patch.object(ref, "ROOT", self.root),
+                patch.object(ref, "ORIGINAL", original),
+                patch.object(ref, "require_checkout") as checkout,
+                patch.object(ref, "check_index", side_effect=inspect),
+            ):
+                self.assertEqual(ref.main(self.private_args(carrier, out, original=True)), 1)
+                self.assertEqual(checkout.call_count, 0 if env else 1)
+                record = json.loads(out.read_bytes())
+                self.assertEqual(record["status"], "failed")
+                self.assertFalse(record["private_archive_verified"])
+                self.assertNotIn("release_id", record)
+                self.assertNotIn("members", record)
+                for excluded in (carrier.name, str(self.base), "hidden-name", "SENTINEL"):
+                    self.assertNotIn(excluded, out.read_text())
+                self.assertFalse(self.work.exists())
 
     def test_private_readback_in_place_is_offline_bounded_and_cannot_grant_rights(self):
         self.network()
@@ -927,6 +1037,21 @@ class ReferenceEvidenceTests(unittest.TestCase):
 
 
 class RealContractAndSourceTests(unittest.TestCase):
+    def test_original_carrier_matches_the_frozen_historical_identity(self):
+        directory = ROOT / "research/qualification/native-carrier-replay-2026-12-27"
+        record = json.loads((directory / "qualification.json").read_bytes())["original_identity"]
+        self.assertEqual(
+            record,
+            {
+                "artifact_id": ref.ORIGINAL["artifact_id"],
+                "run_id": ref.ORIGINAL["run_id"],
+                "source_revision": ref.ORIGINAL["source_revision"],
+                "actual_bytes": ref.ORIGINAL["size_bytes"],
+                "actual_sha256": ref.ORIGINAL["sha256"],
+                "safe_members": ref.ORIGINAL["member_count"],
+            },
+        )
+
     def test_real_notice_manifest_and_source_specific_hold(self):
         manifest, review = ref.read_contract(
             (ROOT / ref.MANIFEST_PATH).read_bytes(),
