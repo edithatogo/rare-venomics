@@ -341,6 +341,127 @@ class DhatTests(unittest.TestCase):
             path.write_text(json.dumps(data))
             return profile.receive_dhat_profile(path)
 
+    def test_detection_pairs_bind_commands_processes_and_reported_totals(self):
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+            base = Path("/fixture")
+
+            def receive():
+                return profile.receive_detection_heaps(root, base)
+
+            for arm, binary, label, pid in (
+                ("baseline", "baseline", "base", 17),
+                ("candidate", "proposed", "next", 23),
+            ):
+                # Equal values may be genuine. Require the right evidence for each arm.
+                command = (
+                    f"{base}/detection-binaries/{binary} detect "
+                    f"{base}/detection-profile/signals-100000.tsv "
+                    f"{base}/detection-profile/negatives.tsv {base}/detection-profile/heap-{label}"
+                )
+                data = self.fixture() | {"cmd": command, "pid": pid}
+                for point in data["pps"]:
+                    point.update(eb=0, ebk=0, rb=21, wb=617)
+                data["pps"][0].update(eb=1, ebk=1)
+                (root / f"detection-100000-{arm}-dhat.json").write_text(json.dumps(data))
+                (root / f"detection-{arm}-heap.log").write_text(
+                    f"=={pid}== Command: {command}\n"
+                    f"=={pid}== Total:     300 bytes in 13 blocks\n"
+                    f"=={pid}== At t-gmax: 100 bytes in 5 blocks\n"
+                    f"=={pid}== At t-end:  1 bytes in 1 blocks\n"
+                    f"=={pid}== Reads: 42 bytes\n"
+                    f"=={pid}== Writes: 1,234 bytes\n"
+                )
+            profiles = receive()
+            self.assertEqual(set(profiles), {"baseline", "candidate"})
+            for arm, record in profiles.items():
+                source = root / f"detection-100000-{arm}-dhat.json"
+                self.assertEqual(record, profile.receive_dhat_profile(source))
+
+            target = root / "detection-100000-candidate-dhat.json"
+            log = root / "detection-candidate-heap.log"
+            original, report = target.read_text(), log.read_text()
+            baseline = root / "detection-100000-baseline-dhat.json"
+            for wrong in (
+                baseline.read_text(),
+                original.replace("proposed", "baseline"),
+                original.replace("100000", "10000"),
+                original.replace("negatives", "different"),
+                original.replace("heap-next", "heap-base"),
+                original.replace('"eb": 1', '"eb": 101'),
+                original.replace('"ebk": 1', '"ebk": 6'),
+                original.replace('"rb": 21', '"rb": true'),
+                original.replace('"wb": 617', '"wb": -1'),
+                original.replace('"pid": 23', '"pid": true'),
+                original.replace('"pid": 23', '"pid": 0'),
+                original.replace('"pid": 23', '"pid": 24'),
+            ):
+                with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                    target.write_text(wrong)
+                    receive()
+            target.write_text(original)
+            for wrong in (
+                report.replace("==23==", "==17==", 1),
+                report.replace("proposed", "baseline"),
+                report.replace("300 bytes", "301 bytes"),
+                report.replace("13 blocks", "12 blocks"),
+                report.replace("100 bytes", "90 bytes"),
+                report.replace("5 blocks", "6 blocks"),
+                # Two historic commands shared a PID and both gate values.
+                report.replace("42 bytes", "43 bytes"),
+                report.replace("1,234 bytes", "123 bytes"),
+                report.replace("1 bytes in 1", "2 bytes in 1"),
+                report.partition("==23== At t-end")[0],
+                report.rstrip("\n"),
+                report.replace("Total:", "Other:"),
+                report + "==23== Total: 300 bytes in 13 blocks\n",
+                report + "==23== At t-gmax: 0 bytes in 0 blocks\n",
+                report + "==23== Command: another command\n",
+            ):
+                with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                    log.write_text(wrong)
+                    receive()
+            # This controlled command allocates a nonempty heap. At exit the
+            # live bytes cannot exceed the global peak, even if both files agree.
+            for peak, blocks, final in ((0, 5, 1), (0, 0, 0), (100, 0, 1), (100, 5, 101)):
+                data = json.loads(original)
+                data["pps"] = [
+                    {
+                        "tb": 300,
+                        "tbk": 13,
+                        "gb": peak,
+                        "gbk": blocks,
+                        "eb": final,
+                        "ebk": int(final > 0),
+                        "rb": 42,
+                        "wb": 1234,
+                    }
+                ]
+                target.write_text(json.dumps(data))
+                log.write_text(
+                    report.replace("100 bytes in 5", f"{peak} bytes in {blocks}").replace(
+                        "1 bytes in 1", f"{final} bytes in {int(final > 0)}"
+                    )
+                )
+                with (
+                    self.subTest(peak=peak, blocks=blocks, final=final),
+                    self.assertRaises(ValueError),
+                ):
+                    receive()
+            target.write_text(original)
+            log.write_text(report)
+            for member in (target, log):
+                alias = root / "alias"
+                alias.hardlink_to(member)
+                with self.assertRaises(ValueError):
+                    receive()
+                alias.unlink()
+            with self.assertRaises(ValueError):
+                profile.receive_detection_heaps(root, Path("relative"))
+            log.unlink()
+            with self.assertRaises(ValueError):
+                receive()
+
     def test_common_peak_is_not_sum_of_unrelated_local_peaks(self):
         result = self.receive(self.fixture())
         self.assertEqual(result["allocated_bytes"], 300)
@@ -449,7 +570,7 @@ class DetectionResourceTests(unittest.TestCase):
             )
             for iteration in range(4):
                 for arm, executable in (("baseline", "baseline"), ("candidate", "proposed")):
-                    t = "0:00.00" if count == 10000 else "0:00.05"
+                    t, user = ("0:00.00", "0.00") if count == 10000 else ("0:00.05", "0.04")
                     name = self.directory / f"detection-{count}-{iteration}-{arm}-resource.txt"
                     args = (
                         f"timeout --signal=TERM --kill-after=10s 60s /fixture/detection-binaries/{executable} detect "
@@ -458,10 +579,27 @@ class DetectionResourceTests(unittest.TestCase):
                     )
                     name.write_text(
                         f'\tCommand being timed: "{args}"\n'
-                        "\tUser time (seconds): 0.00\n"
+                        f"\tUser time (seconds): {user}\n"
                         "\tSystem time (seconds): 0.00\n"
+                        "\tPercent of CPU this job got: 87%\n"
                         f"\tElapsed (wall clock) time (h:mm:ss or m:ss): {t}\n"
+                        "\tAverage shared text size (kbytes): 0\n"
+                        "\tAverage unshared data size (kbytes): 0\n"
+                        "\tAverage stack size (kbytes): 0\n"
+                        "\tAverage total size (kbytes): 0\n"
                         "\tMaximum resident set size (kbytes): 12345\n"
+                        "\tAverage resident set size (kbytes): 0\n"
+                        "\tMajor (requiring I/O) page faults: 0\n"
+                        "\tMinor (reclaiming a frame) page faults: 50\n"
+                        "\tVoluntary context switches: 1\n"
+                        "\tInvoluntary context switches: 0\n"
+                        "\tSwaps: 0\n"
+                        "\tFile system inputs: 0\n"
+                        "\tFile system outputs: 32\n"
+                        "\tSocket messages sent: 0\n"
+                        "\tSocket messages received: 0\n"
+                        "\tSignals delivered: 0\n"
+                        "\tPage size (bytes): 4096\n"
                         "\tExit status: 0\n"
                     )
         self.log = self.directory / "detection-100000-1-candidate-resource.txt"
@@ -489,8 +627,112 @@ class DetectionResourceTests(unittest.TestCase):
             "performance_acceptance",
         ):
             self.assertIs(result[key], False)
-        self.log.write_text(self.log.read_text().replace("0:00.05", "0:10.20"))
+        self.log.write_text(
+            self.log.read_text()
+            .replace("0:00.05", "0:10.20")
+            .replace("seconds): 0.04", "seconds): 8.88")
+        )
         self.assertEqual(self.receive()["records"][10]["wall_centiseconds"], 1020)
+
+    def test_serial_times_cannot_exceed_the_full_step_budget(self):
+        logs = list(self.directory.glob("detection-*-resource.txt"))
+        self.assertEqual(len(logs), 16)
+        for path in logs:
+            text = path.read_text().replace("0:00.05", "0:37.50").replace("0:00.00", "0:37.50")
+            path.write_text(
+                text.replace("User time (seconds): 0.04", "User time (seconds): 32.64").replace(
+                    "User time (seconds): 0.00", "User time (seconds): 32.64"
+                )
+            )
+        self.assertEqual(sum(row["wall_centiseconds"] for row in self.receive()["records"]), 60000)
+        self.log.write_text(self.log.read_text().replace("0:37.50", "0:37.51"))
+        with self.assertRaisesRegex(ValueError, "step limit"):
+            self.receive()
+        for path in logs:
+            path.write_text(
+                path.read_text()
+                .replace("0:37.50", "0:50.00")
+                .replace("0:37.51", "0:50.00")
+                .replace("seconds): 32.64", "seconds): 43.50")
+            )
+        with self.assertRaisesRegex(ValueError, "step limit"):
+            self.receive()
+
+    def test_detection_binds_timer_before_the_first_comparison(self):
+        path = profile.ROOT / ".github/workflows/performance-rust-qualification.yml"
+        step = path.read_text().split("id: detection\n", 1)[1].split("\n      - name:", 1)[0]
+        before, after = step.split("/usr/bin/time -v -o", 1)
+        self.assertIn("dpkg-query -W time", before)
+        self.assertIn("/usr/bin/time --version", before)
+        self.assertIn("sha256sum /usr/bin/time", before)
+        for name in ("detection-time-version.txt", "detection-time-sha256.txt"):
+            self.assertIn(f'> "$output/{name}"', before)
+            fields = after.split("evidence_names = (", 1)[1].split(")", 1)[0]
+            self.assertIn(f'"{name}"', fields)
+        self.assertIn(
+            'sha256sum --check --strict --status "$output/detection-time-sha256.txt"', before
+        )
+        self.assertIn("verify_detection_executables", after.split("receipt_status=0", 1)[0])
+
+    def test_cpu_share_must_be_possible_at_displayed_precision(self):
+        # 0.04 and 0.00 allow 40 to 58 ms together. The elapsed field allows
+        # 50 to 59 ms. The extreme percentages are floor(4000/59) and 116.
+        raw = self.log.read_bytes()
+        for percent in (b"67%", b"116%"):
+            self.log.write_bytes(raw.replace(b"87%", percent))
+            self.receive()
+        for wrong in (
+            raw.replace(b"87%", b"66%"),
+            raw.replace(b"87%", b"117%"),
+            raw.replace(b"87%", b"?%"),
+            raw.replace(b"0:00.05", b"0:37.50").replace(b"seconds): 0.04", b"seconds): 0.00"),
+        ):
+            with self.subTest(wrong=wrong[:440]), self.assertRaisesRegex(ValueError, "CPU share"):
+                self.log.write_bytes(wrong)
+                self.receive()
+        self.log.write_bytes(
+            raw.replace(b"0:00.05", b"0:00.00")
+            .replace(b"seconds): 0.04", b"seconds): 0.00")
+            .replace(b"87%", b"?%")
+        )
+        self.receive()
+
+    def test_only_the_four_ordered_synthetic_stage_offsets_are_received(self):
+        stages = ["parse_signals", "join_controls", "detect", "export"]
+        header = b"assays\tloci\tcontrols\tstage\telapsed_ns\n"
+        offsets = [0, 7, 7, 12]
+        rows = [
+            f"1\t10000\t64\t{name}\t{ns}\n".encode("ascii")
+            for name, ns in zip(stages, offsets, strict=True)
+        ]
+        valid = header + b"".join(rows)
+        path = self.directory / "detection-cli-stages.tsv"
+        path.write_bytes(valid)
+        self.assertEqual(
+            profile.receive_detection_stages(path), dict(zip(stages, offsets, strict=True))
+        )
+        path.write_bytes(valid.replace(b"export\t12", b"export\t60000000000"))
+        self.assertEqual(profile.receive_detection_stages(path)["export"], 60_000_000_000)
+        for altered in (
+            valid.replace(b"export\t12", b"export\t60000000001"),
+            b"",
+            valid[len(header) :],
+            valid[:-1],
+            valid + b"\n",
+            valid.replace(b"elapsed_ns", b"elapsed_ms"),
+            valid.replace(b"10000", b"100000", 1),
+            valid.replace(b"64", b"65", 1),
+            valid.replace(rows[1], rows[0]),
+            valid.replace(rows[1] + rows[2], rows[2] + rows[1]),
+            valid.replace(b"detect\t7", b"detect\t6"),
+            valid.replace(b"export\t12", b"export\t-1"),
+            valid.replace(b"export\t12", b"export\t01"),
+            valid.replace(b"export\t12", b"export\t1.2"),
+            valid.replace(b"export\t12", b"export\t" + b"1" * 40),
+        ):
+            path.write_bytes(altered)
+            with self.subTest(case=altered[:110]), self.assertRaises(ValueError):
+                profile.receive_detection_stages(path)
 
     def test_wrong_command_exit_quantity_or_unit(self):
         before = self.log.read_text()
@@ -513,6 +755,30 @@ class DetectionResourceTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 self.log.write_text(before.replace(key, value))
                 self.receive()
+
+    def test_incomplete_or_contradictory_verbose_time_record_fails(self):
+        raw = self.log.read_bytes()
+        for wrong in (
+            raw.rstrip(b"\n"),
+            raw.replace(b"\tUser time (seconds): 0.04\n", b""),
+            raw.replace(b"User time (seconds): 0.04", b"User time (seconds): -1.00"),
+            raw.replace(b"System time (seconds): 0.00", b"System time (seconds): NaN"),
+            raw.replace(b"0:00.05", b"99:59.99"),
+            raw.replace(b"Page size (bytes): 4096", b"Page size (bytes): 0"),
+            raw.replace(b"File system outputs: 32", b"File system outputs: 18446744073709551616"),
+            raw.replace(b"File system outputs: 32", b"File system outputs: -5"),
+            raw.replace(b"\tSignals delivered: 0\n", b""),
+            raw.replace(b"\tCommand being timed", b"Command being timed"),
+            raw.replace(b"\n", b"\r\n"),
+            raw + b"\tCommand terminated by signal: 9\n",
+        ):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                self.log.write_bytes(wrong)
+                self.receive()
+        self.log.write_bytes(raw)
+        (self.directory / "alias").hardlink_to(self.log)
+        with self.assertRaises(ValueError):
+            self.receive()
 
     def test_complete_and_bounded(self):
         with self.assertRaises(ValueError):

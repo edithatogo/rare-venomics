@@ -338,10 +338,17 @@ def receive_r_profile(directory: Path) -> dict[str, Any]:
     }
 
 
-def receive_dhat_profile(path: Path) -> dict[str, Any]:
+def receive_dhat_profile(
+    path: Path, *, detection: tuple[str, Path] | None = None
+) -> dict[str, Any]:
     """Sum actual v2 heap events, including bytes at the common global peak."""
     limit = 16 * 1024 * 1024
-    if path.is_symlink() or not path.is_file() or path.stat().st_size > limit:
+    if (
+        path.is_symlink()
+        or not path.is_file()
+        or path.stat().st_nlink != 1
+        or path.stat().st_size > limit
+    ):
         raise ValueError("DHAT profile missing, linked or oversized")
     with path.open("rb") as stream:
         raw = stream.read(limit + 1)
@@ -377,19 +384,26 @@ def receive_dhat_profile(path: Path) -> dict[str, Any]:
         "gb": "global_peak_bytes",
         "gbk": "global_peak_blocks",
     }
-    totals = dict.fromkeys(names, 0)
+    counters = (*names, "eb", "ebk", "rb", "wb") if detection is not None else tuple(names)
+    totals = dict.fromkeys(counters, 0)
     points = cast(list[Any], data["pps"])
     for raw_point in points:
         if type(raw_point) is not dict:
             raise ValueError("invalid DHAT allocation counters")
         point = cast(dict[str, Any], raw_point)
         if any(
-            type(point.get(key)) is not int or not 0 <= point[key] <= 2**64 - 1 for key in names
+            type(point.get(key)) is not int or not 0 <= point[key] <= 2**64 - 1 for key in counters
         ):
             raise ValueError("invalid DHAT allocation counters")
         if point["gb"] > point["tb"] or point["gbk"] > point["tbk"]:
             raise ValueError("DHAT peak exceeds cumulative allocation")
-        for key in names:
+        if detection is not None and (
+            point["eb"] > point["tb"]
+            or point["ebk"] > point["tbk"]
+            or any(point[k] and not point[k + "k"] for k in ("tb", "gb", "eb"))
+        ):
+            raise ValueError("inconsistent detection heap counters")
+        for key in counters:
             totals[key] += point[key]
     if (
         totals["tb"] == 0
@@ -397,6 +411,8 @@ def receive_dhat_profile(path: Path) -> dict[str, Any]:
         or any(value > 2**64 - 1 for value in totals.values())
     ):
         raise ValueError("empty or overflowing DHAT allocation totals")
+    if detection is not None:
+        _check_detection_log(data, totals, *detection)
     return {
         "diagnostic_only": True,
         "performance_acceptance": False,
@@ -406,7 +422,7 @@ def receive_dhat_profile(path: Path) -> dict[str, Any]:
         "program_points": len(points),
         "scope": "intercepted heap allocations; global peak sums gb, never per-point mb",
         "excluded": "RSS, stack, custom arenas, GPU memory and uninstrumented elapsed time",
-        **{names[key]: value for key, value in totals.items()},
+        **{name: totals[key] for key, name in names.items()},
     }
 
 
@@ -489,7 +505,7 @@ def receive_detection_workload(work: Path, workspace: Path) -> dict[str, Any]:
 
 
 def _detection_text(path: Path) -> bytes:
-    if path.is_symlink() or not path.is_file():
+    if path.is_symlink() or not path.is_file() or path.stat().st_nlink != 1:
         raise ValueError("missing or linked diagnostic")
     with path.open("rb") as stream:
         raw = stream.read(16385)
@@ -498,25 +514,143 @@ def _detection_text(path: Path) -> bytes:
     return raw
 
 
+def receive_detection_stages(path: Path) -> dict[str, int]:
+    """Check cumulative offsets for the separate 10,000-locus CLI diagnostic."""
+    lines = _detection_text(path).decode("ascii").split("\n")
+    header = "assays\tloci\tcontrols\tstage\telapsed_ns"
+    if len(lines) != 6 or lines[0] != header or lines[-1]:
+        raise ValueError("incomplete detection stages")
+    stages = ("parse_signals", "join_controls", "detect", "export")
+    offsets: dict[str, int] = {}
+    previous = 0
+    for name, line in zip(stages, lines[1:-1], strict=True):
+        row = re.fullmatch(rf"1\t10000\t64\t{name}\t(0|[1-9][0-9]{{0,10}})", line)
+        if not row:
+            raise ValueError("unexpected detection stage")
+        ns = int(row[1])
+        # Both commands have an independent 60-second timeout.
+        if ns < previous or ns > 60_000_000_000:
+            raise ValueError("invalid detection offset")
+        offsets[name] = previous = ns
+    return offsets
+
+
+def _check_detection_log(
+    data: dict[str, Any], totals: dict[str, int], command: str, path: Path
+) -> None:
+    """Match all six DHAT lines. Different jobs can reuse a PID and the same peak."""
+    pid = data.get("pid")
+    if data.get("cmd") != command or type(pid) is not int or pid <= 0:
+        raise ValueError("wrong detection heap command or process")
+    if not totals["gb"] or not totals["gbk"] or totals["eb"] > totals["gb"]:
+        raise ValueError("inconsistent global heap peak")
+    lines = _detection_text(path).decode("ascii").split("\n")
+    prefix = f"=={pid}== "
+    if lines.pop() or any(not line.startswith(prefix) for line in lines):
+        raise ValueError("incomplete or unmatched detection heap process")
+    expected = {
+        "Command": command,
+        "Total": f"{totals['tb']:,} bytes in {totals['tbk']:,} blocks",
+        "At t-gmax": f"{totals['gb']:,} bytes in {totals['gbk']:,} blocks",
+        "At t-end": f"{totals['eb']:,} bytes in {totals['ebk']:,} blocks",
+        "Reads": f"{totals['rb']:,} bytes",
+        "Writes": f"{totals['wb']:,} bytes",
+    }
+    fields = [line[len(prefix) :].partition(":") for line in lines]
+    for label, value in expected.items():
+        if [v.strip() for k, _, v in fields if k.strip() == label] != [value]:
+            raise ValueError(f"missing, duplicate or inconsistent DHAT {label}")
+
+
+def receive_detection_heaps(directory: Path, runner_temp: Path) -> dict[str, dict[str, Any]]:
+    """Check the pair within one job. The archive digest identifies the job on replay."""
+    if not runner_temp.is_absolute() or directory.is_symlink() or not directory.is_dir():
+        raise ValueError("invalid diagnostic path")
+    profiles: dict[str, dict[str, Any]] = {}
+    work = runner_temp / "detection-profile"
+    for arm, binary, output in (
+        ("baseline", "baseline", "heap-base"),
+        ("candidate", "proposed", "heap-next"),
+    ):
+        command = (
+            f"{runner_temp}/detection-binaries/{binary} detect "
+            f"{work}/signals-100000.tsv {work}/negatives.tsv {work}/{output}"
+        )
+        profiles[arm] = receive_dhat_profile(
+            directory / f"detection-100000-{arm}-dhat.json",
+            detection=(command, directory / f"detection-{arm}-heap.log"),
+        )
+    return profiles
+
+
+# GNU time -v, C locale on the Linux qualification runner. Check the complete
+# record before selecting elapsed time and RSS, including zero display values.
+_TIME_COUNTERS = (
+    "Average shared text size (kbytes)",
+    "Average unshared data size (kbytes)",
+    "Average stack size (kbytes)",
+    "Average total size (kbytes)",
+    "Maximum resident set size (kbytes)",
+    "Average resident set size (kbytes)",
+    "Major (requiring I/O) page faults",
+    "Minor (reclaiming a frame) page faults",
+    "Voluntary context switches",
+    "Involuntary context switches",
+    "Swaps",
+    "File system inputs",
+    "File system outputs",
+    "Socket messages sent",
+    "Socket messages received",
+    "Signals delivered",
+    "Page size (bytes)",
+)
+
+
 def _time_fields(raw: bytes, command: str) -> dict[str, int | bool]:
     """GNU time -v on a timeout wrapper and its child, never a kernel clock."""
+    cpu = ("User time (seconds)", "System time (seconds)")
+    share = "Percent of CPU this job got"
+    elapsed = "Elapsed (wall clock) time (h:mm:ss or m:ss)"
+    labels = ("Command being timed", *cpu, share, elapsed, *_TIME_COUNTERS, "Exit status")
     fields: dict[str, str] = {}
-    for line in raw.decode("ascii").splitlines():
-        label, sep, value = line.removeprefix("\t").partition(": ")
-        if not sep or not label or label in fields:
-            raise ValueError("malformed or duplicate timing field")
+    lines = raw.decode("ascii").split("\n")
+    if lines.pop() or len(lines) != len(labels):
+        raise ValueError("incomplete or extra timing fields")
+    for label, line in zip(labels, lines, strict=True):
+        key, _, value = line.partition(": ")
+        if key != f"\t{label}" or not value:
+            raise ValueError("unexpected or malformed timing field")
         fields[label] = value
-    if fields.get("Command being timed") != f'"{command}"' or fields.get("Exit status") != "0":
+    if fields["Command being timed"] != f'"{command}"' or fields["Exit status"] != "0":
         raise ValueError("wrong command or failed measurement")
-    wall = re.fullmatch(
-        r"([0-9]{1,2}):([0-5][0-9])\.([0-9]{2})",
-        fields.get("Elapsed (wall clock) time (h:mm:ss or m:ss)", ""),
-    )
-    peak = fields.get("Maximum resident set size (kbytes)", "")
+    if (
+        any(not re.fullmatch(r"[0-9]{1,12}\.[0-9]{2}", fields[key]) for key in cpu)
+        or not re.fullmatch(r"(?:[0-9]{1,12}|\?)%", fields[share])
+        or any(
+            not re.fullmatch("[0-9]{1,20}", fields[key]) or int(fields[key]) >= 2**64
+            for key in _TIME_COUNTERS
+        )
+        or int(fields["Page size (bytes)"]) == 0
+    ):
+        raise ValueError("invalid CPU or resource counter")
+    wall = re.fullmatch(r"([0-9]{1,2}):([0-5][0-9])\.([0-9]{2})", fields[elapsed])
+    peak = fields["Maximum resident set size (kbytes)"]
     if not wall or not re.fullmatch("[1-9][0-9]{0,11}", peak):
         raise ValueError("missing or invalid wall time or RSS")
     minutes, seconds, fraction = map(int, wall.groups())
     centiseconds = (60 * minutes + seconds) * 100 + fraction
+    # GNU time 1.9 (src/time.c, %P) divides integer milliseconds and drops
+    # the remainder. The printed wall time loses 0..9 ms. User and system
+    # each lose 0..9 ms. A displayed zero may use a microsecond fallback.
+    if centiseconds:
+        cpu_ms = 10 * sum(int(fields[key].replace(".", "")) for key in cpu)
+        wall_ms = 10 * centiseconds
+        if fields[share] == "?%" or int(fields[share][:-1]) not in {
+            used * 100 // elapsed_ms
+            for used in range(cpu_ms, cpu_ms + 19)
+            for elapsed_ms in range(wall_ms, wall_ms + 10)
+        }:
+            raise ValueError("CPU share inconsistent with displayed times")
     return {
         "wall_centiseconds": centiseconds,
         "below_display_resolution": centiseconds == 0,
@@ -575,6 +709,9 @@ def receive_detection_resources(directory: Path, runner_temp: Path) -> dict[str,
                 )
     if {p.name for p in directory.glob("detection-*-resource.txt")} != expected:
         raise ValueError("extra timing record")
+    # All 16 commands, including warmups, run serially in one ten-minute step.
+    if sum(row["wall_centiseconds"] for row in rows) > 60000:
+        raise ValueError("elapsed time exceeds comparison step limit")
     return {
         "schema_version": 1,
         "scope": "One job, GNU time -v around timeout and the detection executable, including startup and file I/O. RSS is not simultaneous process-tree peak.",

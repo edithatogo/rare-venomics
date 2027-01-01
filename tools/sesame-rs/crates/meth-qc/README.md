@@ -193,7 +193,7 @@ transport. These bounded checks are not an unbounded fuzz campaign.
 `array_fixture` is a hosted qualification tool with two explicit modes:
 
 ```text
-array_fixture detect SIGNALS.tsv NEGATIVES.tsv NEW_OUTPUT_DIRECTORY
+array_fixture detect SIGNALS.tsv NEGATIVES.tsv NEW_OUTPUT_DIRECTORY [--stage-times]
 array_fixture array MANIFEST.tsv CONTROLS.tsv PAIRS.tsv NEW_OUTPUT_DIRECTORY
 ```
 
@@ -220,6 +220,51 @@ MAD, normal CDF work and full TSV output. The IDAT mode additionally includes
 the existing reader and signal assembler. Do not call either process
 measurement a pure numerical hot-loop result, and do not derive a pipeline
 speedup from the unchanged nine-assay summary-fixture canary.
+
+For a separate diagnostic run, append `--stage-times` to `detect`. The
+command writes a TSV to standard output after it commits both files.
+Each row gives the assay count, loci per assay, controls per assay, stage
+and cumulative elapsed nanoseconds from a single monotonic clock. The
+header is `assays`, `loci`, `controls`, `stage`, `elapsed_ns`. The rows
+carry no identifiers or measured values.
+
+| Stage | Work since the preceding reading |
+| --- | --- |
+| `parse_signals` | Read and validate signals from the start of detection mode |
+| `join_controls` | Read controls, match assays and verify the ordered axes |
+| `detect` | Run the existing detection function on each assay |
+| `export` | Write, flush and close both files, then rename their directory |
+
+Subtract consecutive readings for individual spans. Use zero as the
+starting offset. Startup, argument parsing, formatting the diagnostic
+and final teardown are outside the spans. When using a diagnostic for
+profiling, retain its exit status and complete files. Discard timings on any error,
+including a write or flush failure on standard output. Such a failure can
+leave a complete output directory in place. Use a fresh path for retries.
+The default command reads no stage clock and writes no diagnostic.
+
+The hosted check runs the built command in both modes on the invented
+10,000-locus input after the timed comparison. It checks silent default
+output, the four cumulative readings and refusal to reuse an occupied
+directory. It compares both exports byte for byte in runner scratch space.
+Only the validated stages TSV is archived from this check. It carries no
+credit for speed or allocation improvements.
+
+Before the comparison, record the installed time package, version output
+and executable digest. Recheck the files and executable after the runs.
+The comparison receipt binds both records even on an allocation regression.
+A version banner can report UNKNOWN. Older logs without package provenance
+cannot establish the time version from the displayed values alone.
+
+For a nonzero elapsed display the reader checks whether the CPU percentage
+is possible at GNU time 1.9's millisecond resolution. The two CPU fields and
+the wall time each omit up to nine milliseconds. A displayed zero can
+include a submillisecond reading, so the reader checks only the percentage
+format in that case. The percentage does not enter the allocation decision.
+
+The sixteen serial GNU time records must fit within the comparison step's
+ten-minute limit. The same limit also covers setup, profiling and file
+comparisons. The separate command-line check has its own time limit.
 
 Include all new Rust modules, feature selections, Cargo.lock, binary and
 contract/fixture identities in the inherited harness source closure.

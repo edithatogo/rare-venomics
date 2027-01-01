@@ -504,6 +504,7 @@ jobs:
           }, indent=2) + "\n")
           PY
       - name: Compare detection allocations against the frozen baseline
+        id: detection
         timeout-minutes: 10
         env:
           LC_ALL: C
@@ -517,7 +518,16 @@ jobs:
           install -m 755 performance-baseline-source/tools/sesame-rs/target/release/examples/array_fixture "$programs/baseline"
           binary="$programs/proposed"
           previous="$programs/baseline"
+          test -x /usr/bin/time
+          {
+            dpkg-query -W time
+            /usr/bin/time --version
+          } > "$output/detection-time-version.txt"
+          sha256sum /usr/bin/time > "$output/detection-time-sha256.txt"
+          timer_inputs=$(sha256sum "$output/detection-time-version.txt" "$output/detection-time-sha256.txt")
           verify_detection_executables() {
+            printf '%s\n' "$timer_inputs" | sha256sum --check --strict --status
+            sha256sum --check --strict --status "$output/detection-time-sha256.txt"
             sha256sum --check --strict --status "$output/binaries-sha256.txt" "$output/detection-baseline-binary.txt"
             cmp tools/sesame-rs/target/release/examples/array_fixture "$binary"
             cmp performance-baseline-source/tools/sesame-rs/target/release/examples/array_fixture "$previous"
@@ -561,6 +571,12 @@ jobs:
             "scientific_admission": false
           }
           JSON
+          # Freeze the evidence when each command returns, outside the measured interval.
+          observation_hashes=()
+          verify_observations() {
+            test "${#observation_hashes[@]}" -eq 18
+            printf '%s\n' "${observation_hashes[@]}" | sha256sum --check --strict --status
+          }
           for count in 10000 100000; do
             for iteration in 0 1 2 3; do
               arms="baseline candidate"
@@ -569,7 +585,10 @@ jobs:
                 executable="$binary"
                 if [ "$arm" = baseline ]; then executable="$previous"; fi
                 destination="$work/$arm-$count-$iteration"
-                /usr/bin/time -v -o "$output/detection-$count-$iteration-$arm-resource.txt" timeout --signal=TERM --kill-after=10s 60s "$executable" detect "$work/signals-$count.tsv" "$work/negatives.tsv" "$destination"
+                reading="$output/detection-$count-$iteration-$arm-resource.txt"
+                test ! -e "$reading"
+                /usr/bin/time -v -o "$reading" timeout --signal=TERM --kill-after=10s 60s "$executable" detect "$work/signals-$count.tsv" "$work/negatives.tsv" "$destination"
+                observation_hashes+=("$(sha256sum "$reading")")
                 if [ "$arm" != baseline ] || [ "$iteration" -ne 0 ]; then
                   for name in detection.tsv background.tsv; do
                     cmp "$work/baseline-$count-0/$name" "$destination/$name"
@@ -587,27 +606,39 @@ jobs:
             executable="$binary"
             label=next
             if [ "$arm" = baseline ]; then executable="$previous"; label=base; fi
-            timeout --signal=TERM --kill-after=10s 120s valgrind --tool=dhat --dhat-out-file="$output/detection-100000-$arm-dhat.json" "$executable" detect "$work/signals-100000.tsv" "$work/negatives.tsv" "$work/heap-$label" > "$output/detection-$arm-heap.stdout" 2> "$output/detection-$arm-heap.log"
+            heap="$output/detection-100000-$arm-dhat.json"
+            log="$output/detection-$arm-heap.log"
+            test ! -e "$heap"
+            test ! -e "$log"
+            timeout --signal=TERM --kill-after=10s 120s valgrind --tool=dhat --dhat-out-file="$heap" "$executable" detect "$work/signals-100000.tsv" "$work/negatives.tsv" "$work/heap-$label" > "$output/detection-$arm-heap.stdout" 2> "$log"
+            observation_hashes+=("$(sha256sum "$heap" "$log")")
             cmp "$work/baseline-100000-0/detection.tsv" "$work/heap-$label/detection.tsv"
             cmp "$work/baseline-100000-0/background.tsv" "$work/heap-$label/background.tsv"
           done
+          verify_observations
           verify_detection_executables
-          PYTHONPATH=scripts python3 - <<'PY'
+          pending="$RUNNER_TEMP/detection-allocation-comparison.json"
+          test ! -e "$pending"
+          test ! -e "$output/detection-allocation-comparison.json"
+          receipt_status=0
+          PYTHONPATH=scripts python3 - "$pending" <<'PY' || receipt_status=$?
           import hashlib
           import json
           import os
+          import sys
           from pathlib import Path
           from performance_profile import (
-              receive_detection_resources, receive_detection_workload, receive_dhat_profile,
+              receive_detection_heaps, receive_detection_resources, receive_detection_workload,
           )
           workload = receive_detection_workload(
               Path(os.environ["RUNNER_TEMP"]) / "detection-profile", Path.cwd()
           )
           root = Path("artifacts/performance-profiles")
-          profiles = {
-              arm: receive_dhat_profile(root / f"detection-100000-{arm}-dhat.json")
-              for arm in ("baseline", "candidate")
-          }
+          profiles = receive_detection_heaps(root, Path(os.environ["RUNNER_TEMP"]))
+          heap_logs = {}
+          for arm in profiles:
+              with (root / f"detection-{arm}-heap.log").open("rb") as log:
+                  heap_logs[arm] = hashlib.file_digest(log, "sha256").hexdigest()
           metrics = ("allocated_bytes", "allocated_blocks", "global_peak_bytes")
           comparisons = {
               key: {
@@ -626,6 +657,7 @@ jobs:
               "detection-baseline-binary.txt", "compiler.txt", "valgrind-version.txt",
               "native-tool-closure.txt", "detection-candidate-libraries.txt",
               "detection-baseline-libraries.txt",
+              "detection-time-version.txt", "detection-time-sha256.txt",
           )
           receipt = {
               "schema_version": 1,
@@ -634,6 +666,7 @@ jobs:
               "candidate_revision": (root / "detection-candidate-revision.txt").read_text().strip(),
               "run_id": os.environ["GITHUB_RUN_ID"],
               "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "heap_log_sha256": heap_logs,
               "profiles": profiles,
               "comparisons": comparisons,
               "unprofiled_resources": receive_detection_resources(root, Path(os.environ["RUNNER_TEMP"])),
@@ -653,11 +686,54 @@ jobs:
                   "Baseline equality is a transport regression check; native R remains separate.",
               ],
           }
-          (root / "detection-allocation-comparison.json").write_text(
-              json.dumps(receipt, indent=2, allow_nan=False) + "\n")
+          pending = Path(sys.argv[1])
+          partial = pending.with_suffix(".json.partial")
+          with partial.open("x", encoding="utf-8") as stream:
+              stream.write(json.dumps(receipt, indent=2, allow_nan=False) + "\n")
+          partial.replace(pending)
           if not passed:
               raise SystemExit("detection allocation regression")
           PY
+          verify_observations
+          if [ "$receipt_status" -eq 0 ] || [ -f "$pending" ]; then
+            mv -- "$pending" "$output/"
+          fi
+          exit "$receipt_status"
+      - name: Exercise both detection commands outside the timing comparison
+        if: ${{ !cancelled() && (steps.detection.outcome == 'success' || steps.detection.outcome == 'failure') }}
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/detection-profile"
+          smoke="$RUNNER_TEMP/detection-cli"
+          binary="$RUNNER_TEMP/detection-binaries/proposed"
+          output=artifacts/performance-profiles
+          mkdir "$smoke"
+          sha256sum --check --strict --status "$output/binaries-sha256.txt"
+          cmp tools/sesame-rs/target/release/examples/array_fixture "$binary"
+          ulimit -f 1024
+          args=(detect "$work/signals-10000.tsv" "$work/negatives.tsv")
+          timeout --kill-after=5s 60s "$binary" "${args[@]}" "$smoke/plain" > "$smoke/default.stdout"
+          test ! -s "$smoke/default.stdout"
+          timeout --kill-after=5s 60s "$binary" "${args[@]}" "$smoke/timed" --stage-times > "$smoke/stages.tsv"
+          # Failure on an occupied output must leave no timings or changes.
+          status=0
+          timeout --kill-after=5s 60s "$binary" "${args[@]}" "$smoke/timed" --stage-times > "$smoke/retry.stdout" 2> "$smoke/retry.stderr" || status=$?
+          test "$status" -eq 1
+          test ! -s "$smoke/retry.stdout"
+          for name in detection.tsv background.tsv; do
+            cmp "$work/baseline-10000-0/$name" "$smoke/plain/$name"
+            cmp "$smoke/plain/$name" "$smoke/timed/$name"
+          done
+          PYTHONPATH=scripts python3 - "$smoke/stages.tsv" <<'PY'
+          from pathlib import Path
+          import sys
+          from performance_profile import receive_detection_stages
+          receive_detection_stages(Path(sys.argv[1]))
+          PY
+          test ! -e "$output/detection-cli-stages.tsv"
+          mv -- "$smoke/stages.tsv" "$output/detection-cli-stages.tsv"
       - name: Verify unrelated technical fixture against existing input pins
         run: |
           set -euo pipefail

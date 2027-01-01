@@ -1,0 +1,157 @@
+{
+  "repository": "edithatogo/rare-venomics",
+  "package": "WP-T08-MEDALLION-CONTRACTS-01",
+  "pull_request": 573,
+  "branch": "fix/receive-reviewed-medallion-20270101",
+  "base": "937370a9ace025c1cdd903eff4098539183cf572",
+  "head": "e4857dc07afc62409cdc69acd3e131da7edc478f",
+  "test_merge": "7446bc75a11d3fb2251c91dffc3032ae1820be41",
+  "receiving_main": "552cffd960c05d6884ff5986a1de7d5c85154e54",
+  "merged_at": "2027-01-01T16:41:45Z",
+  "tree": "4c0fb0e3288ed53f5502be318e398e92b91b9223",
+  "changed_blobs_matched": 46,
+  "full_patch_sha256": "cd68a2c60d2f51231cfef5c13310e0a36d313c830de3da2276164401d24dd6dd",
+  "verification_source_sha256": "33172f9168b9a214879ea53f2e2d3a8aa62db9edbe66e910b23ed6949425ac46",
+  "pr_strict": {
+    "run": 53165094161,
+    "attempt": 1,
+    "artifact": 18412322631,
+    "zip_sha256": "c48403ed452289f459b772b1a40dcb61dd834f9474371e3460841b12a486f24f",
+    "checks": 44,
+    "tests": {
+      "harness-tests": {
+        "skipped": 5,
+        "tests": 4014
+      },
+      "publisher-tests": {
+        "skipped": 0,
+        "tests": 821
+      }
+    }
+  },
+  "main_strict": {
+    "run": 53167639649,
+    "attempt": 1,
+    "artifact": 18412959204,
+    "zip_sha256": "1925f28716a15d6895eaf2108f162e49640ec9581086b8bc77203fc2f491c8f9",
+    "checks": 44,
+    "tests": {
+      "harness-tests": {
+        "skipped": 5,
+        "tests": 4014
+      },
+      "publisher-tests": {
+        "skipped": 0,
+        "tests": 821
+      }
+    }
+  },
+  "main_publisher": {
+    "run": 53167639594,
+    "attempt": 1,
+    "artifacts": {
+      "bronze-reconciliation": {
+        "artifact": 18414467814,
+        "zip_sha256": "2dc0e49f60d1e5ee4228cd4acd1e8d16adc75d79c991d48062705468133b6378"
+      },
+      "hf-experiment-pipeline": {
+        "artifact": 18414995709,
+        "zip_sha256": "409149c4dbd0b48ab101b280b3243ca2664f74b6548c5b811ba3e66a34378d1f"
+      },
+      "publisher-strict-gate": {
+        "artifact": 18414340214,
+        "zip_sha256": "3f652a97e8ec4192d27fdaa24b3d3a91e768502729bc72e60d530cbace88d944"
+      }
+    }
+  },
+  "scope": {
+    "scientific_admission": false,
+    "participant_value_release_authorized": false,
+    "milestones_promoted": []
+  },
+  "accepted_increment": "Verified the merged infrastructure and the registered Bronze transfers. The Silver check on the PR verified technical receipts. Gold publication, source rights and scientific acceptance remain separate.",
+  "earlier_failed_pr_runs": [
+    53156035272,
+    53156034700,
+    53160894601
+  ],
+  "advisory_development": {
+    "pr": {
+      "run": 53165094045,
+      "artifact": 18411303576,
+      "zip_sha256": "dbd2b9f0adadec7a4f168dcc930e86f7177b2732153d23462bdd64ef557ef915",
+      "label_writes_enabled": false
+    },
+    "main": {
+      "run": 53167639576,
+      "artifact": 18413400556,
+      "zip_sha256": "f7eee26fb021bb2f7241f2ea51366c25e7aa6cf0b2105788b9b0b67b1654ac39",
+      "label_writes_enabled": false
+    }
+  },
+  "repository_assurance": {
+    "pr": 53165094585,
+    "main": 53167639807
+  },
+  "registered_inputs": {
+    "registrations": 67,
+    "registered_entries": 1079,
+    "distinct_paths": 1064,
+    "distinct_bytes": 108352017819,
+    "counts": {
+      "existing": 60,
+      "reused": 7
+    },
+    "plan_sha256": "9f0bdedf7b54c17b7920b0bebc10d734b42ed8c883e36a326a82a7585d1a1176",
+    "inventory_sha256": "0dd25ebae2de1ecfe743c3cab9b90e9d15bb2c0328b6d62d4393c36c5b8a446d",
+    "hub_revision": "f2bc3a54d6e2db398172bfc2f058a05a151b4549",
+    "bronze": {
+      "declared_entries": 580,
+      "distinct_bytes": 108332233147,
+      "distinct_objects": 578,
+      "distinct_paths": 575,
+      "registered": 54,
+      "repeated_entries": 2,
+      "transfer_complete": true,
+      "verified_distinct_bytes": 108332233147,
+      "verified_distinct_objects": 578,
+      "verified_entries": 580,
+      "verified_releases": 54
+    },
+    "whole_archive_complete": false
+  },
+  "pr_methylation": {
+    "run": 53165094064,
+    "attempt": 1,
+    "crosschecked_shards": 6,
+    "matrix_count": 24,
+    "series_count": 16,
+    "technical_receipt_verified": true,
+    "publication_verified": false,
+    "summary_artifact": 18412137771,
+    "zip_sha256": "e402cedfcea2e6059d2c9cc60241ec67f76f58539a98c471f729edcb372912df",
+    "summary_sha256": "a2290af174d62ede44260e9bb939951b97b98b9ef5d8b535f0c48480379b946a"
+  },
+  "pr_silver_readback": {
+    "run": 53165094064,
+    "artifact": 18410918849,
+    "zip_sha256": "00328198f260af6f237fd627bed269355ba4ad664b47bff910da1f4622d1899d",
+    "plan_sha256": "3457993c393860af486cd7aa21ebcb5325803fdb42a0acae019170d05848d618",
+    "reviewed_public_families": 5,
+    "published_table_addresses": 16,
+    "published_objects": 37,
+    "joined_observation_keys": 18964286,
+    "planning_descriptors": 25,
+    "existing_cell_line": {
+      "publication_run_id": 51935104915,
+      "table_dataset_id": "GSE299394",
+      "hub_revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+      "readback_verified": true,
+      "objects_verified": 8,
+      "participant_measurements": false,
+      "source_index_rows": 50,
+      "range_response": 206,
+      "scientific_admission": false
+    }
+  }
+}

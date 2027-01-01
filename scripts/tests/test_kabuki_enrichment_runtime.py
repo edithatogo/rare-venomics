@@ -217,16 +217,18 @@ class HostedNativeRuntime(unittest.TestCase):
             self.libraries.append({"name": name, "path": str(path)})
 
     def directory_at_length(self, length):
-        path = self.software
-        while len(str(path)) < length:
-            remaining = length - len(str(path))
+        # Keep byte and character counts different even under an ASCII TMPDIR.
+        path = self.software / "é"
+        path.mkdir(exist_ok=True)
+        while len(str(path).encode("utf-8")) < length:
+            remaining = length - len(str(path).encode("utf-8"))
             size = min(128, remaining - 1)
             if remaining - size - 1 == 1:
                 size -= 1
             self.assertGreater(size, 0)
             path /= "d" * size
             path.mkdir(exist_ok=True)
-        self.assertEqual(len(str(path)), length)
+        self.assertEqual(len(str(path).encode("utf-8")), length)
         return path
 
     def software_process(self, command, folder, label, seconds, **kwargs):
@@ -764,7 +766,8 @@ class HostedNativeRuntime(unittest.TestCase):
             self.reset_output()
 
     def test_loader_context_accepts_64_directories_and_refuses_65(self):
-        directory = str(self.software / "lib")
+        # The dependency process is mocked. Keep this count independent of TMPDIR length.
+        directory = self.software.anchor
         for count in (64, 65):
             self.loader_path = ":".join([directory] * count)
             self.assertLessEqual(len(self.loader_path.encode()), 4096)
@@ -786,7 +789,8 @@ class HostedNativeRuntime(unittest.TestCase):
         for length in (4096, 4097):
             second = self.directory_at_length(length - 2001)
             self.loader_path = f"{first}:{second}"
-            self.assertEqual(len(self.loader_path.encode()), length)
+            self.assertEqual(len(self.loader_path.encode("utf-8")), length)
+            self.assertLess(len(self.loader_path), length)
             before = len(self.commands)
             with self.subTest(bytes=length):
                 result = self.attempt()
