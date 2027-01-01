@@ -7,14 +7,15 @@
     "T07.selected_backend"
   ],
   "integrator": "root",
-  "branch": "feat/t02-regional-pathway-real-execution-20261218",
+  "branch": "fix/t02-independent-synthetic-check-20261231",
   "acceptance": [
     "Freeze the regional estimand (Brown DMR with AR(1) covariance), pathway estimand (CAMERA competitive test), and their multiplicity rules (full-family BH) before any replication effects are inspected.",
     "Qualify the covariance calibration (Brown/Kost-McDermott AR(1)) and inter-gene correlation estimation on the admitted discovery cohort; retain synthetic null calibration as methodological evidence.",
     "Execute the regional and pathway analyses on the admitted GSE97362 11+11 discovery and GSE116300 9+9 replication cohorts using the frozen native backend (exact main 7007811e).",
     "Independently receive all regional and pathway inference cells, preserving denominators, missingness, direction, multiplicity, uncertainty, and null/held results.",
     "Actual N2 searches and bounded interpretation received after results without changing N1; wider P1 claims retain separate criteria.",
-    "One integrated current-base candidate passes required local native-hook, strict, privacy, dependency, and provider checks; changed blobs and exact receiving-main verified before package delivery claimed."
+    "One integrated current-base candidate passes required local native-hook, strict, privacy, dependency, and provider checks; changed blobs and exact receiving-main verified before package delivery claimed.",
+    "Verify both grids of the fixed synthetic null calculation on the original five-slot design. Keep all ten probability intervals, the exact single-set cutoff and the held slot. A counterexample at a fixed correlation gives no error rate for a fitted lock or actual cohorts."
   ],
   "context": [
     "AGENTS.md",
@@ -26,7 +27,8 @@
     "research/qualification/t02-regional-covariance-2026-12-13/covariance-calibration.json",
     "research/qualification/t02-dmr-pathway-harness-2026-12-13/calibration-suite.json",
     "research/qualification/rare-disease-foundations-2026-12-14/README.md",
-    "research/qualification/study-pipeline-2026-12-19/reference-linkage-continuation.json"
+    "research/qualification/study-pipeline-2026-12-19/reference-linkage-continuation.json",
+    "research/qualification/t02-discovery-null-2026-12-27/design.md"
   ],
   "writers": [
     {
@@ -36,7 +38,12 @@
         "research/qualification/t02-regional-pathway-inference-2026-12-14/regional-receipt.json",
         "research/qualification/t02-regional-pathway-inference-2026-12-14/pathway-receipt.json",
         "research/qualification/t02-regional-pathway-inference-2026-12-14/transfer-receipt.json",
-        "research/qualification/t02-regional-pathway-inference-2026-12-14/receiving-main-reconciliation.json"
+        "research/qualification/t02-regional-pathway-inference-2026-12-14/receiving-main-reconciliation.json",
+        "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
+        "scripts/tests/t02_pathway_bound.py",
+        "scripts/tests/test_t02_pathway_bound.py",
+        "research/qualification/t02-synthetic-dependence-2026-12-31/README.md",
+        "research/qualification/t02-synthetic-dependence-2026-12-31/fixed-icc.json"
       ]
     }
   ],
@@ -46,6 +53,26 @@
       "path": "research/qualification/study-pipeline-2026-12-19/reference-linkage-continuation.json",
       "sha256": "670e0b57f1e92f4dc1768539ab5734dafebf1f755509afeeee5b950a6d54f3a2",
       "source_sha": "af576fe45ad7daf20ecad4a570c68b5fe91a9f9f"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/t02_pathway_bound.py",
+      "sha256": "7a80bc8a46866f2eb0a7e3c17b45bc7a12699456e6b7f377406ad23111b5ba6e"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t02_pathway_bound.py",
+      "sha256": "f0fb239588f4aa4c45f52f8cf1ade0721e251628aece4d5e33266e4837496d63"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t02-synthetic-dependence-2026-12-31/README.md",
+      "sha256": "ed8c68081c6c52de1866b0efd406eae5e4c0ff0cb12ebbf7cda3c410a287bd1d"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t02-synthetic-dependence-2026-12-31/fixed-icc.json",
+      "sha256": "a7fbb0d95d694f1a9ad21df15b940b63f0bfa43bed45bca452c4ca22249cdfcb"
     }
   ],
   "exclusions": [
@@ -55,7 +82,8 @@
     "Do not edit independently owned PR188 numerical/backend paths or the frozen source checkout used for actual scientific execution.",
     "Do not mark this package received until exact integrated-candidate and receiving-main gates have passed; scientific execution and repository delivery remain distinct.",
     "19 December serial metadata handoff: regional_pathway_spec releases only this package JSON to WP-RD-ORCHESTRATION-01/root for the reference/linkage continuation. Its branch and PR identify the latest accepted regional engineering increment, PR401. Only this metadata handoff is received in WP-RD-ORCHESTRATION-01/PR423; the regional package does not claim that PR a second time. Accepted PR401 source, native-hook and later receiving-main evidence are retained in reference-linkage-continuation.json. Status remains active. Source/test and scientific-output reservations, objectives, milestones, frozen CpG scope and unresolved regional/pathway scientific requirements are unchanged.",
-    "The original protocol 86911df6 covers the accepted CpG work only. PR #401 at af576fe45ad7daf20ecad4a570c68b5fe91a9f9f retained cancelled main Strict 50435183047. Its subsequent receipts have separate sources. Transfer only the two regional inference implementation and test paths and the package record to WP-T02-HOSTED-WORKFLOW-01 for synthetic receiving. Retain the full independent scientific requirements."
+    "The original protocol 86911df6 covers the accepted CpG work only. PR #401 at af576fe45ad7daf20ecad4a570c68b5fe91a9f9f retained cancelled main Strict 50435183047. Its subsequent receipts have separate sources. Transfer only the two regional inference implementation and test paths and the package record to WP-T02-HOSTED-WORKFLOW-01 for synthetic receiving. Retain the full independent scientific requirements.",
+    "Retain PR #401 and the separate synthetic receiving from PR #523. The hosted workflow package released its reservations. The current increment covers only the synthetic bound, its tests and provenance. It makes no change to the original numerical workflow, publication or study admission. T02.results remains open."
   ],
-  "pull_request": 401
+  "pull_request": null
 }
