@@ -1,0 +1,104 @@
+{
+  "repository": "edithatogo/rare-venomics",
+  "package": "WP-T02-REGIONAL-PATHWAY-01",
+  "pull_request": 576,
+  "branch": "fix/t02-independent-synthetic-check-20261231",
+  "base": "1d9ad98f70dc2d4429671f5348e5accd9885b23c",
+  "head": "e1585923b7b82a419d4f89ffc579c01f1bf9b436",
+  "test_merge": "3c092b82c86b654540babb13ddfe46177eb39be4",
+  "receiving_main": "236918c7489f83d39a0a4dd34d83a59a4f3df7f8",
+  "merged_at": "2027-01-01T21:58:01Z",
+  "tree": "a692832ce30e87d1d49befd3e1bfd886e13b0f90",
+  "changed_blobs_matched": 5,
+  "full_patch_sha256": "cc9e87f1d5a7c7a8eefe70a46d439c58b9d68559115de7905d0f7f1505d00293",
+  "verification_source_sha256": "c0262b36a2a49de3a3ae8da0cb7da60932e7b8727249aac28d3ee494a08aa51e",
+  "pr_strict": {
+    "run": 53202801613,
+    "attempt": 1,
+    "artifact": 18426564155,
+    "zip_sha256": "e1f98832e41f32da6243ef886b70af91f025cab9b88a77e3daf92fd81d321caa",
+    "checks": 44,
+    "tests": {
+      "harness-tests": {
+        "skipped": 5,
+        "tests": 4083
+      },
+      "publisher-tests": {
+        "skipped": 0,
+        "tests": 821
+      }
+    }
+  },
+  "main_strict": {
+    "run": 53205798742,
+    "attempt": 1,
+    "artifact": 18428222545,
+    "zip_sha256": "2263286d90081db245a37a7028a0d26c28fab390e086a2641bf4352f32840221",
+    "checks": 44,
+    "tests": {
+      "harness-tests": {
+        "skipped": 5,
+        "tests": 4083
+      },
+      "publisher-tests": {
+        "skipped": 0,
+        "tests": 821
+      }
+    }
+  },
+  "main_publisher": {
+    "run": 53205798658,
+    "attempt": 1,
+    "artifacts": {
+      "bronze-reconciliation": {
+        "artifact": 18429201951,
+        "zip_sha256": "d31c1e291c8cbd9fd8fe4eba640bc7916b185e48ed481665f7df00b4e7e69744"
+      },
+      "hf-experiment-pipeline": {
+        "artifact": 18429406338,
+        "zip_sha256": "e8fda356f2bdfa9b666d6914871d128b4f15757387b61c86c21a27601637a858"
+      },
+      "publisher-strict-gate": {
+        "artifact": 18428877093,
+        "zip_sha256": "4edf56ca2279bce2bb76e42eb6d7c513c79cfcb2c556a3a49a8594289ac76502"
+      }
+    }
+  },
+  "scope": {
+    "scientific_admission": false,
+    "participant_value_release_authorized": false,
+    "milestones_promoted": [],
+    "synthetic_only": true,
+    "model_fitted": false,
+    "empirical_inputs": false,
+    "regional_inference": false
+  },
+  "initial": {
+    "run": 53200011456,
+    "attempt": 1,
+    "head": "3bbf8d929a31521acd9f607ac371b1801e683e58",
+    "source": "c90adefdd857f08d15a4c9569f45ee5a54a01329",
+    "tree": "4073a7942af299562b9b144db4cf95a949c0bb53",
+    "artifact": 18426712137,
+    "zip_sha256": "7b2adc9c67a6357d16622483f7e22474ad4644b14a961f73e2de371a69357424",
+    "checks": 44,
+    "tests": {
+      "harness-tests": {
+        "skipped": 5,
+        "tests": 4083
+      },
+      "publisher-tests": {
+        "skipped": 0,
+        "tests": 821
+      }
+    }
+  },
+  "review": {
+    "pull_request_review": 6586073244,
+    "comment": 5118914893,
+    "field": "pull_request",
+    "corrected_to": 576,
+    "unchanged_additions": 4,
+    "scope": "The initial record left the current PR blank. Only the package binding changed. The numerical check and input conditions are identical."
+  }
+}

@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Reconcile public input qualification after PR 566. Check independent loader limits and the timing, memory and sampling records from synthetic detection. Preserve the existing empirical consumer, private input controls and all scientific holds.",
+  "objective": "Qualify Linux resource observations from the existing synthetic Nextflow driver. Check serial process scope, units, source identity and the eight outcomes. Retain the existing runtime pins, six tables, timing budgets and scientific holds.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,8 +10,8 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "fix/receive-reviewed-qualification-20270101",
-  "pull_request": 574,
+  "branch": "fix/observe-nextflow-process-scope-20270101",
+  "pull_request": 577,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
@@ -75,7 +75,8 @@
     "Public shared-runtime preparation must use the unchanged strict R preflight and Rust 1.95.0 locked offline build, with fresh target, exact source binding, original failures and bounded software-only evidence; preparation does not establish candidate or empirical execution.",
     "Dependency inspection must capture only the actual bounded R loader context, apply it per child without parent mutation, preserve unresolved-library refusal, bind the libR dependency to its R-observed canonical bytes and recheck context identity. Regression development remains tests first and original failed attempts are retained.",
     "Account for the full PR 566 change and check each package with the pinned context engine. With a route change, accept only the jointly updated verification files from Assurance under the two explicit records. Without a route change, require literal assignments from linked writers. Check directory count and byte length independently on short, long and multibyte temporary paths.",
-    "Capture the installed time package, banner and executable digest before the synthetic comparison. Recheck them after execution and bind both files in the receipt, including an allocation regression. Do not infer a historical version, performance or independence from a matching log hash."
+    "Capture the installed time package, banner and executable digest before the synthetic comparison. Recheck them after execution and bind both files in the receipt, including an allocation regression. Do not infer a historical version, performance or independence from a matching log hash.",
+    "P02 requires identical synthetic table receipts from the native and offline Nextflow paths, the six planned trials and explicit handling of invalid counters, timeout and launch failure. Recompute each serial window from the two snapshots. Require the shared helper in the source identity. Receive protected PR and main runs separately."
   ],
   "context": [
     "AGENTS.md",
@@ -136,7 +137,11 @@
     "tools/hf-release/pyproject.toml",
     "tools/hf-release/uv.lock",
     "tools/sesame-rs/Cargo.toml",
-    "tools/sesame-rs/Cargo.lock"
+    "tools/sesame-rs/Cargo.lock",
+    "tools/nextflow/README.md",
+    "scripts/nextflow_qualification.py",
+    "scripts/performance_profile.py",
+    "conductor/work-packages/WP-T00-NEXTFLOW-01.json"
   ],
   "writers": [
     {
@@ -258,7 +263,13 @@
         "research/qualification/t07-empirical-consumer-2026-12-30/historical-checksum-capture.json",
         "scripts/tests/test_kabuki_enrichment_runtime.py",
         "research/qualification/t07-empirical-consumer-2026-12-30/receiving-2027-01-01.md",
-        "research/qualification/t07-hosted-job-usage-2026-12-28/receiving-pr-574.json"
+        "research/qualification/t07-hosted-job-usage-2026-12-28/receiving-pr-574.json",
+        ".github/workflows/nextflow-qualification.yml",
+        "scripts/nextflow_qualification.py",
+        "scripts/tests/test_nextflow_qualification.py",
+        "research/qualification/assurance-history-2027-01-01/receiving-pr-575.json",
+        "research/qualification/t02-synthetic-dependence-2026-12-31/receiving.json",
+        "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json"
       ]
     },
     {
@@ -671,7 +682,7 @@
     {
       "kind": "acceptance",
       "path": "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
-      "sha256": "ddb1f7137bdc1e1054cd15d27d17849b0716428777e97998a8c115821d11f963"
+      "sha256": "5ffb010f948f38fb80b6f83031409c40c98a6c8f03626ca7740b79ed628c5e09"
     },
     {
       "kind": "implementation",
@@ -936,7 +947,7 @@
     {
       "kind": "implementation",
       "path": "conductor/work-packages/WP-ASSURANCE-01.json",
-      "sha256": "b237de1e76144e7e3c5e234e0a1c302ed6927e4d9ba092b07e3fd7bc8fe80b2e"
+      "sha256": "9f4ead3fee1e24cbcf4fa7d6935fdc7e5cfc47afa02cb19972e2127a6b6da356"
     },
     {
       "kind": "acceptance",
@@ -1012,6 +1023,26 @@
       "kind": "receiving",
       "path": "research/qualification/t07-hosted-job-usage-2026-12-28/receiving-pr-574.json",
       "sha256": "5a6fc7dd7575a5bd8eae93b137012aada277fc890a4548cec37700602ad706bb"
+    },
+    {
+      "kind": "implementation",
+      "path": "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
+      "sha256": "8c2d7facf0c3e4f67d1585b7a5605180b9047681485b2c8c865c735604359af0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/nextflow_qualification.py",
+      "sha256": "320d1fcf0b381637ff8f7b093347158b0fdbee02db5e6409098f70d24aceba56"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/nextflow-qualification.yml",
+      "sha256": "ffe88f4186ce9e15acb4355efd3e0ae0dd3b5070b127262b878a207d37074aeb"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_nextflow_qualification.py",
+      "sha256": "761cadafb135accb820bdca0f77861ed9bff13840d67369d3ad23632e6756169"
     }
   ],
   "exclusions": [
@@ -1116,6 +1147,7 @@
     "All qualification executes through GitHub Actions. The current-main baseline 52730488816 passed all44 checks at source8bd359707be951416840888db37f2359d639400b; API staging requires actual current-base hosted native-hook replay and fresh receiving verification. Transient development copies contain public source only.",
     "PR 566 merged at 474b6999ac536ef29f30df4f8fdf0c1078100597. Its input qualification stopped at ownership on both PR and main. Preserve those results. Root receives scripts/performance_profile.py from empirical_contract for the synthetic checks and scripts/tests/test_kabuki_enrichment_runtime.py from runtime_capacity_tests for the loader fixture. No change to the empirical protocol, runner eligibility or publication decisions. Require fresh protected receipts.",
     "Root records the linked Assurance and dense retrieval repairs after PR 571. The interpreter and dependency audit changes leave the input route, benchmark budget, empirical gate and all study decisions unchanged.",
-    "PR 574 merged at bd57ec0d87a21149694dfd6361a79f17b9327d29. Accept the 15 matching files, ownership checks and public software verification. Strict 53180075536 and publisher 53180075366 passed on main. Keep unresolved T07 scope reserved. No performance or scientific approval follows from the synthetic work."
+    "PR 574 merged at bd57ec0d87a21149694dfd6361a79f17b9327d29. Accept the 15 matching files, ownership checks and public software verification. Strict 53180075536 and publisher 53180075366 passed on main. Keep unresolved T07 scope reserved. No performance or scientific approval follows from the synthetic work.",
+    "Root carries forward PR 574 and its recorded receiving on main. This serial handoff records PR 575 and PR 576 and receives the Nextflow test from Assurance and the T02 package record from the regional writer. The original Nextflow package stays received. No participant data, network source, credential, publication change, empirical execution, speed claim or benchmark day."
   ]
 }
