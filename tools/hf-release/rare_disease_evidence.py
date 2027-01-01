@@ -17,11 +17,11 @@ import subprocess
 import sys
 import time
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Generator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, cast
+from typing import Any, TypeGuard, cast
 from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -131,10 +131,21 @@ def read_json(path: Path) -> Record:
         return document(handle.read(MAX_MEMBER + 1))
 
 
-def path_list(value: Any, *, maximum: int = MAX_MEMBERS) -> list[str]:
-    require(isinstance(value, list) and 0 < len(value) <= maximum, "invalid path inventory")
-    require(all(isinstance(item, str) for item in value), "invalid path")
-    paths = cast(list[str], value)
+def is_record(value: object) -> TypeGuard[Record]:
+    return isinstance(value, dict)
+
+
+def bounded_list(value: object, maximum: int, label: str, *, minimum: int = 1) -> list[object]:
+    require(isinstance(value, list), label)
+    items = cast(list[object], value)
+    require(minimum <= len(items) <= maximum, label)
+    return items
+
+
+def path_list(value: object, *, maximum: int = MAX_MEMBERS) -> list[str]:
+    items = bounded_list(value, maximum, "invalid path inventory")
+    require(all(isinstance(item, str) for item in items), "invalid path")
+    paths = cast(list[str], items)
     for path in paths:
         pub.relative_path(path)
     require(len({path.casefold() for path in paths}) == len(paths), "ambiguous path inventory")
@@ -193,8 +204,9 @@ def read_profile(raw: bytes) -> Record:
         require(type(seed[key]) is int and seed[key] > 0, "invalid seed identity")
     require(seed["size_bytes"] <= MAX_ARCHIVE, "seed archive exceeds bound")
     require(seed["run_id"] == discovery["minimum_run_id"], "seed discovery boundary differs")
-    for key, length in (("source_revision", 40), ("sha256", 64), ("output_manifest_sha256", 64)):
-        pipeline.hex_value(seed[key], length)
+    pipeline.checked_revision(seed["source_revision"])
+    for key in ("sha256", "output_manifest_sha256"):
+        pipeline.hex_value(seed[key])
     require(
         seed["artifact_name"] == f"rare-disease-plan-{seed['run_id']}-{seed['run_attempt']}",
         "seed artifact name differs",
@@ -211,7 +223,7 @@ def git(root: Path, *arguments: str) -> str:
 
 
 def require_source(root: Path, revision: str, profile: Record, upload: bool) -> None:
-    pipeline.hex_value(revision, 40)
+    pipeline.checked_revision(revision)
     require(root.resolve() == ROOT.resolve(), "planning receiver root differs")
     for module, path in (
         (sys.modules[__name__], CODE[0]),
@@ -308,7 +320,20 @@ def read_api(path: str) -> Record:
     return document(raw)
 
 
-def validate_run(value: Record, profile: Record) -> Record:
+def read_attempt(run_id: int, attempt: int) -> Record:
+    row = read_api(f"actions/runs/{run_id}/attempts/{attempt}")
+    require(
+        type(row.get("id")) is int
+        and row["id"] == run_id
+        and type(row.get("run_attempt")) is int
+        and row["run_attempt"] == attempt,
+        "planning run or attempt differs from the request",
+    )
+    return row
+
+
+def successful_attempt(value: Record, profile: Record) -> bool:
+    """Validate each eligible producer before deciding whether to include it."""
     require(
         type(value.get("id")) is int
         and value["id"] >= profile["discovery"]["minimum_run_id"]
@@ -321,24 +346,57 @@ def validate_run(value: Record, profile: Record) -> Record:
         "path": WORKFLOW_PATH,
         "event": "workflow_dispatch",
         "head_branch": "main",
-        "status": "completed",
-        "conclusion": "success",
     }
     require(
-        all(value.get(key) == wanted for key, wanted in expected.items()),
-        "planning producer is not a successful trusted run",
+        type(value.get("workflow_id")) is int
+        and all(value.get(key) == wanted for key, wanted in expected.items()),
+        "planning producer differs from the trusted workflow",
     )
-    pipeline.hex_value(value.get("head_sha"), 40)
+    pipeline.checked_revision(value.get("head_sha"))
     for key in ("repository", "head_repository"):
         item = value.get(key)
         require(
-            isinstance(item, dict)
+            is_record(item)
             and type(item.get("id")) is int
             and item["id"] == gate.REPOSITORY_ID
             and item.get("full_name") == gate.REPOSITORY
             and item.get("private") is False,
             "planning producer repository differs",
         )
+    return successful_status(value)
+
+
+def successful_status(value: Record) -> bool:
+    """Apply the same outcome contract to discovery and frozen exclusions."""
+    status, conclusion = value.get("status"), value.get("conclusion")
+    if status == "completed":
+        require(
+            conclusion
+            in (
+                "success",
+                "failure",
+                "timed_out",
+                "cancelled",
+                "neutral",
+                "skipped",
+                "stale",
+                "action_required",
+                "startup_failure",
+            ),
+            "missing or unknown planning conclusion",
+        )
+        return conclusion == "success"
+    require(
+        status in ("queued", "in_progress", "requested", "waiting", "pending")
+        and "conclusion" in value
+        and conclusion is None,
+        "missing or inconsistent planning status",
+    )
+    return False
+
+
+def validate_run(value: Record, profile: Record) -> Record:
+    require(successful_attempt(value, profile), "planning producer is not a successful trusted run")
     return value
 
 
@@ -353,21 +411,18 @@ def discover_runs(profile: Record, *, exclusions: list[Record] | None = None) ->
         }
     )
     listing = read_api(f"actions/workflows/{WORKFLOW_ID}/runs?{query}")
-    rows, count = listing.get("workflow_runs"), listing.get("total_count")
-    require(
-        isinstance(rows, list)
-        and type(count) is int
-        and 0 < count <= discovery["max_runs"]
-        and len(rows) == count,
-        "planning discovery is empty, incomplete or exceeds its reviewed bound",
+    message = "planning discovery is empty, incomplete or exceeds its reviewed bound"
+    rows = pipeline.records(
+        bounded_list(listing.get("workflow_runs"), discovery["max_runs"], message)
     )
+    count = listing.get("total_count")
+    require(type(count) is int and len(rows) == count, message)
     selected: list[Record] = []
     seen: set[int] = set()
     attempts = 0
     for row in rows:
         require(
-            isinstance(row, dict)
-            and type(row.get("id")) is int
+            type(row.get("id")) is int
             and type(row.get("run_attempt")) is int
             and 0 < row["run_attempt"] <= 100
             and row["id"] not in seen,
@@ -379,12 +434,15 @@ def discover_runs(profile: Record, *, exclusions: list[Record] | None = None) ->
         attempts += row["run_attempt"]
         require(attempts <= discovery["max_runs"], "planning attempts exceed the reviewed bound")
         candidates = [
-            read_api(f"actions/runs/{row['id']}/attempts/{attempt}")
-            for attempt in range(1, row["run_attempt"])
+            read_attempt(row["id"], attempt) for attempt in range(1, row["run_attempt"])
         ] + [row]
         for candidate in candidates:
-            if candidate.get("status") == "completed" and candidate.get("conclusion") == "success":
-                selected.append(validate_run(candidate, profile))
+            require(
+                candidate.get("head_sha") == row.get("head_sha"),
+                "planning attempts disagree on the source revision",
+            )
+            if successful_attempt(candidate, profile):
+                selected.append(candidate)
             elif exclusions is not None:
                 exclusions.append(
                     {
@@ -430,12 +488,16 @@ def source_artifact(run: Record, profile: Record) -> Record:
     validate_run(run, profile)
     name = f"rare-disease-plan-{run['id']}-{run['run_attempt']}"
     listing = read_api(f"actions/runs/{run['id']}/artifacts?per_page=100")
-    rows, count = listing.get("artifacts"), listing.get("total_count")
+    message = "planning artifact inventory is incomplete"
+    rows = pipeline.records(bounded_list(listing.get("artifacts"), 100, message, minimum=0))
+    count = listing.get("total_count")
     require(
-        isinstance(rows, list) and type(count) is int and 0 <= count <= 100 and len(rows) == count,
-        "planning artifact inventory is incomplete",
+        type(count) is int
+        and len(rows) == count
+        and all(isinstance(row.get("name"), str) and row["name"].strip() for row in rows),
+        message,
     )
-    matches = [row for row in rows if isinstance(row, dict) and row.get("name") == name]
+    matches = [row for row in rows if row["name"] == name]
     if not matches:
         raise ProviderUnavailable("planning artifact unavailable")
     require(len(matches) == 1, "planning artifact duplicated")
@@ -473,7 +535,7 @@ def source_artifact(run: Record, profile: Record) -> Record:
             "head_sha": source["head_revision"],
         }
         require(
-            isinstance(binding, dict)
+            is_record(binding)
             and all(
                 type(binding.get(key)) is type(value) and binding[key] == value
                 for key, value in expected.items()
@@ -544,20 +606,16 @@ def source_pins(frozen: Record, manifest: Record, profile: Record) -> dict[str, 
         (frozen["source_files"], "bytes"),
         (manifest["code"]["files"], "size_bytes"),
     ):
-        require(
-            isinstance(rows, list) and 0 < len(rows) <= MAX_MEMBERS,
-            "invalid frozen source inventory",
-        )
-        for row in rows:
-            name = row["path"]
-            pub.relative_path(name)
-            pipeline.hex_value(row["sha256"], 64)
-            size = row[size_key]
+        items = bounded_list(rows, MAX_MEMBERS, "invalid frozen source inventory")
+        for row in pipeline.records(items):
+            name = str(pub.relative_path(row.get("path")))
+            checksum = pipeline.hex_value(row.get("sha256"), 64)
+            size = row.get(size_key)
             require(
                 type(size) is int and 0 <= size <= MAX_MEMBER,
                 "frozen source exceeds metadata bound",
             )
-            item = {"size_bytes": size, "sha256": row["sha256"]}
+            item: Record = {"size_bytes": size, "sha256": checksum}
             require(name not in pins or pins[name] == item, "conflicting frozen source identity")
             pins[name] = item
     expected = set(profile["source_paths"])
@@ -620,8 +678,8 @@ def validate_bundle(
         and inventory["source_revision"] == source["head_revision"],
         "planning outer inventory binding differs",
     )
-    pipeline.hex_value(inventory["hub_revision"], 40)
-    expected_index = {
+    pipeline.checked_revision(inventory["hub_revision"])
+    expected_index: Record = {
         "schema_version": 1,
         "record_type": "rare_disease_batch_index",
         "scope": "derived locator index; held runs cannot supply inference inputs",
@@ -662,7 +720,7 @@ def validate_inventories(checkout: Path, bundle: Path, frozen: Record) -> Record
     if "hub_revision_retry" in whole:
         retry = whole["hub_revision_retry"]
         require(
-            isinstance(retry, dict)
+            is_record(retry)
             and set(retry) == {"http_status", "wait_seconds"}
             and type(retry["http_status"]) is int
             and retry["http_status"] == 429
@@ -698,7 +756,7 @@ def validate_inventories(checkout: Path, bundle: Path, frozen: Record) -> Record
         and whole["plan_sha256"] == plan.sha256,
         "inventory source differs",
     )
-    hub = pipeline.hex_value(whole["hub_revision"], 40)
+    hub = pipeline.checked_revision(whole["hub_revision"])
     releases = {
         release.id: release for release in plan.releases if release.id in frozen["releases"]
     }
@@ -763,7 +821,7 @@ def validate_inventories(checkout: Path, bundle: Path, frozen: Record) -> Record
         for key in ("analysis_id", "manifest_sha256", "plan_sha256", "input_receipts_sha256"):
             pipeline.hex_value(row[key], 64)
         for key in ("hub_revision", "source_revision"):
-            pipeline.hex_value(row[key], 40)
+            pipeline.checked_revision(row[key])
         require(
             row["prefix"] == f"gold/experiments/{plan.value['experiment_id']}/{row['analysis_id']}",
             "known output path differs",
@@ -914,9 +972,9 @@ def mutable_code_path(name: str) -> bool:
 
 
 @contextmanager
-def producer_checkout(root: Path, work: Path, source: Record) -> Iterator[Path]:
+def producer_checkout(root: Path, work: Path, source: Record) -> Generator[Path, None, None]:
     """Use the verified producer revision as data only, including during readback."""
-    revision = pipeline.hex_value(source["head_revision"], 40)
+    revision = pipeline.checked_revision(source["head_revision"])
     git(root, "merge-base", "--is-ancestor", revision, "HEAD")
     checkout = work / "producer-source"
     git(root, "worktree", "add", "--detach", str(checkout), revision)
@@ -993,7 +1051,7 @@ def target(api: Any) -> str:
     require(
         info.private is False, "planning preservation destination is not the existing public Hub"
     )
-    return pipeline.hex_value(info.sha, 40)
+    return pipeline.checked_revision(info.sha)
 
 
 def verify_source_archive(archive: Path, expected: list[Record]) -> None:
@@ -1159,6 +1217,7 @@ def receive_run(
         archive,
         {
             "path_in_repo": "artifact.zip",
+            "redistribution_basis": profile["redistribution_basis"],
             "size_bytes": source["size_bytes"],
             "sha256": source["sha256"],
         },
@@ -1259,6 +1318,65 @@ def payload_inventory(payloads: list[pub.Payload]) -> list[Record]:
     ]
 
 
+def frozen_holds(
+    expected: Record, selected: set[tuple[int, int]], discovery: Record
+) -> tuple[Record, list[Record]]:
+    """Retained bytes require an exact provider hold at the dry receipt's parent."""
+    parent = pipeline.checked_revision(expected.get("hub_parent_commit"))
+    message = "inconsistent dry selection, recoveries or exclusions"
+    limit = discovery["max_runs"]
+    exclusions = pipeline.records(
+        bounded_list(expected.get("exclusions"), limit, message, minimum=0)
+    )
+    seen: set[tuple[int, int]] = set()
+    required: Record = {}
+    for row in exclusions:
+        run_id, attempt = row.get("run_id"), row.get("run_attempt")
+        require(
+            type(run_id) is int
+            and run_id >= discovery["minimum_run_id"]
+            and type(attempt) is int
+            and 0 < attempt <= 100,
+            message,
+        )
+        identity = (row["run_id"], row["run_attempt"])
+        require(identity not in seen, message)
+        seen.add(identity)
+        reason = row.get("reason")
+        if reason == "producer_not_completed_successfully":
+            require(identity not in selected and not successful_status(row), message)
+        elif reason == "producer_mode_outside_public_planning_profile":
+            require(
+                identity not in selected and row.get("retention") == "not_permitted_by_profile",
+                message,
+            )
+        else:
+            require(
+                reason == "provider_requalification_required"
+                and row.get("failure_type")
+                in ("ProviderUnavailable", "CalledProcessError", "TimeoutExpired"),
+                message,
+            )
+            if identity in selected:
+                require(row.get("retention") == "immutable_copy_available", message)
+                required[f"{run_id}-{attempt}"] = {
+                    "hub_revision": parent,
+                    "provider_status": "requalification_required",
+                }
+            else:
+                require(row.get("retention") == "unavailable", message)
+    # Discovery enumerates every prior attempt, even for a successful retry.
+    attempts = seen | selected
+    require(
+        len(attempts) <= limit
+        and all(n == 1 or (run, n - 1) in attempts for run, n in attempts)
+        and expected.get("retained_recoveries") == required
+        and expected.get("coverage_complete") is (not exclusions),
+        message,
+    )
+    return required, exclusions
+
+
 def preserve(
     root: Path,
     work: Path,
@@ -1301,20 +1419,31 @@ def preserve(
             and expected.get("profile_sha256") == digest(raw_profile),
             "dry receiving belongs to different source or profile",
         )
-        sources = expected["selection"]
-        require(
-            isinstance(sources, list) and len(sources) <= profile["discovery"]["max_runs"],
-            "invalid dry selection",
+        discovery = profile["discovery"]
+        sources = pipeline.records(
+            bounded_list(expected.get("selection"), discovery["max_runs"], "invalid dry selection")
         )
+        # Validate the complete frozen selection before reading any provider run.
+        attempts: set[tuple[int, int]] = set()
+        for item in sources:
+            run_id, attempt = item.get("run_id"), item.get("run_attempt")
+            require(
+                type(run_id) is int
+                and run_id >= discovery["minimum_run_id"]
+                and type(attempt) is int
+                and 0 < attempt <= 100
+                and (run_id, attempt) not in attempts,
+                "invalid dry selection",
+            )
+            attempts.add((item["run_id"], item["run_attempt"]))
+        recoveries, exclusions = frozen_holds(expected, attempts, discovery)
         runs = [
             validate_run(
-                read_api(f"actions/runs/{source['run_id']}/attempts/{source['run_attempt']}"),
+                read_attempt(source["run_id"], source["run_attempt"]),
                 profile,
             )
             for source in sources
         ]
-        recoveries = expected.get("retained_recoveries", {})
-        exclusions = list(expected.get("exclusions", []))
     else:
         runs = discover_runs(profile, exclusions=exclusions)
     receipt["failure_stage"] = "artifact_selection"
@@ -1454,7 +1583,7 @@ def preserve(
             if key in recoveries:
                 continue
             again_run = validate_run(
-                read_api(f"actions/runs/{source['run_id']}/attempts/{source['run_attempt']}"),
+                read_attempt(source["run_id"], source["run_attempt"]),
                 profile,
             )
             again = source_artifact(again_run, profile)
@@ -1497,8 +1626,9 @@ def preserve(
                 remote_objects=pub.verify_remote(writer, pub.HUB_REPOSITORY, parent, payloads),
             )
         receipt["failure_stage"] = "immutable_readback"
-        remote_revision = receipt.get("hub_commit") or receipt.get("hub_verified_revision")
-        pipeline.hex_value(remote_revision, 40)
+        remote_revision = pipeline.checked_revision(
+            receipt.get("hub_commit") or receipt.get("hub_verified_revision")
+        )
         remote = work / "remote"
         remote.mkdir()
         downloaded: dict[str, Path] = {}
@@ -1508,6 +1638,7 @@ def preserve(
                 cached,
                 {
                     "path_in_repo": payload.path_in_repo,
+                    "redistribution_basis": profile["redistribution_basis"],
                     "size_bytes": payload.size_bytes,
                     "sha256": payload.sha256,
                 },

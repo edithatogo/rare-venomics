@@ -357,7 +357,19 @@ class WorkflowGateContractTests(unittest.TestCase):
         assert condition is not None
         self.assertEqual(" ".join(condition.group(1).split()), " && ".join(required_conditions))
         self.assertNotIn("needs.hosted-pipeline.result == 'success'", header)
-        self.assertIn("name: ${{ needs.catalogue-discovery.outputs.artifact }}", publication)
+        self.assertIn(
+            "ARTIFACT_NAME: ${{ needs.catalogue-discovery.outputs.artifact }}", publication
+        )
+        self.assertIn(
+            "artifact-ids: ${{ needs.catalogue-discovery.outputs.artifact-id }}", publication
+        )
+        self.assertIn(
+            "ARTIFACT_DIGEST: ${{ needs.catalogue-discovery.outputs.artifact-digest }}", publication
+        )
+        self.assertLess(
+            publication.index("check_publisher_artifact.sh catalogue"),
+            publication.index("actions/download-artifact@"),
+        )
         self.assertNotIn("run-id:", publication)
         self.assertNotIn("secrets.", publication)
         recheck = publication.index("scripts/publisher_strict_gate.py")

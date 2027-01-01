@@ -76,10 +76,40 @@ def check_index(db, path):
 
 
 def check_sample_scope(db, uri):
-    # The plan uses a lower-case catalogue key. The Parquet columns preserve GEO casing.
-    identities = db.read_parquet(uri).project("dataset_id, source_sha256").limit(18).fetchall()
-    if identities != [(projection.ACCESSION, projection.DIGEST)] * 17:
-        raise ValueError("Different public source keys")
+    """Verify the released column pairs independently of the matrix writer."""
+    samples = db.read_parquet(uri).limit(18)
+    fields = [
+        "dataset_id",
+        "source_sha256",
+        "sample_id",
+        "tissue",
+        "condition",
+        "batch",
+        "platform",
+        "source_columns",
+        "linkage",
+    ]
+    if samples.columns != fields or samples.types != ["VARCHAR"] * 7 + ["INTEGER[]", "VARCHAR"]:
+        raise ValueError("Different public sample schema")
+
+    # Column 1 holds the probe key. The two measurement blocks start at 2 and 19.
+    # Use the full source digest as well as the file-local ID. Row order is immaterial.
+    expected = [
+        (
+            projection.ACCESSION,
+            projection.DIGEST,
+            f"{projection.DIGEST[:16]}-c{i}",
+            None,
+            None,
+            None,
+            "GPL21145",
+            [i, i + 17],
+            "verified_header_key",
+        )
+        for i in range(2, 19)
+    ]
+    if samples.order("sample_id").fetchall() != sorted(expected):
+        raise ValueError("Different public sample linkage")
 
 
 def read_controls(index_uri, sample_uri, temporary):

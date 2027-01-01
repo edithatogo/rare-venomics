@@ -931,7 +931,10 @@ def retain_run(
     return manifest
 
 
-def known_output(path: Path | None, plan: Record) -> Record | None:
+def known_output(
+    path: Path | None, plan: Record, *, experiment_id: str, source_revision: str
+) -> Record | None:
+    """Reuse historical results only through the current checkout's verified inventory."""
     if path is None:
         return None
     value, raw = load(path)
@@ -939,15 +942,35 @@ def known_output(path: Path | None, plan: Record) -> Record | None:
         value.get("schema_version") == 1
         and type(value["schema_version"]) is int
         and value.get("record_type") == "pipeline_inventory"
+        and value.get("command") == "inventory-inputs"
+        and value.get("source_revision") == source_revision
         and value.get("status") == "complete",
         "unverified output inventory",
     )
     require(value.get("plan_sha256") == plan["plan_sha256"], "inventory plan mismatch")
-    sha(value.get("hub_revision"), 40)
+    hub = sha(value.get("hub_revision"), 40)
     selected: Record | None = None
     seen: set[str] = set()
-    for item in sequence(value.get("known_outputs")):
-        entry = mapping(item)
+    outputs = sequence(value.get("known_outputs"))
+    require(len(outputs) <= 100, "known-output inventory exceeds bound")
+    for item in outputs:
+        # This row is copied to skip.json. Require the producer's reviewed schema.
+        entry = mapping(
+            item,
+            {
+                "analysis_id",
+                "hub_revision",
+                "manifest_sha256",
+                "source_revision",
+                "run_id",
+                "status",
+                "prefix",
+                "plan_sha256",
+                "input_receipts_sha256",
+                "completion_eligible",
+                "outcome",
+            },
+        )
         key = sha(entry.get("analysis_id"))
         require(
             key not in seen
@@ -957,13 +980,20 @@ def known_output(path: Path | None, plan: Record) -> Record | None:
             "unverified, failed or ambiguous output inventory",
         )
         seen.add(key)
-        sha(entry.get("hub_revision"), 40)
+        require(entry.get("hub_revision") == hub, "output read from another Hub revision")
+        require(
+            entry.get("prefix") == f"gold/experiments/{experiment_id}/{key}",
+            "output path differs from experiment or analysis",
+        )
+        # An inventory can span earlier plans. Only a matching analysis may replace this run.
+        entry_plan = sha(entry.get("plan_sha256"))
+        sha(entry.get("input_receipts_sha256"))
         sha(entry.get("manifest_sha256"))
         sha(entry.get("source_revision"), 40)
         require(text(entry.get("run_id")).startswith("sha256:"), "invalid canonical run ID")
         sha(text(entry["run_id"])[7:])
-        relative(entry.get("prefix"))
         if key == plan["analysis_id"]:
+            require(entry_plan == plan["plan_sha256"], "selected output plan mismatch")
             selected = {"known_output": entry, "inventory_sha256": digest(raw)}
     return selected
 
@@ -1264,8 +1294,17 @@ def pipeline(
     require(
         not output.is_relative_to(input_root.absolute()), "output must be outside input snapshot"
     )
+    prior = (
+        known_output(
+            known_outputs,
+            plan,
+            experiment_id=config.experiment_id,
+            source_revision=source_revision,
+        )
+        if mode == "run"
+        else None
+    )
     output.mkdir()
-    prior = known_output(known_outputs, plan) if mode == "run" else None
     if prior is not None:
         skip = {
             "schema_version": 1,

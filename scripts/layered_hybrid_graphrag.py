@@ -149,6 +149,16 @@ def _study_context(root: Path) -> dict[str, Any]:
     }
 
 
+def _verified_study(layer: dict[str, Any], root: Path) -> dict[str, Any]:
+    """Check public records against their sources independently of the search indexes."""
+    study = _study_context(root)
+    if not any(
+        row["path"] == sgs.PLAN and row["sha256"] == STUDY_PLAN_SHA256 for row in study["evidence"]
+    ) or _canonical_sha256(study) != _canonical_sha256({key: layer.get(key) for key in study}):
+        raise ValueError("Public study evidence differs from the reviewed catalogue")
+    return study
+
+
 def _provenance(root: Path, silver_plan: dict[str, Any]) -> dict[str, Any]:
     """Reconstruct Layer 0 from the current pipeline, catalogue and pinned receipts."""
     backup_plan = dbi.plan_backup_batch(root)
@@ -703,9 +713,20 @@ def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
     }
     if _declares_probe_coverage(remainder):
         raise ValueError("Silver probe coverage belongs only to the reviewed public release")
+    for layer in INPUT_LAYERS:
+        if any("identifier_index" in node for node in snapshot["layers"][layer]["nodes"]):
+            raise ValueError("Silver identifier index belongs only on reviewed edges")
+        if public and layer == "layer_1_biological_anchors":
+            continue
+        if any(
+            edge.get("relation") == genes.RELATION or "identifier_index" in edge
+            for edge in snapshot["layers"][layer]["edges"]
+        ):
+            raise ValueError("Silver identifier index outside the reviewed gene anchor")
     if public:
         plan = sfl.plan_silver_layers(ROOT)
-        anchors = _anchors(ROOT, plan, _study_context(ROOT))
+        study = _verified_study(snapshot["layers"]["layer_2_study_context"], ROOT)
+        anchors = _anchors(ROOT, plan, study)
         if _canonical_sha256(snapshot["layers"]["layer_1_biological_anchors"]) != _canonical_sha256(
             anchors
         ):
@@ -722,16 +743,6 @@ def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
         for n in provenance["nodes"]
     ):
         raise ValueError("Silver provenance uses an unexpected Hub repository")
-    for layer in INPUT_LAYERS:
-        if any("identifier_index" in node for node in snapshot["layers"][layer]["nodes"]):
-            raise ValueError("Silver identifier index belongs only on reviewed edges")
-        if public and layer == "layer_1_biological_anchors":
-            continue
-        if any(
-            edge.get("relation") == genes.RELATION or "identifier_index" in edge
-            for edge in snapshot["layers"][layer]["edges"]
-        ):
-            raise ValueError("Silver identifier index outside the reviewed gene anchor")
     for node in provenance["nodes"]:
         if node.get("kind") == "silver_dataset":
             label = _identifier(node, "label")
@@ -869,12 +880,8 @@ def verify_graph_gate(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
 
 def confirmed_citations(layer: dict[str, Any], root: Path) -> dict[str, list[dict[str, Any]]]:
     """A valid snapshot checksum alone does not establish source support."""
-    study = _study_context(root)
+    study = _verified_study(layer, root)
     evidence = {row["id"]: row for row in study["evidence"]}
-    if not any(
-        row["path"] == sgs.PLAN and row["sha256"] == STUDY_PLAN_SHA256 for row in evidence.values()
-    ) or _canonical_sha256(study) != _canonical_sha256({key: layer.get(key) for key in study}):
-        raise ValueError("Public study evidence differs from the reviewed catalogue")
     citations: dict[str, list[dict[str, Any]]] = {}
     for edge in study["edges"]:
         if edge["status"] == "confirmed" and edge["evidence"]:

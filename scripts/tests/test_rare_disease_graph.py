@@ -13,14 +13,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import bronze_registration
 import rare_disease_batch as batch
 import rare_disease_graph as graph
 from test_study_evidence_graph import edge, fixture, node
 
-CATALOGUE = (
-    graph.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json"
-)
+CATALOGUE = bronze_registration.workflow_catalogue(graph.ROOT)
 
 
 def public_inventory():

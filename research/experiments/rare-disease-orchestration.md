@@ -171,15 +171,23 @@ it does not replay the patient-derived result or establish owner-device
 acceptance. An approved execution route and independently received
 runtime/layout are still required for a fresh numerical replay.
 
-The current RAW-only successor catalogue binds two source-qualified MTBLS9306
-releases and fourteen original MTBLS5430 groups. It preserves the same 11
-accessions, 20 observed file identities and 12 scientific study definitions.
-The 224 RAW originals retain their existing measured identities and individual
-hosted receipts. Candidate validation and immutable publication remain pending.
-PXD016503 is unregistered and unselected after its incomplete original attempt.
-Its separate inactive proposal and the three earlier accepted catalogue
-amendments remain preserved. These storage bindings grant no scientific
-admission or whole-source completeness.
+The December RAW-only [catalogue amendment](../qualification/bronze-backup-reconciliation-2026-12-19/catalogue-metabolights-raw-receiving.json)
+bound two MTBLS9306 releases and fourteen original MTBLS5430 groups.
+It retained the 11 accessions, 20 observed file identities and 12 study
+definitions. The 224 RAW originals have separate hosted measurements.
+PXD016503 remained unselected in that edition after its incomplete attempt.
+
+The command below follows the exact catalogue and checksum selected by the
+public planning workflow. A [storage-only registration](source-delivery.md#preparing-a-storage-only-registration-for-review)
+requires a new catalogue binding and publisher review of the exact plan,
+study registry and catalogue together. Preserve the earlier editions and
+their observation dates. A storage change grants no scientific admission
+or whole-source completeness.
+
+Public planning records retain failed, pending and excluded attempts.
+A copy recovered from the Hub must match the dry run's pinned parent and
+its provider exclusion. Recovery preserves the files while provider
+verification remains open. Any exclusion keeps coverage incomplete.
 
 The parent CLI is `scripts/studies_orchestrator.py`. The QC and benchmark
 modules expose fixed Python APIs and do not have standalone command interfaces.

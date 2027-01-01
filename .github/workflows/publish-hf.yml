@@ -109,11 +109,20 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           submodules: false
+      - name: Verify the catalogue producer and ZIP digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.catalogue-discovery.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ needs.catalogue-discovery.outputs.artifact-digest }}
+          ARTIFACT_NAME: ${{ needs.catalogue-discovery.outputs.artifact }}
+        run: bash scripts/check_publisher_artifact.sh catalogue
       - name: Read this run's verified candidate inventory
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: ${{ needs.catalogue-discovery.outputs.artifact }}
+          artifact-ids: ${{ needs.catalogue-discovery.outputs.artifact-id }}
           path: ${{ runner.temp }}/searchright-native/bundle
+          merge-multiple: true
+          digest-mismatch: error
       - name: Enrich a bounded batch through the existing native catalogue
         env:
           CARGO_TARGET_DIR: ${{ runner.temp }}/native-catalogue-target
@@ -188,11 +197,20 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
+      - name: Verify the catalogue producer and ZIP digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.catalogue-discovery.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ needs.catalogue-discovery.outputs.artifact-digest }}
+          ARTIFACT_NAME: ${{ needs.catalogue-discovery.outputs.artifact }}
+        run: bash scripts/check_publisher_artifact.sh catalogue
       - name: Receive this run's immutable catalogue artifact
-        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: ${{ needs.catalogue-discovery.outputs.artifact }}
+          artifact-ids: ${{ needs.catalogue-discovery.outputs.artifact-id }}
           path: ${{ runner.temp }}/searchright-catalogue-bundle
+          merge-multiple: true
+          digest-mismatch: error
       - name: Recheck exact current-main authority
         env:
           GH_TOKEN: ${{ github.token }}
@@ -343,8 +361,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          current=$(timeout --kill-after=5s 60s git ls-remote --exit-code origin refs/heads/main | cut -f1)
-          test "$current" = "$SOURCE_REVISION"
+          fail_bronze_check() { echo "::error::Bronze acquisition failed at $1" >&2; exit 1; }
+          [[ ${SOURCE_REVISION:-} =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check request_format
+          checkout=$(git rev-parse HEAD 2>/dev/null) || fail_bronze_check checkout_lookup
+          [[ $checkout =~ ^[0-9a-f]{40}$ ]] || fail_bronze_check checkout_format
+          test "$checkout" = "$SOURCE_REVISION" || fail_bronze_check checkout_mismatch
+          current=$(timeout --kill-after=5s 60s git ls-remote --exit-code origin refs/heads/main 2>/dev/null) || fail_bronze_check main_lookup
+          main_pattern=$'^([0-9a-f]{40})\trefs/heads/main$'
+          [[ $current =~ $main_pattern ]] || fail_bronze_check main_format
+          current=${BASH_REMATCH[1]}
+          test "$current" = "$SOURCE_REVISION" || fail_bronze_check main_mismatch
           selection=()
           if [[ "$BRONZE_SCOPE" == archive ]]; then
             flags=$(jq -er 'select(type == "array" and length > 0) | .[] | "--release=" + .' <<< "$ARCHIVE_RELEASES")
@@ -689,8 +715,10 @@ jobs:
   hosted-assurance:
     needs: strict-gate
     outputs:
-      publish: ${{ steps.activation.outputs.publish }}
-      producer-attempt: ${{ steps.activation.outputs.producer-attempt }}
+      verify: ${{ steps.activation.outputs.verify }}
+      evidence-attempt: ${{ steps.activation.outputs.evidence-attempt }}
+      artifact-id: ${{ steps.evidence.outputs.artifact-id }}
+      artifact-digest: ${{ steps.evidence.outputs.artifact-digest }}
     if: >-
       github.repository_id == '1467227964' &&
       github.repository == 'edithatogo/rare-venomics' &&
@@ -702,14 +730,16 @@ jobs:
     permissions:
       contents: read
       actions: read
-      id-token: write
-      attestations: write
     env:
       SOURCE_REVISION: ${{ github.sha }}
       HF_HUB_DISABLE_TELEMETRY: '1'
       ASSURANCE_PLAN: research/releases/2026-12-11-assurance-metadata/publication-plan.json
+      ASSURANCE_PLAN_SHA256: eb5e029a5970e8a05742447446fdc134c9f5aeb5aa825164a5ac1440005af23d
+      ASSURANCE_REVISION: 2d950e9df47000e35efdaa61681150156bc25805
+      ASSURANCE_PROVENANCE_SHA256: 49fe260c772fc50e2d2053b463ed2722300cc20d103cd261cfc3464f0dda72e8
       ASSURANCE_MANIFEST: research/releases/2026-12-11-assurance-metadata/manifest.json
       ASSURANCE_MANIFEST_SHA256: 76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48
+      ASSURANCE_ORIGINAL_SOURCE: 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -717,7 +747,7 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           submodules: false
-      - name: Select only this reviewed metadata activation on current main
+      - name: Select the read-only metadata replay on current main
         id: activation
         env:
           SELECTED_RELEASE: ${{ inputs.release }}
@@ -726,27 +756,24 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
           test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
+          # The one-time upload is complete. Only an explicit replay may read the historical release.
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
-            git show HEAD^:.github/workflows/publish-hf.yml > "$RUNNER_TEMP/previous-assurance-publisher.yml"
-            if grep -Fq '  # oidc-assurance-metadata-activation-2026-12-11' "$RUNNER_TEMP/previous-assurance-publisher.yml"; then
-              echo 'publish=false' >> "$GITHUB_OUTPUT"
-              exit 0
-            fi
-          else
-            test "$GITHUB_EVENT_NAME" = workflow_dispatch
-            test "$SELECTED_RELEASE" = 2026-12-11-assurance-metadata
+            echo 'verify=false' >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$SELECTED_RELEASE" = 2026-12-11-assurance-metadata
           printf '%s  %s\n' "$ASSURANCE_MANIFEST_SHA256" "$ASSURANCE_MANIFEST" | sha256sum --check -
-          printf '%s  %s\n' '880d7e6c3e1919e5e73674dc8c792eacb1cb655c77b7bfc3adef71f9ed2f1986' "$ASSURANCE_PLAN" | sha256sum --check -
-          echo 'publish=true' >> "$GITHUB_OUTPUT"
-          printf 'producer-attempt=%s\n' "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+          printf '%s  %s\n' "$ASSURANCE_PLAN_SHA256" "$ASSURANCE_PLAN" | sha256sum --check -
+          echo 'verify=true' >> "$GITHUB_OUTPUT"
+          printf 'evidence-attempt=%s\n' "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
-        if: steps.activation.outputs.publish == 'true'
+        if: steps.activation.outputs.verify == 'true'
         with:
           version: '0.13.15'
           enable-cache: false
       - name: Qualify the exact metadata plan and resolved publisher runtime
-        if: steps.activation.outputs.publish == 'true'
+        if: steps.activation.outputs.verify == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -756,19 +783,19 @@ jobs:
           uv run --project tools/hf-release --frozen python -m unittest discover -s tools/hf-release/tests -v
           /usr/bin/time -v -o "$RUNNER_TEMP/assurance-evidence/dry-run-resources.txt" \
             uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs \
-            --config "$ASSURANCE_PLAN" --root . --source-revision "$SOURCE_REVISION" \
+            --config "$ASSURANCE_PLAN" --root . --source-revision "$SOURCE_REVISION" --revision "$ASSURANCE_REVISION" \
             --receipt "$RUNNER_TEMP/assurance-evidence/dry-run.json"
           uv run --project tools/hf-release --frozen python -m pip_audit \
             --format cyclonedx-json --output "$RUNNER_TEMP/assurance-evidence/publisher-pip-audit.cyclonedx.json"
-      - name: Inventory the actual frozen runtime for the received release
+      - name: Inventory the frozen runtime for the metadata replay
         id: runtime-sbom
-        if: steps.activation.outputs.publish == 'true'
+        if: steps.activation.outputs.verify == 'true'
         uses: edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@1cd424841dfd866950f5cef5c6ce0a1f33a1b57e
         with:
           output-directory: ${{ runner.temp }}/assurance-evidence/publisher-sbom
           source-revision: ${{ github.sha }}
-      - name: Scan the actual publisher runtime before the metadata release
-        if: steps.activation.outputs.publish == 'true'
+      - name: Scan the frozen runtime before the metadata replay
+        if: steps.activation.outputs.verify == 'true'
         uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
         with:
           sbom: ${{ steps.runtime-sbom.outputs.sbom }}
@@ -779,20 +806,18 @@ jobs:
           output-directory: ${{ runner.temp }}/assurance-evidence/grype
           artifact-name: grype-assurance-release-${{ github.sha }}
           upload-artifact: 'false'
-      - name: Publish only the reviewed metadata through the existing guarded pipeline
-        if: steps.activation.outputs.publish == 'true'
-        env:
-          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+      - name: Verify the original immutable metadata without publishing
+        if: steps.activation.outputs.verify == 'true'
         shell: bash
         run: |
           set -euo pipefail
           test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$SOURCE_REVISION"
-          /usr/bin/time -v -o "$RUNNER_TEMP/assurance-evidence/publication-resources.txt" \
+          /usr/bin/time -v -o "$RUNNER_TEMP/assurance-evidence/replay-resources.txt" \
             uv run --project tools/hf-release --frozen python tools/hf-release/pipeline.py publish-inputs \
-            --config "$ASSURANCE_PLAN" --root . --source-revision "$SOURCE_REVISION" \
-            --receipt "$RUNNER_TEMP/assurance-evidence/publication.json" --upload
-      - name: Receive the actual immutable manifest as the attestation subject
-        if: steps.activation.outputs.publish == 'true'
+            --config "$ASSURANCE_PLAN" --root . --source-revision "$SOURCE_REVISION" --revision "$ASSURANCE_REVISION" \
+            --receipt "$RUNNER_TEMP/assurance-evidence/replay.json"
+      - name: Match both receipts to the originally attested manifest
+        if: steps.activation.outputs.verify == 'true'
         env:
           PYTHONPATH: tools/hf-release
         shell: bash
@@ -809,33 +834,41 @@ jobs:
           from huggingface_hub import HfApi
 
           work = Path(os.environ["RUNNER_TEMP"]) / "assurance-evidence"
-          receipt = pipeline.load_json((work / "publication.json").read_bytes())
-          if receipt.get("status") != "complete" or receipt.get("source_revision") != os.environ["SOURCE_REVISION"]:
-              raise ValueError("publication did not receive the selected source")
-          releases = receipt.get("releases", [])
-          if len(releases) != 1 or releases[0].get("status") not in {"published_verified", "already_published_verified"}:
-              raise ValueError("one complete metadata release is required")
-          outcome = releases[0]
-          revision = pipeline.hex_value(outcome.get("hub_commit", outcome.get("hub_verified_revision")), 40)
+          source = os.environ["SOURCE_REVISION"]
+          revision = os.environ["ASSURANCE_REVISION"]
           plan = pipeline.read_plan(Path.cwd(), os.environ["ASSURANCE_PLAN"])
-          checked = pipeline.inspect_input(HfApi(token=False), plan, plan.releases[0], revision, os.environ["SOURCE_REVISION"])
-          manifest = Path(os.environ["ASSURANCE_MANIFEST"]).read_bytes()
+          if plan.sha256 != os.environ["ASSURANCE_PLAN_SHA256"] or len(plan.releases) != 1:
+              raise ValueError("unexpected metadata plan")
+          release = plan.releases[0]
+          if (release.mode != "reuse" or release.revision != revision or release.consumers
+                  or release.id != "2026-12-11-assurance-metadata"
+                  or release.path != os.environ["ASSURANCE_MANIFEST"]):
+              raise ValueError("expected the pinned metadata release without consumers")
+          manifest = Path(release.path).read_bytes()
           digest = hashlib.sha256(manifest).hexdigest()
-          if digest != os.environ["ASSURANCE_MANIFEST_SHA256"]:
+          if digest != os.environ["ASSURANCE_MANIFEST_SHA256"] or manifest != release.content:
               raise ValueError("reviewed manifest changed")
-          expected_path = publisher.generated_paths(plan.releases[0].manifest)[0]
+          api = HfApi(token=False)
+          checked = pipeline.inspect_input(api, plan, release, revision, source)
+          for name in ("dry-run.json", "replay.json"):
+              pipeline.verify_publication_receipt(
+                  (work / name).read_bytes(), plan, source, revision, checked
+              )
+          expected_path = publisher.generated_paths(release.manifest)[0]
           matches = [item for item in checked["remote_objects"] if item["path_in_repo"] == expected_path]
           if len(matches) != 1 or matches[0]["observed_hash"] != digest or matches[0]["size_bytes"] != len(manifest):
               raise ValueError("actual remote manifest identity differs")
+          original = pipeline.existing_provenance(
+              api, release, revision,
+              pipeline.expectations(plan, release, plan.root / "unused-source-cache"),
+          )
+          if not isinstance(original.content, bytes) or original.sha256 != os.environ["ASSURANCE_PROVENANCE_SHA256"]:
+              raise ValueError("original metadata provenance differs")
+          provenance = pipeline.load_json(original.content)
+          if provenance["source_revision"] != os.environ["ASSURANCE_ORIGINAL_SOURCE"]:
+              raise ValueError("unexpected original source")
           (work / "release-manifest.json").write_bytes(manifest)
           publisher.write_receipt(work / "immutable-readback.json", checked)
-          original = pipeline.existing_provenance(
-              HfApi(token=False), plan.releases[0], revision,
-              pipeline.expectations(plan, plan.releases[0], plan.root / "unused-source-cache"),
-          )
-          if not isinstance(original.content, bytes):
-              raise ValueError("validated original provenance must be bytes")
-          provenance = pipeline.load_json(original.content)
           (work / "original-release-provenance.json").write_bytes(original.content)
           subject = {
               "manifest_sha256": digest,
@@ -843,31 +876,26 @@ jobs:
               "path_in_repo": expected_path,
               "original_release_source_revision": provenance["source_revision"],
               "original_provenance_sha256": original.sha256,
-              "verification_and_attestation_source_revision": os.environ["SOURCE_REVISION"],
-              "producer_run_id": os.environ["GITHUB_RUN_ID"],
-              "producer_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
-              "publication_disposition": outcome["status"],
+              "historical_attestation_reference": {
+                  "url": "https://github.com/edithatogo/rare-venomics/attestations/79565255",
+                  "recorded_bundle_sha256": "eae29e8a7a777ade185d1996e66de19bd02c4dfeda43ffcf83e050439152d2e6",
+                  "run_id": "48676373583",
+                  "run_attempt": "1",
+              },
+              "verification_source_revision": source,
+              "verification_run_id": os.environ["GITHUB_RUN_ID"],
+              "verification_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "verification_status": checked["status"],
               "scientific_admission": False,
           }
           (work / "subject.json").write_text(json.dumps(subject, indent=2) + "\n")
           PY
-      - name: Attest the actual received release manifest
-        id: attest
-        if: steps.activation.outputs.publish == 'true'
-        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4.2.2
-        with:
-          subject-path: ${{ runner.temp }}/assurance-evidence/release-manifest.json
-      - name: Retain the produced attestation bundle
-        if: steps.activation.outputs.publish == 'true'
-        env:
-          ATTESTATION_BUNDLE: ${{ steps.attest.outputs.bundle-path }}
-        shell: bash
-        run: cp -- "$ATTESTATION_BUNDLE" "$RUNNER_TEMP/assurance-evidence/attestation-bundle.jsonl"
-      - name: Preserve actual release, scan, attestation and resource evidence
-        if: always() && steps.activation.outputs.publish == 'true'
+      - name: Preserve immutable verification, scan and resource evidence
+        id: evidence
+        if: always() && steps.activation.outputs.verify == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: assurance-metadata-release-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: assurance-metadata-replay-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/assurance-evidence
           include-hidden-files: true
           if-no-files-found: error
@@ -875,7 +903,7 @@ jobs:
 
   verify-assurance-release:
     needs: hosted-assurance
-    if: needs.hosted-assurance.outputs.publish == 'true'
+    if: needs.hosted-assurance.outputs.verify == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
@@ -884,8 +912,10 @@ jobs:
       attestations: read
     env:
       SOURCE_REVISION: ${{ github.sha }}
-      PRODUCER_ATTEMPT: ${{ needs.hosted-assurance.outputs.producer-attempt }}
+      ORIGINAL_RUN_ID: '48676373583'
+      ORIGINAL_ATTEMPT: '1'
       ASSURANCE_MANIFEST_SHA256: 76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48
+      ASSURANCE_ORIGINAL_SOURCE: 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -896,18 +926,21 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
-      - name: Receive only the successful producer's exact same-run artifact
+      - name: Verify the assurance producer and ZIP digest
         env:
           GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
-          [[ "$PRODUCER_ATTEMPT" =~ ^[1-9][0-9]*$ ]]
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" \
-            --name "assurance-metadata-release-$SOURCE_REVISION-$GITHUB_RUN_ID-$PRODUCER_ATTEMPT" \
-            --dir "$RUNNER_TEMP/received-assurance"
-      - name: Independently authenticate source, signer, digest, hosted builder and producer run
+          ARTIFACT_ID: ${{ needs.hosted-assurance.outputs.artifact-id }}
+          ARTIFACT_DIGEST: ${{ needs.hosted-assurance.outputs.artifact-digest }}
+          ARTIFACT_NAME: assurance-metadata-replay-${{ github.sha }}-${{ github.run_id }}-${{ needs.hosted-assurance.outputs.evidence-attempt }}
+        run: bash scripts/check_publisher_artifact.sh assurance
+      - name: Receive only the successful replay's exact same-run artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ needs.hosted-assurance.outputs.artifact-id }}
+          path: ${{ runner.temp }}/received-assurance
+          merge-multiple: true
+          digest-mismatch: error
+      - name: Authenticate the historical source, signer, digest, hosted builder and original run
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -924,19 +957,19 @@ jobs:
           verify() {
             uv run --no-project --python 3.15.2 python "$verifier" "$1" \
               --sha256 "$ASSURANCE_MANIFEST_SHA256" --producer-repository edithatogo/rare-venomics \
-              --producer-revision "$2" --workflow "$3" --run-id "$4" --run-attempt "$PRODUCER_ATTEMPT"
+              --producer-revision "$2" --workflow "$3" --run-id "$4" --run-attempt "$ORIGINAL_ATTEMPT"
           }
-          verify "$evidence/release-manifest.json" "$SOURCE_REVISION" publish-hf.yml "$GITHUB_RUN_ID" > "$evidence/attestation-verified.json"
+          verify "$evidence/release-manifest.json" "$ASSURANCE_ORIGINAL_SOURCE" publish-hf.yml "$ORIGINAL_RUN_ID" > "$evidence/attestation-verified.json"
           jq -e '.producer_attestation_verified == true and .producer_run_verified == true' "$evidence/attestation-verified.json" >/dev/null
           cp "$evidence/release-manifest.json" "$evidence/changed-subject.json"
           printf '\n' >> "$evidence/changed-subject.json"
-          if verify "$evidence/changed-subject.json" "$SOURCE_REVISION" publish-hf.yml "$GITHUB_RUN_ID" > "$evidence/reject-changed-subject.json"; then exit 1; fi
+          if verify "$evidence/changed-subject.json" "$ASSURANCE_ORIGINAL_SOURCE" publish-hf.yml "$ORIGINAL_RUN_ID" > "$evidence/reject-changed-subject.json"; then exit 1; fi
           jq -e '.reason == "digest_mismatch" and .producer_attestation_verified == false' "$evidence/reject-changed-subject.json" >/dev/null
-          if verify "$evidence/release-manifest.json" 0000000000000000000000000000000000000000 publish-hf.yml "$GITHUB_RUN_ID" > "$evidence/reject-wrong-source.json"; then exit 1; fi
+          if verify "$evidence/release-manifest.json" 0000000000000000000000000000000000000000 publish-hf.yml "$ORIGINAL_RUN_ID" > "$evidence/reject-wrong-source.json"; then exit 1; fi
           jq -e '.producer_attestation_verified == false' "$evidence/reject-wrong-source.json" >/dev/null
-          if verify "$evidence/release-manifest.json" "$SOURCE_REVISION" ci.yml "$GITHUB_RUN_ID" > "$evidence/reject-wrong-workflow.json"; then exit 1; fi
+          if verify "$evidence/release-manifest.json" "$ASSURANCE_ORIGINAL_SOURCE" ci.yml "$ORIGINAL_RUN_ID" > "$evidence/reject-wrong-workflow.json"; then exit 1; fi
           jq -e '.producer_attestation_verified == false' "$evidence/reject-wrong-workflow.json" >/dev/null
-          if verify "$evidence/release-manifest.json" "$SOURCE_REVISION" publish-hf.yml "$((GITHUB_RUN_ID + 1))" > "$evidence/reject-wrong-run.json"; then exit 1; fi
+          if verify "$evidence/release-manifest.json" "$ASSURANCE_ORIGINAL_SOURCE" publish-hf.yml "$((ORIGINAL_RUN_ID + 1))" > "$evidence/reject-wrong-run.json"; then exit 1; fi
           jq -e '.reason == "attestation_run_mismatch" and .producer_run_verified == false' "$evidence/reject-wrong-run.json" >/dev/null
       - name: Preserve independent read-only verification and negative controls
         if: always()

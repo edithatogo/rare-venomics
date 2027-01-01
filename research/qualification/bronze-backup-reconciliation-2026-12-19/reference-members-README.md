@@ -63,6 +63,33 @@ unknown and counts both members separately from the public rights decision.
 Review the storage record and the receipt together. Neither conveys transfer
 credit or scientific approval.
 
+## Original 88-member archive
+
+Artifact 15303996739 from [run 46244370477][run] has a separate
+[historical identity][original-receipt].
+Use the same private storage and checkout precautions. Set `ORIGINAL_ZIP` to
+the retained 39,441,568-byte file. This mode checks the pinned SHA-256 twice,
+validates all 88 entries and their CRCs, and extracts nothing.
+
+~~~sh
+umask 077
+uv run --offline --frozen --project tools/hf-release --python 3.15.2 \
+  python tools/hf-release/reference_evidence.py \
+  --source-revision "$(git rev-parse HEAD)" \
+  --private-original-readback "${ORIGINAL_ZIP:?}" \
+  --work "${PRIVATE_DIR:?}/original-work" \
+  --receipt "${PRIVATE_DIR:?}/original-readback.json"
+~~~
+
+Keep the `private_original_readback_verified` receipt with the dated storage
+record. It identifies the archive and verification time and omits paths,
+member names and values. It grants no transfer, release or scientific credit.
+Each archive needs its own readback. The 19 December receipt applies only to
+the 102-member archive.
+
+[run]: https://github.com/edithatogo/rare-venomics/actions/runs/46244370477
+[original-receipt]: ../native-carrier-replay-2026-12-27/qualification.json
+
 ## Hosted qualification
 
 Use an approved free standard GitHub-hosted Linux runner for the source-bound
