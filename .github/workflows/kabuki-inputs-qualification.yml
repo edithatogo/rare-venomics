@@ -3,9 +3,33 @@ name: Kabuki input route qualification
 on:
   pull_request:
     paths:
+      - 'scripts/qualify_reference_inputs.py'
+      - 'scripts/tests/test_qualify_reference_inputs.py'
+      - 'scripts/acquisition_batch.py'
+      - 'scripts/qualify_preprocessing.py'
+      - 'scripts/qualify_limma.py'
+      - 'scripts/bootstrap.py'
+      - 'research/contracts/reactome-v98.json'
+      - 'tools/sesame-rs/**'
+      - 'tools/hf-release/pyproject.toml'
+      - 'tools/hf-release/uv.lock'
       - '.github/workflows/kabuki-inputs-qualification.yml'
       - '.github/workflows/kabuki-private-inputs.yml'
       - 'scripts/kabuki_enrichment_inputs.py'
+      - 'scripts/kabuki_empirical_enrichment.py'
+      - 'scripts/kabuki_hosted_runtime.py'
+      - 'scripts/kabuki_enrichment_diagnostics.py'
+      - 'scripts/performance_profile.py'
+      - 'scripts/tests/replay_technical_array_repair.py'
+      - 'scripts/tests/qualify_reference.R'
+      - 'scripts/tests/test_kabuki_enrichment_diagnostics.py'
+      - 'scripts/tests/test_kabuki_enrichment_resources.py'
+      - 'scripts/tests/test_kabuki_enrichment_runtime.py'
+      - 'scripts/tests/kabuki_enrichment_reference.R'
+      - 'scripts/tests/test_kabuki_empirical_enrichment.py'
+      - 'scripts/tests/test_kabuki_empirical_enrichment_processes.py'
+      - 'research/contracts/kabuki-enrichment-empirical-v1.json'
+      - 'research/qualification/t07-empirical-consumer-2026-12-30/**'
       - 'scripts/kabuki_input_ownership.py'
       - 'scripts/tests/test_kabuki_enrichment_inputs.py'
       - 'scripts/tests/test_kabuki_input_ownership.py'
@@ -16,9 +40,33 @@ on:
   push:
     branches: [main]
     paths:
+      - 'scripts/qualify_reference_inputs.py'
+      - 'scripts/tests/test_qualify_reference_inputs.py'
+      - 'scripts/acquisition_batch.py'
+      - 'scripts/qualify_preprocessing.py'
+      - 'scripts/qualify_limma.py'
+      - 'scripts/bootstrap.py'
+      - 'research/contracts/reactome-v98.json'
+      - 'tools/sesame-rs/**'
+      - 'tools/hf-release/pyproject.toml'
+      - 'tools/hf-release/uv.lock'
       - '.github/workflows/kabuki-inputs-qualification.yml'
       - '.github/workflows/kabuki-private-inputs.yml'
       - 'scripts/kabuki_enrichment_inputs.py'
+      - 'scripts/kabuki_empirical_enrichment.py'
+      - 'scripts/kabuki_hosted_runtime.py'
+      - 'scripts/kabuki_enrichment_diagnostics.py'
+      - 'scripts/performance_profile.py'
+      - 'scripts/tests/replay_technical_array_repair.py'
+      - 'scripts/tests/qualify_reference.R'
+      - 'scripts/tests/test_kabuki_enrichment_diagnostics.py'
+      - 'scripts/tests/test_kabuki_enrichment_resources.py'
+      - 'scripts/tests/test_kabuki_enrichment_runtime.py'
+      - 'scripts/tests/kabuki_enrichment_reference.R'
+      - 'scripts/tests/test_kabuki_empirical_enrichment.py'
+      - 'scripts/tests/test_kabuki_empirical_enrichment_processes.py'
+      - 'research/contracts/kabuki-enrichment-empirical-v1.json'
+      - 'research/qualification/t07-empirical-consumer-2026-12-30/**'
       - 'scripts/kabuki_input_ownership.py'
       - 'scripts/tests/test_kabuki_enrichment_inputs.py'
       - 'scripts/tests/test_kabuki_input_ownership.py'
@@ -35,6 +83,159 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  historical-checksum-review-capture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Capture the original blocking checksum identities without changing admission
+        shell: bash
+        env:
+          CAPTURE_DIR: ${{ runner.temp }}/kabuki-nonsecret-review-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          uv run --no-project --python 3.15.2 python -I -B - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          os.umask(0o077)
+          for key in tuple(os.environ):
+              if key.startswith("GIT_"):
+                  del os.environ[key]
+          os.environ.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="/dev/null",
+                            GIT_CONFIG_SYSTEM="/dev/null", GIT_NO_REPLACE_OBJECTS="1",
+                            GIT_TERMINAL_PROMPT="0")
+          output = Path(os.environ["CAPTURE_DIR"])
+          output.mkdir(mode=0o700)
+          producer_revision = "8008037eb6c2d96091d7aa3c693f09c28ca1b516"
+          base = "c242957ab42e2873a72521159a048ef3e2fffc2f"
+          head = "9954f021cb2614a5b189100b5d228fce3af10be4"
+          source_path = "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json"
+          value_digest = "8a67211278faa2f76e1d657c9718aecdfb5f8d7986d11c8e6a9aebff0b0b6f88"
+          proofs = {
+              171: ("54575b6321d19bb790993399e20a152ebc390ab2",
+                    "85de261503fb99e3654ba321ccfa8890572c297d9ea0702e0bc79520dd2cfd40"),
+              207: ("d7babcbb3a47fdda8c528dfb5a62a76d346131a5",
+                    "8f40215f7925f970eaf1ce3a83fd6744e05d78a85225282d9782af17c4eb20d0"),
+          }
+          receipt = {
+              "schema": "kabuki-historical-checksum-review-capture-v1",
+              "status": "failed", "producer_revision": producer_revision,
+              "base_revision": base, "head_revision": head,
+              "workflow_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "native_scan_exit_code": None, "native_scan_passed": False,
+              "admission_changed": False, "identities": [],
+              "scientific_admission": False, "private_inputs_accessed": False,
+          }
+          stage = "setup"
+
+          def git(folder, *arguments):
+              command = ["git", "-c", "core.hooksPath=/dev/null", "-c",
+                         "credential.helper=", "-c", "init.templateDir=",
+                         "-c", "submodule.recurse=false", *arguments]
+              result = subprocess.run(command, cwd=folder, stdin=subprocess.DEVNULL,
+                                      stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                      timeout=120, check=True)
+              if len(result.stdout) > 1048576:
+                  raise ValueError("bounded public source read failed")
+              return result.stdout
+
+          def checkout(repository, destination, revision):
+              git(output, "clone", "--no-checkout", "--no-tags",
+                  "https://github.com/" + repository + ".git", str(destination))
+              git(destination, "fetch", "--no-tags", "origin", revision)
+              git(destination, "checkout", "--detach", revision)
+              assert git(destination, "rev-parse", "HEAD").decode().strip() == revision
+              assert git(destination, "rev-parse", "--is-shallow-repository").strip() == b"false"
+              assert not git(destination, "status", "--porcelain", "--untracked-files=all")
+
+          try:
+              producer = output / "producer"
+              source = output / "source"
+              checkout("edithatogo/repository-standards", producer, producer_revision)
+              checkout("edithatogo/rare-venomics", source, head)
+              git(source, "merge-base", "--is-ancestor", base, head)
+              stage = "installer"
+              subprocess.run([sys.executable, "-I", "-B",
+                              str(producer / "scripts/install_gitleaks.py"),
+                              "--destination", str(output / "tools")],
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, timeout=120, check=True)
+              binary = output / "tools/gitleaks"
+              sys.path.insert(0, str(producer / "scripts"))
+              import secrets_scan as scanner
+
+              original = scanner.is_reviewed_nonsecret
+              captured = []
+              unexpected = []
+
+              def observe(finding, reviewed, *, enabled):
+                  identity = scanner.finding_identity(finding)
+                  if (identity is not None and len(captured) < 2
+                          and identity[1] == source_path and identity[2] == "generic-api-key"
+                          and identity[3] in proofs and identity[4] == value_digest):
+                      captured.append(identity)
+                  elif len(unexpected) < 1:
+                      unexpected.append(True)
+                  return original(finding, reviewed, enabled=enabled)
+
+              stage = "native_scan"
+              scanner.is_reviewed_nonsecret = observe
+              try:
+                  code, summary = scanner.scan(source, base=base, head=head, binary=str(binary))
+              finally:
+                  scanner.is_reviewed_nonsecret = original
+              receipt["native_scan_exit_code"] = code
+              assert code == 1 and not unexpected and len(captured) == 2
+              assert {row[3] for row in captured} == set(proofs)
+              assert summary["mode"] == "commit_range" and summary["status"] == "findings"
+              assert summary["detected_finding_count"] == summary["finding_count"] == 2
+              assert summary["reviewed_nonsecret_count"] == 0
+              stage = "source_proof"
+              identities = []
+              for commit, path, rule, line, digest in sorted(captured):
+                  assert re.fullmatch(r"[0-9a-f]{40}", commit)
+                  blob, expected_digest = proofs[line]
+                  entry = git(source, "ls-tree", "-z", commit, "--", path)
+                  assert entry == f"100644 blob {blob}\t{path}\0".encode()
+                  size = int(git(source, "cat-file", "-s", blob))
+                  assert 0 < size <= 1048576
+                  raw = git(source, "cat-file", "blob", blob)
+                  assert len(raw) == size and hashlib.sha256(raw).hexdigest() == expected_digest
+                  identities.append({"commit": commit, "path": path, "rule_id": rule,
+                                     "line": line, "value_sha256": digest,
+                                     "source_blob": blob, "source_sha256": expected_digest})
+              receipt.update(status="expected_failure_captured", identities=identities,
+                             scanner_version="8.30.1",
+                             scanner_binary_sha256=hashlib.sha256(binary.read_bytes()).hexdigest())
+          except Exception:
+              receipt["failure_stage"] = stage
+          finally:
+              raw = json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n"
+              assert len(raw.encode()) <= 16384
+              (output / "receipt.json").write_text(raw, encoding="utf-8")
+          print("Historical checksum capture: " + receipt["status"])
+          raise SystemExit(0 if receipt["status"] == "expected_failure_captured" else 1)
+          PY
+      - name: Retain only the bounded native identity receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-checksum-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/kabuki-nonsecret-review-${{ github.run_id }}-${{ github.run_attempt }}/receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
   qualify:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -60,13 +261,28 @@ jobs:
             -m coverage run --branch \
             --data-file=artifacts/verification/kabuki-inputs/.coverage \
             -m unittest discover -s scripts/tests \
-            -p test_kabuki_enrichment_inputs.py -v \
+            -p 'test_kabuki*enrichment*.py' -v \
             2>&1 | tee artifacts/verification/kabuki-inputs/synthetic.log
+          for pattern in test_performance_profile.py test_replay_technical_array_repair.py; do
+            uv run --project tools/hf-release --frozen --python 3.15.2 python \
+              -m coverage run --branch --append \
+              --data-file=artifacts/verification/kabuki-inputs/.coverage \
+              -m unittest discover -s scripts/tests -p "$pattern" -v \
+              2>&1 | tee -a artifacts/verification/kabuki-inputs/resource-regressions.log
+          done
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             -m coverage report \
             --data-file=artifacts/verification/kabuki-inputs/.coverage \
-            --include='*/scripts/kabuki_enrichment_inputs.py' \
+            --include='*/scripts/kabuki_enrichment_inputs.py,*/scripts/kabuki_empirical_enrichment.py,*/scripts/kabuki_hosted_runtime.py,*/scripts/kabuki_enrichment_diagnostics.py,*/scripts/performance_profile.py' \
             --show-missing | tee artifacts/verification/kabuki-inputs/coverage.txt
+      - name: Check qualification route scope regressions
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            -m unittest discover -s scripts/tests \
+            -p 'test_kabuki_input_ownership.py' -v \
+            2>&1 | tee artifacts/verification/kabuki-inputs/ownership-scope-tests.log
       - name: Check exact candidate ownership
         run: |
           set -euo pipefail
@@ -104,20 +320,918 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 ruff check \
             scripts/kabuki_enrichment_inputs.py \
             scripts/kabuki_input_ownership.py \
+            scripts/kabuki_empirical_enrichment.py \
+            scripts/kabuki_hosted_runtime.py \
+            scripts/kabuki_enrichment_diagnostics.py \
+            scripts/performance_profile.py \
+            scripts/tests/replay_technical_array_repair.py \
+            scripts/tests/test_kabuki_enrichment_diagnostics.py \
+            scripts/tests/test_kabuki_enrichment_resources.py \
+            scripts/tests/test_kabuki_enrichment_runtime.py \
+            scripts/tests/test_kabuki_empirical_enrichment.py \
+            scripts/tests/test_kabuki_empirical_enrichment_processes.py \
             scripts/tests/test_kabuki_enrichment_inputs.py \
             scripts/tests/test_kabuki_input_ownership.py
           uv run --project tools/hf-release --frozen --python 3.15.2 ruff format --diff \
             scripts/kabuki_enrichment_inputs.py \
             scripts/kabuki_input_ownership.py \
+            scripts/kabuki_empirical_enrichment.py \
+            scripts/kabuki_hosted_runtime.py \
+            scripts/kabuki_enrichment_diagnostics.py \
+            scripts/performance_profile.py \
+            scripts/tests/replay_technical_array_repair.py \
+            scripts/tests/test_kabuki_enrichment_diagnostics.py \
+            scripts/tests/test_kabuki_enrichment_resources.py \
+            scripts/tests/test_kabuki_enrichment_runtime.py \
+            scripts/tests/test_kabuki_empirical_enrichment.py \
+            scripts/tests/test_kabuki_empirical_enrichment_processes.py \
             scripts/tests/test_kabuki_enrichment_inputs.py \
             scripts/tests/test_kabuki_input_ownership.py
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
-            -m pyright scripts/kabuki_enrichment_inputs.py scripts/kabuki_input_ownership.py
+            -m pyright scripts/kabuki_enrichment_inputs.py scripts/kabuki_input_ownership.py \
+              scripts/kabuki_empirical_enrichment.py \
+              scripts/kabuki_hosted_runtime.py \
+              scripts/kabuki_enrichment_diagnostics.py scripts/performance_profile.py
       - name: Retain public synthetic qualification
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: kabuki-input-route-qualification-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/verification/kabuki-inputs/
+          if-no-files-found: error
+          retention-days: 14
+
+  native-runtime:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONWARNINGS: error
+      REFERENCE_IMAGE: bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f
+      MAKEFLAGS: -j2
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        timeout-minutes: 2
+        with:
+          persist-credentials: false
+          submodules: false
+          fetch-depth: 1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        timeout-minutes: 2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Prepare the existing Rust toolchain and locked offline dependency cache
+        id: prepare_rust
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ "$GITHUB_RUN_ID" =~ ^[1-9][0-9]{0,19}$ ]]
+          [[ "$GITHUB_RUN_ATTEMPT" =~ ^[1-9][0-9]{0,19}$ ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          state="$RUNNER_TEMP/kabuki-public-runtime-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          output="$GITHUB_WORKSPACE/artifacts/verification/kabuki-runtime-provision"
+          test ! -L "$GITHUB_WORKSPACE/artifacts"
+          test ! -L "$GITHUB_WORKSPACE/artifacts/verification"
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/verification"
+          mkdir "$state" "$output"
+          mkdir "$state/cargo-home" "$state/cargo-target" "$state/reference"
+          printf '%s\n' \
+            "KABUKI_RUNTIME_STATE=$state" \
+            "KABUKI_PROVISION_OUTPUT=$output" \
+            "KABUKI_CONTAINER_NAME=kabuki-public-runtime-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            "CARGO_HOME=$state/cargo-home" \
+            "UV_CACHE_DIR=$state/uv-cache" \
+            "UV_PYTHON_INSTALL_DIR=$state/python" \
+            "UV_PROJECT_ENVIRONMENT=$state/python-environment" \
+            'UV_PYTHON_PREFERENCE=only-managed' >> "$GITHUB_ENV"
+          status=0
+          timeout --signal=TERM --kill-after=5s 270s \
+            rustup toolchain install 1.95.0 --profile minimal \
+            > "$output/rust-install.stdout" 2> "$output/rust-install.stderr" || status="$?"
+          printf '%s\n' "$status" > "$output/rust-install.exit"
+          test "$status" -eq 0
+          status=0
+          CARGO_HOME="$state/cargo-home" CARGO_TARGET_DIR="$state/fetch-target" \
+            timeout --signal=TERM --kill-after=5s 90s \
+            cargo +1.95.0 fetch --locked --manifest-path tools/sesame-rs/Cargo.toml \
+            > "$output/cargo-fetch.stdout" 2> "$output/cargo-fetch.stderr" || status="$?"
+          printf '%s\n' "$status" > "$output/cargo-fetch.exit"
+          test "$status" -eq 0
+          export KABUKI_PROVISION_OUTPUT="$output"
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          def command(arguments):
+              return subprocess.check_output(arguments, text=True, timeout=5).strip()
+
+          def path(value):
+              result = Path(value).resolve(strict=True)
+              if not result.is_absolute() or re.search(r"[\s,:\x00-\x1f\x7f]", str(result)):
+                  raise ValueError("Unsupported software mount path")
+              return result
+
+          rustup = path(shutil.which("rustup"))
+          proxy = path(Path(shutil.which("cargo")).parent)
+          rustup_home = path(command([str(rustup), "show", "home"]))
+          sysroot = path(command(["rustc", "+1.95.0", "--print", "sysroot"]))
+          version = command(["rustc", "+1.95.0", "--version", "--verbose"])
+          if (rustup_home in (Path("/"), Path.home().resolve())
+                  or proxy in (Path("/"), Path("/bin"), Path("/usr/bin"),
+                               Path("/usr/local/bin"), Path.home().resolve())
+                  or rustup.parent != proxy
+                  or not sysroot.is_relative_to(rustup_home)
+                  or not version.startswith("rustc 1.95.0 ")):
+              raise ValueError("Unexpected Rust installation")
+          identities = {}
+          for name, executable in {"rustup": rustup, "cargo": sysroot / "bin/cargo",
+                                   "rustc": sysroot / "bin/rustc",
+                                   "cargo_proxy": path(shutil.which("cargo"))}.items():
+              raw = executable.read_bytes()
+              identities[name] = {"path": str(executable), "bytes": len(raw),
+                                  "sha256": hashlib.sha256(raw).hexdigest()}
+          record = {"schema": "kabuki-public-rust-provision-v1",
+                    "source_revision": os.environ["GITHUB_SHA"],
+                    "run_id": os.environ["GITHUB_RUN_ID"],
+                    "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                    "proxy_directory": str(proxy), "rustup_home": str(rustup_home),
+                    "toolchain_root": str(sysroot), "compiler_version": version,
+                    "executables": identities,
+                    "cargo_lock_sha256": hashlib.sha256(
+                        Path("tools/sesame-rs/Cargo.lock").read_bytes()).hexdigest(),
+                    "dependency_preparation": "cargo fetch --locked; no target build",
+                    "empirical_inputs_accessed": False, "scientific_admission": False}
+          output = Path(os.environ["KABUKI_PROVISION_OUTPUT"])
+          raw = (json.dumps(record, indent=2) + "\n").encode("utf-8")
+          (output / "rust-provision.json").write_bytes(raw)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              stream.write(f"KABUKI_RUST_PROXY_DIR={proxy}\nRUSTUP_HOME={rustup_home}\n")
+              stream.write(f"KABUKI_RUST_PROVISION_SHA256={hashlib.sha256(raw).hexdigest()}\n")
+          PY
+      - name: Prepare the pinned Python runtime in fresh task storage
+        id: prepare_python
+        timeout-minutes: 2
+        run: |
+          set -euo pipefail
+          umask 077
+          status=0
+          timeout --signal=TERM --kill-after=5s 100s \
+            uv run --project tools/hf-release --frozen --python 3.15.2 python - \
+            > "$KABUKI_PROVISION_OUTPUT/python-prepare.stdout" \
+            2> "$KABUKI_PROVISION_OUTPUT/python-prepare.stderr" <<'PY' || status="$?"
+          import hashlib
+          import json
+          import os
+          import re
+          import shutil
+          import sys
+          from pathlib import Path
+
+          python = Path(sys.executable).resolve(strict=True)
+          uv = Path(shutil.which("uv")).resolve(strict=True)
+          if (sys.version.split()[0] != "3.15.2"
+                  or not python.is_relative_to(Path(os.environ["UV_PYTHON_INSTALL_DIR"]))):
+              raise ValueError("Unexpected managed Python installation")
+          if any(re.search(r"[\s,:\x00-\x1f\x7f]", str(value)) for value in (python, uv)):
+              raise ValueError("Unsupported software mount path")
+          record = {"schema": "kabuki-public-python-provision-v1",
+                    "source_revision": os.environ["GITHUB_SHA"],
+                    "run_id": os.environ["GITHUB_RUN_ID"],
+                    "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                    "python_version": sys.version.split()[0],
+                    "project_python": sys.executable,
+                    "executables": {}, "empirical_inputs_accessed": False,
+                    "scientific_admission": False}
+          for name, executable in (("python", python), ("uv", uv)):
+              raw = executable.read_bytes()
+              record["executables"][name] = {"path": str(executable), "bytes": len(raw),
+                                              "sha256": hashlib.sha256(raw).hexdigest()}
+          output = Path(os.environ["KABUKI_PROVISION_OUTPUT"])
+          raw = (json.dumps(record, indent=2) + "\n").encode("utf-8")
+          (output / "python-provision.json").write_bytes(raw)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              stream.write(f"KABUKI_UV_PATH={uv}\nKABUKI_PROJECT_PYTHON={sys.executable}\n")
+              stream.write(f"KABUKI_PYTHON_PROVISION_SHA256={hashlib.sha256(raw).hexdigest()}\n")
+          PY
+          printf '%s\n' "$status" > "$KABUKI_PROVISION_OUTPUT/python-prepare.exit"
+          exit "$status"
+      - name: Receive only the existing pinned public Reactome input
+        id: prepare_reactome
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          umask 077
+          status=0
+          timeout --signal=TERM --kill-after=10s 150s "$KABUKI_PROJECT_PYTHON" - \
+            > "$KABUKI_PROVISION_OUTPUT/reactome-fetch.stdout" \
+            2> "$KABUKI_PROVISION_OUTPUT/reactome-fetch.stderr" <<'PY' || status="$?"
+          import hashlib
+          import json
+          import os
+          import sys
+          import urllib.request
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          import qualify_reference_inputs as reference
+          from acquisition_batch import NoRedirect
+
+          contract_sha = "407b395d5fd5e491ee34b1d5dc4afbc82f1915baf77f9bbe2d31a6eb5f0abff3"
+          raw = reference.contract(reference.REACTOME, contract_sha)
+          pin = json.loads(raw)["input"]
+          target = Path(os.environ["KABUKI_RUNTIME_STATE"]) / "reference/NCBI2Reactome_All_Levels.txt"
+          reference.fetch(urllib.request.build_opener(NoRedirect()), target,
+                          pin["url"], pin["bytes"], pin["sha256"])
+          reference.checked_file(target, pin)
+          receipt = {"schema": "kabuki-public-reactome-provision-v1",
+                     "source_revision": os.environ["GITHUB_SHA"],
+                     "run_id": os.environ["GITHUB_RUN_ID"],
+                     "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                     "contract_sha256": hashlib.sha256(raw).hexdigest(),
+                     "path": str(target), "bytes": pin["bytes"], "sha256": pin["sha256"],
+                     "empirical_inputs_accessed": False, "scientific_admission": False}
+          (Path(os.environ["KABUKI_PROVISION_OUTPUT"]) / "reactome-provision.json").write_text(
+              json.dumps(receipt, indent=2) + "\n")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as stream:
+              stream.write(f"KABUKI_SMOKE_REACTOME={target}\n")
+          PY
+          printf '%s\n' "$status" > "$KABUKI_PROVISION_OUTPUT/reactome-fetch.exit"
+          exit "$status"
+      - name: Start one bounded native container with exact shared software mounts
+        id: start_runtime
+        timeout-minutes: 3
+        run: |
+          set -euo pipefail
+          umask 077
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain --untracked-files=all)"
+          target="$GITHUB_WORKSPACE/tools/sesame-rs/target"
+          test ! -e "$target" && test ! -L "$target"
+          mkdir "$target"
+          timeout --signal=TERM --kill-after=10s 120s docker pull "$REFERENCE_IMAGE" \
+            > "$KABUKI_PROVISION_OUTPUT/image-pull.stdout" \
+            2> "$KABUKI_PROVISION_OUTPUT/image-pull.stderr"
+          timeout 5s docker image inspect "$REFERENCE_IMAGE" \
+            > "$KABUKI_PROVISION_OUTPUT/image-inspect.json"
+          available_kib=$(awk '/MemAvailable:/ { print $2 }' /proc/meminfo)
+          memory_mib=$((available_kib * 85 / 100 / 1024))
+          test "$memory_mib" -ge 6144
+          printf 'memory_limit_mib=%s\nhost_available_kib=%s\ncpus=2\npids_limit=256\n' \
+            "$memory_mib" "$available_kib" > "$KABUKI_PROVISION_OUTPUT/resource-limits.txt"
+          timeout --signal=TERM --kill-after=5s 20s docker run --detach \
+            --name "$KABUKI_CONTAINER_NAME" --cpus=2 --memory="$memory_mib"m --pids-limit=256 \
+            --workdir "$GITHUB_WORKSPACE" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE,target=$GITHUB_WORKSPACE,readonly" \
+            --mount "type=bind,source=$GITHUB_WORKSPACE/artifacts/verification,target=$GITHUB_WORKSPACE/artifacts/verification" \
+            --mount "type=bind,source=$KABUKI_RUNTIME_STATE,target=$KABUKI_RUNTIME_STATE" \
+            --mount "type=bind,source=$KABUKI_RUNTIME_STATE/cargo-target,target=$target" \
+            --mount "type=bind,source=$KABUKI_RUST_PROXY_DIR,target=$KABUKI_RUST_PROXY_DIR,readonly" \
+            --mount "type=bind,source=$RUSTUP_HOME,target=$RUSTUP_HOME,readonly" \
+            --mount "type=bind,source=$KABUKI_UV_PATH,target=$KABUKI_UV_PATH,readonly" \
+            --mount "type=bind,source=$KABUKI_SMOKE_REACTOME,target=$KABUKI_SMOKE_REACTOME,readonly" \
+            -e GITHUB_ACTIONS -e GITHUB_REPOSITORY -e GITHUB_REPOSITORY_ID \
+            -e GITHUB_EVENT_NAME -e GITHUB_SHA -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT \
+            -e RUNNER_ENVIRONMENT -e RUNNER_OS -e RUNNER_ARCH -e GITHUB_WORKSPACE \
+            -e REFERENCE_IMAGE -e KABUKI_RUST_PROXY_DIR -e KABUKI_UV_PATH -e KABUKI_SMOKE_REACTOME \
+            -e KABUKI_RUST_PROVISION_SHA256 -e KABUKI_PYTHON_PROVISION_SHA256 \
+            -e CARGO_HOME -e RUSTUP_HOME -e RUSTUP_AUTO_INSTALL=0 \
+            -e UV_CACHE_DIR -e UV_PYTHON_INSTALL_DIR -e UV_PROJECT_ENVIRONMENT \
+            -e UV_PYTHON_PREFERENCE -e UV_OFFLINE=true \
+            -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory \
+            -e GIT_OPTIONAL_LOCKS=0 \
+            -e "GIT_CONFIG_VALUE_0=$GITHUB_WORKSPACE" \
+            -e MAKEFLAGS=-j2 -e OPENBLAS_NUM_THREADS=1 -e OMP_NUM_THREADS=1 -e MKL_NUM_THREADS=1 \
+            -e PYTHONWARNINGS=error "$REFERENCE_IMAGE" sleep infinity \
+            > "$KABUKI_PROVISION_OUTPUT/container-id.txt"
+          timeout 5s docker inspect "$KABUKI_CONTAINER_NAME" \
+            > "$KABUKI_PROVISION_OUTPUT/container-inspect.json"
+          MEMORY_LIMIT_MIB="$memory_mib" python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          output = Path(os.environ["KABUKI_PROVISION_OUTPUT"])
+          image = json.loads((output / "image-inspect.json").read_text())[0]
+          container = json.loads((output / "container-inspect.json").read_text())[0]
+          root = os.environ["GITHUB_WORKSPACE"]
+          state = os.environ["KABUKI_RUNTIME_STATE"]
+          proxy = os.environ["KABUKI_RUST_PROXY_DIR"]
+          rustup = os.environ["RUSTUP_HOME"]
+          uv = os.environ["KABUKI_UV_PATH"]
+          reactome = os.environ["KABUKI_SMOKE_REACTOME"]
+          expected = {
+              root: (root, False),
+              root + "/artifacts/verification": (root + "/artifacts/verification", True),
+              state: (state, True), root + "/tools/sesame-rs/target": (state + "/cargo-target", True),
+              proxy: (proxy, False), rustup: (rustup, False),
+              uv: (uv, False), reactome: (reactome, False),
+          }
+          observed = {row["Destination"]: (row["Source"], row["RW"])
+                      for row in container["Mounts"]}
+          limits = container["HostConfig"]
+          if (os.environ["REFERENCE_IMAGE"] not in image["RepoDigests"]
+                  or container["Image"] != image["Id"]
+                  or any(observed.get(key) != value for key, value in expected.items())
+                  or limits["NanoCpus"] != 2_000_000_000 or limits["PidsLimit"] != 256
+                  or limits["Memory"] != int(os.environ["MEMORY_LIMIT_MIB"]) * 1024**2):
+              raise ValueError("Native container bindings differ")
+          receipt = {"schema": "kabuki-public-container-bindings-v1",
+                     "source_revision": os.environ["GITHUB_SHA"],
+                     "run_id": os.environ["GITHUB_RUN_ID"],
+                     "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                     "image_id": image["Id"], "image_digests": image["RepoDigests"],
+                     "verified_mounts": expected, "checkout_read_only": True,
+                     "memory_bytes": limits["Memory"], "cpus": 2, "pids_limit": 256,
+                     "empirical_inputs_accessed": False, "scientific_admission": False}
+          (output / "container-bindings.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+      - name: Install the existing public reference dependencies
+        id: install_reference
+        timeout-minutes: 31
+        run: |
+          set -euo pipefail
+          test "$(git -c safe.directory="$GITHUB_WORKSPACE" rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s  %s\n' \
+            '6b152e1a31e86d43a0c77aeffbf2d11051ccc6647309c0b3684a159250b735e9' \
+            'scripts/tests/qualify_reference.R' | sha256sum --check --status
+          umask 077
+          setup="$GITHUB_WORKSPACE/artifacts/verification/kabuki-native-setup"
+          mkdir -p "$GITHUB_WORKSPACE/artifacts/verification"
+          mkdir "$setup" "$setup/inputs" "$setup/output" "$setup/scratch"
+          INSTALL_STARTED_UTC="$(date -u +%FT%TZ)"
+          install_started_seconds="$SECONDS"
+          set +e
+          # shellcheck disable=SC2016 # Expanded inside the container by bash -euc
+          timeout --signal=TERM --kill-after=10s 1835s \
+            docker exec "$KABUKI_CONTAINER_NAME" bash -euc \
+            'export PATH="$KABUKI_RUST_PROXY_DIR:$(dirname "$KABUKI_UV_PATH"):$PATH"; exec "$@"' \
+            kabuki-public timeout --signal=TERM --kill-after=10s 1800s \
+            Rscript --vanilla scripts/tests/qualify_reference.R \
+            "$setup/inputs" "$setup/output" install "$setup/scratch" \
+            > "$setup/install.stdout" 2> "$setup/install.stderr"
+          INSTALL_EXIT="$?"
+          INSTALL_ELAPSED_SECONDS="$((SECONDS - install_started_seconds))"
+          set -e
+          printf '%s\n' "$INSTALL_STARTED_UTC" "$INSTALL_ELAPSED_SECONDS" "$INSTALL_EXIT" \
+            > "$setup/install-status.txt"
+          exit "$INSTALL_EXIT"
+      - name: Retain bounded public setup logs and original status
+        id: setup_evidence
+        if: always()
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          umask 077
+          folder="$GITHUB_WORKSPACE/artifacts/verification/kabuki-native-setup"
+          if [ -e "$folder" ]; then
+            test "$(realpath -e "$folder")" = "$folder"
+            timeout --signal=TERM --kill-after=5s 10s \
+              sudo chown -R -P --no-dereference "$(id -u):$(id -g)" "$folder"
+          fi
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          folder = Path("artifacts/verification/kabuki-native-setup")
+          folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+          limit = 8 * 1024 * 1024
+          evidence = {}
+          for name in ("install.stdout", "install.stderr"):
+              path = folder / name
+              if not path.is_file() or path.is_symlink():
+                  evidence[name] = {"missing": True, "truncated": False}
+                  continue
+              digest = hashlib.sha256()
+              size = 0
+              with path.open("rb") as stream:
+                  while block := stream.read(1024 * 1024):
+                      digest.update(block)
+                      size += len(block)
+              row = {"original_bytes": size, "original_sha256": digest.hexdigest(),
+                     "missing": False, "truncated": size > limit}
+              with path.open("rb") as stream:
+                  retained = stream.read(limit)
+              (folder / (name + ".retained")).write_bytes(retained)
+              row["retained_sha256"] = hashlib.sha256(retained).hexdigest()
+              row["retained_bytes"] = len(retained)
+              evidence[name] = row
+          status = folder / "install-status.txt"
+          started = elapsed = code = None
+          if status.is_file() and not status.is_symlink() and status.stat().st_size <= 1024:
+              fields = status.read_text().splitlines()
+              if len(fields) == 3 and fields[1].isdigit() and fields[2].isdigit():
+                  started, elapsed, code = fields[0], int(fields[1]), int(fields[2])
+          complete = code == 0 and not any(
+              row["truncated"] or row["missing"] for row in evidence.values())
+          receipt = {"schema": "kabuki-public-runtime-setup-v1",
+                     "source_revision": os.environ["GITHUB_SHA"],
+                     "run_id": os.environ["GITHUB_RUN_ID"],
+                     "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                     "declared_image": os.environ["REFERENCE_IMAGE"],
+                     "started_utc": started,
+                     "elapsed_seconds": elapsed,
+                     "elapsed_scope": "Integer shell provisioning clock; no performance acceptance",
+                     "exit_code": code, "status": "completed" if complete else "failed",
+                     "logs": evidence, "empirical_inputs_accessed": False,
+                     "scientific_admission": False, "production_adoption": False}
+          (folder / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print("Public reference setup: " + receipt["status"])
+          raise SystemExit(0 if complete else 1)
+          PY
+      - name: Inspect installed bytes with the unchanged strict native probe
+        id: native_probe
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          # shellcheck disable=SC2016 # Expanded inside the container by bash -euc
+          timeout --signal=TERM --kill-after=5s 230s \
+            docker exec "$KABUKI_CONTAINER_NAME" bash -euc \
+            'export PATH="$KABUKI_RUST_PROXY_DIR:$(dirname "$KABUKI_UV_PATH"):$PATH"; exec "$@"' \
+            kabuki-public timeout --signal=TERM --kill-after=10s 210s \
+          uv run --project tools/hf-release --frozen --offline --no-sync --python 3.15.2 python \
+            scripts/kabuki_hosted_runtime.py \
+            --out artifacts/verification/kabuki-native-runtime \
+            --image "$REFERENCE_IMAGE"
+      - name: Exercise the unchanged offline consumer runtime with public software only
+        id: shared_runtime_smoke
+        if: >-
+          always() && steps.install_reference.outcome == 'success' &&
+          steps.setup_evidence.outcome == 'success'
+        timeout-minutes: 14
+        env:
+          RUSTUP_AUTO_INSTALL: '0'
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$GITHUB_WORKSPACE/artifacts/verification/kabuki-shared-runtime"
+          mkdir "$output"
+          SMOKE_STARTED_UTC="$(date -u +%FT%TZ)"
+          smoke_started_seconds="$SECONDS"
+          set +e
+          # shellcheck disable=SC2016 # Expanded inside the container by bash -euc
+          timeout --signal=TERM --kill-after=5s 825s \
+            docker exec -i "$KABUKI_CONTAINER_NAME" bash -euc \
+            'export PATH="$KABUKI_RUST_PROXY_DIR:$(dirname "$KABUKI_UV_PATH"):$PATH"; exec "$@"' \
+            kabuki-public timeout --signal=TERM --kill-after=10s 810s \
+            uv run --project tools/hf-release --frozen --offline --no-sync --python 3.15.2 python - \
+            > "$output/smoke.stdout" 2> "$output/smoke.stderr" <<'PY'
+          import json
+          import os
+          import shutil
+          import sys
+          import time
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          import kabuki_empirical_enrichment as empirical
+
+          root = Path.cwd().resolve(strict=True)
+          output = root / "artifacts/verification/kabuki-shared-runtime"
+          started = time.monotonic()
+          stage = "guard"
+          receipt = {
+              "schema": "kabuki-public-shared-runtime-smoke-v1",
+              "status": "failed",
+              "failure_stage": stage,
+              "source_revision": None,
+              "source_tree": None,
+              "run_id": None,
+              "run_attempt": None,
+              "python_version": sys.version.split()[0],
+              "observed_tools": {},
+              "fresh_target": False,
+              "target_initial_state": None,
+              "reactome_verified": False,
+              "prepared_software_verified": False,
+              "runtime_prepared": False,
+              "source_unchanged": False,
+              "candidate_executed": False,
+              "empirical_inputs_accessed": False,
+              "scientific_admission": False,
+              "replacement": False,
+              "production_adoption": False,
+              "publication": False,
+          }
+          try:
+              expected = {
+                  "GITHUB_ACTIONS": "true",
+                  "GITHUB_REPOSITORY": "edithatogo/rare-venomics",
+                  "GITHUB_REPOSITORY_ID": "1467227964",
+                  "RUNNER_ENVIRONMENT": "github-hosted",
+                  "RUNNER_OS": "Linux",
+                  "RUNNER_ARCH": "X64",
+                  "RUSTUP_AUTO_INSTALL": "0",
+              }
+              empirical.check(all(os.environ.get(key) == value for key, value in expected.items()))
+              empirical.check(os.environ.get("GITHUB_EVENT_NAME") in {
+                  "pull_request", "push", "workflow_dispatch"})
+              empirical.check(output.resolve() == output and output.is_dir())
+              for key, variable in (("run_id", "GITHUB_RUN_ID"),
+                                    ("run_attempt", "GITHUB_RUN_ATTEMPT")):
+                  value = os.environ.get(variable)
+                  empirical.check(empirical.inputs.matches(value, r"[1-9][0-9]{0,19}"))
+                  receipt[key] = value
+              for name in ("Rscript", "cargo", "rustup"):
+                  observed = shutil.which(name)
+                  receipt["observed_tools"][name] = {
+                      "available": observed is not None,
+                      "path": str(Path(observed).resolve(strict=True)) if observed else None,
+                  }
+              receipt["observed_tools"]["python"] = {
+                  "available": True,
+                  "path": str(Path(sys.executable).resolve(strict=True)),
+              }
+              empirical.check(receipt["python_version"] == "3.15.2")
+              stage = "source"
+              source = empirical.source_identity(root)
+              receipt.update({key: source[key] for key in ("source_revision", "source_tree")})
+              stage = "provision"
+              software = []
+              records = []
+              for name, variable in (("rust", "KABUKI_RUST_PROVISION_SHA256"),
+                                     ("python", "KABUKI_PYTHON_PROVISION_SHA256")):
+                  path = root / f"artifacts/verification/kabuki-runtime-provision/{name}-provision.json"
+                  pin = {"bytes": path.stat().st_size, "sha256": os.environ[variable]}
+                  empirical.check(pin["bytes"] <= 65536)
+                  empirical.inputs.checked_file(path, pin)
+                  record = json.loads(path.read_text(encoding="utf-8"))
+                  empirical.check(all(record[key] == receipt[key] for key in
+                                      ("source_revision", "run_id", "run_attempt")))
+                  if name == "rust":
+                      empirical.check(receipt["observed_tools"]["cargo"]["path"]
+                                      == record["executables"]["cargo_proxy"]["path"])
+                      empirical.check(receipt["observed_tools"]["rustup"]["path"]
+                                      == record["executables"]["rustup"]["path"])
+                  else:
+                      empirical.check(receipt["observed_tools"]["python"]["path"]
+                                      == record["executables"]["python"]["path"])
+                  records.append((path, pin))
+                  software.extend(record["executables"].values())
+              for identity in software:
+                  empirical.inputs.checked_file(Path(identity["path"]),
+                                                {key: identity[key] for key in ("bytes", "sha256")})
+              receipt["prepared_software_verified"] = True
+              stage = "contract"
+              contract = empirical.load_contract(root)
+              inventory, functions = empirical.reference_inventory(root, contract)
+              reference = Path(os.environ["KABUKI_SMOKE_REACTOME"])
+              empirical.inputs.checked_file(reference, contract["reactome"])
+              receipt["reactome_verified"] = True
+              stage = "target"
+              target = root / "tools/sesame-rs/target"
+              empirical.check(not os.environ.get("CARGO_TARGET_DIR"))
+              empirical.check(target.is_dir() and not target.is_symlink() and not any(target.iterdir()))
+              receipt["fresh_target"] = True
+              receipt["target_initial_state"] = "empty_host_bound_directory"
+              stage = "runtime"
+              empirical.prepare_runtime(root, output, inventory, functions)
+              receipt["runtime_prepared"] = True
+              stage = "recheck"
+              empirical.check(empirical.source_identity(root) == source)
+              empirical.inputs.checked_file(reference, contract["reactome"])
+              for path, pin in records:
+                  empirical.inputs.checked_file(path, pin)
+              for identity in software:
+                  empirical.inputs.checked_file(Path(identity["path"]),
+                                                {key: identity[key] for key in ("bytes", "sha256")})
+              receipt["source_unchanged"] = True
+              receipt.update(status="passed", failure_stage=None)
+          except Exception:
+              receipt["failure_stage"] = stage
+          except BaseException:
+              receipt["failure_stage"] = stage
+              raise
+          finally:
+              receipt["elapsed_seconds"] = time.monotonic() - started
+              empirical.inputs.qc.private_json(output / "smoke-receipt.json", receipt)
+          print("Public shared runtime preparation: " + receipt["status"])
+          raise SystemExit(0 if receipt["status"] == "passed" else 1)
+          PY
+          SMOKE_EXIT="$?"
+          SMOKE_ELAPSED_SECONDS="$((SECONDS - smoke_started_seconds))"
+          set -e
+          printf '%s\n' "$SMOKE_STARTED_UTC" "$SMOKE_ELAPSED_SECONDS" "$SMOKE_EXIT" \
+            > "$output/smoke-status.txt"
+          exit "$SMOKE_EXIT"
+      - name: Remove the native container and receive host-readable software evidence
+        id: cleanup_runtime
+        if: always()
+        timeout-minutes: 1
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$GITHUB_WORKSPACE/artifacts/verification/kabuki-runtime-provision"
+          test ! -L "$GITHUB_WORKSPACE/artifacts"
+          test ! -L "$GITHUB_WORKSPACE/artifacts/verification"
+          test ! -L "$output"
+          mkdir -p "$output"
+          name="kabuki-public-runtime-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          found=false
+          removed=false
+          if timeout 4s docker container ls --all --filter "name=^/$name$" --format '{{.ID}}' \
+              > "$output/container-list-before-cleanup.txt" 2> "$output/container-list.stderr"; then
+            if [ -s "$output/container-list-before-cleanup.txt" ]; then
+              found=true
+              timeout 4s docker inspect "$name" --format '{{json .State}}' \
+                > "$output/container-state-before-cleanup.json" || true
+              timeout --signal=TERM --kill-after=2s 8s docker stop --time 5 "$name" \
+                > "$output/container-stop.stdout" 2> "$output/container-stop.stderr" || true
+              timeout 4s docker inspect "$name" --format '{{json .State}}' \
+                > "$output/container-state-after-stop.json" || true
+              timeout --signal=TERM --kill-after=2s 4s docker rm -f "$name" \
+                > "$output/container-remove.stdout" 2> "$output/container-remove.stderr" || true
+            fi
+            if timeout 4s docker container ls --all --filter "name=^/$name$" --format '{{.ID}}' \
+                > "$output/container-list-after-cleanup.txt" \
+                2> "$output/container-list-after.stderr"; then
+              test -s "$output/container-list-after-cleanup.txt" || removed=true
+            fi
+          fi
+          ownership=true
+          for relative in kabuki-native-setup kabuki-native-runtime kabuki-shared-runtime; do
+            folder="$GITHUB_WORKSPACE/artifacts/verification/$relative"
+            if [ -e "$folder" ] || [ -L "$folder" ]; then
+              if [ -L "$folder" ] || [ "$(realpath -e "$folder")" != "$folder" ]; then
+                ownership=false
+              elif ! timeout --signal=TERM --kill-after=2s 3s \
+                  sudo chown -R -P --no-dereference "$(id -u):$(id -g)" "$folder"; then
+                ownership=false
+              fi
+            fi
+          done
+          FOUND_CONTAINER="$found" REMOVED_CONTAINER="$removed" OWNERSHIP_RECEIVED="$ownership" \
+            PROVISION_OUTPUT="$output" python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          removed = os.environ["REMOVED_CONTAINER"] == "true"
+          ownership = os.environ["OWNERSHIP_RECEIVED"] == "true"
+          record = {"schema": "kabuki-public-runtime-cleanup-v1",
+                    "source_revision": os.environ["GITHUB_SHA"],
+                    "run_id": os.environ["GITHUB_RUN_ID"],
+                    "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                    "container_observed": os.environ["FOUND_CONTAINER"] == "true",
+                    "container_removed": removed, "software_evidence_host_readable": ownership,
+                    "status": "completed" if removed and ownership else "failed",
+                    "empirical_inputs_accessed": False, "scientific_admission": False}
+          (Path(os.environ["PROVISION_OUTPUT"]) / "cleanup-receipt.json").write_text(
+              json.dumps(record, indent=2) + "\n")
+          raise SystemExit(0 if removed and ownership else 1)
+          PY
+      - name: Bound the public mixed-runtime result and original failure evidence
+        id: shared_runtime_evidence
+        if: >-
+          always() && steps.install_reference.outcome == 'success' &&
+          steps.setup_evidence.outcome == 'success'
+        timeout-minutes: 1
+        env:
+          SMOKE_STEP_OUTCOME: ${{ steps.shared_runtime_smoke.outcome }}
+          NATIVE_PROBE_OUTCOME: ${{ steps.native_probe.outcome }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          folder = Path("artifacts/verification/kabuki-shared-runtime")
+          if folder.is_symlink():
+              raise SystemExit("Public software evidence directory is invalid")
+          folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+          retained = folder / "retained"
+          retained.mkdir(mode=0o700)
+          entries = sorted(path for path in folder.rglob("*") if not path.is_relative_to(retained))
+          paths = [path for path in entries if not path.is_dir() or path.is_symlink()]
+          valid = (len(paths) <= 32 and all(not path.is_symlink() for path in entries)
+                   and all(path.is_file() for path in paths))
+          evidence = {}
+          if valid:
+              for path in paths:
+                  relative = path.relative_to(folder).as_posix()
+                  if not re.fullmatch(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)?", relative):
+                      valid = False
+                      break
+                  digest = hashlib.sha256()
+                  size = 0
+                  with path.open("rb") as stream:
+                      while block := stream.read(1024 * 1024):
+                          digest.update(block)
+                          size += len(block)
+                  with path.open("rb") as stream:
+                      raw = stream.read(65536)
+                  destination = retained / relative
+                  destination.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+                  with destination.open("xb") as stream:
+                      stream.write(raw)
+                  evidence[relative] = {
+                      "original_bytes": size,
+                      "original_sha256": digest.hexdigest(),
+                      "retained_bytes": len(raw),
+                      "retained_sha256": hashlib.sha256(raw).hexdigest(),
+                      "truncated": size > 65536,
+                  }
+          status = folder / "smoke-status.txt"
+          started = elapsed = code = None
+          if status.is_file() and not status.is_symlink() and status.stat().st_size <= 1024:
+              fields = status.read_text(encoding="utf-8").splitlines()
+              if len(fields) == 3 and fields[1].isdigit() and fields[2].isdigit():
+                  started, elapsed, code = fields[0], int(fields[1]), int(fields[2])
+          required = {"smoke-receipt.json", "smoke.stdout", "smoke.stderr", "smoke-status.txt"}
+          complete = (valid and required <= evidence.keys() and code is not None
+                      and not any(row["truncated"] for row in evidence.values()))
+          receipt = {
+              "schema": "kabuki-public-shared-runtime-evidence-v1",
+              "source_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "status": "complete" if complete else "incomplete",
+              "smoke_step_outcome": os.environ["SMOKE_STEP_OUTCOME"],
+              "native_probe_outcome": os.environ["NATIVE_PROBE_OUTCOME"],
+              "started_utc": started,
+              "elapsed_seconds": elapsed,
+              "exit_code": code,
+              "files": evidence,
+              "max_source_files": 32,
+              "max_retained_files": 33,
+              "max_retained_bytes_per_file": 65536,
+              "empirical_inputs_accessed": False,
+              "scientific_admission": False,
+              "production_adoption": False,
+          }
+          raw = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode("utf-8")
+          if len(raw) > 65536:
+              raise SystemExit("Public software evidence receipt exceeds its limit")
+          (retained / "evidence-receipt.json").write_bytes(raw)
+          print("Public shared runtime evidence: " + receipt["status"])
+          raise SystemExit(0 if complete else 1)
+          PY
+      - name: Retain bounded public mixed-runtime preparation evidence
+        if: >-
+          always() && steps.install_reference.outcome == 'success' &&
+          steps.setup_evidence.outcome == 'success'
+        timeout-minutes: 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-shared-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/verification/kabuki-shared-runtime/retained/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain bounded public installation evidence
+        if: always()
+        timeout-minutes: 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-native-setup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            artifacts/verification/kabuki-native-setup/receipt.json
+            artifacts/verification/kabuki-native-setup/install.stdout.retained
+            artifacts/verification/kabuki-native-setup/install.stderr.retained
+            artifacts/verification/kabuki-native-setup/output/repositories.tsv
+            artifacts/verification/kabuki-native-setup/output/installed-packages.tsv
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain software-only runtime evidence and failure diagnostics
+        if: always()
+        timeout-minutes: 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-native-runtime-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/verification/kabuki-native-runtime/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Remove this attempt's public software working state
+        id: cleanup_state
+        if: always()
+        timeout-minutes: 1
+        env:
+          CONTAINER_CLEANUP_OUTCOME: ${{ steps.cleanup_runtime.outcome }}
+        run: |
+          set -euo pipefail
+          umask 077
+          state="$RUNNER_TEMP/kabuki-public-runtime-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          output="$GITHUB_WORKSPACE/artifacts/verification/kabuki-runtime-provision"
+          test ! -L "$output"
+          mkdir -p "$output"
+          status=1
+          if [ "$CONTAINER_CLEANUP_OUTCOME" = success ] \
+              && [ "$(realpath -m "$state")" = "$state" ] && [ ! -L "$state" ]; then
+            status=0
+            timeout --signal=TERM --kill-after=5s 40s sudo rm -rf -- "$state" \
+              > "$output/state-cleanup.stdout" 2> "$output/state-cleanup.stderr" || status="$?"
+            if [ -e "$state" ] || [ -L "$state" ]; then
+              status=1
+            fi
+          fi
+          STATE_CLEANUP_EXIT="$status" PROVISION_OUTPUT="$output" python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          code = int(os.environ["STATE_CLEANUP_EXIT"])
+          receipt = {"schema": "kabuki-public-working-state-cleanup-v1",
+                     "source_revision": os.environ["GITHUB_SHA"],
+                     "run_id": os.environ["GITHUB_RUN_ID"],
+                     "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                     "container_cleanup_outcome": os.environ["CONTAINER_CLEANUP_OUTCOME"],
+                     "exit_code": code, "status": "removed" if code == 0 else "failed",
+                     "empirical_inputs_accessed": False, "scientific_admission": False}
+          (Path(os.environ["PROVISION_OUTPUT"]) / "state-cleanup-receipt.json").write_text(
+              json.dumps(receipt, indent=2) + "\n")
+          raise SystemExit(code)
+          PY
+      - name: Bound original public software provisioning and cleanup evidence
+        if: always()
+        timeout-minutes: 1
+        env:
+          RUST_PREPARATION_OUTCOME: ${{ steps.prepare_rust.outcome }}
+          PYTHON_PREPARATION_OUTCOME: ${{ steps.prepare_python.outcome }}
+          REACTOME_PREPARATION_OUTCOME: ${{ steps.prepare_reactome.outcome }}
+          CONTAINER_START_OUTCOME: ${{ steps.start_runtime.outcome }}
+          CONTAINER_CLEANUP_OUTCOME: ${{ steps.cleanup_runtime.outcome }}
+          STATE_CLEANUP_OUTCOME: ${{ steps.cleanup_state.outcome }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          folder = Path("artifacts/verification/kabuki-runtime-provision")
+          if folder.is_symlink():
+              raise SystemExit("Invalid public provisioning evidence directory")
+          folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+          paths = sorted(folder.iterdir())
+          retained = folder / "retained"
+          retained.mkdir(mode=0o700)
+          valid = (0 < len(paths) <= 48 and all(
+              path.is_file() and not path.is_symlink()
+              and re.fullmatch(r"[A-Za-z0-9_.-]{1,128}", path.name) for path in paths))
+          evidence = {}
+          if valid:
+              for path in paths:
+                  digest = hashlib.sha256()
+                  size = 0
+                  with path.open("rb") as stream:
+                      while block := stream.read(1024 * 1024):
+                          digest.update(block)
+                          size += len(block)
+                  with path.open("rb") as stream:
+                      raw = stream.read(65536)
+                  with (retained / path.name).open("xb") as stream:
+                      stream.write(raw)
+                  evidence[path.name] = {
+                      "original_bytes": size, "original_sha256": digest.hexdigest(),
+                      "retained_bytes": len(raw), "retained_sha256": hashlib.sha256(raw).hexdigest(),
+                      "truncated": size > 65536,
+                  }
+          complete = valid and not any(row["truncated"] for row in evidence.values())
+          outcomes = {key: os.environ[key] for key in (
+              "RUST_PREPARATION_OUTCOME", "PYTHON_PREPARATION_OUTCOME", "REACTOME_PREPARATION_OUTCOME",
+              "CONTAINER_START_OUTCOME", "CONTAINER_CLEANUP_OUTCOME", "STATE_CLEANUP_OUTCOME")}
+          receipt = {"schema": "kabuki-public-provisioning-evidence-v1",
+                     "source_revision": os.environ["GITHUB_SHA"],
+                     "run_id": os.environ["GITHUB_RUN_ID"],
+                     "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                     "status": "complete" if complete else "incomplete",
+                     "step_outcomes": outcomes, "files": evidence,
+                     "max_source_files": 48, "max_retained_files": 49,
+                     "max_retained_bytes_per_file": 65536,
+                     "empirical_inputs_accessed": False, "scientific_admission": False,
+                     "production_adoption": False}
+          raw = (json.dumps(receipt, indent=2, allow_nan=False) + "\n").encode("utf-8")
+          if len(raw) > 65536:
+              raise SystemExit("Public provisioning receipt exceeds its limit")
+          (retained / "evidence-receipt.json").write_bytes(raw)
+          raise SystemExit(0 if complete else 1)
+          PY
+      - name: Retain bounded public provisioning and cleanup evidence
+        if: always()
+        timeout-minutes: 1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: kabuki-runtime-provision-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/verification/kabuki-runtime-provision/retained/
           if-no-files-found: error
           retention-days: 14

@@ -237,15 +237,17 @@ def validate_public_receipt(value: object) -> None:
 
 
 def execution_guard() -> Record:
-    """Require the actual trusted Actions route before reading a secret or input."""
-    qc.execution_route()
+    """Require this approved hosted route before reading a secret or input."""
     expected = {
         "GITHUB_ACTIONS": "true",
         "GITHUB_REPOSITORY": "edithatogo/rare-venomics",
         "GITHUB_REPOSITORY_ID": "1467227964",
         "GITHUB_REF": "refs/heads/main",
         "GITHUB_EVENT_NAME": "workflow_dispatch",
-        "RUNNER_ENVIRONMENT": "self-hosted",
+        "GITHUB_WORKFLOW_REF": (
+            "edithatogo/rare-venomics/.github/workflows/kabuki-private-inputs.yml@refs/heads/main"
+        ),
+        "RUNNER_ENVIRONMENT": "github-hosted",
         "RUNNER_OS": "Linux",
         "RUNNER_ARCH": "X64",
     }

@@ -111,6 +111,21 @@ extend-glob = [
 [type.venomics_response_source_groups.extend-identifiers]
 'BA' = 'BA'
 
+# Exact typed counters in the retained Kabuki independent reviews.
+# These basenames are unique; preserve their source and execution evidence.
+[type.kabuki_empirical_r04_review_counter]
+extend-glob = ['r04-r06-repairs.json']
+extend-ignore-re = ['"informations": 0']
+
+[type.kabuki_empirical_r05_review_counter]
+extend-glob = ['r05-repairs.json']
+extend-ignore-re = ['"pyright_informations": 0']
+
+# Literal source-inspection command in the unchanged initial R05 review.
+[type.kabuki_empirical_r05_command]
+extend-glob = ['r05-initial.json']
+extend-ignore-re = ['nl -ba <source> \| sed -n <bounded source selections>']
+
 # Exact native source identifiers retained in received venomics originals.
 # Preserve source bytes; each finite mapping applies only to its named basename.
 

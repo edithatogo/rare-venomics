@@ -66,10 +66,10 @@ class ReuseSpdxAuditTests(unittest.TestCase):
         self.assertEqual(cov["scripts_mismatched"], 0)
         self.assertEqual(cov["workflow_mismatched"], 0)
         self.assertEqual(cov["code_coverage_ratio"], 1.0)
-        self.assertEqual(cov["scripts_reviewed_method_covered"], 2)
-        self.assertEqual(cov["total_code_files_reviewed_method_covered"], 2)
+        self.assertEqual(cov["scripts_reviewed_method_covered"], 3)
+        self.assertEqual(cov["total_code_files_reviewed_method_covered"], 3)
         self.assertEqual(
-            cov["total_code_files_apache_covered"] + 2,
+            cov["total_code_files_apache_covered"] + 3,
             cov["total_code_files_covered"],
         )
         self.assertEqual(cov["total_code_files_covered"], cov["total_code_files_checked"])
@@ -80,6 +80,7 @@ class ReuseSpdxAuditTests(unittest.TestCase):
             {
                 "scripts/tests/meth_enrichment_reference.R",
                 "scripts/tests/meth_enrichment_known_truth.R",
+                "scripts/tests/kabuki_enrichment_reference.R",
             },
         )
         with tempfile.TemporaryDirectory() as tmp:
@@ -90,12 +91,12 @@ class ReuseSpdxAuditTests(unittest.TestCase):
             report = audit.audit_repository(root)
             self.assertTrue(report["all_checks_passed"], report["findings"])
             coverage = report["coverage_summary"]
-            self.assertEqual(coverage["scripts_reviewed_method_covered"], 2)
-            self.assertEqual(coverage["total_code_files_reviewed_method_covered"], 2)
+            self.assertEqual(coverage["scripts_reviewed_method_covered"], 3)
+            self.assertEqual(coverage["total_code_files_reviewed_method_covered"], 3)
             self.assertEqual(coverage["scripts_apache_covered"], 1)
             self.assertEqual(coverage["workflow_apache_covered"], 1)
             self.assertEqual(coverage["total_code_files_apache_covered"], 2)
-            self.assertEqual(coverage["total_code_files_covered"], 4)
+            self.assertEqual(coverage["total_code_files_covered"], 5)
             self.assertEqual(coverage["code_coverage_ratio"], 1.0)
 
     def test_native_references_wrong_or_missing_original_notice_is_rejected(self) -> None:
@@ -177,6 +178,11 @@ class ReuseSpdxAuditTests(unittest.TestCase):
             "scripts/tests/meth_enrichment_known_truth.R.backup",
             "scripts/tests/meth_enrichment_known_truth_v2.R",
             ".github/workflows/meth_enrichment_known_truth.R",
+            "scripts/kabuki_enrichment_reference.R",
+            "scripts/tests/sub/kabuki_enrichment_reference.R",
+            "scripts/tests/kabuki_enrichment_reference.R.backup",
+            "scripts/tests/kabuki_enrichment_reference_v2.R",
+            ".github/workflows/kabuki_enrichment_reference.R",
         )
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -191,8 +197,8 @@ class ReuseSpdxAuditTests(unittest.TestCase):
                 if item["code"] == "code_license_mismatch"
             }
             self.assertEqual(mismatches, set(other_paths))
-            self.assertEqual(report["coverage_summary"]["scripts_reviewed_method_covered"], 2)
-            self.assertEqual(report["coverage_summary"]["workflow_mismatched"], 2)
+            self.assertEqual(report["coverage_summary"]["scripts_reviewed_method_covered"], 3)
+            self.assertEqual(report["coverage_summary"]["workflow_mismatched"], 3)
 
     def test_verify_controls_and_cli_subcommands(self) -> None:
         controls = audit.run_verify_controls()

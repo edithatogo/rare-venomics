@@ -1,0 +1,221 @@
+{
+  "schema_version": 2,
+  "review_id": "t07-empirical-consumer-r05-native-profile-split-2026-12-30",
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": null,
+  "candidate_tree": null,
+  "comparison_baseline": {
+    "revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+    "tree": "aaf5a360526f9251c825e733c1ff40f3800a735a",
+    "received_main_revision": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "scope": "Uncommitted split repair reviewed against this local integration baseline. Exact inspected files are bound below; no later staged tree or hosted outcome is implied."
+  },
+  "scope": "R05 source review of historical exporter restoration, separate empirical R entry point, Python and workflow interfaces, protocol binding, licence annotation, narrowly scoped spelling exceptions and preservation of received Assurance metadata.",
+  "execution_mode": "Actual independent read-only source and retained-artifact review, followed by the delegated write of this new receipt. No local project tests, compilation, R execution or private-data access.",
+  "reviewers": [
+    {
+      "agent": "/root/engineering_review",
+      "model": "GPT-6 Astra Pro",
+      "provider_build": "not exposed",
+      "roles": [
+        "R05"
+      ],
+      "independent_of_author": true
+    }
+  ],
+  "preserved_reviews": [
+    "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-initial.json",
+    "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-repairs.json"
+  ],
+  "findings": [
+    {
+      "id": "R05-SPLIT-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Preserve the historical native exporter and its existing integrity gate.",
+      "evidence": [
+        "P1 run 52741208386 / job 163234983316 / artifact 18236654528",
+        "scripts/tests/meth_enrichment_reference.R",
+        "tools/hf-release/performance_evidence.py",
+        "research/qualification/t07-native-reference-attribution-2026-12-20/archive-companion.json"
+      ],
+      "observation": "The original retained artifact records 45 preservation tests with five errors. Each error reaches the unchanged guard for a received exporter differing from the tracked current source. The repaired historical file now matches baseline 8bd359707be951416840888db37f2359d639400b exactly: Git blob 7424e2551f1468b9b4a68ac5be4957788bb951f9 and SHA256 b2bd78a79c40f67c871f98959b793129c2a87cd4f57cbd872d0a2cda386ca389. The preservation implementation, tests and native companion have no working changes.",
+      "interpretation": "The observed source cause is corrected by restoring the protected bytes. Its integrity pin is preserved. Current hosted preservation acceptance is still unavailable.",
+      "recommended_action": "Retain the original failed attempt and require a passing preservation rerun on the exact staged repair before closing the delivery gate.",
+      "status": "held",
+      "source_disposition": "repair_verified_by_exact_byte_identity",
+      "hosted_disposition": "pending"
+    },
+    {
+      "id": "R05-SPLIT-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Retain the reviewed empirical calculation and runtime interfaces in the separate entry point.",
+      "evidence": [
+        "scripts/tests/kabuki_enrichment_reference.R",
+        "scripts/kabuki_empirical_enrichment.py",
+        ".github/workflows/performance-rust-qualification.yml",
+        ".github/workflows/kabuki-inputs-qualification.yml",
+        "REUSE.toml",
+        "research/contracts/kabuki-enrichment-empirical-v1.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md"
+      ],
+      "observation": "A complete diff against the baseline dual-profile exporter shows the existing empirical branch made explicit and the synthetic branch removed. Fixed axes, ordered foreground checks, invented self-tests, native package and Reactome pins, mapping, PWF, fractional counts, odds, native tails, zero-DE receiving, full-family BH and decision checks are retained. Python binds the new source through NATIVE. Both workflow triggers include it; P1 invokes its self-test and retains the historical four-argument synthetic exporter. The new file retains GPL-2.0-only and matching REUSE annotation. The protocol digest matches the updated contract.",
+      "interpretation": "No further source-interface or numerical-expression change was identified. Source continuity is not an observed empirical or native runtime result.",
+      "recommended_action": "Require the new R self-test, historical native route, focused controls and full current qualification on the exact staged source.",
+      "status": "held",
+      "source_disposition": "no_additional_confirmed_defect",
+      "hosted_disposition": "pending"
+    },
+    {
+      "id": "R05-SPLIT-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Preserve immutable review evidence and existing Assurance gates.",
+      "evidence": [
+        "_typos.toml",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-repairs.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-repairs.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r05-initial.json"
+      ],
+      "observation": "Three new spelling exceptions match only the recorded literals in currently unique review basenames. No global word exception, whole-file exclusion or review rewrite is introduced. Relative to the current baseline, the Assurance record changes only the live spelling-configuration implementation digest, which matches the file. Received PR567 metadata is preserved.",
+      "interpretation": "The inspected change retains review bytes and existing gates. The current hosted spelling and Assurance outcomes remain pending.",
+      "recommended_action": "Retain exact literal scope and require fresh hosted Assurance and ownership checks.",
+      "status": "held",
+      "source_disposition": "no_gate_weakening_identified",
+      "hosted_disposition": "pending"
+    }
+  ],
+  "failed_evidence": {
+    "run_id": 52741208386,
+    "job_id": 163234983316,
+    "artifact_id": 18236654528,
+    "artifact_sha256": "04396d913d6fb5cad84cde2eed859e9c053353cbb941451389a14e85815c17d2",
+    "inspected_member": "performance-profiles/preservation-contract-tests.log",
+    "tests": 45,
+    "errors": 5,
+    "result": "failure_before_native_reference_execution",
+    "verification": "Original local ZIP digest matched the independently fetched job upload log. The preservation error log was read without running its contents."
+  },
+  "earlier_focused_evidence": {
+    "candidate_revision": "5b979596c79fb4cc3926e58f66a2e775f8545766",
+    "run_id": 52741208417,
+    "job_id": 163234610525,
+    "passed_tests": 51,
+    "actual_invented_process_methods_passed": 5,
+    "lint_and_format": "passed",
+    "type_errors": 0,
+    "type_warnings": 0,
+    "verification": "Reviewer independently read the original GitHub job log.",
+    "limit": "This earlier result does not qualify the current split or changed NATIVE binding."
+  },
+  "attempted_falsification": [
+    {
+      "method": "Exact source identity comparison",
+      "challenge": "The repair could change the preservation pin instead of restoring the historical file.",
+      "outcome": "Historical file matches the original Git blob, SHA256, unchanged preservation constant and unchanged companion."
+    },
+    {
+      "method": "Complete source diff",
+      "challenge": "The separate empirical exporter could silently change calculations, selection or receiving rules.",
+      "outcome": "Changes fold the existing empirical branch and remove synthetic paths. No changed numerical expression, threshold, native option or invented self-test was identified."
+    },
+    {
+      "method": "Interface tracing",
+      "challenge": "The orchestrator or qualification workflow could still invoke the wrong exporter.",
+      "outcome": "New NATIVE binding and self-test path align; the original synthetic invocation remains on the restored historical file."
+    },
+    {
+      "method": "Configuration and metadata diff",
+      "challenge": "Spelling repair could weaken a gate or replace accepted metadata.",
+      "outcome": "Only three literal exceptions are added; reviews are untouched; the live implementation digest is refreshed and received Assurance changes remain preserved."
+    }
+  ],
+  "adversarial_findings": {
+    "method": "Actual defensive source, provenance and claim review; no exploit reproduction or private-data execution.",
+    "confirmed_failure": "Historical exporter preservation rejected changed source.",
+    "source_repair": "Verified restoration plus separate empirical entry point.",
+    "new_confirmed_source_blockers": [],
+    "acceptance_hold": "Fresh exact-source native preservation, native/self-test, Strict, Assurance and receiving-main evidence."
+  },
+  "strongest_alternative_explanation": "Restored historical identity and source-level continuity can coexist with a failing assembled workflow or empirical run. The split source comparison and earlier Python tests cannot establish current R execution, full numerical concordance, compiled-runtime identity or governed private evidence retention.",
+  "decision": "No new blocking source issue identified. The split addresses the observed preservation failure without changing its gate. Conditional source acceptance only; the current staged candidate and its required hosted outcomes remain unqualified.",
+  "decision_impact": "Continue the coherent repair, preserve failed attempts and earlier reviews, and record subsequent exact Actions acceptance in the substantive PR evidence. No empirical, replacement, production, clinical or publication acceptance follows.",
+  "pending_gates": [
+    "Current native preservation tests and the new empirical R self-test.",
+    "The restored historical synthetic native route and remaining P1 qualification.",
+    "Current focused controls, Strict, coverage, privacy/provider and required installed-hook replay.",
+    "Current spelling, Assurance and ownership checks after the final path set is staged.",
+    "Protected integration and receiving-main verification.",
+    "Approved runtime binary identity and detailed private-evidence lifecycle before actual empirical activation."
+  ],
+  "limitations": [
+    "This receipt binds reviewed working-file hashes rather than a final staged tree.",
+    "No local project tests, compilation, scientific R execution or private-data access occurred.",
+    "Earlier passing Python evidence belongs to the earlier candidate and does not cover the current split.",
+    "Source comparison does not prove numerical equivalence at full empirical scale.",
+    "Native runtime and detailed-evidence retention holds remain unresolved.",
+    "New host or execution-route governance was outside this review and was not decided.",
+    "Independent agent contexts use the same exposed model; no model diversity or human peer review is claimed.",
+    "Prior review findings and receipts are preserved rather than overwritten."
+  ],
+  "evidence": [
+    {
+      "path": "scripts/tests/meth_enrichment_reference.R",
+      "blob": "7424e2551f1468b9b4a68ac5be4957788bb951f9",
+      "sha256": "b2bd78a79c40f67c871f98959b793129c2a87cd4f57cbd872d0a2cda386ca389"
+    },
+    {
+      "path": "scripts/tests/kabuki_enrichment_reference.R",
+      "blob": "720a3335692d8734381bb74e5d2956e21760145f",
+      "sha256": "9b387f6ed662e4f57066ad28e19d7dc43ff77f722446692436a2321f51ef06c9"
+    },
+    {
+      "path": "scripts/kabuki_empirical_enrichment.py",
+      "blob": "fcda4d2409b07a334441236416f5e2c06301c2cd",
+      "sha256": "5bbced59e48e65614fd4976370bd4182cd6066f14413c311bd0904368ce1932e"
+    },
+    {
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "blob": "ae8e459f7fd5cfd998bd43335b6aec805bb4a55d",
+      "sha256": "61111c17c4e12b56a8c66a2de919e1ffb358b7214ee29cca56a1e7936197976f"
+    },
+    {
+      "path": ".github/workflows/performance-rust-qualification.yml",
+      "blob": "50c948ca37698cf91ff1ac0c1eb6b07baa795462",
+      "sha256": "66dad9684fb74f6c4ee6dfe7981f55305ce4f1b8d7b43e4842c72cee38c897ff"
+    },
+    {
+      "path": "REUSE.toml",
+      "blob": "9c3f2b190adcc09f96c08e587ee5be4044fad579",
+      "sha256": "441c2bf501d08acb24059c51c6ad791bcb56aa2dfae6de73972333c07e2096a0"
+    },
+    {
+      "path": "_typos.toml",
+      "blob": "aba12ac8f3c8336a0d495ed613f95f3e9beec1e2",
+      "sha256": "9359d93271ddca6771938aba7ad0f615411c186537a86eeea112de2903b6606b"
+    },
+    {
+      "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+      "blob": "a029a8f1bf10759534bcc67775f9f7e00707a68d",
+      "sha256": "c8214acaf5feea8a091134f6e6164f798ddfc76c0ca05860d3fa8bd071decd2e"
+    },
+    {
+      "path": "research/contracts/kabuki-enrichment-empirical-v1.json",
+      "blob": "27d33b6d87000b656ba19d54946fc853785fb9ef",
+      "sha256": "7a499c529feee6b8574b30d0a9f65a85ecd4cbe9b8f5b9981302fb4e73a98e2d"
+    },
+    {
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+      "blob": "0f24990e7990dea741bb4086c8911a481d1a7a8c",
+      "sha256": "d9640fb24b1eec85de5bb86f5fd1b0a15b64bff8fa6a911cbe37b3646f3e3cc7"
+    },
+    {
+      "path": "scripts/kabuki_input_ownership.py",
+      "blob": "819aa95f0eacbf493c1b71e8ea3ba47d322a60b2",
+      "sha256": "04c8dceac3d5330dd293e6ffa189c6d4584e1346511a2f462e7eef3788c76711"
+    }
+  ]
+}
