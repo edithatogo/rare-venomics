@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import cast
 
 ROOT = Path(__file__).resolve().parents[1]
-PRIVACY_REVISION = "8008037eb6c2d96091d7aa3c693f09c28ca1b516"
+PRIVACY_REVISION = "24656f4c4b4d73fd631d8949414ebc7b5fd3428d"
 HOOKS_PATH = ".githooks"
 CONFIG_KEYS = ("strictHooks.privacyRoot", "strictHooks.privacyPython", "strictHooks.gitleaks")
 VERIFY_COMMAND = [sys.executable, "scripts/verify.py", "--deep"]
