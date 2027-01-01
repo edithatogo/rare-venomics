@@ -170,12 +170,12 @@
     {
       "kind": "implementation",
       "path": "scripts/cii_renovate_readiness.py",
-      "sha256": "2b3438d67b6f47c0234dbba3aff5adacc2b1ab292e7ff789133a0ad37feb046c"
+      "sha256": "ec10f43ac657875f442117ec6f31c77c1ed584dddc33185576c9e30691635ded"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_cii_renovate_readiness.py",
-      "sha256": "9cbdd85a8fb7fb1a735b661e510ed4fc1facb2a85d278028d81212d239311893"
+      "sha256": "75ea59feda427265ecb4cb37543f40c0ec4840c4ed4b109f41871de946c30bf4"
     },
     {
       "kind": "execution",
@@ -265,6 +265,7 @@
     "26 December 2026 Wave 1 serial handoff (on 4d112ab): transfer scripts/searchright_catalogue_receive.py, scripts/tests/test_searchright_catalogue_receive.py, .github/workflows/catalogue-source-refresh.yml, and research/qualification/searchright-catalogue-2026-12-18/ to WP-T08-MEDALLION-CONTRACTS-01 to wire and execute the read-only RV-A1 canary harness. Remains active until live hosted execution on main and source_sha-bound receiving receipts are recorded in Wave 2.",
     "Preserve the original parser acceptance test upon the historical search package receiving handoff. Preserve the former configuration and test digests at their verified source snapshots. PR #469 is a historical receipt for its original scope.",
     "At 0d32b63d28f00fbc7b822aef02c27ee8aedd7464 the implementation pins were scripts/cii_renovate_readiness.py cf24444455d24afde39842f01ab7e0eada3199e9bde0cf0d69c78d63cecc8130 and scripts/tests/test_cii_renovate_readiness.py c3b01227c964f4bf820bae016c40251bd6cc9f9fe2c6adbc34d79ec3608b9944. WP-T08-MEDALLION-CONTRACTS-01 receives the current files to reconcile the frozen publisher workflow approvals from PR #530. Update the live digests and retain the earlier acceptance scope.",
-    "WP-T08-MEDALLION-CONTRACTS-01 maintains the profile and updates its hash here. PR 469 retains its original scope. The prior profile SHA-256 was 414914d719b61f26d7c9ebf8b47644406ecb451d2bce76a213cd29437b2613b8. The previous producer was 9869bb68fd37c573727ab80e8790bd5556e41f37."
+    "WP-T08-MEDALLION-CONTRACTS-01 maintains the profile and updates its hash here. PR 469 retains its original scope. The prior profile SHA-256 was 414914d719b61f26d7c9ebf8b47644406ecb451d2bce76a213cd29437b2613b8. The previous producer was 9869bb68fd37c573727ab80e8790bd5556e41f37.",
+    "At c242957ab42e2873a72521159a048ef3e2fffc2f the live implementation pins were scripts/cii_renovate_readiness.py 2b3438d67b6f47c0234dbba3aff5adacc2b1ab292e7ff789133a0ad37feb046c and scripts/tests/test_cii_renovate_readiness.py 9cbdd85a8fb7fb1a735b661e510ed4fc1facb2a85d278028d81212d239311893. Refresh only the live checksums for the review policy and workflow Python input. Keep the original Searchright receipt and scope."
   ]
 }

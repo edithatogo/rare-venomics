@@ -113,9 +113,15 @@ class TestRealRepositoryAudit(unittest.TestCase):
 
     def test_real_repo_renovate_issue18_triage_dispositions(self) -> None:
         head_sha = _git_head_sha(REPO_ROOT)
-        triage = cii.evaluate_renovate_triage(REPO_ROOT, source_revision=head_sha)
-        self.assertEqual(triage["audit_scope"], "git_commit_tree")
+        pinned = cii.evaluate_renovate_triage(REPO_ROOT, source_revision=head_sha)
+        self.assertEqual(pinned["audit_scope"], "git_commit_tree")
+        self.assertEqual(pinned["source_revision"], head_sha)
+        # Hooks evaluate the staged policy while HEAD still points to the parent.
+        triage = cii.evaluate_renovate_triage(REPO_ROOT)
         self.assertEqual(triage["source_revision"], head_sha)
+        self.assertEqual(triage["dashboard"], pinned["dashboard"])
+        if triage["audit_scope"] == "working_tree_clean":
+            self.assertEqual(triage["updates"], pinned["updates"])
         self.assertEqual(triage["dashboard"]["source_mode"], "bundled_issue18_snapshot")
         self.assertEqual(triage["dashboard"]["issue_number"], 18)
         self.assertEqual(triage["summary"]["total_updates"], 16)
@@ -137,7 +143,7 @@ class TestRealRepositoryAudit(unittest.TestCase):
             ),
             "renovate/backoff-2.x": ("major_python_dep", "held_pinned_contract"),
             "renovate/click-8.x": ("major_python_dep", "held_pinned_contract"),
-            "renovate/diff-cover-12.x": ("major_python_dep", "staged_major_test_required"),
+            "renovate/diff-cover-12.x": ("major_python_dep", "held_pinned_contract"),
             "renovate/major-github-actions": ("major_os_runner", "held_pinned_contract"),
             "renovate/major-reviewed-molecular-source-workflow": (
                 "major_os_runner",
@@ -147,17 +153,27 @@ class TestRealRepositoryAudit(unittest.TestCase):
                 "major_os_runner",
                 "held_pinned_contract",
             ),
-            "renovate/urllib3-2.x": ("minor_patch_tool", "safe_minor_candidate"),
+            "renovate/urllib3-2.x": ("minor_patch_tool", "held_pinned_contract"),
             "renovate/github-actions": ("pinned_ci_action", "held_pinned_contract"),
-            "renovate/ruff-0.x": ("minor_patch_tool", "safe_minor_candidate"),
+            "renovate/ruff-0.x": ("minor_patch_tool", "held_pinned_contract"),
             "renovate/rust-1.x": ("minor_patch_tool", "held_pinned_contract"),
-            "renovate/huggingface-hub-2.x": ("minor_patch_tool", "safe_minor_candidate"),
+            "renovate/huggingface-hub-2.x": ("minor_patch_tool", "held_pinned_contract"),
         }
         for branch, (exp_cat, exp_disp) in expected.items():
             self.assertIn(branch, by_branch)
             self.assertEqual(by_branch[branch]["category"], exp_cat, msg=branch)
             self.assertEqual(by_branch[branch]["disposition"], exp_disp, msg=branch)
 
+        for branch, group in (
+            ("urllib3-2.x", "FAIR derivative runtime"),
+            ("diff-cover-12.x", "reviewed publisher environment"),
+            ("ruff-0.x", "reviewed publisher environment"),
+            ("huggingface-hub-2.x", "reviewed publisher environment"),
+        ):
+            self.assertIn(
+                f"renovate_approval_gate:{group}",
+                by_branch[f"renovate/{branch}"]["policy_triggers"],
+            )
         self.assertIn(
             "renovate_approval_gate:frozen work-package bound workflows",
             by_branch["renovate/major-github-actions"]["policy_triggers"],
@@ -488,13 +504,30 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
                 self.assertEqual(updates[name]["disposition"], "held_pinned_contract")
                 self.assertEqual(updates[name]["policy_triggers"], triggers)
 
-    def test_runtime_update_respects_the_publisher_file_gate(self) -> None:
-        for name, expected in (
-            ("publish-hf.yml", "held_pinned_contract"),
-            ("ungated-fixture.yml", "safe_minor_candidate"),
+    def test_workflow_python_input_and_publisher_file_gates(self) -> None:
+        runtime = "renovate_approval_gate:pinned workflow Python runtime"
+        frozen = "renovate_approval_gate:frozen work-package bound workflows"
+        tree = "renovate_approval_gate:python 3.12-bound tool dependencies"
+        requires = "renovate_approval_gate:pinned requires-python constraints"
+        workflow = "renovate_approval_gate:pinned workflow python versions"
+        project = "renovate_approval_gate:locked CPU projects"
+        for path, gates in (
+            (".github/workflows/advisory-triage.yml", [runtime, workflow]),
+            (".github/workflows/colab-qualification-preflight.yml", [frozen, runtime]),
+            ("tools/triage-routing/pyproject.toml", [project, requires]),
+            ("tools/document-intake/uv.lock", [project]),
+            ("tools/assurance-fair/howfairis-compat/fixtures/runtime.txt", [tree]),
+            ("tools/triage-routing/sub/requirements.txt", [tree]),
+            ("tools/triage-routing-extra/requirements.txt", []),
+            ("pyproject.toml", [requires]),
+            ("other/pyproject.toml", [requires]),
+            ("other/not-pyproject.toml", []),
+            (".github/workflows/publish-hf.yml", [frozen, runtime]),
+            (".github/workflows/ungated-fixture.yml", [runtime]),
+            (".github/actions/setup/action.yaml", [runtime]),
+            ("external/requirements.txt", []),
         ):
-            with self.subTest(workflow=name):
-                path = f".github/workflows/{name}"
+            with self.subTest(path=path):
                 dashboard = f"""## Awaiting Schedule
 
  - [ ] <!-- unschedule-branch=renovate/runtime -->chore(deps): update dependency python to v3.12.17
@@ -511,12 +544,210 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
                 (row,) = audit["updates"]
                 self.assertEqual(row["source_files"], [path])
                 self.assertEqual(row["current_version"], "3.12.16")
-                self.assertEqual(row["disposition"], expected)
                 self.assertEqual(
-                    "renovate_approval_gate:frozen work-package bound workflows"
-                    in row["policy_triggers"],
-                    name == "publish-hf.yml",
+                    row["disposition"], "held_pinned_contract" if gates else "safe_minor_candidate"
                 )
+                self.assertEqual(
+                    [p for p in row["policy_triggers"] if p.startswith("renovate_approval_gate:")],
+                    gates,
+                )
+
+    def test_cargo_reports_check_workspace_approvals_without_python_floors(self) -> None:
+        for path, pinned in (
+            ("tools/sesame-rs/Cargo.toml", True),
+            ("tools/sesame-rs/crates/meth-io/Cargo.toml", True),
+            ("tools/sesame-rs/Cargo.lock", True),
+            ("other/Cargo.toml", False),
+        ):
+            with self.subTest(path=path):
+                dashboard = f"""## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/flate2-2.x -->chore(deps): update dependency flate2 to v2
+
+## Detected Dependencies
+
+<details><summary>{path} (1)</summary>
+
+ - `flate2 1.1.11`
+
+</details>
+"""
+                audit = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=dashboard)
+                (row,) = audit["updates"]
+                self.assertEqual(row["source_files"], [path])
+                self.assertEqual(row["current_version"], "1.1.11")
+                self.assertEqual(row["category"], "cargo_dependency")
+                self.assertEqual(row["python_floor_status"], "not_applicable_non_python")
+                self.assertEqual(audit["summary"]["by_category"]["cargo_dependency"], 1)
+                self.assertEqual(
+                    row["disposition"],
+                    "held_pinned_contract" if pinned else "held_dashboard_review",
+                )
+                self.assertFalse(any("python" in s for s in row["policy_triggers"]))
+                self.assertEqual(
+                    "renovate_approval_gate:reviewed detection runtime" in row["policy_triggers"],
+                    pinned,
+                )
+
+    def test_unpinned_minor_update_with_several_sources_requires_review(self) -> None:
+        for other, category in (
+            ("lib/Cargo.toml", "unresolved_update"),
+            ("lib/requirements.txt", "minor_patch_tool"),
+        ):
+            with self.subTest(other=other):
+                dashboard = f"""## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/sample -->Update dependency sample to v1.0.2
+
+## Detected Dependencies
+
+<details><summary>root/requirements.txt (1)</summary>
+
+ - `sample 1.0.1`
+
+</details>
+<details><summary>{other} (1)</summary>
+
+ - `sample 1.0.1`
+
+</details>
+"""
+                report = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=dashboard)
+                (row,) = report["updates"]
+                self.assertEqual(row["category"], category)
+                self.assertEqual(row["disposition"], "held_dashboard_review")
+                self.assertIn("ambiguous_dashboard_sources", row["policy_triggers"])
+                self.assertEqual(len(row["possible_sources"]), 2)
+
+    def test_non_runtime_dependency_in_a_python_project_does_not_match_requires_python(
+        self,
+    ) -> None:
+        for path, held in (
+            ("tools/triage-routing/sub/pyproject.toml", True),
+            ("other/pyproject.toml", False),
+        ):
+            with self.subTest(path=path):
+                dashboard = f"""## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/pkg -->chore(deps): update dependency sample to v1.0.2
+
+## Detected Dependencies
+
+<details><summary>{path} (1)</summary>
+
+ - `sample 1.0.1`
+
+</details>
+"""
+                audit = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=dashboard)
+                (row,) = audit["updates"]
+                self.assertEqual(row["source_files"], [path])
+                self.assertEqual(
+                    [p for p in row["policy_triggers"] if p.startswith("renovate_approval_gate:")],
+                    ["renovate_approval_gate:python 3.12-bound tool dependencies"] if held else [],
+                )
+                self.assertEqual(
+                    row["disposition"], "held_pinned_contract" if held else "safe_minor_candidate"
+                )
+
+    def test_dashboard_keeps_groups_and_pending_entries_without_detected_files(self) -> None:
+        dashboard = """## Pending Approval
+
+ - [ ] <!-- approve-branch=renovate/pinned-workflow-python-runtime -->Update dependency python to v3.13
+ - [ ] <!-- approve-branch=renovate/major-github-actions -->Update github-actions (major) (`actions/download-artifact`, `ubuntu`)
+ - [ ] <!-- approve-branch=renovate/group -->chore(deps): update pinned workflow Python runtime
+ - [ ] <!-- approve-all-pending-prs -->Create all pending PRs
+
+## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/group2 -->Update frozen work-package bound workflows
+"""
+        report = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=dashboard)
+        summary = report["summary"]
+        self.assertEqual(summary["total_updates"], 4)
+        self.assertEqual(summary["by_section"], {"pending_approval": 3, "awaiting_schedule": 1})
+        self.assertEqual(summary["by_category"]["unresolved_update"], 3)
+        self.assertEqual(summary["by_disposition"]["held_dashboard_review"], 4)
+        for key in ("by_category", "by_disposition", "by_section"):
+            self.assertEqual(sum(summary[key].values()), 4)
+        for row in report["updates"]:
+            with self.subTest(branch=row["branch"]):
+                self.assertEqual(row["source_files"], [])
+                self.assertEqual(row["disposition"], "held_dashboard_review")
+                if row["section"] == "pending_approval":
+                    self.assertIn("pending_dashboard_approval", row["policy_triggers"])
+                if row["category"] == "unresolved_update":
+                    self.assertIn("unresolved_update_title", row["policy_triggers"])
+                    self.assertIsNone(row["target_version"])
+                    self.assertIsNone(row["package"])
+                else:
+                    self.assertEqual(row["package"], "python")
+                    self.assertEqual(row["target_version"], "3.13")
+
+    def test_multiple_python_versions_stay_attributed_to_their_own_sources(self) -> None:
+        dashboard = """## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/python -->Update dependency python to v3.15.3
+
+## Detected Dependencies
+
+<details><summary>tools/triage-routing/pyproject.toml (1)</summary>
+
+ - `python &gt;=3.12,&lt;3.13`
+
+</details>
+
+<details><summary>.github/workflows/advisory-triage.yml (1)</summary>
+
+ - `python 3.12.16`
+
+</details>
+
+<details><summary>.github/workflows/ci.yml (1)</summary>
+
+ - `python 3.15.2`
+
+</details>
+"""
+        report = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=dashboard)
+        (row,) = report["updates"]
+        self.assertIsNone(row["current_version"])
+        self.assertEqual(row["source_files"], [])
+        self.assertEqual(
+            {p["file"]: p["current"] for p in row["possible_sources"]},
+            {
+                ".github/workflows/advisory-triage.yml": "3.12.16",
+                ".github/workflows/ci.yml": "3.15.2",
+                "tools/triage-routing/pyproject.toml": "&gt;=3.12,&lt;3.13",
+            },
+        )
+        self.assertIn("ambiguous_dashboard_sources", row["policy_triggers"])
+        self.assertIn("renovate_approval_gate:locked CPU projects", row["policy_triggers"])
+        self.assertIn(
+            "renovate_approval_gate:pinned workflow Python runtime", row["policy_triggers"]
+        )
+        self.assertEqual(row["disposition"], "held_pinned_contract")
+
+    def test_missing_scheduled_version_and_external_dashboard_replay(self) -> None:
+        dashboard = """## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/pinned-workflow-python-runtime -->Update dependency python to v3.13
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            audit = cii.audit_cii_readiness(root, observed_date="2027-01-01")
+            triage = cii.evaluate_renovate_triage(
+                root, dashboard_markdown=dashboard, observed_date="2027-01-01"
+            )
+            (row,) = triage["updates"]
+            self.assertEqual(row["disposition"], "held_dashboard_review")
+            self.assertIn("missing_dashboard_evidence", row["policy_triggers"])
+            readme = cii.render_readme(audit, triage)
+            self.assertNotIn("--source-revision", readme)
+            self.assertIn("--renovate-dashboard ./dashboard.md", readme)
+            self.assertIn("--observed-date 2027-01-01", readme)
+            self.assertIn(triage["dashboard"]["markdown_sha256"], readme)
+            self.assertLessEqual(max(map(len, readme.splitlines())), 80)
 
     def test_aligned_rust_without_an_approval_rule_remains_a_minor_candidate(self) -> None:
         candidate = cii.RenovateCandidate(
@@ -548,12 +779,18 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
  - [ ] <!-- approve-all-pending-prs -->Create all pending PRs
  - [ ] <!-- approve-branch=renovate/reviewed-molecular-source-workflow -->chore(deps): update dependency ubuntu to v26
  - [ ] <!-- approve-branch=renovate/reviewed-v01-publication-workflow -->chore(deps): update dependency ubuntu to v26
- - [ ] <!-- approve-branch=renovate/runner-major -->chore(deps): update dependency ubuntu to v26
- - [ ] <!-- approve-branch=renovate/checkout-major -->chore(deps): update actions/checkout action to v5
- - [ ] <!-- approve-branch=renovate/checkout-minor -->chore(deps): update actions/checkout action to v4.2.0
- - [ ] <!-- approve-branch=renovate/httpx2-major -->chore(deps): update dependency httpx2 to v3.0.0
- - [ ] <!-- approve-branch=renovate/unmapped-major -->chore(deps): update dependency requests-extra to v2.0.0
- - [ ] <!-- approve-branch=renovate/unmapped-minor -->chore(deps): update dependency requests-extra to v1.2.1
+
+## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/runner-major -->chore(deps): update dependency ubuntu to v26
+ - [ ] <!-- unschedule-branch=renovate/checkout-major -->chore(deps): update actions/checkout action to v5
+ - [ ] <!-- unschedule-branch=renovate/checkout-minor -->chore(deps): update actions/checkout action to v4.2.0
+ - [ ] <!-- unschedule-branch=renovate/httpx2-major -->chore(deps): update dependency httpx2 to v3.0.0
+ - [ ] <!-- unschedule-branch=renovate/unmapped-major -->chore(deps): update dependency requests-extra to v2.0.0
+ - [ ] <!-- unschedule-branch=renovate/unmapped-minor -->chore(deps): update dependency requests-extra to v1.2.1
+
+## Pending Approval
+
  - [ ] <!-- approve-branch=renovate/rust-aligned -->chore(deps): update rust to v1.95.0
  - [ ] <!-- approve-branch=renovate/fair-fallback -->chore(deps): update dependency urllib3 to v2.8.1
 
@@ -580,11 +817,15 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
 
 </details>
 """
-        triage = cii.evaluate_renovate_triage(
+        pinned = cii.evaluate_renovate_triage(
             REPO_ROOT,
             dashboard_markdown=custom_dashboard,
             source_revision=head_sha,
         )
+        triage = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=custom_dashboard)
+        self.assertEqual(triage["dashboard"], pinned["dashboard"])
+        if triage["audit_scope"] == "working_tree_clean":
+            self.assertEqual(triage["updates"], pinned["updates"])
         self.assertEqual(triage["dashboard"]["source_mode"], "external_markdown_file")
         self.assertIsNone(triage["dashboard"]["observed_at_utc"])
         by_branch = {u["branch"]: u for u in triage["updates"]}
@@ -615,8 +856,16 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
         )
         self.assertEqual(
             by_branch["renovate/httpx2-major"]["disposition"],
-            "staged_major_test_required",
+            "held_pinned_contract",
         )
+        for branch, group in (
+            ("httpx2-major", "reviewed publisher environment"),
+            ("fair-fallback", "FAIR derivative runtime"),
+            ("hf-fallback", "reviewed publisher environment"),
+        ):
+            row = by_branch[f"renovate/{branch}"]
+            self.assertEqual(row["disposition"], "held_pinned_contract")
+            self.assertIn(f"renovate_approval_gate:{group}", row["policy_triggers"])
         self.assertEqual(
             by_branch["renovate/unmapped-major"]["disposition"],
             "staged_major_test_required",
@@ -801,6 +1050,7 @@ class TestCliDeterminismAndOverwriteRefusal(unittest.TestCase):
                 "chore(deps): update dependency urllib3 to v2.8.1\n",
                 encoding="utf-8",
             )
+            dash_file.write_bytes(dash_file.read_bytes().replace(b"\n", b"\r\n"))
             out_dir = base / "out2"
             with redirect_stdout(io.StringIO()):
                 rc_ok = cii.main(
@@ -821,6 +1071,15 @@ class TestCliDeterminismAndOverwriteRefusal(unittest.TestCase):
             )
             self.assertEqual(triage_data["dashboard"]["source_mode"], "external_markdown_file")
             self.assertEqual(triage_data["summary"]["total_updates"], 1)
+            readme = (out_dir / cii.README_ARTIFACT_NAME).read_text()
+            self.assertIn(f"--source-revision {head_sha}", readme)
+            self.assertIn("--renovate-dashboard ./dashboard.md", readme)
+            self.assertIn(triage_data["dashboard"]["markdown_sha256"], readme)
+            self.assertEqual(
+                triage_data["dashboard"]["markdown_sha256"],
+                cii._sha256_bytes(dash_file.read_bytes()),
+            )
+            self.assertLessEqual(max(map(len, readme.splitlines())), 80)
 
 
 if __name__ == "__main__":

@@ -15,7 +15,7 @@ import time
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Final, Literal, TypedDict, cast
+from typing import Final, Literal, TypedDict, TypeGuard, cast
 
 from qualification_manifest import (
     CohortControls,
@@ -177,6 +177,101 @@ AGGREGATE_STAGE_PRIMARY_FILES: Final[dict[str, str]] = {
 }
 
 
+# Defaults of the eight registered synthetic workers. A repeated passing row
+# must not replace a missing negative control, even when the count is right.
+_DESIGNS: Final[dict[str, tuple[str, str, tuple[str, ...]]]] = {
+    "t03_cross_disease_inference": (
+        "scenarios",
+        "scenario",
+        (
+            "kabuki_sotos_shared",
+            "sotos_weaver_divergent_ontology_gain",
+            "reciprocal_dosage_mirror",
+            "shared_control_dependence_blocked",
+        ),
+    ),
+    "t03_provenance_adapter": (
+        "scenarios",
+        "scenario_name",
+        (
+            "clean_independent_concordant",
+            "shared_control_overlap",
+            "small_arm_and_assay_defects",
+            "divergent_distinct_transfer",
+        ),
+    ),
+    "t03_shared_control_contrasts": (
+        "checks",
+        "name",
+        (
+            "null_sum_exact_t_calibrated",
+            "null_sum_naive_inflated",
+            "null_diff_exact_t_calibrated",
+            "null_diff_naive_overconservative",
+            "null_omnibus_pooled_exact_f_calibrated",
+            "null_omnibus_naive_inflated",
+            "welch_omnibus_finite_df_held",
+            "mirror_null_exact_vs_naive_separation",
+            "reciprocal_panel_denominators_and_mirror_recovery",
+            "three_arm_panel_denominators_preserved",
+        ),
+    ),
+    "t04_hierarchical_calibration": (
+        "regimes",
+        "regime",
+        (
+            "homogeneous_shared",
+            "moderate_heterogeneity",
+            "discordant_negative_transfer_trap",
+            "small_k_sparse",
+        ),
+    ),
+    "t04_incremental_refit_sensitivity": (
+        "scenarios",
+        "scenario",
+        (
+            "stable_incremental_refit",
+            "prior_conflict_sign_flip",
+            "loso_single_outlier_study",
+            "borderline_interval_instability",
+        ),
+    ),
+    "t04_negative_transfer_guard": (
+        "regimes",
+        "regime",
+        (
+            "well_specified_multi_source",
+            "poisoned_regulatory_source",
+            "adversarial_misspecified_prior",
+        ),
+    ),
+    "t04_sbc_gradient_audit": (
+        "scenarios",
+        "scenario",
+        (
+            "well_calibrated_normal_normal",
+            "missing_jacobian_negative_control",
+            "under_dispersed_collapsed_tau_negative_control",
+            "location_biased_unscaled_se_negative_control",
+        ),
+    ),
+    "t04_derivative_hmc_audit": (
+        "funnel_regimes",
+        "regime",
+        (
+            "low_information_neals_funnel",
+            "high_information_data_dominated",
+        ),
+    ),
+}
+
+_PRIMARY: Final = {
+    **AGGREGATE_STAGE_PRIMARY_FILES,
+    "t03_cross_disease_inference": "cross-disease-qualification.json",
+    "t04_hierarchical_calibration": "t04-calibration-report.json",
+}
+
+
 class ArtifactDigest(TypedDict):
     """SHA-256 digest and size metadata for an emitted stage artifact."""
 
@@ -270,6 +365,8 @@ def find_promotion_violations(
             key = str(raw_key)
             key_path = f"{prefix}.{key}" if prefix else key
             key_lower = key.lower()
+            if key_lower in ("admits_real_cohorts", "real_clinical_data") and item is not False:
+                violations.append(f"synthetic_scope_violation:{key_path}")
             if "promote" in key_lower or "promotion" in key_lower:
                 checked += 1
                 if item is not False:
@@ -297,6 +394,645 @@ def _as_list(value: object) -> list[object] | None:
     if isinstance(value, list):
         return cast(list[object], value)
     return None
+
+
+def _bounded(value: object, upper: float = sys.float_info.max) -> TypeGuard[int | float]:
+    # Comparing before any float conversion also handles unusually large JSON integers.
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and 0 <= value <= upper
+
+
+def _count(value: object, expected: int) -> bool:
+    return type(value) is int and value == expected
+
+
+def _rows(value: object) -> list[dict[str, object]]:
+    return [_as_dict(row) or {} for row in _as_list(value) or []]
+
+
+def _unique_ids(rows: list[dict[str, object]], key: str, size: int) -> bool:
+    ids = [row.get(key) for row in rows]
+    return len(ids) == size and all(isinstance(v, str) and v for v in ids) and len(set(ids)) == size
+
+
+def _family(value: object, size: int, tested: int) -> bool:
+    data = _as_dict(value) or {}
+    return (
+        _count(data.get("family_size"), size)
+        and _count(data.get("tested_count"), tested)
+        and _count(data.get("missing_count"), size - tested)
+    )
+
+
+def _region_comparison(value: object, label: str) -> bool:
+    """The 25 synthetic regions stay in both families, including held rows."""
+    data = _as_dict(value) or {}
+    rows = _rows(data.get("regions"))
+    counts = _as_dict(data.get("counts")) or {}
+    held = label == "held_dependence_blocked"
+    classes = (
+        {"reciprocal_mirror", "same_direction_concordant", "asymmetric_dosage", "unresolved"}
+        if label == "reciprocal_mirror"
+        else {"shared_concordant", "disease_divergent", "unresolved_insufficient_evidence"}
+    )
+    if not (
+        _count(data.get("n_regions"), 25)
+        and _unique_ids(rows, "region_id", 25)
+        and {row["region_id"] for row in rows} == {f"chr1_bin_{i:03d}" for i in range(1, 26)}
+        and data.get("independent_replication_admitted") is (not held)
+        and all(row.get("classification") == label for row in rows)
+        and set(counts) == classes | {"held_dependence_blocked", "held_unmatched_region"}
+        and _count(counts.get(label), 25)
+        and all(_count(n, 0) for key, n in counts.items() if key != label)
+    ):
+        return False
+    groups = (
+        ("bh_mirror_summary", "bh_same_direction_summary")
+        if label == "reciprocal_mirror"
+        else ("bh_summary", "bh_shared_summary")
+    )
+    for key in groups:
+        family = _as_dict(data.get(key)) or {}
+        results = _rows(family.get("results"))
+        if not (
+            _family(family, 25, 0 if held else 25)
+            and len(results) == 25
+            and all(
+                _count(row.get("index"), i)
+                and row.get("disposition") == ("missing_none" if held else "tested")
+                for i, row in enumerate(results)
+            )
+        ):
+            return False
+    return True
+
+
+def _panel_family(
+    value: object, expected: dict[str, bool], probabilities: dict[str, object] | None = None
+) -> bool:
+    """Check synthetic correction families by locus, including the untested rows."""
+    family = _as_dict(value) or {}
+    entries = _rows(family.get("entries"))
+    if not (
+        _family(family, len(expected), sum(expected.values()))
+        and _unique_ids(entries, "locus_id", len(expected))
+    ):
+        return False
+    for entry in entries:
+        tested = expected.get(str(entry["locus_id"]))
+        if tested is None:
+            return False
+        if (
+            probabilities is not None
+            and entry.get("p_value") != probabilities[str(entry["locus_id"])]
+        ):
+            return False
+        for key in ("p_value", "q_bh"):
+            if key not in entry or not (_bounded(entry[key], 1) if tested else entry[key] is None):
+                return False
+    return True
+
+
+def _omnibus(item: dict[str, object], mode: str, arms: int) -> bool:
+    """A held Welch F test must not carry any pooled test result."""
+    if not _count(item.get("df_num"), arms):
+        return False
+    if mode == "welch":
+        return item.get("omnibus_f_status") == "welch_omnibus_held" and all(
+            key in item and item[key] is None
+            for key in ("df_denom", "hotelling_f_exact", "p_hotelling_f_exact")
+        )
+    return (
+        item.get("omnibus_f_status") == "pooled_exact_f"
+        and item.get("df_denom") == 66.0
+        and _bounded(item.get("hotelling_f_exact"))
+        and _bounded(item.get("p_hotelling_f_exact"), 1)
+    )
+
+
+def _panels(report: dict[str, object]) -> bool:
+    for key, mode in (
+        ("three_arm_panel_welch", "welch"),
+        ("three_arm_panel_pooled", "pooled"),
+        ("reciprocal_panel", "welch"),
+    ):
+        reciprocal = key == "reciprocal_panel"
+        prefix = "chr7" if reciprocal else "chr1_arm3"
+        groups = (
+            {"mirror": 15, "asym": 10, "same": 10, "null": 20, "missing": 5}
+            if reciprocal
+            else {"mirror": 2, "shared": 2, "div": 2, "null": 4, "missing": 2}
+        )
+        expected = {
+            f"{prefix}_{group}_{i:02d}": group != "missing"
+            for group, size in groups.items()
+            for i in range(1, size + 1)
+        }
+        status = "pooled_exact_f" if mode == "pooled" else "welch_omnibus_held"
+        panel = _as_dict(report.get(key)) or {}
+        loci = _rows(panel.get("loci"))
+        if not (
+            _family(panel, len(expected), sum(expected.values()))
+            and _unique_ids(loci, "locus_id", len(expected))
+            and panel.get("variance_mode") == mode
+            and panel.get("omnibus_f_status") == status
+        ):
+            return False
+        probabilities: dict[str, object] = {}
+        for row in loci:
+            locus = str(row["locus_id"])
+            tested = expected.get(locus)
+            omnibus = _as_dict(row.get("omnibus")) or {}
+            if (
+                tested is None
+                or row.get("tested") is not tested
+                or row.get("variance_mode") != mode
+                or "omnibus" not in row
+                or (tested and not _omnibus(omnibus, mode, 2 if reciprocal else 3))
+                or (not tested and row["omnibus"] is not None)
+            ):
+                return False
+            probabilities[locus] = omnibus.get("p_hotelling_f_exact")
+        for name in ("bh_omnibus", "bh_difference", "bh_sum"):
+            available = mode == "pooled" if name == "bh_omnibus" else reciprocal
+            if name not in panel or not (
+                _panel_family(
+                    panel[name], expected, probabilities if name == "bh_omnibus" else None
+                )
+                if available
+                else panel[name] is None
+            ):
+                return False
+    return True
+
+
+# Fixed software fixtures only. A consistent sum within a changed scenario
+# cannot establish whether the registered case actually ran.
+@dataclass(frozen=True)
+class _SyntheticDecision:
+    disposition: str
+    reason: str
+    cohorts: tuple[str, ...]
+    counts: tuple[int, int, int]
+    coverage: float
+
+
+_DECISIONS: Final = {
+    "clean_independent_concordant": _SyntheticDecision(
+        "p1_extension",
+        "independent_shared_concordance_supports_p1_extension",
+        ("SYN_KABUKI_REF_01", "SYN_SOTOS_IND_01"),
+        (10, 2, 8),
+        0.85,
+    ),
+    "shared_control_overlap": _SyntheticDecision(
+        "supporting_context_only",
+        "shared_control_joint_contrast_lacks_independent_replication",
+        ("SYN_GSE74432_SOTOS", "SYN_GSE74432_WEAVER"),
+        (8, 4, 8),
+        0.86,
+    ),
+    "small_arm_and_assay_defects": _SyntheticDecision(
+        "hold_or_stop",
+        "insufficient_region_coverage_or_tested_family",
+        ("SYN_FIBRO_LOWCOV_01", "SYN_SOTOS_EPIC_POOL", "SYN_TBRS_SMALL_01"),
+        (1, 0, 5),
+        0.28,
+    ),
+    "divergent_distinct_transfer": _SyntheticDecision(
+        "p2_combined_e5_e6",
+        "distinct_cross_disease_transfer_and_divergence_verified",
+        ("SYN_SOTOS_EXT_02", "SYN_WEAVER_EXT_02"),
+        (7, 9, 8),
+        0.88,
+    ),
+}
+
+
+def _decision(case: str, row: dict[str, object], graph: dict[str, object]) -> bool:
+    """Do not infer an N2 handoff from the outer success flag."""
+    decision = _as_dict(row.get("n2_decision")) or {}
+    design = _DECISIONS[case]
+    cohorts = list(design.cohorts)
+    independent = design.disposition in {"p1_extension", "p2_combined_e5_e6"}
+    joint = case == "shared_control_overlap"
+    summary = _as_dict(graph.get("summary")) or {}
+    assessments = _rows(graph.get("cohort_assessments"))
+    if not (
+        graph.get("cohort_nodes") == cohorts
+        and _count(summary.get("n_cohorts"), len(cohorts))
+        and _unique_ids(assessments, "cohort_id", len(cohorts))
+        and all(
+            item["cohort_id"] in cohorts
+            and item.get("admitted_as_independent_replication") is independent
+            and item.get("requires_joint_model") is joint
+            for item in assessments
+        )
+    ):
+        return False
+    for kind, present in (
+        ("independent", independent),
+        ("blocked", not independent),
+        ("joint_model_required", joint),
+    ):
+        ids = cohorts if present else []
+        field = kind.removesuffix("_required")
+        if not (
+            graph.get(kind + "_cohort_ids") == ids
+            and _count(summary.get("n_" + kind + "_cohorts"), len(ids))
+            and _count(decision.get("n_" + field + "_cohorts"), len(ids))
+        ):
+            return False
+    shared, divergent, unresolved = design.counts
+    total = sum(design.counts)
+    return (
+        _count(decision.get("schema_version"), 1)
+        and decision.get("disposition") == row.get("observed_disposition") == design.disposition
+        and decision.get("decision_reason") == design.reason
+        and decision.get("admits_real_cohorts") is False
+        and decision.get("promotes_t03_results") is False
+        and decision.get("e5_e6_handoff_eligible") is (case == "divergent_distinct_transfer")
+        and decision.get("coverage_gate_passed") is (design.disposition != "hold_or_stop")
+        and decision.get("independent_provenance_gate_passed") is independent
+        and decision.get("joint_covariance_gate_passed") is True
+        and decision.get("reference_region_coverage") == design.coverage
+        and _count(decision.get("n_tested_regions"), total)
+        and _count(decision.get("n_shared_concordant"), shared)
+        and _count(decision.get("n_disease_divergent"), divergent)
+        and _count(decision.get("n_unresolved"), unresolved)
+        and decision.get("concordant_fraction") == round(shared / total, 6)
+        and type(decision.get("divergent_fraction")) is float
+        and decision.get("divergent_fraction") == round(divergent / total, 6)
+    )
+
+
+def _calibration(row: dict[str, object]) -> bool:
+    size = 3 if row["regime"] == "small_k_sparse" else 5
+    holdout = _as_dict(row.get("holdout")) or {}
+    models = _as_dict(holdout.get("models")) or {}
+    if not (
+        _count(row.get("k"), size)
+        and _count(holdout.get("k_studies"), size)
+        and _count(holdout.get("n_holdouts"), size)
+        and holdout.get("baseline_model") == "zero_null_baseline"
+        and set(models)
+        == {
+            "complete_pooling",
+            "hierarchical_dl",
+            "hierarchical_pm",
+            "selective_pooling",
+            "zero_null_baseline",
+        }
+    ):
+        return False
+    for name, item in models.items():
+        model = _as_dict(item) or {}
+        if not (
+            model.get("model") == name
+            and _count(model.get("n_holdouts"), size)
+            and _bounded(model.get("rmse"))
+        ):
+            return False
+        if name in {"hierarchical_pm", "selective_pooling"}:
+            prefix = "pm" if name == "hierarchical_pm" else "selective"
+            expected = (
+                name == "hierarchical_pm" and row["regime"] == "discordant_negative_transfer_trap"
+            )
+            if not (
+                _bounded(row.get(prefix + "_loso_rmse"))
+                and row.get(prefix + "_loso_rmse") == model["rmse"]
+                and model.get("negative_transfer_detected") is expected
+                and row.get(prefix + "_negative_transfer") is expected
+            ):
+                return False
+    return True
+
+
+def _refit(row: dict[str, object]) -> bool:
+    check = _as_dict(row.get("refit_check")) or {}
+    regions = _as_dict(check.get("regions")) or {}
+    audit = _as_dict(row.get("sensitivity_audit")) or {}
+    assessed = _as_dict(audit.get("regions")) or {}
+    stable = row["scenario"] == "stable_incremental_refit"
+    expected = {
+        "stable_incremental_refit": {"reg_stable_1", "reg_stable_2"},
+        "prior_conflict_sign_flip": {"reg_prior_conflict"},
+        "loso_single_outlier_study": {"reg_outlier"},
+        "borderline_interval_instability": {"reg_borderline"},
+    }[str(row["scenario"])]
+    size = len(expected)
+    tol = 1e-12
+    if not (
+        _count(check.get("n_regions"), size)
+        and set(regions) == expected
+        and check.get("naive_pooling_drift_detected") is True
+        and check.get("tol") == tol
+        and _bounded(check.get("max_abs_diff"), tol)
+        and _bounded(check.get("max_order_permutation_diff"), tol)
+        and _count(audit.get("n_regions"), size)
+        and set(regions) == set(assessed)
+        and _count(audit.get("n_admitted_stable"), size if stable else 0)
+        and _count(audit.get("n_held_unstable"), 0 if stable else size)
+    ):
+        return False
+    for key, item in regions.items():
+        region = _as_dict(item) or {}
+        detail = _as_dict(assessed[key]) or {}
+        status = "admitted_sensitivity_stable" if stable else "held_prior_or_study_unstable"
+        if not (
+            region.get("region_id") == detail.get("region_id") == key
+            and detail.get("status") == status
+            and detail.get("interval_exclusion_stable") is stable
+            and _count(detail.get("prior_sign_flip_count"), int(key == "reg_prior_conflict"))
+            and _count(detail.get("loso_sign_flip_count"), int(key == "reg_outlier"))
+            and (key != "reg_outlier" or detail.get("most_influential_study_id") == "S3_OUTLIER")
+            and _bounded(region.get("order_permutation_diff"), tol)
+        ):
+            return False
+        for suffix, metric in (("theta_hat", "abs_diff_theta"), ("post_var", "abs_diff_var")):
+            joint = region.get("joint_" + suffix)
+            prior = region.get("sequential_" + suffix)
+            diff = region.get(metric)
+            if not (
+                type(joint) is float
+                and type(prior) is float
+                and _bounded(diff, tol)
+                and abs(joint - prior) == diff
+            ):
+                return False
+    return True
+
+
+def _predictive_control(scenario: object, predictive: dict[str, object]) -> bool:
+    """Require the triggering ratio for the registered predictive failure."""
+    variance = predictive.get("variance_ratio")
+    chi2 = predictive.get("chi2_ratio")
+    collapsed = scenario == "under_dispersed_collapsed_tau_negative_control"
+    biased = scenario == "location_biased_unscaled_se_negative_control"
+    calibrated = not (collapsed or biased)
+    return (
+        predictive.get("calibrated") is calibrated
+        and predictive.get("status")
+        == ("ppc_calibrated" if calibrated else "ppc_misspecified_flagged")
+        and _count(predictive.get("k_studies"), 8)
+        and _count(predictive.get("n_draws"), 400)
+        and predictive.get("ratio_low") == 0.40
+        and predictive.get("ratio_high") == 2.50
+        and _bounded(variance)
+        and variance >= 0.40
+        and (variance > 2.50) is collapsed
+        and _bounded(chi2)
+        and chi2 >= 0.40
+        and (chi2 > 2.50) is not calibrated
+    )
+
+
+def _calibration_audits(row: dict[str, object]) -> bool:
+    gradient = _as_dict(row.get("gradient_audit")) or {}
+    points = _rows(gradient.get("points"))
+    simulation = _as_dict(row.get("sbc_audit")) or {}
+    parameters = _as_dict(simulation.get("parameters")) or {}
+    predictive = _as_dict(row.get("ppc_audit")) or {}
+    calibrated = row["scenario"] == "well_calibrated_normal_normal"
+    gradient_ok = row["scenario"] != "missing_jacobian_negative_control"
+    status = "admitted_offline_qualified" if calibrated else "held_negative_control_detected"
+    if not (
+        row.get("observed_status") == row.get("expected_status") == status
+        and gradient.get("passed") is gradient_ok
+        and _count(gradient.get("n_points"), 6)
+        and len(points) == 6
+        and all(
+            _count(p.get("point_index"), i) and p.get("passed") is gradient_ok
+            for i, p in enumerate(points)
+        )
+        and _predictive_control(row["scenario"], predictive)
+        and simulation.get("calibrated") is calibrated
+        and set(parameters) == {"mu", "eta", *(f"theta_{i}" for i in range(5))}
+    ):
+        return False
+    passed = 0
+    for name, item in parameters.items():
+        param = _as_dict(item) or {}
+        flag = param.get("uniformity_passed")
+        if param.get("parameter") != name or not isinstance(flag, bool):
+            return False
+        passed += int(flag)
+    return (
+        _count(simulation.get("n_parameters_passed"), passed)
+        and _count(simulation.get("n_parameters_failed"), len(parameters) - passed)
+        and calibrated == (passed == len(parameters))
+    )
+
+
+def _provenance(report: dict[str, object], names: tuple[str, ...]) -> bool:
+    cases = _as_dict(report.get("scenarios")) or {}
+    if set(cases) != set(names):
+        return False
+    for name, item in cases.items():
+        row = _as_dict(item) or {}
+        graph = _as_dict(row.get("provenance_graph")) or {}
+        if not (
+            row.get("scenario_name") == name
+            and _decision(name, row, graph)
+            and graph.get("admits_real_cohorts") is False
+            and graph.get("promotes_t03_results") is False
+            and isinstance(row.get("expected_disposition"), str)
+            and row.get("expected_disposition") == row.get("observed_disposition")
+            and all(
+                _as_list(row.get("expected_" + key + "_cohorts")) is not None
+                and row.get("expected_" + key + "_cohorts")
+                == row.get("observed_" + key + "_cohorts")
+                == graph.get(key + "_cohort_ids")
+                for key in ("independent", "blocked")
+            )
+        ):
+            return False
+    return True
+
+
+# Each negative control has a distinct reason and provenance path. Counting
+# the failures alone would allow substitution of one control for another.
+_GUARD_VIOLATIONS: Final[dict[str, tuple[str, str, list[str]] | None]] = {
+    "clean_version_bound_graph": None,
+    "direct_outcome_leak_control": (
+        "direct_outcome_tag",
+        "well_go_GO_CHROMATIN_01",
+        ["well_go_GO_CHROMATIN_01", "held_out_disease_outcome"],
+    ),
+    "transitive_aggregator_leak_control": (
+        "transitive_outcome_path",
+        "well_go_GO_CHROMATIN_02",
+        ["well_go_GO_CHROMATIN_02", "prov_leaky_leaf", "aggregator_bridge", "outcome_hpo_heldout"],
+    ),
+    "provenance_cycle_control": (
+        "provenance_cycle",
+        "cyc_beta",
+        ["cyc_alpha", "cyc_beta", "cyc_alpha"],
+    ),
+    "unfrozen_source_control": ("unversioned_source", "go", ["go"]),
+}
+
+
+def _guarded_control(name: str, row: dict[str, object]) -> bool:
+    expected = _GUARD_VIOLATIONS[name]
+    clean = expected is None
+    violations = _as_list(row.get("violations"))
+    if violations is None or len(violations) != int(not clean):
+        return False
+    if expected is not None:
+        item = _as_dict(violations[0]) or {}
+        if (item.get("violation_type"), item.get("subject_id"), item.get("path")) != expected:
+            return False
+    return (
+        row.get("passed") is clean
+        and row.get("fail_closed") is (not clean)
+        and row.get("cycle_detected") is (name == "provenance_cycle_control")
+        and _count(row.get("direct_leak_count"), int(name == "direct_outcome_leak_control"))
+        and _count(
+            row.get("transitive_leak_count"), int(name == "transitive_aggregator_leak_control")
+        )
+    )
+
+
+def _predictions(arms: dict[str, object], expected: bool, regime: object) -> bool:
+    studies = {f"SYN_{side}_{i:02d}" for side in ("NEG", "POS") for i in range(1, 5)}
+    for name, item in arms.items():
+        arm = _as_dict(item) or {}
+        predictions = _rows(arm.get("predictions"))
+        if not (
+            arm.get("arm") == name
+            and _count(arm.get("n_holdouts"), len(studies))
+            and _unique_ids(predictions, "study_id", len(studies))
+            and {p["study_id"] for p in predictions} == studies
+        ):
+            return False
+        if name == "full_prior" and arm.get("negative_transfer_detected") is not expected:
+            return False
+        if (
+            name == "drop_regulatory"
+            and regime == "poisoned_regulatory_source"
+            and arm.get("negative_transfer_detected") is not False
+        ):
+            return False
+    return True
+
+
+def _transfer(report: dict[str, object], rows: list[dict[str, object]]) -> bool:
+    controls = _as_dict(report.get("outcome_edge_guard_controls")) or {}
+    if set(controls) != set(_GUARD_VIOLATIONS):
+        return False
+    for name, item in controls.items():
+        control = _as_dict(item) or {}
+        if not _guarded_control(name, control):
+            return False
+    for row in rows:
+        expected = row["regime"] != "well_specified_multi_source"
+        arms = _as_dict(row.get("arms")) or {}
+        if not (
+            all(
+                row.get(k) is expected
+                for k in (
+                    "expected_negative_transfer",
+                    "negative_transfer_detected",
+                    "full_prior_negative_transfer_detected",
+                )
+            )
+            and _count(row.get("k_studies"), 8)
+            and _count(row.get("n_holdouts"), 8)
+            and set(arms)
+            == {
+                "complete_pooling_baseline",
+                "data_only_hierarchical_baseline",
+                "drop_go",
+                "drop_reactome",
+                "drop_regulatory",
+                "full_prior",
+                "no_prior_baseline",
+                "unpooled_baseline",
+            }
+        ):
+            return False
+        if not _predictions(arms, expected, row.get("regime")):
+            return False
+    return True
+
+
+def _complete_design(name: str, report: dict[str, object]) -> bool:
+    group, key, expected = _DESIGNS[name]
+    if name == "t03_provenance_adapter":
+        return _provenance(report, expected)
+    rows = _rows(report.get(group))
+    if not _unique_ids(rows, key, len(expected)) or {r[key] for r in rows} != set(expected):
+        return False
+    if name == "t03_shared_control_contrasts":
+        return _panels(report)
+    if name == "t04_negative_transfer_guard":
+        return _transfer(report, rows)
+    for row in rows:
+        label = row[key]
+        if name == "t03_cross_disease_inference":
+            classification = {
+                "kabuki_sotos_shared": "shared_concordant",
+                "shared_control_dependence_blocked": "held_dependence_blocked",
+            }.get(str(label), "disease_divergent")
+            if not _region_comparison(row.get("comparison"), classification):
+                return False
+            if label == "reciprocal_dosage_mirror" and not _region_comparison(
+                row.get("reciprocal_dosage"), "reciprocal_mirror"
+            ):
+                return False
+        elif name == "t04_hierarchical_calibration":
+            if not _calibration(row):
+                return False
+        elif name == "t04_incremental_refit_sensitivity":
+            if not _refit(row):
+                return False
+        elif name == "t04_sbc_gradient_audit":
+            if not _calibration_audits(row):
+                return False
+        else:  # t04_derivative_hmc_audit
+            winner = "non_centered" if label == "low_information_neals_funnel" else "centered"
+            for parametrization in ("centered", "non_centered"):
+                result = _as_dict(row.get(parametrization)) or {}
+                if (
+                    result.get("parameterization") != parametrization
+                    or result.get("derivative_audit_passed") is not True
+                ):
+                    return False
+            if not row.get("observed_winner") == row.get("expected_winner") == winner:
+                return False
+    return True
+
+
+def _design_violations(stage: str, documents: Mapping[str, object]) -> list[str]:
+    """Check the complete registered design independently of the worker's pass flags."""
+    primary = _PRIMARY[stage]
+    expected = {primary}
+    if primary not in {"receipt.json", "t04-calibration-report.json"}:
+        expected.add("method-spec.json")
+    if set(documents) != expected:
+        return [f"stage_design_failed:{stage}:artifact_set"]
+    for path, raw in documents.items():
+        doc = _as_dict(raw) or {}
+        guard = (
+            "promotes_t03"
+            if stage == "t03_shared_control_contrasts"
+            else f"promotes_{stage[:3]}_results"
+        )
+        clinical = stage == "t04_hierarchical_calibration"
+        scope = "real_clinical_data" if clinical else "admits_real_cohorts"
+        required = path == primary or stage != "t03_cross_disease_inference"
+        if (
+            not _count(doc.get("schema_version"), 1)
+            or doc.get(guard) is not False
+            or (required and doc.get(scope) is not False)
+            or (stage == "t04_negative_transfer_guard" and doc.get("promotes_t04") is not False)
+        ):
+            return [f"stage_design_failed:{stage}:{path}:scope"]
+    report = cast(dict[str, object], documents[primary])
+    seed = 20261215 if stage in AGGREGATE_STAGE_PRIMARY_FILES else 20261214
+    if not _count(report.get("seed"), seed) or not _complete_design(stage, report):
+        return [f"stage_design_failed:{stage}:incomplete_or_inconsistent"]
+    return []
 
 
 def _validate_t03_cross_disease_outcomes(
@@ -419,11 +1155,9 @@ def _validate_t04_hierarchical_calibration_outcomes(
         if (
             trap_regime.get("pm_negative_transfer") is not True
             or trap_regime.get("selective_negative_transfer") is not False
-            or not isinstance(sel_rmse, (int, float))
-            or isinstance(sel_rmse, bool)
-            or not isinstance(pm_rmse, (int, float))
-            or isinstance(pm_rmse, bool)
-            or float(sel_rmse) >= float(pm_rmse)
+            or not _bounded(sel_rmse)
+            or not _bounded(pm_rmse)
+            or sel_rmse >= pm_rmse
         ):
             violations.append(
                 "stage_outcome_failed:t04_hierarchical_calibration:discordant_negative_transfer_trap"
@@ -543,12 +1277,14 @@ def validate_stage_outcomes(
 ) -> list[str]:
     """Dispatch stage-specific numerical and invariant acceptance checks."""
     if stage_name == "t03_cross_disease_inference":
-        return _validate_t03_cross_disease_outcomes(parsed_by_name)
-    if stage_name == "t04_hierarchical_calibration":
-        return _validate_t04_hierarchical_calibration_outcomes(parsed_by_name)
-    if stage_name in AGGREGATE_STAGE_PRIMARY_FILES:
-        return _validate_aggregate_stage_outcomes(stage_name, parsed_by_name)
-    return []
+        violations = _validate_t03_cross_disease_outcomes(parsed_by_name)
+    elif stage_name == "t04_hierarchical_calibration":
+        violations = _validate_t04_hierarchical_calibration_outcomes(parsed_by_name)
+    elif stage_name in AGGREGATE_STAGE_PRIMARY_FILES:
+        violations = _validate_aggregate_stage_outcomes(stage_name, parsed_by_name)
+    else:
+        return []
+    return violations or _design_violations(stage_name, parsed_by_name)
 
 
 def select_stages(
@@ -703,7 +1439,7 @@ def run_stage(
                     violations.append(f"strict_json_error:{rel_path}:{exc}")
                     continue
                 json_verified += 1
-                parsed_by_name[entry.name] = parsed
+                parsed_by_name[entry.relative_to(stage_dir).as_posix()] = parsed
                 checked_count, promo_violations = find_promotion_violations(parsed)
                 promotion_checked += checked_count
                 for violation in promo_violations:

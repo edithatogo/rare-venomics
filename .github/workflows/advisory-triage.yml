@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/advisory-triage.yml'
+      - 'scripts/check_cpu_lock.py'
       - 'scripts/advisory_triage.py'
       - 'scripts/advisory_reranker.py'
       - 'scripts/advisory_reference_evaluation.py'
@@ -31,6 +32,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/advisory-triage.yml'
+      - 'scripts/check_cpu_lock.py'
       - 'scripts/advisory_triage.py'
       - 'scripts/advisory_reranker.py'
       - 'scripts/advisory_reference_evaluation.py'
@@ -160,8 +162,10 @@ jobs:
           # Show installer warnings normally; project tests and inference keep error.
           PYTHONWARNINGS: default
         run: |
-          set -o pipefail
+          set -euo pipefail
+          python -IBS scripts/check_cpu_lock.py tools/triage-reranker/requirements-linux-x64-py312.lock
           python -m venv "$RUNNER_TEMP/advisory-triage-venv"
+          "$RUNNER_TEMP/advisory-triage-venv/bin/python" -IBS scripts/check_cpu_lock.py tools/triage-reranker/requirements-linux-x64-py312.lock
           "$RUNNER_TEMP/advisory-triage-venv/bin/python" -m pip install \
             --require-hashes --only-binary=:all: \
             -r tools/triage-reranker/requirements-linux-x64-py312.lock 2>&1 | \

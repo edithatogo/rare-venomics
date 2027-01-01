@@ -162,7 +162,7 @@ def _make_valid_repo(root: Path) -> Path:
 
 
 def _make_published_repo(root: Path) -> Path:
-    """Add a synthetic, internally consistent publication receipt and citations."""
+    """Combine the reviewed publication receipt with fixture citation metadata."""
     _make_valid_repo(root)
     citation = root / "CITATION.cff"
     _write(
@@ -172,50 +172,9 @@ def _make_published_repo(root: Path) -> Path:
     codemeta = json.loads((root / "codemeta.json").read_text(encoding="utf-8"))
     codemeta.update(softwareVersion="0.1.0-alpha.1", identifier=f"https://doi.org/{VERSION_DOI}")
     _write(root / "codemeta.json", json.dumps(codemeta))
-    _write(
-        root / PUBLICATION_PATH,
-        json.dumps(
-            {
-                "schema_version": 1,
-                "repository": "edithatogo/rare-venomics",
-                "source": {
-                    "commit": "a" * 40,
-                    "tree": "b" * 40,
-                    "tag": "v0.1.0-alpha.1",
-                    "tag_target_verified": True,
-                    "tag_ref_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/ref/tags/v0.1.0-alpha.1",
-                },
-                "github_release": {
-                    "id": 1,
-                    "url": "https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1",
-                    "published_at": "2026-12-16T06:37:40Z",
-                    "draft": False,
-                    "target_commitish": "a" * 40,
-                },
-                "archive": {
-                    "github_zip_bytes": 123,
-                    "github_zip_sha256": "c" * 64,
-                    "extracted_build": {"source_revision": "a" * 40},
-                },
-                "zenodo": {
-                    "record_id": 25273637,
-                    "version_doi": VERSION_DOI,
-                    "url": "https://zenodo.org/records/25273637",
-                    "api_url": "https://zenodo.org/api/records/25273637",
-                    "status": "published",
-                    "state": "done",
-                    "version": "v0.1.0-alpha.1",
-                    "file": {
-                        "key": "edithatogo/rare-venomics-v0.1.0-alpha.1.zip",
-                        "url": "https://zenodo.org/api/records/25273637/files/edithatogo/rare-venomics-v0.1.0-alpha.1.zip/content",
-                        "bytes": 123,
-                        "independent_sha256": "c" * 64,
-                        "exact_github_release_zip": True,
-                    },
-                },
-            }
-        ),
-    )
+    path = root / PUBLICATION_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes((REPO_ROOT / PUBLICATION_PATH).read_bytes())
     return root
 
 
@@ -809,10 +768,47 @@ class FairReleaseAuditTests(unittest.TestCase):
                 _write(root / "codemeta.json", json.dumps(codemeta))
                 receipt = audit.run_audit(root)
                 self.assertTrue(receipt["all_checks_passed"], receipt["findings"])
-                self.assertTrue(receipt["metadata_consistency"]["doi_non_fabrication_passed"])
+                metadata = receipt["metadata_consistency"]
+                self.assertTrue(metadata["doi_non_fabrication_passed"])
+                reviewed = (REPO_ROOT / PUBLICATION_PATH).with_name("doi-audit-repair.json")
+                pin = json.loads(reviewed.read_bytes())["publication_receipt"]
+                self.assertEqual(metadata["publication_receipt"]["sha256"], pin["sha256"])
                 self.assertFalse(receipt["promotes_a04"])
                 self.assertFalse(receipt["promotes_a06"])
                 self.assertFalse(receipt["admits_real_cohorts"])
+
+    def test_only_reviewed_receipt_can_identify_the_publication(self) -> None:
+        """An unpublished preview can share the release version and pass field comparisons."""
+        for change in ("archive", "revision", "duplicate_key", "formatting"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                root = _make_published_repo(Path(tmp))
+                path = root / PUBLICATION_PATH
+                raw = path.read_bytes()
+                record = json.loads(raw)
+                if change == "archive":
+                    data = b"unpublished preview"
+                    other = hashlib.sha256(data).hexdigest()
+                    record["archive"].update(github_zip_bytes=len(data), github_zip_sha256=other)
+                    record["zenodo"]["file"].update(bytes=len(data), independent_sha256=other)
+                    path.write_text(json.dumps(record), encoding="utf-8")
+                elif change == "revision":
+                    record["source"].update(commit="d" * 40, tree="e" * 40)
+                    record["github_release"]["target_commitish"] = "d" * 40
+                    record["archive"]["extracted_build"]["source_revision"] = "d" * 40
+                    path.write_text(json.dumps(record), encoding="utf-8")
+                elif change == "duplicate_key":
+                    path.write_bytes(b'{"repository":"other",' + raw[1:])
+                else:
+                    path.write_bytes(raw + b"\n")
+
+                report = audit.run_audit(root)
+                self.assertFalse(report["all_checks_passed"])
+                metadata = report["metadata_consistency"]
+                self.assertFalse(metadata["doi_non_fabrication_passed"])
+                publication = metadata["publication_receipt"]
+                self.assertFalse(publication["verified"])
+                failed = {name for name, valid in publication["checks"].items() if not valid}
+                self.assertEqual(failed, {"reviewed_receipt"})
 
     def test_published_doi_rejects_missing_or_malformed_receipt(self) -> None:
         for contents in (None, b"{", b"[]", b"null", b"\xff", b"{}"):
@@ -864,7 +860,7 @@ class FairReleaseAuditTests(unittest.TestCase):
             (("archive", "extracted_build", "source_revision"), "d" * 40),
             (("zenodo", "file", "independent_sha256"), "d" * 64),
             (("zenodo", "file", "bytes"), 124),
-            (("zenodo", "file", "bytes"), 123.0),
+            (("zenodo", "file", "bytes"), 84414.0),
             (("zenodo", "file", "exact_github_release_zip"), False),
             (("zenodo", "file", "key"), "edithatogo/rare-venomics-v0.2.0.zip"),
             (("zenodo", "file", "url"), "https://evil.invalid/archive.zip"),
@@ -881,7 +877,13 @@ class FairReleaseAuditTests(unittest.TestCase):
                 _write(path, json.dumps(publication))
                 receipt = audit.run_audit(root)
                 self.assertFalse(receipt["all_checks_passed"])
-                self.assertFalse(receipt["metadata_consistency"]["doi_non_fabrication_passed"])
+                metadata = receipt["metadata_consistency"]
+                self.assertFalse(metadata["doi_non_fabrication_passed"])
+                # The byte check must not mask a regression in field validation.
+                checks = metadata["publication_receipt"]["checks"]
+                self.assertTrue(
+                    any(not valid for k, valid in checks.items() if k != "reviewed_receipt")
+                )
 
     def test_published_doi_rejects_metadata_mismatch_and_extra_identifiers(self) -> None:
         faults = (

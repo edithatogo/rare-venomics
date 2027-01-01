@@ -18,6 +18,12 @@ on:
       - scripts/tests/test_t07_*.py
       - research/qualification/t01-t07-hosted-workflow-2026-12-16/README.md
       - research/qualification/t07-inference-parity-2026-12-15/limma_reference_fixtures.json
+      - research/qualification/t01-multidisease-intake-2026-12-15/receipt.json
+      - research/qualification/t01-multidisease-intake-2026-12-15/review.json
+      - research/qualification/t07-backend-parity-2026-12-15/method-spec.json
+      - research/qualification/t07-backend-parity-2026-12-15/t07-backend-parity-qualification.json
+      - research/qualification/t07-inference-parity-2026-12-15/receipt.json
+      - research/qualification/t07-sesame-parity-audit-2026-12-15/receipt.json
       - research/qualification/rare-disease-foundations-2026-12-14/**
   pull_request:
     branches: [main]
@@ -35,6 +41,12 @@ on:
       - scripts/tests/test_t07_*.py
       - research/qualification/t01-t07-hosted-workflow-2026-12-16/README.md
       - research/qualification/t07-inference-parity-2026-12-15/limma_reference_fixtures.json
+      - research/qualification/t01-multidisease-intake-2026-12-15/receipt.json
+      - research/qualification/t01-multidisease-intake-2026-12-15/review.json
+      - research/qualification/t07-backend-parity-2026-12-15/method-spec.json
+      - research/qualification/t07-backend-parity-2026-12-15/t07-backend-parity-qualification.json
+      - research/qualification/t07-inference-parity-2026-12-15/receipt.json
+      - research/qualification/t07-sesame-parity-audit-2026-12-15/receipt.json
       - research/qualification/rare-disease-foundations-2026-12-14/**
   workflow_dispatch:
     inputs:

@@ -25,7 +25,7 @@ jobs:
       - name: Checkout reviewed public qualification source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          repository: edithatogo/liquid-finetune
+          repository: Liquid4All/liquid-finetune
           ref: 0c7653ba757720dff7d7f375595aca2d3798fa60
           path: colab-qualification
           persist-credentials: false
@@ -40,8 +40,13 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          test "$(git rev-parse HEAD)" = '0c7653ba757720dff7d7f375595aca2d3798fa60'
-          printf 'Qualification source: %s\n' "$(git rev-parse HEAD)"
+          revision=$(git rev-parse --verify HEAD)
+          tree=$(git rev-parse --verify 'HEAD^{tree}')
+          changes=$(git status --porcelain=v1 --untracked-files=all)
+          test "$revision" = '0c7653ba757720dff7d7f375595aca2d3798fa60'
+          test "$tree" = 'd2141a44106113e58c282bd350325df575fb7df2'
+          test -z "$changes"
+          printf 'Qualification source: %s\n' "$revision"
           python --version
           for suite in test_colab_ci.py test_public_lifecycle.py test_colab_resources.py test_colab_r_environment.py test_colab_r_qualification.py test_cpu_qualification.py; do
             env -i PATH="$PATH" HOME="$RUNNER_TEMP" TMPDIR="$RUNNER_TEMP" PYTHONNOUSERSITE=1 \

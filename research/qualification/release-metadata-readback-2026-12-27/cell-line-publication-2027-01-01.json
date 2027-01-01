@@ -1,0 +1,88 @@
+{
+  "commit": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+  "commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+  "commit_utc": "2026-12-26T10:35:24.000Z",
+  "dataset": "edithatogo/rare-omics-atlas",
+  "directory": "silver/methylation/gse299394/e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2/",
+  "files": {
+    "NOTICE.md": {
+      "git_oid": "5da8aa0f2682fab2e37298f6b12d3b7e52ed282d",
+      "method": "download_sha256",
+      "sha256": "d42b0613002a484be882589d45b5aaa9888dcc15e78e4877815bf330024793ce",
+      "size_bytes": 3055
+    },
+    "feature_entity_map.parquet": {
+      "git_oid": "ecbab0dc5615b914853442dcc40dfb3e30231a47",
+      "method": "lfs_sha256",
+      "sha256": "91814a06002babc70b219e1c58baa9a5cc33feb7854369592fb88d1079b4228d",
+      "size_bytes": 3687744
+    },
+    "features.parquet": {
+      "git_oid": "74107f74501a06ea4b2bd42237ec42026e9566b0",
+      "method": "lfs_sha256",
+      "sha256": "dbc832ba88b8fc97c30d94e2ef65e934702877ad73203707cf431112cfe9679b",
+      "size_bytes": 152473644
+    },
+    "normalization.json": {
+      "git_oid": "38607a1026e304ae37c55923b86b9920965d57ac",
+      "method": "download_sha256",
+      "sha256": "e3dc8fe686638211a99181445e7846890d65905f782a8aee62bbf1d3b7231db2",
+      "size_bytes": 5180
+    },
+    "sample_metadata.parquet": {
+      "git_oid": "dd24eb7c84f3076d2c66b3315ca0b1afa649042b",
+      "method": "lfs_sha256",
+      "sha256": "5a0da681c0908127934822971c8736c30be3ed4c38a29ec56c5acc14c101dfd2",
+      "size_bytes": 3190
+    }
+  },
+  "interpretation": "The date applies to these Silver files. It does not date the GEO deposit or a new metadata publication.",
+  "participant_measurements": false,
+  "paths_info": {
+    "current": {
+      "finished": "2027-01-01T05:12:41+00:00",
+      "form_sha256": "bda76d349615cb256650ea0cbbdd271a276ba815b1ab7f3d372f05540ee85884",
+      "paths_found": 5,
+      "response_sha256": "85d5ef28ce4df1198d5cb81e3c1679e6929660940d7bee6e96b228bbb93b05bb",
+      "revision": "4e3a4d4e2c37ee0ca4ec9e99d1f06137c84834c4",
+      "started": "2027-01-01T05:12:40+00:00"
+    },
+    "parent": {
+      "finished": "2027-01-01T05:12:39+00:00",
+      "form_sha256": "bda76d349615cb256650ea0cbbdd271a276ba815b1ab7f3d372f05540ee85884",
+      "paths_found": 0,
+      "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "revision": "3380ccb66c055dd07672113836f955c4fb72e360",
+      "started": "2027-01-01T05:12:37+00:00"
+    },
+    "published": {
+      "finished": "2027-01-01T05:12:40+00:00",
+      "form_sha256": "bda76d349615cb256650ea0cbbdd271a276ba815b1ab7f3d372f05540ee85884",
+      "paths_found": 5,
+      "response_sha256": "85d5ef28ce4df1198d5cb81e3c1679e6929660940d7bee6e96b228bbb93b05bb",
+      "revision": "e1ed5656abb5892102b2dc56f1bd9d7a497017cb",
+      "started": "2027-01-01T05:12:39+00:00"
+    }
+  },
+  "promotes_a08": false,
+  "publication_record_sha256": "95c0e0b7bb98a4401a7f70d7c3542557fac311604ad915a7caf9ca2208125c1d",
+  "publisher": {
+    "conclusion": "success",
+    "created_at": "2026-12-26T10:31:51Z",
+    "event": "workflow_dispatch",
+    "head_sha": "6fd9cca998ceb7980f2213c3b24b3c8580ebc39f",
+    "html_url": "https://github.com/edithatogo/rare-venomics/actions/runs/51935104915",
+    "id": 51935104915,
+    "path": ".github/workflows/publish-hf.yml",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-26T10:31:51Z",
+    "status": "completed",
+    "updated_at": "2026-12-26T10:35:48Z"
+  },
+  "release": "silver-methylation-e3dc8fe686638211a99181445e784689",
+  "release_date": "2026-12-26",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "GSE299394 Silver table identities and two reviewed metadata files",
+  "table_payloads_retrieved": false
+}

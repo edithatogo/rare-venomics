@@ -1,0 +1,483 @@
+{
+  "repository": "edithatogo/rare-venomics",
+  "package": "WP-T07-PERFORMANCE-RUST-01",
+  "pull_request": 574,
+  "branch": "fix/receive-reviewed-qualification-20270101",
+  "base": "552cffd960c05d6884ff5986a1de7d5c85154e54",
+  "head": "7659e033539585203e749110d01a4e233685e92e",
+  "test_merge": "2e9981f7d5c4dff5fbef59358a51981ddad551a9",
+  "receiving_main": "bd57ec0d87a21149694dfd6361a79f17b9327d29",
+  "merged_at": "2027-01-01T18:23:46Z",
+  "tree": "6319c41090e8610638f5c4cbccac5e2f202bc54e",
+  "changed_blobs_matched": 15,
+  "full_patch_sha256": "65e0694f6759a2804fef77a5c7f34908f0f36e9a1d6663771f4bb54c9e4144ad",
+  "verification_source_sha256": "934869bff5d65add472d5b8506a463cabe62a5843a056fe19d0c30486e045aa7",
+  "pr_strict": {
+    "run": 53173705392,
+    "attempt": 1,
+    "artifact": 18415393982,
+    "zip_sha256": "e713511ba7bfc43922d8dcaeac4998476a79987fd88dd20bdabdecf3fe9cf2c7",
+    "checks": 44,
+    "tests": {
+      "harness-tests": {
+        "skipped": 5,
+        "tests": 4025
+      },
+      "publisher-tests": {
+        "skipped": 0,
+        "tests": 821
+      }
+    }
+  },
+  "main_strict": {
+    "run": 53180075536,
+    "attempt": 1,
+    "artifact": 18418866339,
+    "zip_sha256": "6313309a9747bb469dbd8edd83975e4cc66bd0b3c26592459372e37e8cd1ae2b",
+    "checks": 44,
+    "tests": {
+      "harness-tests": {
+        "skipped": 5,
+        "tests": 4025
+      },
+      "publisher-tests": {
+        "skipped": 0,
+        "tests": 821
+      }
+    }
+  },
+  "main_publisher": {
+    "run": 53180075366,
+    "attempt": 1,
+    "artifacts": {
+      "bronze-reconciliation": {
+        "artifact": 18419705448,
+        "zip_sha256": "e6cb10ecb060c52bca2ca53e00c8217b0f6e7abe61d6db1c137cacc37e626a82"
+      },
+      "hf-experiment-pipeline": {
+        "artifact": 18418418428,
+        "zip_sha256": "8e1fe78d5f0821a5e6e4ecad9204c5bb2fee889edb01a771afa88b040adf6072"
+      },
+      "publisher-strict-gate": {
+        "artifact": 18418783356,
+        "zip_sha256": "6829d764f652fef41634ad4a0a6b585e5f38504e0e9108e444551bd23abe1edb"
+      }
+    }
+  },
+  "scope": {
+    "scientific_admission": false,
+    "participant_value_release_authorized": false,
+    "milestones_promoted": [],
+    "empirical_inputs_accessed": false,
+    "performance_acceptance": false,
+    "speedup_claim": false,
+    "production_adoption": false
+  },
+  "accepted_increment": "Received the route ownership and loader test changes, timer checks and prior PR 573 evidence. The hosted jobs tested the public software with synthetic inputs. Keep empirical input, performance, publication and scientific decisions separate.",
+  "earlier_ownership_failures": {
+    "pr_566": [
+      53139571289,
+      53141707089
+    ],
+    "pr_571": [
+      53148762453,
+      53151978305
+    ]
+  },
+  "review_decisions": [
+    {
+      "comment": 5117940800,
+      "path": "scripts/kabuki_input_ownership.py",
+      "line": 77,
+      "decision": "Retain the direct receiver. The proposed change rejects PR 541. The linked-writer rule applies while T07 owns the record. Duplicate ownership failed, as did record transfers across all 33 route scopes."
+    },
+    {
+      "comment": 5117940801,
+      "path": "scripts/performance_profile.py",
+      "line": 527,
+      "decision": "Retain separate syntax and value limits. Ten digits exclude valid offsets from 10 to 60 seconds. The numeric bound accepts exactly 60 seconds and rejects the following nanosecond."
+    }
+  ],
+  "ownership": {
+    "paths_by_package": {
+      "WP-T07-PERFORMANCE-RUST-01": 14,
+      "WP-T08-MEDALLION-CONTRACTS-01": 1
+    },
+    "evidence_entries": 1530,
+    "source_files": 4292,
+    "reports_sha256": {
+      "WP-T07-PERFORMANCE-RUST-01-conflicts": "2f1e02267af5e58a85dcf9ca880129008b89f2e7448f337f103892cbefadc811",
+      "WP-T07-PERFORMANCE-RUST-01-context": "c39da0db39ae917f0916800bd91c45f2124449bbe379364bfa4373acb7528005",
+      "WP-T08-MEDALLION-CONTRACTS-01-conflicts": "2f1e02267af5e58a85dcf9ca880129008b89f2e7448f337f103892cbefadc811",
+      "WP-T08-MEDALLION-CONTRACTS-01-context": "3ed1b24d701c955701e1712832f3e5952193afc860f9163c59fb7b74e115b6d9"
+    }
+  },
+  "repeat_observations": {
+    "scope": "The same frozen workload ran on both events. These timings are descriptive and give no extra trials or observation days. The earlier skipped comparison remains missing.",
+    "historical_missing": [
+      {
+        "artifact": 18113561840,
+        "attempt": 1,
+        "reason": "comparison skipped after failed tool receipt",
+        "run": 52446434522
+      }
+    ],
+    "all_replayed_groups": 31,
+    "timing_records": 496,
+    "warmups_included": 124
+  },
+  "events": {
+    "pr": {
+      "checkout": "2e9981f7d5c4dff5fbef59358a51981ddad551a9",
+      "qualification": {
+        "run": 53173705472,
+        "attempt": 1,
+        "jobs": {
+          "historical-checksum-review-capture": 164661369437,
+          "native-runtime": 164661630912,
+          "qualify": 164661369144
+        },
+        "tests": {
+          "ownership-scope-tests.log": [
+            7
+          ],
+          "resource-regressions.log": [
+            37,
+            48
+          ],
+          "synthetic.log": [
+            140
+          ]
+        },
+        "artifacts": {
+          "checksum-review": {
+            "bytes": 883,
+            "id": 18415366619,
+            "members": 1,
+            "zip_sha256": "b57e1e846dc463725a6f57df5b912f689a3e3869538a8c5a27fb5db9d32a4162"
+          },
+          "input-route-qualification": {
+            "bytes": 101389,
+            "id": 18415766192,
+            "members": 9,
+            "zip_sha256": "3c60c0df170b76eeb8a252192727edd02a84fedbedbcd282fd9fd222dc6f0c4a"
+          },
+          "native-runtime": {
+            "bytes": 123944,
+            "id": 18416456903,
+            "members": 257,
+            "zip_sha256": "0dae829d0c2f728340567d1d2e77faab0101af792f444648132999dc15fb0a47"
+          },
+          "native-setup": {
+            "bytes": 26939,
+            "id": 18416656097,
+            "members": 5,
+            "zip_sha256": "5ea3fa685ada2588b3c6a263ab63e37f761c8d526ea528bd84d42728785237f6"
+          },
+          "runtime-provision": {
+            "bytes": 18675,
+            "id": 18416083466,
+            "members": 37,
+            "zip_sha256": "b8ceca29958527619588a932239bfe1104edeb4254411e5bd600b46acde173c3"
+          },
+          "shared-runtime": {
+            "bytes": 15523,
+            "id": 18415772975,
+            "members": 23,
+            "zip_sha256": "8134b8097a84e50007934469737593331c0e3750824bf3af1f5499cdb9eea12f"
+          }
+        },
+        "ownership_sha256": "49c55ff771300b52a4365a51aefa42994faa606fdc3469449bc75f1d41b38c55",
+        "software": {
+          "native-runtime": {
+            "candidate_executed": false,
+            "files": 256,
+            "image_identity_verified": false,
+            "inputs": 13,
+            "loaded_libraries": 77,
+            "receipt_sha256": "75e40a0853e1f1db9aef68e6cd6a01ce0c1389d018e3d1e19f96dfa5d65d33f1",
+            "shared_dependencies": 55
+          },
+          "native-setup": {
+            "logs": 2,
+            "receipt_sha256": "04953acd7cfc5e4c629e6dd93c20fd2f7ddef5d07219ffae5348b4d824b00fc4",
+            "truncated": false
+          },
+          "runtime-provision": {
+            "files": 36,
+            "receipt_sha256": "ea671a542e7b5e8d0b772fa8cdafe27738cbd3fb19c8e53f2b3769d3542bec13",
+            "truncated": false
+          },
+          "shared-runtime": {
+            "files": 22,
+            "receipt_sha256": "4352c862d3f51891e4da74655f3e40945368a4418342d21aaf90f8f8b08cbd25",
+            "smoke_seconds": 14,
+            "smoke_sha256": "6a02a394b6da8f9dfec29e3dbd681f0b01acba15767f6941bf29e813ae224500",
+            "truncated": false
+          }
+        },
+        "empirical_inputs_accessed": false,
+        "production_adoption": false
+      },
+      "advisory_development": {
+        "run": 53173705374,
+        "artifact": 18416105147,
+        "zip_sha256": "366fcf2a956b7afa8d0eeb30388e56a0d8d1a074d2bd75a559aa135b777702ab",
+        "label_writes_enabled": false
+      },
+      "hosted_usage": {
+        "budget_sha256": "fc780b67927d1d236e03618975907731d7283fca7535507f818db24511d612b3",
+        "sampler_sha256": "0161b09a45dea4e229da27eab7fba5b53becb32f6be45007e808e59cbe892b25",
+        "job_count": 19,
+        "upload_count": 38,
+        "stored_bytes": 80522490,
+        "flags": {},
+        "holds": 0,
+        "performance_qualified": false,
+        "runs": {
+          "native-methylaid-qc": 53173705339,
+          "rare-disease-foundations": 53173705443,
+          "performance-rust-qualification": 53173705319
+        },
+        "flagged_jobs": []
+      },
+      "synthetic_comparison": {
+        "run": 53173705319,
+        "attempt": 1,
+        "job": 164661498317,
+        "artifact": 18414774966,
+        "archive_sha256": "540d192276821d1a7e2fe9cbea7d87cac9a61ddf7451b135956cc6d372fcbfb0",
+        "observation_sha256": "4f6c13e996683ba25fd0106cfccdd90a57c01d62f3b7cf93250ed54e7a41fa8f",
+        "early_package": "time\t1.9-0.2build1",
+        "time_version": "time (GNU Time) UNKNOWN",
+        "time_sha256": "3b11dec50514a8473e9f6efa7a34d584d0657538c09988f61b72d38ad4991a10",
+        "stage_offsets": {
+          "detect": 3133309,
+          "export": 4494738,
+          "join_controls": 2992549,
+          "parse_signals": 2935394
+        },
+        "records": 16,
+        "warmups": 4,
+        "zero_display": 4
+      },
+      "synthetic_archive": {
+        "run": 53173705319,
+        "job": 164680451339,
+        "artifact": 18417992342,
+        "zip_sha256": "b4dba3a7e599f807331297bc1e2ed70dd99a4ead50c88ec6994e9e988fb3670c",
+        "stored_bytes": 11580752,
+        "expanded_bytes": 98365156,
+        "files": 48,
+        "packed": {
+          "en07-bounds/comparisons.tsv": {
+            "packed": {
+              "bytes": 3855036,
+              "sha256": "ea73005017be62e18119499a486ad11b02d4e747bfdfd484e86518badf0963ec"
+            },
+            "verified": {
+              "bytes": 39240760,
+              "sha256": "b3b028987b938772abb85be28ba2e19c714f7be5697691743efc2f4f79f3dfe6"
+            }
+          },
+          "en07-derived/rust-known-truth-native-request.tsv": {
+            "packed": {
+              "bytes": 1458660,
+              "sha256": "3a569bc19723f7ae71f26dcdcbc894636e5051a490594f2d2aa73001ff432fe3"
+            },
+            "verified": {
+              "bytes": 12437245,
+              "sha256": "6f3053e612a64e533418a48ec41f55b75de75506d1152c117b1a80e8f76e0ab3"
+            }
+          },
+          "en07-derived/truth-genes.tsv": {
+            "packed": {
+              "bytes": 3732792,
+              "sha256": "06fa426a2d384714f905883585ef928757daa1623897a23ffe34885ec186ea24"
+            },
+            "verified": {
+              "bytes": 28404431,
+              "sha256": "8bbad5213b4431e1660aa149635bd971281ca27fb078ad07f832ad132f5dc412"
+            }
+          }
+        }
+      }
+    },
+    "main": {
+      "checkout": "bd57ec0d87a21149694dfd6361a79f17b9327d29",
+      "qualification": {
+        "run": 53180075203,
+        "attempt": 1,
+        "jobs": {
+          "historical-checksum-review-capture": 164681553970,
+          "native-runtime": 164681860854,
+          "qualify": 164681554425
+        },
+        "tests": {
+          "ownership-scope-tests.log": [
+            7
+          ],
+          "resource-regressions.log": [
+            37,
+            48
+          ],
+          "synthetic.log": [
+            140
+          ]
+        },
+        "artifacts": {
+          "checksum-review": {
+            "bytes": 883,
+            "id": 18417564310,
+            "members": 1,
+            "zip_sha256": "ac4fcd99f9c7702e1633b16ddc1028fcf06f64eb22f2143ab614846e1a76b723"
+          },
+          "input-route-qualification": {
+            "bytes": 101391,
+            "id": 18418082148,
+            "members": 9,
+            "zip_sha256": "dbaa1190a10591cdef0a3aef91dcde964c66d6cd8ba2f2056f98b2ecb6f367ff"
+          },
+          "native-runtime": {
+            "bytes": 123968,
+            "id": 18419071337,
+            "members": 257,
+            "zip_sha256": "2055e83d9a82db609fc4cc5371ae0f0fb879e4446cfb3fb50fa05707611ad911"
+          },
+          "native-setup": {
+            "bytes": 26924,
+            "id": 18418787481,
+            "members": 5,
+            "zip_sha256": "44164de618abe8456ff63bd655d9769145ff9d22f47837a44f68ce95daa399e3"
+          },
+          "runtime-provision": {
+            "bytes": 18668,
+            "id": 18418267833,
+            "members": 37,
+            "zip_sha256": "228dfdbc7e197df321effec5fa248a5f1ee7854e4aba9bc7bd26a58937cd6aa1"
+          },
+          "shared-runtime": {
+            "bytes": 15523,
+            "id": 18418801362,
+            "members": 23,
+            "zip_sha256": "f26a067050664671f9c928e854df02d42f8ddf9c1b7a7519d6796ecad10f6946"
+          }
+        },
+        "ownership_sha256": "49c55ff771300b52a4365a51aefa42994faa606fdc3469449bc75f1d41b38c55",
+        "software": {
+          "native-runtime": {
+            "candidate_executed": false,
+            "files": 256,
+            "image_identity_verified": false,
+            "inputs": 13,
+            "loaded_libraries": 77,
+            "receipt_sha256": "cbdb84972db20ccbe9359a1125d06b0b46d33d1f1de784ed4fc2220ae7e55a1b",
+            "shared_dependencies": 55
+          },
+          "native-setup": {
+            "logs": 2,
+            "receipt_sha256": "f8e009764ade6342af9026d2dc1a0bcf8c52f17c2f8f9cca375c76207b89a1d3",
+            "truncated": false
+          },
+          "runtime-provision": {
+            "files": 36,
+            "receipt_sha256": "96589a1d5dfd573c9550284d3bcbcaabf09a9e013ed9eb90641400fec1c86f34",
+            "truncated": false
+          },
+          "shared-runtime": {
+            "files": 22,
+            "receipt_sha256": "c0aec4dcfa5f17dcbef6e3a700f3acb39363bfe6ada989cc8a17dfb04fc34717",
+            "smoke_seconds": 13,
+            "smoke_sha256": "ddacf685c0fcc7b0b04ac3786bca9f9f1fe95cef021818f2bcb28f3aaed6d558",
+            "truncated": false
+          }
+        },
+        "empirical_inputs_accessed": false,
+        "production_adoption": false
+      },
+      "advisory_development": {
+        "run": 53180075332,
+        "artifact": 18418315455,
+        "zip_sha256": "169877a72e6ba57244ac27ea4e50e512a8f84fca7a0d7234b48f4c5f216bd34d",
+        "label_writes_enabled": false
+      },
+      "hosted_usage": {
+        "budget_sha256": "fc780b67927d1d236e03618975907731d7283fca7535507f818db24511d612b3",
+        "sampler_sha256": "0161b09a45dea4e229da27eab7fba5b53becb32f6be45007e808e59cbe892b25",
+        "job_count": 19,
+        "upload_count": 38,
+        "stored_bytes": 80520669,
+        "flags": {},
+        "holds": 0,
+        "performance_qualified": false,
+        "runs": {
+          "native-methylaid-qc": 53180075343,
+          "rare-disease-foundations": 53180075177,
+          "performance-rust-qualification": 53180075163
+        },
+        "flagged_jobs": []
+      },
+      "synthetic_comparison": {
+        "run": 53180075163,
+        "attempt": 1,
+        "job": 164681689105,
+        "artifact": 18419206467,
+        "archive_sha256": "7695abf2f3a22b0c3662c87e0abd2cf079bfa9d7a23f08a7739def545df44a95",
+        "observation_sha256": "330c8c64c6af4471e23d4c48715ca742358197e9fe47a69d7ee3af71f52fc4db",
+        "early_package": "time\t1.9-0.2build1",
+        "time_version": "time (GNU Time) UNKNOWN",
+        "time_sha256": "3b11dec50514a8473e9f6efa7a34d584d0657538c09988f61b72d38ad4991a10",
+        "stage_offsets": {
+          "detect": 3194502,
+          "export": 4511893,
+          "join_controls": 3092885,
+          "parse_signals": 3046549
+        },
+        "records": 16,
+        "warmups": 4,
+        "zero_display": 8
+      },
+      "synthetic_archive": {
+        "run": 53180075163,
+        "job": 164700138115,
+        "artifact": 18420485831,
+        "zip_sha256": "a2a4ca461ec7ffe646e9deb023e1a473f440cd590ce6b9e1cdf6b170ee1b6716",
+        "stored_bytes": 11580590,
+        "expanded_bytes": 98365156,
+        "files": 48,
+        "packed": {
+          "en07-bounds/comparisons.tsv": {
+            "packed": {
+              "bytes": 3855036,
+              "sha256": "ea73005017be62e18119499a486ad11b02d4e747bfdfd484e86518badf0963ec"
+            },
+            "verified": {
+              "bytes": 39240760,
+              "sha256": "b3b028987b938772abb85be28ba2e19c714f7be5697691743efc2f4f79f3dfe6"
+            }
+          },
+          "en07-derived/rust-known-truth-native-request.tsv": {
+            "packed": {
+              "bytes": 1458660,
+              "sha256": "3a569bc19723f7ae71f26dcdcbc894636e5051a490594f2d2aa73001ff432fe3"
+            },
+            "verified": {
+              "bytes": 12437245,
+              "sha256": "6f3053e612a64e533418a48ec41f55b75de75506d1152c117b1a80e8f76e0ab3"
+            }
+          },
+          "en07-derived/truth-genes.tsv": {
+            "packed": {
+              "bytes": 3732792,
+              "sha256": "06fa426a2d384714f905883585ef928757daa1623897a23ffe34885ec186ea24"
+            },
+            "verified": {
+              "bytes": 28404431,
+              "sha256": "8bbad5213b4431e1660aa149635bd971281ca27fb078ad07f832ad132f5dc412"
+            }
+          }
+        }
+      }
+    }
+  }
+}

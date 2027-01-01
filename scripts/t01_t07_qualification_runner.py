@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -396,10 +397,7 @@ def _validate_t01_multidisease_outcomes(
         ):
             violations.append("stage_outcome_failed:t01_multidisease_intake:review_flags")
         expected_receipt_sha = sha256_by_name.get("receipt.json")
-        if (
-            expected_receipt_sha is not None
-            and review.get("receipt_sha256") != expected_receipt_sha
-        ):
+        if expected_receipt_sha is None or review.get("receipt_sha256") != expected_receipt_sha:
             violations.append("stage_outcome_failed:t01_multidisease_intake:review_receipt_sha256")
         outcomes = _as_list(review.get("scenario_outcomes"))
         if not outcomes:
@@ -587,21 +585,238 @@ def _validate_t07_sesame_parity_outcomes(
     return violations
 
 
+# Compare decisions against the six offline reports recorded by the four
+# original work packages. Their input pins are independent of today's workers.
+_REVIEWED: Final[dict[str, tuple[str, dict[str, str]]]] = {
+    "t01_multidisease_intake": (
+        "t01-multidisease-intake-2026-12-15",
+        {
+            "receipt.json": "28f5545e0229f5c19a84712a336a062633dc04db50403605bc9dbd90fd73502e",
+            "review.json": "1e70f7637f0975b40f403b18c7a5de4907106a9706c4c70982f503a95f4c8b8c",
+        },
+    ),
+    "t07_backend_parity_audit": (
+        "t07-backend-parity-2026-12-15",
+        {
+            "method-spec.json": "292a299e494059fbb429acfa274a4db5b5639ada3c3e0bff7e131b471dddd164",
+            "t07-backend-parity-qualification.json": "edb7e66cd39c2fcad54904ba9423a1933cd0c8110132d9f1647f6c8e530876e5",
+        },
+    ),
+    "t07_inference_parity_audit": (
+        "t07-inference-parity-2026-12-15",
+        {"receipt.json": "ac92131bcc933b325695919b701302e249fc213e24e918abd8073a6bed39f77b"},
+    ),
+    "t07_sesame_parity_audit": (
+        "t07-sesame-parity-audit-2026-12-15",
+        {"receipt.json": "74998f0de537919a996591a581fbc7279ed0caa1d6295dcd6b9e8bf7af5440d8"},
+    ),
+}
+
+
+def _worker_limits(
+    record: Mapping[str, object], inherited: Mapping[str, float]
+) -> Mapping[str, float]:
+    """Associate reported errors with the limits in the reviewed fixture."""
+    if "default_tolerances" in record:
+        limits = cast(dict[str, float], record["default_tolerances"])
+        return {
+            **limits,
+            "spearman_t": limits["min_spearman_t"],
+            "rejection_jaccard_at_alpha": limits["min_rejection_jaccard"],
+            "top_k_concordance": limits["min_top_k_concordance"],
+        }
+    if "thresholds" in record:
+        thresholds = cast(dict[str, object], record["thresholds"])
+        internal = cast(float, thresholds["max_bh_internal_abs_diff"])
+        return {
+            "spearman_p_value": cast(float, thresholds["min_spearman_p_value"]),
+            "spearman_effect": cast(float, thresholds["min_spearman_effect"]),
+            "max_ratio_abs_diff": cast(float, thresholds["max_moderation_ratio_abs_diff"]),
+            "max_ratio_rel_diff": cast(float, thresholds["max_moderation_ratio_rel_diff"]),
+            "df_total_max_abs_diff": cast(dict[str, float], thresholds["abs_tol"])["df_total"],
+            "df_total_max_rel_diff": cast(dict[str, float], thresholds["rel_tol"])["df_total"],
+            "reference_global_bh_max_abs_diff": internal,
+            "candidate_global_bh_max_abs_diff": internal,
+        }
+    if "abs_within_tol" in record:
+        return {
+            "max_abs_diff": cast(float, record["abs_tol"]),
+            "max_rel_diff": cast(float, record["rel_tol"]),
+        }
+    if "frozen_tolerances" in record:
+        t = cast(dict[str, float], record["frozen_tolerances"])
+        return {
+            "max_abs_deviation": t["absolute_tolerance"],
+            "max_rel_deviation": t["relative_tolerance"],
+        }
+    if "max_abs_deviation" in record and record.get("exact_stage") is True:
+        return {"max_abs_deviation": 0.0, "max_rel_deviation": 0.0}
+    return inherited
+
+
+def _same_decision(actual: float, expected: float, field: str, limits: Mapping[str, float]) -> bool:
+    """Retain inclusive upper and lower bounds, not machine-specific rounding."""
+    if not math.isfinite(actual):
+        return False
+    limit = limits.get(field)
+    if field.startswith("spearman_") or field in {
+        "rejection_jaccard_at_alpha",
+        "top_k_concordance",
+    }:
+        low = -1.0 if field.startswith("spearman_") else 0.0
+        return low <= actual <= 1.0 and (limit is None or (actual >= limit) == (expected >= limit))
+    if actual < 0:
+        return False
+    if limit is not None:
+        return (actual <= limit) == (expected <= limit)
+    if field in {
+        "d0",
+        "s0_sq",
+        "candidate_d0",
+        "candidate_s0_sq",
+        "reference_d0",
+        "reference_s0_sq",
+        "ref_mean_shrinkage_ratio",
+        "cand_mean_shrinkage_ratio",
+        "ref_df_total_min",
+        "ref_df_total_max",
+        "cand_df_total_min",
+        "cand_df_total_max",
+    }:
+        return actual > 0
+    if field in {"rms_abs_deviation", "rms_rel_deviation"}:
+        return (actual == 0) == (expected == 0)
+    # A fixed ratio from integer counts and a retained technical measurement
+    # have no platform-specific recomputation here.
+    return actual == expected
+
+
+def _same_controls(
+    actual: object,
+    expected: object,
+    field: str = "",
+    *,
+    limits: Mapping[str, float] | None = None,
+    policy: bool = False,
+) -> bool:
+    """Compare the registered design and decisions, without a new numerical oracle."""
+    if type(actual) is not type(expected):
+        return False
+    bounds = limits or {}
+    reference = _as_dict(expected)
+    if reference is not None:
+        record = cast(dict[str, object], actual)
+        bounds = _worker_limits(reference, bounds)
+        return record.keys() == reference.keys() and all(
+            _same_controls(
+                record[key],
+                value,
+                key,
+                limits=bounds,
+                policy=policy
+                or key
+                in {
+                    "thresholds",
+                    "default_thresholds",
+                    "tolerances",
+                    "default_tolerances",
+                    "frozen_tolerances",
+                },
+            )
+            for key, value in reference.items()
+        )
+    items = _as_list(expected)
+    if items is not None:
+        seen = cast(list[object], actual)
+        if len(seen) != len(items):
+            return False
+        # Named rows and code lists are sets with multiplicity. Keep order
+        # for columns and any other positional lists.
+        if field in {
+            "cohort_decisions",
+            "scenario_outcomes",
+            "required_defect_codes",
+            "observed_defect_codes",
+            "all_defect_codes",
+            "defect_codes",
+            "violation_codes",
+            "failing_metrics",
+            "stages_present",
+        }:
+
+            def identity(item: object) -> str:
+                row = _as_dict(item)
+                if row is None:
+                    return str(item)
+                return str(row.get("scenario" if field == "scenario_outcomes" else "cohort_id"))
+
+            seen = sorted(seen, key=identity)
+            items = sorted(items, key=identity)
+        return all(
+            _same_controls(a, b, field, limits=bounds, policy=policy)
+            for a, b in zip(seen, items, strict=True)
+        )
+    if field in {"receipt_sha256", "candidate_table_sha256", "reference_table_sha256"}:
+        # The T01 review is separately bound to the actual receipt bytes.
+        # T07 output table digests can reflect platform-dependent rounding.
+        return isinstance(actual, str) and is_valid_sha256_hex(actual)
+    if field in {
+        "blocking_reasons",
+        "max_abs_feature",
+        "max_rel_feature",
+        "max_ratio_abs_feature",
+        "max_ratio_rel_feature",
+    }:
+        return _is_non_empty_str(actual)
+    if isinstance(actual, float) and not policy and field not in {"abs_tol", "rel_tol", "alpha"}:
+        return _same_decision(actual, cast(float, expected), field, bounds)
+    return actual == expected
+
+
+def _check_reviewed_controls(
+    stage: str, parsed: Mapping[str, object], repo_root: Path
+) -> list[str]:
+    """A successful worker cannot redefine its own qualification suite."""
+    directory, names = _REVIEWED[stage]
+    if set(parsed) != set(names):
+        return [f"stage_outcome_failed:{stage}:json_inventory"]
+    for name, pin in names.items():
+        evidence = repo_root / "research" / "qualification" / directory / name
+        try:
+            raw = evidence.read_bytes()
+            if sha256_bytes(raw) != pin:
+                return [f"stage_outcome_failed:{stage}:changed_reference:{name}"]
+            expected = loads_strict_json(raw.decode("utf-8"))
+        except (OSError, ValueError):
+            return [f"stage_outcome_failed:{stage}:unavailable_reference:{name}"]
+        if not _same_controls(parsed[name], expected):
+            return [f"stage_outcome_failed:{stage}:reviewed_controls:{name}"]
+    return []
+
+
 def validate_stage_outcomes(
     stage_name: str,
     parsed_by_name: Mapping[str, object],
     sha256_by_name: Mapping[str, str],
+    *,
+    repo_root: Path | None = None,
 ) -> list[str]:
     """Dispatch stage-specific authoritative outcome checks."""
     if stage_name == "t01_multidisease_intake":
-        return _validate_t01_multidisease_outcomes(parsed_by_name, sha256_by_name)
-    if stage_name == "t07_backend_parity_audit":
-        return _validate_t07_backend_parity_outcomes(parsed_by_name)
-    if stage_name == "t07_inference_parity_audit":
-        return _validate_t07_inference_parity_outcomes(parsed_by_name)
-    if stage_name == "t07_sesame_parity_audit":
-        return _validate_t07_sesame_parity_outcomes(parsed_by_name)
-    return []
+        violations = _validate_t01_multidisease_outcomes(parsed_by_name, sha256_by_name)
+    elif stage_name == "t07_backend_parity_audit":
+        violations = _validate_t07_backend_parity_outcomes(parsed_by_name)
+    elif stage_name == "t07_inference_parity_audit":
+        violations = _validate_t07_inference_parity_outcomes(parsed_by_name)
+    elif stage_name == "t07_sesame_parity_audit":
+        violations = _validate_t07_sesame_parity_outcomes(parsed_by_name)
+    else:
+        return []
+    if violations:
+        return violations
+    return _check_reviewed_controls(
+        stage_name, parsed_by_name, repo_root or Path(__file__).resolve().parents[1]
+    )
 
 
 def select_stages(
@@ -763,7 +978,8 @@ def run_stage(
                     bytes=len(raw_bytes),
                 )
             )
-            sha256_by_name[entry.name] = digest
+            artifact_name = entry.relative_to(stage_dir).as_posix()
+            sha256_by_name[artifact_name] = digest
             if entry.suffix.lower() == ".json":
                 try:
                     parsed = loads_strict_json(raw_bytes.decode("utf-8"))
@@ -772,7 +988,7 @@ def run_stage(
                     violations.append(f"strict_json_error:{rel_path}:{exc}")
                     continue
                 json_verified += 1
-                parsed_by_name[entry.name] = parsed
+                parsed_by_name[artifact_name] = parsed
                 checked_count, promo_violations = find_promotion_violations(parsed)
                 promotion_checked += checked_count
                 for violation in promo_violations:
@@ -787,7 +1003,11 @@ def run_stage(
         violations.append("no_json_artifacts_emitted")
 
     if exit_code == 0 and json_errors == 0:
-        violations.extend(validate_stage_outcomes(spec.name, parsed_by_name, sha256_by_name))
+        violations.extend(
+            validate_stage_outcomes(
+                spec.name, parsed_by_name, sha256_by_name, repo_root=resolved_repo_root
+            )
+        )
 
     status: StageStatus
     if error_message is not None:

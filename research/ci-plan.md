@@ -153,7 +153,7 @@ Independent dependency review blocks low-or-higher known vulnerabilities in
 runtime/development/unknown scopes without posting comments. Local Cargo and
 frozen Python audits remain; Python results cover their actual installed
 environment. The separate privacy job and native hook share central revision
-`8008037eb6c2d96091d7aa3c693f09c28ca1b516`, preserving commit-range/full-history
+`24656f4c4b4d73fd631d8949414ebc7b5fd3428d`, preserving commit-range/full-history
 semantics, value-free findings and coverage-gap reporting. Received
 [central PR #566](https://github.com/edithatogo/repository-standards/pull/566)
 adds an exact historical review of a public Git provenance identifier in an
@@ -181,8 +181,16 @@ including its version-bound Presidio wheels and source-pinned PyYAML 6.0.4.
 The canonical verification driver, publisher tools and their frozen commands
 remain on Python **3.15.2**. The hook passes the separately configured privacy
 interpreter to the scanner. The 20 December registry limit was 232 KiB.
-Gitleaks 8.30.1, the isolated installer and the existing runtime pins remain
-unchanged for the current adoption.
+Gitleaks 8.30.1 and the two Python versions remain pinned. The installer
+sets `UV_NO_CONFIG=1` so that a project's uv settings cannot change the
+scanner environment.
+
+[Standards PR #885](https://github.com/edithatogo/repository-standards/pull/885)
+records the verified historical finding in the PR #566 branch. The
+[receiving record](qualification/assurance-history-2027-01-01/producer.json)
+identifies the producer, the original public artifact and both consumers.
+PR #566 received that pin. Keep staged and current-source scans strict.
+A different occurrence still requires its own evidence.
 
 The [27 December producer](https://github.com/edithatogo/repository-standards/pull/709)
 binds two occurrences of one public BioStudies study identifier in an
@@ -218,7 +226,7 @@ durable evidence for longer-lived claims.
 
 Install in every working clone before implementation commits. Prepare the clean
 pinned central scanner and isolated runtime using
-[its guidance](https://github.com/edithatogo/repository-standards/blob/8008037eb6c2d96091d7aa3c693f09c28ca1b516/privacy/local-hooks.md).
+[its guidance](https://github.com/edithatogo/repository-standards/blob/24656f4c4b4d73fd631d8949414ebc7b5fd3428d/privacy/local-hooks.md).
 Set all three absolute paths outside this repository:
 
 ```sh

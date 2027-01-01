@@ -13,6 +13,7 @@ import sys
 import tempfile
 from collections import Counter
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import Any, Final, NoReturn, cast
 
@@ -518,6 +519,13 @@ def _check_markdown_file(
     return findings
 
 
+def _audit_day(value: str) -> str:
+    """Use only the recorded calendar day in the suggested replay command."""
+    if date.fromisoformat(value).isoformat() != value:
+        raise ValueError("Expected an audit date in YYYY-MM-DD format")
+    return value
+
+
 def audit_repository(
     repo_root: Path,
     *,
@@ -691,7 +699,7 @@ def audit_repository(
         "schema_version": SCHEMA_VERSION,
         "work_package_id": WORK_PACKAGE_ID,
         "milestone": MILESTONE_ID,
-        "audit_date": audit_date,
+        "audit_date": _audit_day(audit_date),
         "source_revision": revision,
         "enumeration_method": enumeration_method,
         "offline_only": True,
@@ -793,13 +801,14 @@ def _format_grouped_findings_md(findings: list[dict[str, Any]]) -> list[str]:
             lines.append(f"  `{prefix}`")
         elif len(items) == 1:
             fname = Path(str(items[0]["path"])).name
-            lines.append(f"  `{fname}` (see `receipt.json`)")
+            note = f"  `{fname}` (see `receipt.json`)"
+            lines.append(note if len(note) <= DEFAULT_MD013_LIMIT else "  See `receipt.json`.")
         else:
             lines.append("  See `receipt.json` for full paths.")
     return lines
 
 
-def render_readme_markdown(receipt: dict[str, Any], out_dir_rel: str) -> str:
+def render_readme_markdown(receipt: dict[str, Any], out_dir_rel: str | None) -> str:
     """Render an MD013/MD022/MD047-compliant qualification README (<=80 chars/line)."""
     summary = cast(dict[str, Any], receipt["summary"])
     findings = cast(list[dict[str, Any]], receipt["findings"])
@@ -870,18 +879,40 @@ def render_readme_markdown(receipt: dict[str, Any], out_dir_rel: str) -> str:
             if len(rel_path) + 4 <= DEFAULT_MD013_LIMIT:
                 lines.append(f"- `{rel_path}`")
             else:
-                lines.append(f"- `{Path(rel_path).name}` (see `receipt.json`)")
+                note = f"- `{Path(rel_path).name}` (see `receipt.json`)"
+                lines.append(note if len(note) <= DEFAULT_MD013_LIMIT else "- See `receipt.json`.")
 
+    audit_day = _audit_day(receipt["audit_date"])
     lines.extend(
         [
             "",
             "## Reproduction",
             "",
+            "Run from a clean checkout of the recorded revision. Use a fresh output",
+            "directory. Keep the same relative path for a repository-local review.",
+            "",
+        ]
+    )
+    # Keep a simple repository-relative example when it fits. External paths
+    # belong to the invoking machine and need an explicit local destination.
+    if (
+        out_dir_rel
+        and re.fullmatch(r"[A-Za-z0-9_./-]+", out_dir_rel)
+        and not out_dir_rel.startswith(("/", "-"))
+        and ".." not in Path(out_dir_rel).parts
+        and len(f"  --out-dir {out_dir_rel} \\") <= DEFAULT_MD013_LIMIT
+    ):
+        destination = out_dir_rel
+    else:
+        lines.extend(["Set `AUDIT_OUT` to an absolute path and run from the repository root.", ""])
+        destination = '"${AUDIT_OUT:?Set AUDIT_OUT to an absolute path}"'
+    lines.extend(
+        [
             "```sh",
             "python3 scripts/a03_universal_health_preflight.py audit-repo \\",
             "  --repo-root . \\",
-            f"  --out-dir {out_dir_rel} \\",
-            "  --overwrite",
+            f"  --out-dir {destination} \\",
+            f"  --audit-date {audit_day}",
             "```",
             "",
             "## Scope and Non-Goals",
@@ -934,7 +965,7 @@ def write_audit_artifacts(
         out_dir_rel = resolved_out.relative_to(resolved_root).as_posix()
         receipt_rel = f"{out_dir_rel}/receipt.json"
     else:
-        out_dir_rel = out_dir.as_posix()
+        out_dir_rel = None
         receipt_rel = "receipt.json"
 
     review = build_review_artifact(receipt, receipt_rel, receipt_sha256)
@@ -1190,7 +1221,7 @@ def write_control_artifacts(
     """Execute control suite and write `controls_receipt.json` to `out_dir`."""
     _ensure_writable_targets(out_dir, ("controls_receipt.json",), overwrite)
     report = run_control_suite()
-    report["audit_date"] = audit_date
+    report["audit_date"] = _audit_day(audit_date)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "controls_receipt.json").write_text(
         json.dumps(report, indent=2) + "\n",
