@@ -108,7 +108,7 @@ class ResourceTests(unittest.TestCase):
 
     def test_high_water_and_full_interval(self):
         a = self.snapshot()._replace(at=1_000_000_000, occupied=500, memory=330)
-        b = a._replace(at=2_000_000_000, memory=400, occupied=850, read=(8, 2))
+        b = a._replace(at=3_000_000_000, memory=400, occupied=850, read=(8, 2))
         c = b._replace(
             at=4_000_000_000, busy=(19, 1, 3, 4, 5), memory=300, occupied=40, written=(3, 8)
         )
@@ -139,8 +139,14 @@ class ResourceTests(unittest.TestCase):
             ("read", (6, 2)),
             ("written", (3, 5)),
         ]:
-            with self.subTest(field=field), self.assertRaises(ValueError):
-                usage.summarize([x, x._replace(at=x.at + 1, **{field: v}), x._replace(at=x.at + 2)])
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "counter"):
+                usage.summarize(
+                    [
+                        x,
+                        x._replace(at=x.at + 2_000_000_000, **{field: v}),
+                        x._replace(at=x.at + 2_000_000_001),
+                    ]
+                )
 
     def test_workflow_hooks(self):
         for name, jobs in JOBS.items():
@@ -206,6 +212,7 @@ class ResourceTests(unittest.TestCase):
         with (
             patch.object(usage, "read_host", side_effect=lambda: original(self.proc, self.sys)),
             patch.object(usage.time, "sleep", side_effect=done),
+            patch.object(usage.time, "monotonic_ns", side_effect=[1, 2_000_000_001, 5_000_000_001]),
         ):
             usage.main("sample")
         row = json.loads((folder / "result").read_text())
@@ -429,6 +436,38 @@ class ResourceTests(unittest.TestCase):
             with self.subTest(body=body), self.assertRaisesRegex(ValueError, "backwards"):
                 usage.summarize([a, after])
 
+    def test_waits_precede_all_but_the_final_read(self):
+        first = self.snapshot()._replace(at=1)
+        later = first._replace(at=3_000_000_001)
+        # The same total and largest gap can hide the wrong wait order.
+        with self.assertRaisesRegex(ValueError, "scheduled"):
+            usage.summarize([first, first._replace(at=1_000_000_001), later])
+        for middle in (2_000_000_001, 2_000_000_002):
+            self.assertEqual(
+                usage.summarize([first, first._replace(at=middle), later])["samples"], 3
+            )
+
+    def test_feasible_interval_boundaries(self):
+        second = 1_000_000_000
+        for samples, gap, lower, upper in [
+            (2, 1, 1, 1),
+            (2, 2 * second, 2 * second, 2 * second),
+            (3, 2 * second, 2 * second + 1, 4 * second),
+            (4, 4 * second, 6 * second + 1, 12 * second),
+            (5, 4 * second + 1, 8 * second + 2, 16 * second + 4),
+            (1401, 2 * second, 2798 * second + 1, 2800 * second),
+        ]:
+            for elapsed in (lower - 1, lower, upper, upper + 1):
+                with self.subTest(samples=samples, gap=gap, elapsed=elapsed):
+                    self.assertEqual(
+                        usage.possible_interval(samples, elapsed, gap), lower <= elapsed <= upper
+                    )
+
+    def test_reject_short_scheduled_gaps(self):
+        self.assertFalse(usage.possible_interval(3, 2, 1))
+        self.assertFalse(usage.possible_interval(3, 3_000_000_000, 1_999_999_999))
+        self.assertFalse(usage.possible_interval(1402, 2_801_000_000_000, 2_000_000_000))
+
     def test_reject_impossible_receipts(self):
         binding = usage.identity()
         a = self.snapshot()._replace(at=1)
@@ -443,6 +482,7 @@ class ResourceTests(unittest.TestCase):
         }
         for key, value in [
             ("interval_ns", 180_000_000_000),
+            ("samples", 3),
             ("read_bytes", 1),
             ("written_bytes", 513),
         ]:

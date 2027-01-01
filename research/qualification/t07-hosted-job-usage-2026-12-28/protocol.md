@@ -104,10 +104,23 @@ records a monotonic interval in nanoseconds.
   paths, tool cache and default Docker directory share that device.
   Withhold disk coverage when this cannot be established.
 
-The sampler waits two seconds between reads. Keep the largest measured
-gap. An interval over four seconds raises the gap flag. Shorter spikes
-can also escape sampling. File deletion can offset writes on the same
-volume. A guest memory estimate cannot establish a process RSS peak.
+Each scheduled read follows a two-second wait. The final read has no
+scheduled wait. It may still take longer than any earlier read. Check
+the ordered gaps before summarising. All gaps must be positive and
+each scheduled gap must span at least the full wait.
+
+For the stored summary, let N be the sample count, G the largest gap
+and T the elapsed monotonic time, both in integer nanoseconds. With
+two samples the only gap is the final one, so T must equal G. With
+three or more samples, G must cover at least two seconds. The minimum
+T is G plus two seconds for each of the other N minus three scheduled
+waits and one nanosecond for the final gap. The maximum T is G times
+the number of gaps. The summary alone cannot establish the order of
+the individual gaps or coverage of the hosted steps.
+
+The gap flag is set only when the largest gap exceeds four seconds.
+Shorter spikes can also escape sampling. File deletion can offset writes
+on the same volume. A guest memory estimate cannot establish a process RSS peak.
 Neither sampled maximum certifies the absence of a higher peak.
 
 ## Failure and acceptance

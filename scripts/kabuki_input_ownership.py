@@ -43,24 +43,38 @@ ROUTE_PATHS = (
     "research/qualification/t07-private-input-route-2026-12-28/",
     "research/qualification/t07-supported-domain-2026-12-28/",
 )
+ASSURANCE = "WP-ASSURANCE-01"
+PANEL = "WP-BIOMED-EMBEDDINGS-01"
+VERIFICATION_PAIR = {".github/workflows/ci.yml", "scripts/hooks.py"}
 
 
 def ownership(packages: Iterable[dict[str, Any]], paths: list[str]) -> dict[str, list[str]]:
-    """Keep both route checks and include the explicit receiver of a record-only handoff."""
+    """Partition the complete change and keep both qualification contexts."""
     owners: dict[str, list[str]] = {T07: [], T08: []}
     handoff = RECORD in paths and not any(
         covers_path(scope, path) for path in paths for scope in ROUTE_PATHS
     )
-    for package in packages:
-        if package["status"] not in ACTIVE_STATUSES:
-            continue
-        key = package["id"]
-        scopes = [scope for writer in package["writers"] for scope in writer["paths"]]
-        if key not in owners and not (handoff and RECORD in scopes):
-            continue
-        owners.setdefault(key, []).extend(
-            path for path in paths for scope in scopes if covers_path(scope, path)
-        )
+    active = [
+        (pkg["id"], [scope for w in pkg["writers"] for scope in w["paths"]])
+        for pkg in packages
+        if pkg["status"] in ACTIVE_STATUSES
+    ]
+    # T07 maintains several other package records. Both records must change
+    # together under explicit T07 reservations to involve a sibling writer.
+    records = {name for key, scopes in active if key == T07 for name in scopes if name in paths}
+    for key, scopes in active:
+        changed = [path for path in paths for scope in scopes if covers_path(scope, path)]
+        if key not in (T07, T08) and not (handoff and RECORD in scopes):
+            sibling = f"conductor/work-packages/{key}.json"
+            if key not in (ASSURANCE, PANEL) or not {RECORD, sibling} <= records:
+                continue
+            if not changed or not set(changed) <= set(scopes):
+                continue
+            # With a route edit, Assurance can contribute only the two
+            # verification pins together. It never receives the route.
+            if not handoff and (key != ASSURANCE or set(changed) != VERIFICATION_PAIR):
+                continue
+        owners.setdefault(key, []).extend(changed)
     covered = [path for group in owners.values() for path in group]
     if not paths or sorted(covered) != paths or len(covered) != len(set(covered)):
         raise ValueError("Ownership partition must cover every changed path once")
