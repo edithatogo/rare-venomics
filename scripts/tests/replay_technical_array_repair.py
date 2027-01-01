@@ -178,19 +178,7 @@ def command_log(row: Record, key: str, path: Path) -> Iterator[BinaryIO]:
                 row.setdefault("output_accounting_errors", {})[key] = type(error).__name__
 
 
-def child_snapshot(usage: resource.struct_rusage) -> Record:
-    """Validate the distinct units in a serial RUSAGE_CHILDREN snapshot."""
-    times = {"user_cpu_seconds": usage.ru_utime, "system_cpu_seconds": usage.ru_stime}
-    counts = {
-        "filesystem_input_operations": usage.ru_inblock,
-        "filesystem_output_operations": usage.ru_oublock,
-        "lifetime_max_rss_kib_linux": usage.ru_maxrss,
-    }
-    if any(type(v) is not float for v in times.values()) or any(
-        type(v) is not int or v >= 2**64 for v in counts.values()
-    ):
-        raise ValueError("invalid waited-child resource type")
-    return {**times, **counts}
+child_snapshot = profiling.child_snapshot
 
 
 def run_command(
@@ -275,16 +263,11 @@ def run_command(
             row["returncode"] = process.returncode
             try:
                 after_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
-                delta = profiling.counter_delta(
-                    child_snapshot(before_usage), child_snapshot(after_usage)
+                row["resource_observation"] = profiling.waited_child_observation(
+                    before_usage,
+                    after_usage,
+                    instrumented=instrumented or profile_environment is not None,
                 )
-                row["resource_observation"] = {
-                    "children_lifetime_max_rss_kib_linux": delta.pop("lifetime_max_rss_kib_linux"),
-                    **delta,
-                    "scope": "Serial waited-child counters. RSS is a lifetime high-water mark in KiB.",
-                    "instrumented": instrumented or profile_environment is not None,
-                    "performance_acceptance": False,
-                }
             except (OSError, ValueError) as accounting_error:
                 row["accounting_error_type"] = type(accounting_error).__name__
     # Existing exceptions (including timeout and a nonzero exit) take precedence.

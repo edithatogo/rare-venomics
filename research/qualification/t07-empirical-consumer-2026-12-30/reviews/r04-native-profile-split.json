@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "review_id": "t07-r04-native-profile-split-2026-12-30",
+  "reviewed_on": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "reviewer": {
+    "agent": "empirical_contract",
+    "role": "R04",
+    "mode": "One actual independent agent source review of R code authored by another agent. Previously authored orchestration tests and protocol documents are outside this acceptance scope."
+  },
+  "source_binding": {
+    "kind": "working_tree_profile_extraction_after_recorded_baseline",
+    "baseline_commit": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+    "baseline_tree": "aaf5a360526f9251c825e733c1ff40f3800a735a",
+    "receiving_main_baseline": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "receiving_main_tree": "ca40e784bd885d8f11a1cd5cdb9523760a616fc2",
+    "new_entrypoint_not_in_baseline_commit": true,
+    "reviewed_files": {
+      "scripts/tests/kabuki_enrichment_reference.R": {
+        "sha256": "9b387f6ed662e4f57066ad28e19d7dc43ff77f722446692436a2321f51ef06c9",
+        "git_blob": "720a3335692d8734381bb74e5d2956e21760145f"
+      },
+      "scripts/tests/meth_enrichment_reference.R": {
+        "sha256": "b2bd78a79c40f67c871f98959b793129c2a87cd4f57cbd872d0a2cda386ca389",
+        "git_blob": "7424e2551f1468b9b4a68ac5be4957788bb951f9"
+      }
+    },
+    "comparators": {
+      "preserved_exporter_commit": "8bd359707be951416840888db37f2359d639400b",
+      "prior_extended_exporter_commit_prefix": "5b979596",
+      "prior_extended_exporter_sha256": "79e14992c4153ad4bcb8f981409d1afcf36882127fb302a5d31052ee7e5326b8",
+      "preservation_companion": "research/qualification/t07-native-reference-attribution-2026-12-20/archive-companion.json",
+      "companion_received_exporter_sha256": "b2bd78a79c40f67c871f98959b793129c2a87cd4f57cbd872d0a2cda386ca389",
+      "original_zero_de_receiver": "scripts/tests/qualify_reference.R"
+    }
+  },
+  "findings": [
+    {
+      "id": "R04-SPLIT-01",
+      "status": "source_verified",
+      "subject": "Historical exporter preservation",
+      "observation": "The restored historical exporter has the identical Git blob and SHA-256 as the preserved baseline and the companion's received_exporter_sha256. The separate empirical filename removes the source-identity conflict without changing the historical pin or its synthetic 4000/200 profile."
+    },
+    {
+      "id": "R04-SPLIT-02",
+      "status": "source_verified",
+      "subject": "Native method and full families",
+      "observation": "The diff against the prior extended exporter extracts its empirical branch and metadata. Native annotation mapping, PWF, GO/Reactome calls, fractional-count arithmetic, tails, fallback and diagnostic calculations are unchanged. Each invocation retains exactly primary 385605/283 or sensitivity 401271/272 tested/selected CpGs, exact columns, unique canonical identifiers, no missing values, literal TRUE selections and foreground order within the universe. Eligible native set IDs must match the complete collection in order; empty sets retain explicit dispositions. GO and Reactome BH remain separate within each independent input-family invocation, preserving four complete BH families."
+    },
+    {
+      "id": "R04-SPLIT-03",
+      "status": "source_verified",
+      "subject": "Narrow zero-DE receiving and interpretation",
+      "observation": "Raw native values remain separately exported. Only zero integer-DE probabilities within 1e-12 of one are received as one. Positive-count probabilities remain unchanged; complete-family BH is recomputed, its maximum change is bounded by 1e-12 and inclusive FDR <= 0.05 decisions must agree. Each zero-DE case also requires fractional DE in [0,1) and its independent native inclusive boundary tail equal to one. Errors remain unavailable and cause failure. Metadata identifies current_pinned_native, historical qualification as not_applicable, container identity as not_asserted and scientific_admission=false. No Rust value enters the native calculation."
+    }
+  ],
+  "decision": "conditional_source_only_acceptance_for_profile_extraction",
+  "blocking_source_findings": [],
+  "required_hosted_controls": [
+    "Run the invented base-R profile and zero-DE self-test through kabuki_enrichment_reference.R.",
+    "Pass the existing preservation validator against the restored historical exporter identity.",
+    "Complete the unchanged full synthetic native export and receiving through meth_enrichment_reference.R."
+  ],
+  "pending_gates": {
+    "native_actions_on_repaired_candidate": "pending",
+    "strict_and_installed_hook_on_repaired_candidate": "pending",
+    "full_observed_receiving_review": "pending; to be recorded with PR566 after checks",
+    "empirical_execution": "not_observed"
+  },
+  "limits": {
+    "local_project_tests_executed": false,
+    "local_R_execution": false,
+    "private_or_empirical_data_access": false,
+    "hosted_outputs_independently_reviewed_in_this_receipt": false,
+    "whole_pull_request_acceptance": false,
+    "empirical_numerical_qualification": false,
+    "scientific_admission": false,
+    "native_replacement": false,
+    "production_adoption": false,
+    "publication_admission": false,
+    "runtime_and_host_approval": false,
+    "compiled_native_runtime_closure": "Separate activation requirement; not established by this source review.",
+    "source_transfer": "Acceptance applies only to the recorded R bytes and extraction scope. Later source changes require affected review. Earlier failed attempts and independent reviews remain unchanged."
+  }
+}

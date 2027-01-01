@@ -1,0 +1,256 @@
+{
+  "schema_version": 2,
+  "review_id": "t07-empirical-consumer-r05-initial-2026-12-30",
+  "review_date": "2026-12-30",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": null,
+  "candidate_tree": null,
+  "base_revision": "8bd359707be951416840888db37f2359d639400b",
+  "candidate_binding": {
+    "scope": "Initial uncommitted integration worktree based on the recorded Git HEAD; not the final staged or receiving candidate.",
+    "original_candidate_hashes": null,
+    "limitation": "The reviewer inspected source during integration but did not capture complete pre-repair file hashes. Later repaired hashes must not be substituted for the original observations. Exact candidate and repaired-source acceptance require a separate follow-up record."
+  },
+  "scope": "Independent R05 engineering source review of the private Kabuki empirical consumer, R and Rust profile adapters, frozen contract, public aggregate boundary, hosted qualification integration, and process cleanup. No private input execution or scientific admission.",
+  "execution_mode": "Actual separate agent context, read-only source inspection before the sole review-file write was delegated. No local project tests, scientific execution, private archive access, workflow dispatch, vulnerability reproduction or external scanning.",
+  "reviewers": [
+    {
+      "agent": "/root/engineering_review",
+      "model": "GPT-6 Astra Pro",
+      "provider_build": "not exposed",
+      "roles": [
+        "R05"
+      ],
+      "independent_of_author": true,
+      "initial_source_inspection_independent": true,
+      "cross_review": "Findings were sent to the root integrator. The private-evidence retention observation was then cross-checked with /root/operational_reconciliation, which retains the corresponding R06-02 hold."
+    }
+  ],
+  "findings": [
+    {
+      "id": "R05-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Terminate and reap native child processes before private workspace cleanup on timeout or cancellation.",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py: original run_private()",
+        ".github/workflows/kabuki-private-inputs.yml: original empirical subprocess wrapper",
+        "source-read output chunks 02428b and 191997",
+        "workflow-diff output chunk 050d06"
+      ],
+      "observation": "The original inner helper and outer empirical wrapper used subprocess.run with a timeout, which did not establish termination of descendant processes. The first inner Popen repair used a separate process group and signal-driven unwinding, but its termination handler remained active during cleanup and the outer wrapper needed sufficient grace for the separate inner group to be killed.",
+      "interpretation": "An R or cargo descendant could outlive the orchestrator and retain access to private workspace files while the cleanup step removed directory entries. A second termination signal could interrupt escalation. An outer group kill alone cannot terminate a separately created inner process group.",
+      "recommended_action": "Use bounded process-group termination and reaping, suppress repeated termination signals during cleanup, avoid implicit unbounded Popen context-manager waiting, and leave outer grace longer than the inner cleanup window. Exercise timeout and cancellation separately through hosted qualification.",
+      "status": "open",
+      "repair_report": "The integrator subsequently reported plain Popen, suppression of repeated SIGINT/SIGTERM during cleanup, and outer 15-second grace versus inner 5-second waits. Those final bytes and hosted behavior were not accepted by this initial record."
+    },
+    {
+      "id": "R05-02",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Reserve job-level time for cleanup and aggregate receipt retention.",
+      "evidence": [
+        ".github/workflows/kabuki-private-inputs.yml: job and individual step timeout declarations",
+        "workflow source-read output chunk 1ebdd1",
+        "research/qualification/t07-private-input-route-2026-12-28/review.json: prior PIR-02"
+      ],
+      "observation": "The initial integrated workflow had a 60-minute job envelope while its declared step limits totalled 61 minutes: 1 + 2 + 2 + 10 + 42 + 2 + 2.",
+      "interpretation": "The job envelope did not preserve the previously explicit headroom for ordinary timeout cleanup and final receipt retention. This is static budget arithmetic, not an estimate of empirical runtime.",
+      "recommended_action": "Increase the job envelope to reserve headroom, for example 65 minutes, while retaining the bounded inner computation deadlines. Reinspect the final workflow and receive hosted qualification.",
+      "status": "open",
+      "repair_report": "The integrator subsequently reported a 65-minute envelope. This initial record does not claim exact final-source or runtime acceptance."
+    },
+    {
+      "id": "R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Close actual compiled native runtime identity before empirical activation.",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py: reference_inventory(), R_PREFLIGHT and prepare_runtime()",
+        "scripts/tests/meth_enrichment_reference.R: native-installed-inputs.tsv inventory construction",
+        "research/qualification/t07-native-reference-attribution-2026-12-20/archive-companion.json",
+        "source-read output chunks 0625ca and 3b26d4"
+      ],
+      "observation": "The 13-row installed-input inventory pins seven DESCRIPTION files, annotation payloads and two SQLite databases. Eight deparsed function pins identify native R bodies and wrappers. These do not bind loaded compiled libraries such as BiasedUrn and limma. The empirical profile correctly does not assert the historical container digest; prepare_runtime initially recorded only Rscript and candidate executable hashes.",
+      "interpretation": "No runtime mismatch was observed, but package descriptions and R wrappers alone cannot establish unchanged compiled native code on a different execution arrangement.",
+      "recommended_action": "Require the approved concrete runtime receipt to close binary or image identity before claiming an unchanged native runtime or accepting an empirical execution. Retain this as an activation hold rather than an observed failure of the disabled implementation.",
+      "status": "held"
+    },
+    {
+      "id": "R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Retain adequate execution evidence for private numerical discrepancy investigation.",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py: run_private(), failed_family() and final private receipt",
+        ".github/workflows/kabuki-private-inputs.yml: private cleanup and explicit aggregate artifact paths",
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md: execution evidence and retention requirements",
+        "source-read output chunks 02428b, 191997 and 1ebdd1"
+      ],
+      "observation": "The original helper retained stdout and stderr without a structured command, outcome or elapsed-time record. A subsequent inspected intermediate repair added these records privately. Workflow cleanup still removes detailed private exchanges and logs, whereas the public aggregate carries only closed summary information.",
+      "interpretation": "Public aggregate counters cannot replace detailed evidence needed to investigate a native-versus-candidate disagreement. Recording private execution metadata and deciding approved retention or review before cleanup are separate requirements.",
+      "recommended_action": "Retain the bounded private execution record and require an approved detailed-evidence review or retention arrangement before actual empirical activation. Keep this distinct from permission to export private records publicly.",
+      "status": "held",
+      "cross_review_owner": "/root/operational_reconciliation",
+      "cross_review_finding": "R06-02"
+    }
+  ],
+  "source_observations": [
+    {
+      "check": "Frozen axes, membership and order",
+      "observation": "The inspected Python consumer binds a successful same-job input receipt and rechecks the contracted archive, seven selected members and five projections. R requires exact primary and sensitivity counts, unique canonical CpG identifiers, literal selected flags and foreground order matching the ordered universe. It reads the existing foreground files rather than regenerating selections."
+    },
+    {
+      "check": "R and Rust empirical profile compatibility",
+      "observation": "The inspected adapters distinguish primary and sensitivity explicitly. Rust requires the empirical schema, matching family, current native reference origin, successful native receiving, actual R/platform metadata and fixed input counts."
+    },
+    {
+      "check": "Default synthetic behavior",
+      "observation": "The original four-argument R route retains its 4,000/200 profile and original selection. Rust retains the synthetic default; the added JSON summary is restricted to explicit empirical profiles. No further confirmed default-profile regression was found by source inspection."
+    },
+    {
+      "check": "Native receiving and complete families",
+      "observation": "The empirical R receiver preserves raw native results, limits correction to the existing zero-DE boundary, recomputes BH over the complete family and requires unchanged significance decisions. Rust retains complete set membership and dispositions. The bounded recurrence remains a diagnostic and an incomplete recurrence family does not supply a complete BH comparison."
+    },
+    {
+      "check": "Closed public output boundary",
+      "observation": "The inspected Python validator uses exact key sets, closed status and stage domains, bounded integer counters and false admission decisions. The workflow captures process output privately, bounds the aggregate stdout read and uploads only explicitly named receipt files. No newly introduced per-CpG, per-gene, per-pathway, arbitrary exception-text or private-locator export was identified."
+    },
+    {
+      "check": "Hosted checks and strict types",
+      "observation": "The new Python source is included in strict type-checking and formatting commands. The focused workflow discovers the empirical tests, and the native qualification workflow invokes invented R profile controls. Integration of these commands is not evidence that they passed."
+    },
+    {
+      "check": "Avoid unnecessary implementation",
+      "observation": "The reviewer identified read_metrics() as unused; the integrator accepted removal. The expanding test suite was treated as work in progress, not as a final coverage failure."
+    }
+  ],
+  "attempted_falsification": [
+    {
+      "method": "actual_source_inspection",
+      "challenge": "An empirical call could silently enter the synthetic selection branch or receive the wrong family.",
+      "result": "Traced explicit CLI branches, fixed counts, metadata origin and family validation. The inspected source rejects these substitutions; no runtime result is claimed."
+    },
+    {
+      "method": "actual_source_inspection",
+      "challenge": "Foreground membership or order could be regenerated during export.",
+      "result": "Traced frozen projection reads and R order validation against the full ordered universe. No regeneration was identified."
+    },
+    {
+      "method": "actual_source_inspection",
+      "challenge": "The zero-DE correction could alter nonzero tails or excuse a changed BH decision.",
+      "result": "Traced preservation of nonzero native values, full-family adjustment and the separate inclusive significance-decision checks."
+    },
+    {
+      "method": "actual_source_control_flow_review",
+      "challenge": "Timeout or cancellation could leave native descendants alive during cleanup.",
+      "result": "Traced inner and outer process boundaries and identified R05-01. No process reproduction or exploit was executed."
+    },
+    {
+      "method": "static_arithmetic",
+      "challenge": "The job timeout might preempt cleanup or artifact retention.",
+      "result": "Summed the declared step budgets and identified R05-02."
+    },
+    {
+      "method": "actual_source_and_inventory_inspection",
+      "challenge": "Native wrapper and package metadata identities might be mistaken for compiled-runtime closure.",
+      "result": "Compared the 13 installed-input rows and eight function pins with the runtime executable record; identified R05-03."
+    },
+    {
+      "method": "actual_source_inspection",
+      "challenge": "Arbitrary private output could enter the public artifact path.",
+      "result": "Traced Rust aggregate metrics, Python exact-key validation, bounded stdout parsing and explicit artifact paths. No new disclosure path was identified within the reviewed source."
+    }
+  ],
+  "adversarial_findings": {
+    "scope": "Defensive engineering and scientific-claim source review; no vulnerability exploitation, reproduction or scanning.",
+    "confirmed_initial_changes_requested": [
+      "R05-01",
+      "R05-02"
+    ],
+    "retained_activation_holds": [
+      "R05-03",
+      "R05-04"
+    ],
+    "runtime_tests_executed_by_reviewer": [],
+    "actual_versus_simulated": "All listed challenges were real source or static-arithmetic inspections. No numerical or process outcomes were simulated and reported as actual."
+  },
+  "strongest_alternative_explanation": "Hosted synthetic success can coexist with failed or unavailable full empirical execution because input axes, native numerical cases and resource demands differ. Even a later successful native-input receiver comparison would not independently establish parity of the bounded Rust recurrence, unchanged compiled-runtime identity or scientific suitability. Shared reference inputs and assumptions also leave common-mode errors outside a simple concordance claim.",
+  "decision": "Changes requested on the initially inspected integration source for process lifecycle and job headroom. No additional confirmed source blocker was found. Final repaired-source acceptance, hosted qualification and receiving-main verification remain pending.",
+  "decision_impact": "Continue the same bounded candidate and preserve the original findings. Do not treat this source review or reported repairs as empirical receiving, native runtime closure, scientific admission, production replacement, clinical suitability or publication suitability.",
+  "required_followup": [
+    "Bind the final review to the exact staged source and tree.",
+    "Reinspect the final process-group lifecycle, repeated-signal handling, absence of implicit unbounded wait and outer versus inner grace.",
+    "Reinspect the 65-minute job envelope without enlarging inner scientific computation limits.",
+    "Receive actual hosted tests, strict types, coverage, native-hook replay and receiving-main evidence.",
+    "Preserve approved-runtime binary identity and detailed private-evidence review or retention as activation prerequisites."
+  ],
+  "limitations": [
+    "Initial integration source was mutable and complete original candidate hashes were not captured. The recorded base revision is not a claim that the reviewed changes were committed.",
+    "The reviewer ran no project tests, analysis, scientific calculation or private execution locally.",
+    "The reviewer did not access private research inputs, secret values, restricted outputs or an approved empirical host.",
+    "Separate agent contexts use the same exposed model; no independent model diversity or human peer review is claimed.",
+    "Strict type, formatter, coverage, native-hook and runtime outcomes require actual hosted evidence.",
+    "The complete expanded test suite was not final during the initial review; no final coverage assertion is made.",
+    "R01/R02 clinical and epidemiological admission and new assay judgments are outside this engineering-only increment.",
+    "The later integrator report of repairs is preserved as reported state, not as this reviewer's exact final repair verification."
+  ],
+  "evidence": [
+    {
+      "kind": "policy",
+      "paths": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "research/agentic-panel-review.md",
+        "research/contracts/agentic-panel-review-v2.json"
+      ]
+    },
+    {
+      "kind": "source_scope",
+      "paths": [
+        "scripts/kabuki_empirical_enrichment.py",
+        "scripts/tests/test_kabuki_empirical_enrichment.py",
+        "scripts/tests/meth_enrichment_reference.R",
+        "tools/sesame-rs/crates/meth-enrichment/examples/qualify_enrichment.rs",
+        ".github/workflows/kabuki-private-inputs.yml",
+        ".github/workflows/kabuki-inputs-qualification.yml",
+        ".github/workflows/performance-rust-qualification.yml",
+        "research/contracts/kabuki-enrichment-empirical-v1.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md"
+      ],
+      "original_file_hashes": null,
+      "hash_status": "Not captured before repair; deliberately not replaced with later source identities."
+    },
+    {
+      "kind": "existing_source_dependencies",
+      "paths": [
+        "scripts/kabuki_enrichment_inputs.py",
+        "scripts/cohort_qc_orchestration.py",
+        "scripts/cohort_m_receive.py",
+        "scripts/qualify_preprocessing.py",
+        "scripts/cohort_inference.py",
+        "scripts/acquisition_batch.py",
+        "tools/sesame-rs/crates/meth-enrichment/src/mapping.rs",
+        "research/qualification/t07-native-reference-attribution-2026-12-20/archive-companion.json"
+      ]
+    },
+    {
+      "kind": "actual_inspection_commands",
+      "tools": [
+        "functions.exec",
+        "tools.exec_command"
+      ],
+      "commands": [
+        "git diff -- <scoped source and workflow paths>",
+        "git status --short",
+        "git rev-parse HEAD",
+        "rg -n <source patterns> <scoped paths>",
+        "rg --files <scoped paths>",
+        "sed -n <bounded source selections>",
+        "nl -ba <source> | sed -n <bounded source selections>",
+        "cat <policy, contract and review records>"
+      ],
+      "note": "Commands listed describe read-only inspection performed; placeholders summarize scoped arguments and are not an exact executable replay transcript. No project tests were run."
+    }
+  ]
+}
