@@ -38,12 +38,7 @@
         "research/qualification/t02-regional-pathway-inference-2026-12-14/regional-receipt.json",
         "research/qualification/t02-regional-pathway-inference-2026-12-14/pathway-receipt.json",
         "research/qualification/t02-regional-pathway-inference-2026-12-14/transfer-receipt.json",
-        "research/qualification/t02-regional-pathway-inference-2026-12-14/receiving-main-reconciliation.json",
-        "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
-        "scripts/tests/t02_pathway_bound.py",
-        "scripts/tests/test_t02_pathway_bound.py",
-        "research/qualification/t02-synthetic-dependence-2026-12-31/README.md",
-        "research/qualification/t02-synthetic-dependence-2026-12-31/fixed-icc.json"
+        "research/qualification/t02-regional-pathway-inference-2026-12-14/receiving-main-reconciliation.json"
       ]
     }
   ],
@@ -73,6 +68,11 @@
       "kind": "implementation",
       "path": "research/qualification/t02-synthetic-dependence-2026-12-31/fixed-icc.json",
       "sha256": "a7fbb0d95d694f1a9ad21df15b940b63f0bfa43bed45bca452c4ca22249cdfcb"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/t02-synthetic-dependence-2026-12-31/receiving.json",
+      "sha256": "7f7ad83992c2c86f76da6b8953bc19a78bdd56e7a9078c536ee97e9cf860dc0b"
     }
   ],
   "exclusions": [
@@ -83,7 +83,8 @@
     "Do not mark this package received until exact integrated-candidate and receiving-main gates have passed; scientific execution and repository delivery remain distinct.",
     "19 December serial metadata handoff: regional_pathway_spec releases only this package JSON to WP-RD-ORCHESTRATION-01/root for the reference/linkage continuation. Its branch and PR identify the latest accepted regional engineering increment, PR401. Only this metadata handoff is received in WP-RD-ORCHESTRATION-01/PR423; the regional package does not claim that PR a second time. Accepted PR401 source, native-hook and later receiving-main evidence are retained in reference-linkage-continuation.json. Status remains active. Source/test and scientific-output reservations, objectives, milestones, frozen CpG scope and unresolved regional/pathway scientific requirements are unchanged.",
     "The original protocol 86911df6 covers the accepted CpG work only. PR #401 at af576fe45ad7daf20ecad4a570c68b5fe91a9f9f retained cancelled main Strict 50435183047. Its subsequent receipts have separate sources. Transfer only the two regional inference implementation and test paths and the package record to WP-T02-HOSTED-WORKFLOW-01 for synthetic receiving. Retain the full independent scientific requirements.",
-    "Retain PR #401 and the separate synthetic receiving from PR #523. The hosted workflow package released its reservations. The current increment covers only the synthetic bound, its tests and provenance. It makes no change to the original numerical workflow, publication or study admission. T02.results remains open."
+    "Retain PR #401 and the separate synthetic receiving from PR #523. The hosted workflow package released its reservations. The current increment covers only the synthetic bound, its tests and provenance. It makes no change to the original numerical workflow, publication or study admission. T02.results remains open.",
+    "Root received the five files in PR 576 at 236918c7489f83d39a0a4dd34d83a59a4f3df7f8. Strict 53205798742 and publisher 53205798658 passed on main. Release the four synthetic additions. Transfer this record alone to WP-T07-PERFORMANCE-RUST-01 for the serial handoff. Keep earlier evidence and the five study reservations. T02.results and the fitted procedure remain open."
   ],
   "pull_request": 576
 }
