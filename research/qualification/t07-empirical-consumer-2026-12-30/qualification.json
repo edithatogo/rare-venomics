@@ -1,0 +1,2054 @@
+{
+  "schema_version": 1,
+  "scope": "Dormant empirical consumer engineering; no restricted input execution",
+  "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+  "pull_request": 566,
+  "test_first": {
+    "candidate_revision": "a8310e7d53547c15b84405aeaad6272e35a689a6",
+    "merge_revision": "715cc24153797cc50e3a8b6fec426e33b50dfd4f",
+    "run_id": 52734316542,
+    "job_id": 163211435712,
+    "artifact_id": 18233733776,
+    "archive_sha256": "920b98c6ce7eb16b45fef1e513c0913474d9656d987b147b4c30b09b444d44de",
+    "log_sha256": "9320426cf0b1fccee69b9648b68c3018b2768cc44481393341f479a45a4f7441",
+    "observed": "Eight Rust E0433 compiler errors: ExchangeProfile does not yet exist. This is an expected test-first failure, not accepted source.",
+    "strict_run_id": 52734316652,
+    "strict_job_id": 163211436665,
+    "python_red_observed": "Original native-hook diagnostics report ModuleNotFoundError for kabuki_empirical_enrichment before the implementation existed."
+  },
+  "candidate_qualification": "Actual loader-context tests-first red retained. Narrow runtime/process implementations, public host/Docker mixed-runtime provisioning and synchronized dependency filters have independent source review. Fresh Actions and protected receiving remain required; no private execution or scientific admission is inferred.",
+  "independent_review": "initial changes-requested reviews preserved; affected-source repair reviews conditionally accept observed focused scope, subject to full gates and exact receiving",
+  "actual_private_execution": false,
+  "empirical_scientific_qualification": "unexecuted",
+  "production_replacement": false,
+  "clinical_or_publication_suitability": false,
+  "prior_implementation_pins": [
+    {
+      "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "5a585179f61298aec0b3fe7cd32d3fc86a940d3a181e2480ebe9526bf1b32b81"
+    },
+    {
+      "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "0ca77039442d3c48507e13977e3ffe111f9e6d3e326e280bc8afa6bbe6a3e6e2"
+    },
+    {
+      "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+      "kind": "implementation",
+      "path": ".github/workflows/performance-rust-qualification.yml",
+      "sha256": "e0ca0d8988375ef9f5acd9fb3a6ab5cf0231247b8e7a4cd15fa4586be657bbfc"
+    },
+    {
+      "work_package": "WP-ASSURANCE-01",
+      "baseline_revision": "8bd359707be951416840888db37f2359d639400b",
+      "kind": "implementation",
+      "path": "_typos.toml",
+      "sha256": "ca3ed52794ffaf9451592aea4ff547b827dc850e738968c33621d7b256f91186"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "d50deab5290159edeb9895a4fd874351ef3fb4c2651fbd701e1d9efee67980c2"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "6169406950e466f63a93b07a831a6cf8128728d5bf37eb469121a45d70fdc3dd"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": ".github/workflows/performance-rust-qualification.yml",
+      "sha256": "411a493e6ca22a8d9b099d3723d1bb97c94dfcd8b8bcfcc20f97a2c8a6cc5fc3"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/contracts/kabuki-enrichment-empirical-v1.json",
+      "sha256": "084f2acb177309d9d8ad72e0160d182a0af9e17ea5e366959ed0e1a78631bf77"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+      "sha256": "80344762d21f3d57dff4ca6834e4b426d9af377f623f807af79a79a67f33e380"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "53ee923611375640a6154d29d48c7f3ebb4e4fa18c7cf809881fb52839be86d6"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+      "sha256": "6b992ab89aa942072f3138c13bfd29ab556db85eb630307897426cfc89968180"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "4490ef0df913d9c5198265f3df1fee4bdf011b19c3ea21810ac3247e9390377b"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "scripts/kabuki_empirical_enrichment.py",
+      "sha256": "fbf04a83325083233878b7b8f74394996dda835d7098208398b06b7e21263a91"
+    },
+    {
+      "baseline_revision": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+      "kind": "implementation",
+      "path": "scripts/tests/meth_enrichment_reference.R",
+      "sha256": "79e14992c4153ad4bcb8f981409d1afcf36882127fb302a5d31052ee7e5326b8"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "61111c17c4e12b56a8c66a2de919e1ffb358b7214ee29cca56a1e7936197976f"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "04c8dceac3d5330dd293e6ffa189c6d4584e1346511a2f462e7eef3788c76711"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-private-inputs.yml",
+      "sha256": "ee2b3fdad461cee9850b6037e3753efd2c5d9c4ebcec517752164fadbde2d9de"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "74d27c1512a78c95e99eb79d24cf0e8f7d12daa7708f55fda87a163e3651a722"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "sha256": "1807c395c07fd0a69cb9a5d4ce4ec490f7a6e50093a6ffbb22144081def05b30"
+    },
+    {
+      "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_inputs.py",
+      "sha256": "c84ae767f45bd72e6d6f4c9cd1444d2a5509f2ba529cb636c54258e1f1bfbac5"
+    },
+    {
+      "baseline_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "b2bd07e7e29a1dc8a009cd87603a277944523bec2f09c68c76528811b6a285df"
+    },
+    {
+      "baseline_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+      "sha256": "c7672246b486a1ce1a6fd0e5ed921076aeb260c26eb39e44461989261c8f0c63"
+    },
+    {
+      "baseline_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "cc9f36fe6e239ef3a7f42793e91a49658fb078579218e89d28e1dcfc60d2f727"
+    },
+    {
+      "baseline_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "85de261503fb99e3654ba321ccfa8890572c297d9ea0702e0bc79520dd2cfd40"
+    },
+    {
+      "baseline_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "c278b675da3528c7128e9a059e2479acda1a3df98e6b1e21b29c53e225de0927"
+    },
+    {
+      "baseline_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "2683806b2d76da321d380f7734b7c7d3a411c720388b111bb5c1c892f1658819"
+    },
+    {
+      "baseline_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "c80341075d01107a73b038dad214813821228d2ee053f8398c9f8d5335d90e93"
+    },
+    {
+      "baseline_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+      "kind": "implementation",
+      "path": "scripts/kabuki_hosted_runtime.py",
+      "sha256": "cd2f9ee1896fe2973ec7a6868dc5b09a12e5ad8da43ae54bafb7a61ee519dbb1"
+    },
+    {
+      "baseline_revision": "9a7da1f9bb0af7b2bd63d41213459437509224e7",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "134ad5c9194e58eb46de6c7b528d53099fd2929b5f34aa4f1c30fa1a047c10aa"
+    },
+    {
+      "baseline_revision": "9a7da1f9bb0af7b2bd63d41213459437509224e7",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "98ca1b327bc818dbffaf55dafe36c5f596aaf613a6625d3b40e669ea09a43b12"
+    },
+    {
+      "baseline_revision": "03e5f41b75a4e641f68319212bfd62f85d6d914a",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "1c462c22127728e98c336a6f1e2a24b64f9b5d8f96059d8ee9aa8cf2b3d35929"
+    },
+    {
+      "baseline_revision": "03e5f41b75a4e641f68319212bfd62f85d6d914a",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "sha256": "4471c51aa09dda701e487cf6c08edf92f16eb2cba802db593c42ff71fb678cff"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "c59a70bd976fce6b2450a13d525da3154ded7e22087a5a8a2123ca7479b2a2f7"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/performance_profile.py",
+      "sha256": "47cfe4412cd593cda0c30798ee6bfdbb4124c9f74b1ef5851070f473e8d9e749"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/tests/replay_technical_array_repair.py",
+      "sha256": "9539135488fb1ffc92efe13195c9dcad9d7dff072f7761f0051e2338ebec23cc"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "1b8a18f492f2374683c9aa64137381b8fa81b26d2d560e7895441d1f5a7847c3"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "research/contracts/kabuki-enrichment-empirical-v1.json",
+      "sha256": "7a499c529feee6b8574b30d0a9f65a85ecd4cbe9b8f5b9981302fb4e73a98e2d"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/README.md",
+      "sha256": "e2fc9f845b786008bdda77aa320caa89525b8db3d83d736a3dd2ad14b4518ff3"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+      "sha256": "d9640fb24b1eec85de5bb86f5fd1b0a15b64bff8fa6a911cbe37b3646f3e3cc7"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/kabuki_empirical_enrichment.py",
+      "sha256": "5bbced59e48e65614fd4976370bd4182cd6066f14413c311bd0904368ce1932e"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "sha256": "6f7bf7dbbaa2c7e56876f024a55d92df6d6767b00bd2e794c1e55a5612afc724"
+    },
+    {
+      "baseline_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_diagnostics.py",
+      "sha256": "41814b074ad917140147d25bd71f35c82f37171ec9204fc3c811db2a9d30a17a"
+    },
+    {
+      "baseline_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "98cffc6f1c1b9bd952f314187c4a95e40ba0fdb45608b548d1b80339008d5c06"
+    },
+    {
+      "baseline_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "2623f557bed9d65767e2e01d72618e895f8101d2af472dda0424aeabbf76e275"
+    },
+    {
+      "baseline_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+      "sha256": "2209013c2d007618fe4a3d7c9dba9a78416851e11519c8ab8c5f2ed0177d93be"
+    },
+    {
+      "baseline_revision": "1b92af6a483272398b3ae2906c9b83b89e4cb4bd",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "249cbf02a824060cc9ed875f08056e7499219d9b4431064c3de8dbf6dbaee38b"
+    },
+    {
+      "baseline_revision": "1b92af6a483272398b3ae2906c9b83b89e4cb4bd",
+      "kind": "implementation",
+      "path": "scripts/kabuki_enrichment_diagnostics.py",
+      "sha256": "640d6cefeb2c93970ba01968ef195713d919310ec1ffabfe413ebd6b0d96253d"
+    },
+    {
+      "baseline_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "3f79f87f2d6c9bd43fdd27e3014e816cfd2c7f1251b067af6196f72b03e6739c"
+    },
+    {
+      "baseline_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "193ebf2de7df1fac1392c3fa4b09bee89c62a46fff1ebacb75ab103b99c78792"
+    },
+    {
+      "baseline_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "034a2e5b46b983d7de020f183fc21d8cc4d724349ac73c362970a62ca2a53367"
+    },
+    {
+      "baseline_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "c6f2d52212e53abcc6940243a428b6ae2e1255ae4d5e82c5d0362d5249f06ce9"
+    },
+    {
+      "baseline_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "49bdedff01d7e816521af8e8e9109107a813ae8e9cb8c02ba4667eaf19dfb76a"
+    },
+    {
+      "baseline_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "1512ff794d7040b76dbd93c9b442d77aa8c2dc20ddf066b3a4c415fb9225a806"
+    },
+    {
+      "baseline_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_runtime.py",
+      "sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb"
+    },
+    {
+      "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "24c15b77bd445c344f5e1bbf714be02dad7416a32c813c95a1206b1a3982e812"
+    },
+    {
+      "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "b9239e1b70fe8cf7141f4d59e8030702ce13ed537c157ecdc7b8989cb64e346a"
+    },
+    {
+      "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "a660d514f22e7ca5d45b6cb8c38d529bb1da6d8429452d715a50b849293c6b8d"
+    },
+    {
+      "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "kind": "implementation",
+      "path": "scripts/kabuki_hosted_runtime.py",
+      "sha256": "0911cc03489fbff773986129802cbfd9e8b2676fb6212f6b739a3b5ca94cb6ca"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "8ff9e76d95d184f7da02a2b9e2c3462b158d1fbbfacbe641a2be05338858dc31",
+      "source_sha": "1d6e09eee56ec0beaae833b178b3a87e87f06ca5"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "51fd932b417c5bbdf2c7e63f4423326d4ad098555588ccfde23a40f82be3cc8c",
+      "source_sha": "1d6e09eee56ec0beaae833b178b3a87e87f06ca5"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "501764c1fc32de484a3990ed13f9f56fff0e8dc6063f61af503f0dda8e974352",
+      "source_sha": "1d6e09eee56ec0beaae833b178b3a87e87f06ca5"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_empirical_enrichment_processes.py",
+      "sha256": "3a2614574a5e292dc5fa402cde80c389f8d6cc92d40e97c953a2097c1bcca259",
+      "source_sha": "1d6e09eee56ec0beaae833b178b3a87e87f06ca5"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_kabuki_enrichment_runtime.py",
+      "sha256": "bfbc05bbba1ecf41d53dd51bf03e18eadc19fa56ddd53b81262d114483a832f9",
+      "source_sha": "1d6e09eee56ec0beaae833b178b3a87e87f06ca5"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/kabuki-inputs-qualification.yml",
+      "sha256": "8ff9e76d95d184f7da02a2b9e2c3462b158d1fbbfacbe641a2be05338858dc31",
+      "source_sha": "2bf36629ea0d50d2392645e8aedcdb51022872f0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/kabuki_input_ownership.py",
+      "sha256": "047196784f61593b911008070144b4b98c54901e1698d467bafea2c33017fab4",
+      "source_sha": "2bf36629ea0d50d2392645e8aedcdb51022872f0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+      "sha256": "fd9fc7ddccad0f48f371883b310130cf2e3596c76268a53579eb6c6f5f2456b5",
+      "source_sha": "2bf36629ea0d50d2392645e8aedcdb51022872f0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-empirical-consumer-2026-12-30/qualification.json",
+      "sha256": "40a5383c40c25df70aa709fcc2bd112aca7e4b1ec30c6b47d8c55fd933c71460",
+      "source_sha": "2bf36629ea0d50d2392645e8aedcdb51022872f0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/kabuki_empirical_enrichment.py",
+      "sha256": "72906d50a6d0e9daa3d1d18859cff2b8ee7c75677fce53abad9fa3771c20a5b7",
+      "source_sha": "2bf36629ea0d50d2392645e8aedcdb51022872f0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/kabuki_hosted_runtime.py",
+      "sha256": "3c3796bd442e13534da0e35684a0ccabab4d5d96f53579a61d887ed7ac00d439",
+      "source_sha": "2bf36629ea0d50d2392645e8aedcdb51022872f0"
+    }
+  ],
+  "outstanding_assessments": [
+    "actual private receiving and both empirical comparisons",
+    "hosted qualification and empirical execution of private ranking diagnostics and descriptive resource accounting",
+    "detailed resource profiling and paired performance of equivalent workloads",
+    "compiled native runtime identity after the existing installation route and qualified hosted execution route",
+    "governed detailed private evidence retention and review",
+    "independent empirical scientific assessment"
+  ],
+  "hosted_attempts": [
+    {
+      "candidate_revision": "f8c95d49d15f3db9280cb5e25ff1312bf96e8762",
+      "tree": "556a870c7aed34e75ccee0960de8a98939d7d1cc",
+      "focused_run": 52738017834,
+      "focused_job": 163223906290,
+      "focused_conclusion": "failure",
+      "tests": {
+        "passed": 46,
+        "consumer_coverage_percent": 97,
+        "input_receiver_coverage_percent": 98
+      },
+      "failure": "Conductor context rejected two new evidence entries whose kind was review; the pinned engine accepts implementation, execution, acceptance and receiving. Initial reviews remain changes-requested evidence; the supported acceptance evidence category does not relabel their decisions.",
+      "format_and_types": "not reached",
+      "full_gates": "pending"
+    },
+    {
+      "candidate_revision": "eb749de30da39dea1bd79054dea864e293fe4a18",
+      "tested_merge_revision": "e06ece4e59a8bbcc1442ce7682890ebee8a92e6d",
+      "tree": "0f0629aab70f1852c904251fd2a22dbe34e3775a",
+      "focused_run": 52738693816,
+      "focused_job": 163226168972,
+      "focused_conclusion": "success",
+      "artifact_id": 18235277865,
+      "artifact_sha256": "dc16182038b7a75dcc01edd03bb8d8cf91099580b12f9dfa98a3fcb8c28314d7",
+      "tests": {
+        "passed": 51,
+        "consumer_coverage_percent": 97,
+        "input_receiver_coverage_percent": 98,
+        "actual_process_controls_passed": 5,
+        "actual_process_controls_skipped": 0
+      },
+      "ownership": "T07 and T08 context/conflict checks passed",
+      "format_and_types": "Ruff passed; seven files formatted; Pyright zero errors/warnings",
+      "full_gates": {
+        "strict_run": 52738693815,
+        "strict": "pending at this receipt",
+        "p1_run": 52738693803,
+        "p1": "pending at this receipt",
+        "assurance_run": 52738694312,
+        "assurance": "failed documentation MD013 line-length; source reformatted without changing the gate"
+      },
+      "limits": "Invented archive/process evidence only; native R/Cargo responses in Python orchestration are simulated. No private data execution or empirical numerical agreement."
+    },
+    {
+      "candidate_revision": "5b979596c79fb4cc3926e58f66a2e775f8545766",
+      "tree": "c3ec5dc612a89268fae3d8df1f182c17a57489ee",
+      "focused_run": 52741208417,
+      "focused_job": 163234610525,
+      "focused_conclusion": "success",
+      "artifact_id": 18236846804,
+      "tests": {
+        "passed": 51,
+        "consumer_coverage_percent": 97,
+        "input_receiver_coverage_percent": 98,
+        "actual_process_controls_passed": 5,
+        "actual_process_controls_skipped": 0
+      },
+      "runtime_guard": "Actual invented children observed RUSTUP_AUTO_INSTALL=0 after the controller inherited1. This qualifies the environment override, not an actual missing-toolchain experiment.",
+      "ownership": "T07 and T08 context/conflict checks passed",
+      "format_and_types": "Ruff passed; seven files formatted; Pyright zero errors/warnings",
+      "assurance": {
+        "run": 52741208998,
+        "job": 163234613771,
+        "failure": "Three literal spelling findings in unchanged review evidence: typed Pyright counters and the recorded source-inspection command. Markdown now passed.",
+        "correction": "Three exact file-scoped literal exceptions preserve review bytes. No global word exception, file exclusion or review decision change."
+      },
+      "full_gates": "pending at this receipt",
+      "native_preservation": {
+        "run": 52741208386,
+        "job": 163234983316,
+        "artifact_id": 18236654528,
+        "artifact_sha256": "04396d913d6fb5cad84cde2eed859e9c053353cbb941451389a14e85815c17d2",
+        "conclusion": "failure",
+        "preservation_errors": 5,
+        "preservation_tests": 45,
+        "observed": "Five existing preservation tests rejected the changed historical exporter before native enrichment execution. Four Rust compiler/architecture jobs passed.",
+        "repair": "Restore the historical exporter byte-for-byte and use a separate empirical-only entry point. No preserved exporter identity or archive integrity gate is changed.",
+        "known_truth_batches": "All eight original batch jobs succeeded; these replay the same frozen cases and do not create independent trials.",
+        "receiving_job": 163260305023,
+        "receiving_conclusion": "failure",
+        "receiving_observation": "Original transport receipt lists original native anchor not received, ORIGINAL_RESULT=failure and ANCHOR_RESULT=skipped. No scientific assembly was credited.",
+        "receiving_artifact_id": 18239872738,
+        "receiving_artifact_upload_sha256": "ebfec10e1baea9a6ac55f17194a6f60f8988c75f33840a1709f4299feba9ca6d"
+      },
+      "artifact_sha256": "a462f5781a26fef5b16fb60d0e45e5339b76a9063d8c74ac3d8afbbd082114b6",
+      "artifact_verification": "Independent engineering reviewer downloaded all 89,500 archive bytes and recomputed this digest on 30 December. Earlier API-only observation is preserved in the original source revisions."
+    },
+    {
+      "candidate_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+      "tree": "72f057735fde357121d1306f099e520bb14e6955",
+      "deterministic_run": 52746749805,
+      "deterministic_job": 163253280139,
+      "artifact_id": 18239315989,
+      "artifact_sha256": "6ad881733522ecb387ba2edf1d0cf1733fc747d98c6e9c487be1ede016607e03",
+      "finding": "One code_license_mismatch: new empirical GPL R file was outside the auditor exact two-file reviewed set. REUSE itself resolved GPL correctly; no uncovered file or source-rights boundary failure.",
+      "repair": "Register only the new exact reviewed GPL path, preserve embedded original-notice checks and Apache default, extend existing invalid-notice/override/nearby-path controls."
+    }
+  ],
+  "receiving": {
+    "pull_request": 566,
+    "status": "pending full gates and protected receiving",
+    "record_location": "Exact final candidate checks and receiving-main receipts are linked from PR566; pre-receiving results do not establish main acceptance."
+  },
+  "post_focus_changes": {
+    "rust": "Three formatting-only hunks from pinned rustfmt1.95.0; no compilation or project test was run locally.",
+    "documentation": "Wrapped long Markdown tables without changing the gate; preserved accepted GSE116300 CpG admission and reconciled the later T07 extension/observation requirements.",
+    "private_runtime_guard": "Set RUSTUP_AUTO_INSTALL=0 for private subprocesses. Fresh candidate5b979 hosted process controls observed0 after inherited1; the earlier source-only review is preserved.",
+    "rustup_documentation": "https://rust-lang.github.io/rustup/environment-variables.html",
+    "independent_guard_review": {
+      "agent": "engineering_review",
+      "mode": "source inspection only",
+      "decision": "The explicit override addresses the absent-toolchain auto-install path; fresh hosted controls required. Prior review and51-test results are not relabelled as testing this change.",
+      "files": {
+        "scripts/kabuki_empirical_enrichment.py": "fbf04a83325083233878b7b8f74394996dda835d7098208398b06b7e21263a91",
+        "scripts/tests/test_kabuki_empirical_enrichment_processes.py": "3a2614574a5e292dc5fa402cde80c389f8d6cc92d40e97c953a2097c1bcca259"
+      }
+    },
+    "native_profile_split": {
+      "historical_exporter": "scripts/tests/meth_enrichment_reference.R",
+      "empirical_exporter": "scripts/tests/kabuki_enrichment_reference.R",
+      "scope": "Separate entry point; same installed native methods and empirical CLI. Public hosted qualification is pending."
+    }
+  },
+  "integration_base_update": {
+    "previous_main": "8bd359707be951416840888db37f2359d639400b",
+    "received_main": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "candidate_merge": "1b603fd8626cedf7acb43fd62eeb94c09f1f2b24",
+    "observed": "PR567 Nextflow changes and their Assurance metadata are preserved; only the current typo configuration digest is refreshed in that metadata.",
+    "received_main_verification": {
+      "strict_run": 52741574978,
+      "strict_job": 163235842989,
+      "conclusion": "success",
+      "privacy_job": 163235842573,
+      "privacy_conclusion": "success",
+      "scope": "Independent current-main baseline only; does not qualify this candidate."
+    }
+  },
+  "owner_host_designation": {
+    "date": "2026-12-30",
+    "reply": "The rare-venomics repo. Open.",
+    "interpretation": "Ordinary ephemeral GitHub-hosted processing in the open repository; restricted archive, member, projection and log bytes remain excluded from public artifacts.",
+    "institutional_current_use": "previously confirmed; not reopened",
+    "current_workflow": "Scoped ubuntu-24.04 hosted route implemented; actual execution and full qualification remain pending. Generic cohort QC unchanged.",
+    "missing_access": "No workflow-readable delivery or secret is configured for the exact frozen archive. The existing Library file metadata identifies its original bytes; no private bytes were read here."
+  },
+  "hosted_route_test_first": {
+    "phase": "original expected failure observed; scoped implementation awaiting fresh qualification",
+    "new_control": "test_owner_designated_hosted_route_receives_and_self_hosted_stops_before_reads",
+    "expected_observation": "Invented hosted receiving must fail until the separately authorized scoped route implementation changes. Self-hosted receiving must subsequently be rejected before private access.",
+    "actual_hosted_private_execution": false,
+    "project_tests_run_locally": false,
+    "candidate_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+    "run_id": 52746749813,
+    "job_id": 163253279568,
+    "artifact_id": 18240205934,
+    "artifact_upload_sha256": "b0cbe56fd66d52a06558e179fa06969746fc7179d7f4260cf3ec345a9a997812",
+    "tests": 52,
+    "failed_subtests": 2,
+    "observed": "Hosted receiving returned failed; self-hosted returned received. Both are the intended test-first failures before the scoped guard change.",
+    "implemented_guard_observation": {
+      "candidate_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+      "run_id": 52749524162,
+      "job_id": 163262684884,
+      "observed": "All 52 existing receiver, consumer and actual-process tests passed, including the hosted-positive and self-hosted/wrong-workflow negative controls. The separate new runtime test module then failed to import as intended.",
+      "actual_private_execution": false
+    }
+  },
+  "hosted_and_license_source_review": {
+    "reviewer": "/root/engineering_review",
+    "baseline_revision": "8752582b1f6b9456514360ae518046ef7327627c",
+    "mode": "actual independent read-only source review; no local tests",
+    "decision": "No blocking or major finding in the two bounded repairs; fresh hosted gates pending. Runtime probe excluded.",
+    "files": {
+      "scripts/a04_reuse_spdx_audit.py": "e9468956a2a389aa53e863908e470403c6106a29e5747136256bcb4f98359832",
+      "scripts/tests/test_a04_reuse_spdx_audit.py": "a016bf31a69e3cd00ff8d35bee31e4f0c1d236632f4bde6dff70699c6ffb8269",
+      "scripts/kabuki_enrichment_inputs.py": "ece734aff0bb50def1cc54d073e32c7e8a941224b156141e9113a4a45c99841f",
+      "scripts/tests/test_kabuki_enrichment_inputs.py": "f58da7af47b5ef8c7f40abe12e0832e15fffe8c575506b6e4f205031416f8ac8",
+      "scripts/tests/test_kabuki_empirical_enrichment.py": "4471c51aa09dda701e487cf6c08edf92f16eb2cba802db593c42ff71fb678cff",
+      ".github/workflows/kabuki-private-inputs.yml": "70355e03bd07da324a129450f97c0330043e7826a6aced470aa19fdbae51617c"
+    }
+  },
+  "native_runtime_test_first": {
+    "phase": "implementation ready; fresh hosted qualification pending",
+    "path": "scripts/tests/test_kabuki_enrichment_runtime.py",
+    "methods": 18,
+    "sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb",
+    "expected_observation": "ModuleNotFoundError for kabuki_hosted_runtime before implementation.",
+    "actual_private_input_access": false,
+    "candidate_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+    "run_id": 52749524162,
+    "job_id": 163262684884,
+    "artifact_id": 18241545118,
+    "observed": "53 collected: 52 existing tests passed and one loader error named the absent kabuki_hosted_runtime module. The 18 runtime methods were not executed before their module existed.",
+    "artifact_reported_sha256": "b2f0f346ef328efdc8dfa475607c9088d8eed6ccc04202e4a0229557b8072dbe",
+    "implementation_path": "scripts/kabuki_hosted_runtime.py",
+    "implementation_sha256": "cd2f9ee1896fe2973ec7a6868dc5b09a12e5ad8da43ae54bafb7a61ee519dbb1",
+    "implementation_scope": "Observed loaded R DLLs, actual libR mapping and ldd dependencies; not a whole-image/build attestation. Exact installed reference and function pins are unchanged. Image provenance needs original Actions setup evidence.",
+    "private_input_access": false,
+    "local_project_execution": false
+  },
+  "limma_observation_reconciliation": {
+    "observation_date": "2026-12-30",
+    "timezone": "Australia/Brisbane",
+    "reviewer": "/root/operational_reconciliation",
+    "mode": "Read-only provider inventory, downloaded original public aggregate artifacts and source inspection; no local project analysis or tests.",
+    "prior_receipt": "research/qualification/t07-measurement-2026-12-29/limma-window-update.json",
+    "prior_receipt_unchanged": true,
+    "observed_scheduled_dates": 11,
+    "provider_failed_dates": 4,
+    "runtime_split_dates": 7,
+    "eligible_dates": 0,
+    "future_collection_dates": 3,
+    "latest_run": 52733518520,
+    "latest_job": 163209710885,
+    "attempt": 1,
+    "source_revision": "af940bcb0c1716c324f662d7c7f19b85115602ea",
+    "artifact_id": 18233434539,
+    "artifact_verified_sha256": "42f11ec04aac2326b096a802d2b211228c9bf2424be19013842f8e9945654ecd",
+    "provider_conclusion": "success",
+    "missing_blocks": [],
+    "runtime_strata_pairs": [
+      2,
+      1,
+      2,
+      1
+    ],
+    "required_pairs": 6,
+    "comparison_receipts": 32,
+    "comparison_classification": "all inconclusive",
+    "assessment_job": 163209874663,
+    "assessment_today": "skipped",
+    "anchor_run": 50607106263,
+    "anchor_source": "7445a20f8f0bfd8c8c40d488af93c780fd6afcf5",
+    "anchor_artifact_id": 17360397405,
+    "anchor_artifact_verified_sha256": "e2700abc1d33cb5416eaea02c9329edc0bc9f1b82b5ef12ee57f4dd1f627bdd6",
+    "anchor_observation": "The 210-byte archive contains only failure.json with HTTPError; no cohort.json or initial source closure. The original aggregate log reports HTTP 403 rate-limit failure.",
+    "remaining_observation_dates": [
+      "2026-12-31",
+      "2027-01-01",
+      "2027-01-02"
+    ],
+    "collection_ends": "2027-01-03T10:00:00+10:00",
+    "nominal_final_assessment": "2027-01-03T13:17:00+10:00",
+    "holds": [
+      "missing original anchor closure",
+      "source drift from the original anchor",
+      "runtime-split cohorts",
+      "minimum ten eligible dates cannot be reached with zero eligible and three dates remaining"
+    ],
+    "window_changed": false,
+    "final_assessment_executed": false,
+    "speedup_claim": false,
+    "scientific_admission": false
+  },
+  "disabled_environment_configuration": {
+    "date": "2026-12-30",
+    "service": "GitHub Actions in edithatogo/rare-venomics",
+    "environment": "rare-omics-private",
+    "branch_policy": "Selected branches and tags",
+    "allowed_branches": [
+      "main"
+    ],
+    "allowed_tags": [],
+    "administrator_bypass": false,
+    "secrets_configured": false,
+    "environment_variables_configured": false,
+    "execution_opt_ins_enabled": false,
+    "observed_result": "GitHub UI confirmed environment creation, saved branch rule main, one branch and zero tags allowed, and saved administrator-bypass disabled. No private execution was dispatched.",
+    "settings_url": "https://github.com/edithatogo/rare-venomics/settings/environments"
+  },
+  "metadata_and_privacy_followup": {
+    "candidate_revision": "a035b60e4598c652c50794744f3d6c328cd2cbf7",
+    "deterministic_run": 52749524379,
+    "deterministic_job": 163262692413,
+    "artifact_id": 18240638827,
+    "artifact_verified_sha256": "f7eb33806d731967dbb789ef7509b6b0ddc2663fbf8f7338fc3188e0621d9eb4",
+    "finding": "One evidence_sha256_mismatch for this qualification file; the previous revision digest had not been refreshed after later metadata edits. A04 was not reached.",
+    "privacy_run": 52749524121,
+    "privacy_job": 163262685770,
+    "staged_job": 163262685820,
+    "verified_nonsecret_role": "Both reported source occurrences contain the verified public artifact digest for artifact18236846804. Current key renamed to artifact_sha256 without changing the value or provenance. Immutable historical occurrences and failed scans remain.",
+    "historical_disposition": "Exact native scanner identity collection and central reviewed-finding receiving are pending; no local allowlist or scanner exclusion was added.",
+    "reviewer": "/root/engineering_review"
+  },
+  "native_runtime_source_review": {
+    "reviewer": "/root/native_profile_repair",
+    "mode": "Actual independent read-only source review; no tests or R execution",
+    "decision": "No blocking finding for bounded public software observation; actual hosted execution, native compatibility and provider-image receiving pending.",
+    "module_sha256": "cd2f9ee1896fe2973ec7a6868dc5b09a12e5ad8da43ae54bafb7a61ee519dbb1",
+    "test_sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb",
+    "reviewed_workflow_sha256": "e0add7355d33cb445a164af21b975fe37b378664a70f09f7680bca15d629f28f",
+    "scope": "Native probe and native-runtime job only. The subsequent separate checksum capture job was not part of this review.",
+    "limits": [
+      "The 2 GiB bound concerns accepted inventory size, not cumulative read I/O.",
+      "Failed files remain in the original artifact even when receipt.evidence is empty.",
+      "Loaded DLL and ldd observations do not cover libraries first loaded by a later empirical analysis."
+    ]
+  },
+  "historical_checksum_capture": {
+    "status": "Original native capture received; central reviewed-finding acceptance remains pending",
+    "producer_revision": "8008037eb6c2d96091d7aa3c693f09c28ca1b516",
+    "base_revision": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "failed_merge_revision": "9954f021cb2614a5b189100b5d228fce3af10be4",
+    "scope": "Passive original-matcher observation; expected native rejection remains required. No admission policy or mandatory privacy check changed. Only source-verified identities may be published.",
+    "reviewer_of_reuse_route": "/root/engineering_review",
+    "central_owner_pr": 805,
+    "central_owner_branch": "fix/models-lang-d03-receiving-review-20261230",
+    "central_owner_observed_head": "15c2c1fee15c66cac73c5aab825b5b53503042b3",
+    "central_base_observed": "5f2baa65d7381ad7fcd704a4079bbf461850bfd1",
+    "ownership_disposition": "Existing active shared-path owner preserved; no competing privacy PR, owner agreement or central edit claimed.",
+    "source_review": {
+      "reviewer": "/root/engineering_review",
+      "workflow_sha256": "c278b675da3528c7128e9a059e2479acda1a3df98e6b1e21b29c53e225de0927",
+      "decision": "No blocking source finding in capture semantics; actual execution remained pending. The subsequent provider validation failure is retained separately."
+    },
+    "workflow_validation_failure": {
+      "candidate_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+      "run_id": 52754783478,
+      "conclusion": "failure",
+      "jobs_executed": 0,
+      "observed": "Original GitHub run annotation rejects runner.temp at job-level env, line58 column20. No focused tests, native probe or checksum capture ran in this workflow.",
+      "correction": "Move the capture directory expression to the execution step env and use runner.temp in the artifact step with input. Preserve all fixed native capture inputs and required rejection."
+    },
+    "observed_capture": {
+      "candidate_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+      "workflow_revision": "3d4b2a870ded3527da2ddbd0d45610fcf807422e",
+      "run_id": 52755170999,
+      "job_id": 163281773674,
+      "attempt": 1,
+      "artifact_id": 18243570784,
+      "artifact_bytes": 883,
+      "artifact_verified_sha256": "ba36bed60fe46654b3b00035336f92ef413d00f9c421c80519b22d488ed14f58",
+      "receipt_path": "research/qualification/t07-empirical-consumer-2026-12-30/historical-checksum-capture.json",
+      "receipt_bytes": 1653,
+      "receipt_sha256": "aeae2f46f1ea52825643e469786fd3929c1555b0bfa65a8017abe9e26ac64ad1",
+      "reviewer": "/root/engineering_review",
+      "native_scan_exit_code": 1,
+      "native_scan_passed": false,
+      "admission_changed": false,
+      "observed": "The original native helper attributes the first row to 8752582b1f6b9456514360ae518046ef7327627c line171 and the second row to actual temporary merge 9954f021cb2614a5b189100b5d228fce3af10be4 line207. Both full source blobs and hashes match. No identity was inferred from a display line or substituted parent."
+    },
+    "coordination": {
+      "url": "https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8222114915",
+      "scope": "Exact-native identities, whole-source and artifact proof handed to existing integrator; no central acceptance or ownership agreement claimed.",
+      "latest_consumer_run": 52757177759,
+      "latest_consumer_job": 163288647351,
+      "observed": "One historical checksum blocker at line 171. Separate identifier scan completed over 32 selected changed text files with zero configured findings. Required privacy job failed."
+    }
+  },
+  "focused_runtime_qualification": {
+    "candidate_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+    "tested_merge_revision": "3d4b2a870ded3527da2ddbd0d45610fcf807422e",
+    "run_id": 52755170999,
+    "job_id": 163281772922,
+    "conclusion": "failure",
+    "tests_passed": 70,
+    "test_groups": {
+      "empirical_orchestration": 29,
+      "actual_invented_process_controls": 5,
+      "input_receiving": 18,
+      "runtime_probe": 18
+    },
+    "coverage_percent": {
+      "empirical": 97,
+      "inputs": 98,
+      "runtime": 97,
+      "total": 97
+    },
+    "ownership": "passed",
+    "ruff": "passed",
+    "formatted_files": 9,
+    "pyright_errors": 7,
+    "observed_failure": "Partially unknown list and dictionary types in the public runtime receipt validator; all behavioral tests passed. The native-runtime job was skipped after the typing failure.",
+    "artifact_id": 18243557074,
+    "artifact_bytes": 91240,
+    "artifact_reported_sha256": "2db909c6f2b7adfe3e64c2af4bffd726db8b97fbe07fd192553b11ff219efbf6",
+    "repair": {
+      "path": "scripts/kabuki_hosted_runtime.py",
+      "sha256": "0911cc03489fbff773986129802cbfd9e8b2676fb6212f6b739a3b5ca94cb6ca",
+      "scope": "Post-shape casts and separate length checks; acceptance, bounds, pins and runtime behavior unchanged.",
+      "reviewer": "/root/native_profile_repair",
+      "review_decision": "No blocking source finding; fresh hosted type and execution evidence required.",
+      "tests_unchanged_sha256": "aad9c73d3631d62ebd3cb7b4ead33c1abb8a1cb5409557bf297632273ac0debb",
+      "hosted_confirmation": {
+        "candidate_revision": "9a7da1f9bb0af7b2bd63d41213459437509224e7",
+        "tested_merge_revision": "3355371306117371b057944fdbb99dcbf6f6bac5",
+        "run_id": 52757177939,
+        "job_id": 163288465308,
+        "conclusion": "success",
+        "tests_passed": 70,
+        "coverage_percent": 97,
+        "pyright_errors": 0,
+        "ruff": "passed",
+        "ownership": "passed",
+        "artifact_id": 18243802076,
+        "artifact_reported_sha256": "cf992188db1f4492ea9af17c24afb1c06d2317b3fa959443529d801ed4728ede",
+        "actual_private_execution": false
+      }
+    },
+    "private_inputs_accessed": false,
+    "native_runtime_executed": false,
+    "local_project_execution": false
+  },
+  "deterministic_assurance_followup": {
+    "candidate_revision": "d714fd6d73c6c55291016c9e1dabe48f4feffaff",
+    "tested_merge_revision": "3d4b2a870ded3527da2ddbd0d45610fcf807422e",
+    "run_id": 52755171010,
+    "job_id": 163281782682,
+    "conclusion": "success",
+    "observed": "All deterministic A01-A08 steps passed, including work-package evidence identity and the A04/A06 REUSE/SPDX audit. The earlier failed receipts remain unchanged.",
+    "artifact_id": 18241864858,
+    "artifact_reported_sha256": "3bc00aec69f758989a3abd3d5b2f1b59474859138b964ba6cc3ae31c882c72cd",
+    "fresh_confirmation": {
+      "run_id": 52757177778,
+      "job_id": 163288465389,
+      "conclusion": "success",
+      "artifact_id": 18244665283,
+      "artifact_reported_sha256": "d20b7ea7df12e85f83ccc1234c078de8fdbbbaa037b68b42d5f9b04f06cbd60e"
+    }
+  },
+  "native_runtime_checkout_failure": {
+    "run_id": 52757177939,
+    "job_id": 163292112734,
+    "conclusion": "failure",
+    "observed": "Git rejected the exact container checkout as dubious ownership before uv, Python or R ran. Upload then failed because the output directory did not exist; no runtime artifact was produced.",
+    "probe_executed": false,
+    "installed_reference_evaluated": false,
+    "provider_image_pull": "success",
+    "provider_digest": "sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f",
+    "image_configuration_identity": "not exposed by original setup log",
+    "repair": "Invocation-scoped safe.directory for exact GITHUB_WORKSPACE; same HEAD equality check; no global or wildcard trust.",
+    "reviewer": "/root/native_profile_repair",
+    "source_review": "No blocking finding; no module, runtime or pin change.",
+    "workflow_sha256": "1b8a18f492f2374683c9aa64137381b8fa81b26d2d560e7895441d1f5a7847c3",
+    "native_runtime_admitted": false
+  },
+  "descriptive_diagnostics_test_first": {
+    "phase": "Actual hosted red observed; implementation candidate ready for independent source review and hosted green",
+    "tests": 38,
+    "path": "scripts/tests/test_kabuki_enrichment_diagnostics.py",
+    "sha256": "41814b074ad917140147d25bd71f35c82f37171ec9204fc3c811db2a9d30a17a",
+    "reviewer": "/root/native_profile_repair",
+    "decision": "No blocking source finding after count-authority, nested-layout, raw-versus-received tie and native-manifest-superset repairs.",
+    "scope": "Private full-family exact-tie ranks and primary/sensitivity descriptions; original BH denominators and unavailable cases preserved; no acceptance cutoff."
+  },
+  "resource_observation_test_first": {
+    "phase": "Actual hosted red observed; shared extraction and private integration candidate await hosted green",
+    "helper_methods": 9,
+    "consumer_methods": 2,
+    "helper_path": "scripts/tests/test_kabuki_enrichment_resources.py",
+    "helper_sha256": "2650bbc20dfae55ee9e402106e8953683651922a7a16693e246e00cf6302c647",
+    "consumer_path": "scripts/tests/test_kabuki_empirical_enrichment.py",
+    "consumer_sha256": "6f7bf7dbbaa2c7e56876f024a55d92df6d6767b00bd2e794c1e55a5612afc724",
+    "reviewer": "/root/empirical_contract",
+    "decision": "No blocking finding after reaping/RUSAGE_CHILDREN checks and original timeout-identity controls.",
+    "scope": "Pure shared serial waited-child observations; no new runner, deadline or extra command; no paired-performance acceptance."
+  },
+  "clean_image_native_observation": {
+    "candidate_revision": "03e5f41b75a4e641f68319212bfd62f85d6d914a",
+    "tested_merge_revision": "445082e322e62dab6a3e7a174e8d80bf50ca7b8c",
+    "run_id": 52759991122,
+    "job_id": 163300995499,
+    "conclusion": "failure",
+    "artifact_id": 18244289259,
+    "artifact_bytes": 6473,
+    "artifact_verified_sha256": "cd4752cc9227d12f2ba56938690b9bbc13e14a678ac1ce8715a87ee8497da912",
+    "reviewer": "/root/native_profile_repair",
+    "observed": "R 4.5.2 starts, but all seven required enrichment packages are MISSING. Preflight exits 1; no 13-file, eight-function or compiled-dependency comparison ran. Missing installation is not an installed-byte mismatch.",
+    "private_inputs_accessed": false,
+    "native_runtime_admitted": false
+  },
+  "native_preservation_repair_observation": {
+    "candidate_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+    "tested_merge_revision": "400ba9d53fb87618b58b79d67c1f51628eaebd6d",
+    "run_id": 52754788624,
+    "job_id": 163283028443,
+    "conclusion": "success",
+    "artifact_id": 18244812079,
+    "artifact_bytes": 11088581,
+    "artifact_verified_sha256": "3755b05b53b96c86073a2bdedbbf7d396c7e506dd71a45b6ae59bc7806e8bf9c",
+    "preservation_tests_passed": 45,
+    "preservation_log_sha256": "b6b74d67ff1be9f0987c5b66ace2f3bcfd5f5002ebaad7c437edccdbd57d0db5",
+    "numeric_comparisons": 96165,
+    "maximum_absolute_error": 4.440892098500626e-16,
+    "tested_sets": 15995,
+    "native_tail_mismatches": 1474,
+    "precise_tail_mismatches": 122,
+    "diagnostic_tail_parity": false,
+    "replacement": false,
+    "scientific_admission": false,
+    "scope": "Public synthetic replay at the stated older source. Relevant R and preservation blobs unchanged on 03e5f41b; fresh current-head receiving still required.",
+    "reviewer": "/root/empirical_contract",
+    "full_pipeline_provider_observation": {
+      "run_id": 52754788624,
+      "attempt": 1,
+      "conclusion": "success",
+      "returned_jobs": 15,
+      "successful_jobs": 15,
+      "known_truth_receiving_job": 163317965248,
+      "reviewer": "/root/native_profile_repair",
+      "scope": "Original public software and frozen known-truth replay; no new independent trials or empirical/scientific admission."
+    }
+  },
+  "diagnostics_and_resources_red_observation": {
+    "candidate_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+    "tested_merge_revision": "009b6ba0e23839e06e20596dd029152b5d371f5e",
+    "run_id": 52763229496,
+    "job_id": 163309035165,
+    "conclusion": "failure",
+    "tests_executed": 82,
+    "errors": 84,
+    "error_categories": {
+      "missing_diagnostics_module": 1,
+      "missing_waited_child_observation": 69,
+      "missing_child_snapshot": 2,
+      "missing_resource_unavailable_reason": 3,
+      "missing_resource_observation": 9
+    },
+    "artifact_id": 18246391349,
+    "artifact_bytes": 5092,
+    "artifact_verified_sha256": "273de5f5397ad84ce759ab40f8d8edf7f3e4d40e00c26b214d6fdba45121720f",
+    "original_test_log_bytes": 94386,
+    "original_test_log_sha256": "47be5ba2ba9305eafc3963dc5c0d96eabf31bc03f0e9c6397d500486108d534a",
+    "reviewer": "/root/engineering_review",
+    "interpretation": "Expected missing capabilities, observed before implementation. The test count excludes the 38 diagnostics methods whose module could not import; subtest errors are not independent tests."
+  },
+  "tests_first_receiving_gates": {
+    "candidate_revision": "68fc4c9d76da4dfcbf7cb96ac0a43d91f64723fe",
+    "deterministic": {
+      "run_id": 52763229516,
+      "job_id": 163309034208,
+      "conclusion": "success",
+      "artifact_id": 18246211622,
+      "artifact_reported_sha256": "e31373fca44c0ae460a456bc073a02b1470282b5d31fd4c682097708946db038"
+    },
+    "repository_assurance": {
+      "run_id": 52763230063,
+      "executed_jobs": 10,
+      "all_executed_jobs": "success",
+      "separate_finding_identity_job": "skipped"
+    },
+    "privacy": {
+      "run_id": 52763229371,
+      "job_id": 163309191462,
+      "conclusion": "failure",
+      "historical_checksum_findings": 1,
+      "finding_line": 171,
+      "reviewed_nonsecret_count": 0,
+      "identifier_files_scanned": 34,
+      "identifier_files_selected": 34,
+      "supported_identifier_findings": 0,
+      "coverage_complete": true
+    },
+    "dependency_review": {
+      "run_id": 52763229371,
+      "job_id": 163309192270,
+      "conclusion": "success"
+    },
+    "scope": "Original tests-first revision only; not qualification of later implementation."
+  },
+  "private_retention_clarification": {
+    "owner_reply": "I don't have them",
+    "interpretation": "No existing enrichment results or failed-attempt logs need to be supplied; they will be generated. No approved private retention destination has been configured.",
+    "archive_delivery_configured": false,
+    "private_retention_configured": false,
+    "execution_opt_ins_enabled": false,
+    "next_dependency": "An approved workflow-writable archive source and private retention arrangement are required before actual private receiving and empirical execution."
+  },
+  "descriptive_diagnostics_source_review": {
+    "mode": "Independent source inspection only; hosted implementation qualification pending",
+    "integration_reviewers": [
+      "/root/engineering_review",
+      "/root/empirical_contract"
+    ],
+    "consumer_sha256": "72906d50a6d0e9daa3d1d18859cff2b8ee7c75677fce53abad9fa3771c20a5b7",
+    "consumer_test_sha256": "2209013c2d007618fe4a3d7c9dba9a78416851e11519c8ab8c5f2ed0177d93be",
+    "integration_decision": "No blocking or major source finding in same-job private diagnostics orchestration, public-schema preservation or waited-child accounting.",
+    "helper_reviewer": "/root/native_profile_repair",
+    "helper_decision": "No blocking behavior-preservation issue in shared extraction; sampling, process ownership, units and original failure precedence unchanged.",
+    "performance_helper_sha256": "a83357c242d2cbae6b7fd191a360d0acfc91ecc2e28bc144a3a0c98e4a989969",
+    "technical_replay_sha256": "42b3daf65dc01c9e8fdc48015d2488feebf07a6098abec3d577e325d5d9e5e84",
+    "diagnostics_review_correction": "Preserve validated exact integer values while sorting ranks; float conversion previously could manufacture ties above 2**53. Actual received probability domain remains unchanged. Focused regression added before first implementation qualification.",
+    "diagnostics_sha256": "640d6cefeb2c93970ba01968ef195713d919310ec1ffabfe413ebd6b0d96253d",
+    "diagnostics_test_sha256": "e02c034487f4d9f3c55472b26a392d082a5320659d4d0d15defa051171e3ad63",
+    "diagnostics_test_methods": 39,
+    "diagnostics_final_review": {
+      "reviewer": "/root/native_profile_repair",
+      "decision": "No blocking source issue after exact-integer ranking correction. Actual native/Rust schemas, full-family unavailable handling, original-q comparisons, private paths/pins/rechecks and exclusive output independently inspected."
+    },
+    "local_execution": "source reading, editing, generic artifact hashing and formatting only; no tests, lint, type checks or scientific execution"
+  },
+  "installed_runtime_qualification_candidate": {
+    "scope": "Public software installation followed by the unchanged strict native probe; no private data or private workflow activation",
+    "installer": "scripts/tests/qualify_reference.R",
+    "installer_sha256": "6b152e1a31e86d43a0c77aeffbf2d11051ccc6647309c0b3684a159250b735e9",
+    "reuse_evidence": {
+      "run_id": 52754788624,
+      "job_id": 163283028443,
+      "install_exit_code": 0,
+      "install_elapsed_seconds": 757.54,
+      "install_resource_sha256": "47420bf5be5a5333edd678e767a0610ea4c093775aa49fe009e8cac9aea7a7b8",
+      "installed_records_matching": 13,
+      "native_function_payloads_matching": 8,
+      "description_payloads_matching": 7
+    },
+    "bounds": {
+      "job_minutes": 45,
+      "install_seconds": 1800,
+      "install_kill_grace_seconds": 10,
+      "probe_seconds": 210,
+      "probe_kill_grace_seconds": 10,
+      "retained_bytes_per_install_log": 8388608,
+      "artifact_retention_days": 14,
+      "install_step_minutes": 31,
+      "checkout_step_minutes": 2,
+      "uv_step_minutes": 2,
+      "configured_step_caps_minutes": 42
+    },
+    "limits": [
+      "Existing public repositories are not a frozen transitive binary lock; unchanged strict installed-byte checks remain required.",
+      "Retained software inventories are not a reusable installed runtime and do not cover libraries first loaded by later empirical analysis.",
+      "Missing command status or truncated logs fail setup qualification; original clean-image missing-package failure remains preserved."
+    ],
+    "independent_workflow_review": {
+      "reviewer": "/root/native_profile_repair",
+      "workflow_sha256": "3f79f87f2d6c9bd43fdd27e3014e816cfd2c7f1251b067af6196f72b03e6739c",
+      "decision": "No blocking source finding. Original installation failures remain failed; bounded retention failure also skips the unchanged probe. Actual installed-runtime qualification pending."
+    },
+    "actual_installed_probe": "The 7508b24 attempt timed out during provisioning and never executed the probe; revised-capacity qualification pending.",
+    "prior_bounds": [
+      {
+        "candidate_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+        "job_minutes": 20,
+        "install_seconds": 810,
+        "install_kill_grace_seconds": 10,
+        "probe_seconds": 210,
+        "probe_kill_grace_seconds": 10,
+        "retained_bytes_per_install_log": 8388608,
+        "artifact_retention_days": 14
+      }
+    ],
+    "capacity_revision_review": {
+      "reviewer": "/root/native_profile_repair",
+      "workflow_sha256": "24c15b77bd445c344f5e1bbf714be02dad7416a32c813c95a1206b1a3982e812",
+      "decision": "No blocking native-budget source finding. The 31-minute install step accommodates 1800 seconds plus 10 seconds kill grace; configured step caps total 42 minutes under the 45-minute job. Image/driver, strict 210-second probe, 13 installed-file/eight-function pins, log limits and failure semantics are unchanged. This changes public provisioning capacity only, not scientific thresholds, private 65-minute limits or EN07 bounds."
+    }
+  },
+  "diagnostics_implementation_first_hosted_observation": {
+    "candidate_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+    "tested_merge_revision": "4a09b18a8e3f1639c640b2a37b60fc711da5918e",
+    "run_id": 52767377120,
+    "job_id": 163323100691,
+    "conclusion": "failure",
+    "tests_executed": 121,
+    "failures": 11,
+    "errors": 1,
+    "passing_groups": {
+      "diagnostics": 39,
+      "shared_resource_controls": 9,
+      "actual_process_controls": 5,
+      "input_receiver": 18,
+      "runtime_controls": 18
+    },
+    "failure_scope": "New consumer fixture passes numeric metadata and table cells into the older string-only TSV helper. The native-process fixture aborts before orchestration acceptance.",
+    "artifact_id": 18248036793,
+    "artifact_bytes": 5225,
+    "artifact_verified_sha256": "474c0d22ae25a83abe29995d09e981152a2bfedcfb37ae8ad24294c79fbb3d54",
+    "original_log_bytes": 37009,
+    "original_log_sha256": "6a9b431bd40cedb7e51b951b6fff5aa818539584900f55c58f855d91a7e0e1eb",
+    "not_executed_after_failure": [
+      "existing performance/replay regression suites",
+      "coverage report",
+      "ownership checks",
+      "Ruff/format/Pyright",
+      "installed native runtime"
+    ],
+    "native_runtime_job": 163326273595,
+    "native_runtime_conclusion": "skipped",
+    "repair_scope": "Use the existing invented diagnostic TSV encoder for five new numeric fixture writes. Native methods, scientific values, assertions and actual consumer implementation remain unchanged.",
+    "repair_sha256": "ab21aeb2260e490fb23c2d9964b23277839b87d2e5fcf73c5e72b428829e68a2",
+    "reviewer": "/root/engineering_review",
+    "review_decision": "No blocking source finding in exact five-call encoder repair; fresh hosted verification required."
+  },
+  "implementation_deterministic_receipt": {
+    "candidate_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+    "tested_merge_revision": "4a09b18a8e3f1639c640b2a37b60fc711da5918e",
+    "run_id": 52767377131,
+    "job_id": 163323100574,
+    "conclusion": "success",
+    "artifact_id": 18247861986,
+    "artifact_bytes": 43144,
+    "artifact_reported_sha256": "30f00b8888c6d5df5657e1da7bef2546347566b216e66ab7ef1ac17a1988879b",
+    "dependency_review_run": 52767377241,
+    "dependency_review_job": 163323101510,
+    "dependency_review_conclusion": "success"
+  },
+  "implementation_strict_hook_observation": {
+    "candidate_revision": "e9a52be93932b578ee70ff925479ad760b727367",
+    "tested_merge_revision": "4a09b18a8e3f1639c640b2a37b60fc711da5918e",
+    "run_id": 52767377241,
+    "job_id": 163323102246,
+    "conclusion": "cancelled",
+    "native_hook_observation": "python-lint and python-format passed; python-types failed with four partially unknown mapping/pin errors in scripts/kabuki_enrichment_diagnostics.py before cancellation. The separate strict-verification step was skipped.",
+    "artifact_id": 18249485104,
+    "artifact_bytes": 54387,
+    "artifact_verified_sha256": "4ca1da0b6e03bd13131259881e879043094af8bd1a57e6d4d54325f0df2e6399",
+    "original_types_log_bytes": 1155,
+    "original_types_log_sha256": "9ebe1f4e1e6cf84d2a15ebbad8f3c4ffbe713cd8e105e747675cbb0d7ee4e002",
+    "evidence_reviewers": [
+      "/root/empirical_contract",
+      "/root/engineering_review"
+    ],
+    "repair": {
+      "path": "scripts/kabuki_enrichment_diagnostics.py",
+      "sha256": "f1a1c0bc999da540d3bd39ed8d32ba303768d9f038a77dcb8b49498e633c3fcb",
+      "scope": "Use the existing _mapping shape guard and cast for the files map and each pin; exact keys, integer/size/hash validation, scientific behavior and tests unchanged.",
+      "independent_reviewer": "/root/native_profile_repair",
+      "source_review": "No blocking behavioral finding in the sole typing-repair hunk.",
+      "unchanged_test_sha256": "e02c034487f4d9f3c55472b26a392d082a5320659d4d0d15defa051171e3ad63",
+      "fresh_hosted_verification": "pending"
+    },
+    "local_project_execution": false
+  },
+  "native_known_truth_receiving_observation": {
+    "candidate_revision": "fa4159bcee4ce449119a52ce903e21b7eb22f714",
+    "tested_merge_revision": "400ba9d53fb87618b58b79d67c1f51628eaebd6d",
+    "run_id": 52754788624,
+    "attempt": 1,
+    "job_id": 163317965248,
+    "conclusion": "success",
+    "successful_jobs": 15,
+    "artifact_id": 18247377117,
+    "artifact_bytes": 11580742,
+    "artifact_verified_sha256": "b5453ca1af80aa3ae821d5d85573578cfb64b0703be55b0f593ecc752516c4a7",
+    "archive_inventory": {
+      "unique_safe_regular_members": 48,
+      "expanded_bytes": 27329208,
+      "verification_scope": "Original outer size/hash and selected small receipt CRC/hash verified; no claim that every large member was re-evaluated."
+    },
+    "anchor_artifact_id": 18244088245,
+    "anchor_bytes": 1595,
+    "anchor_verified_sha256": "38886956c334b1fbe524c43795c4ba881354d880b3e5508200c95b152da3d1de",
+    "anchor_transport": "Provider returned raw JSON despite archive MIME; preserved as received and byte-identical to embedded anchor.",
+    "original_provider_log_bytes": 150580,
+    "original_provider_log_sha256": "2bad89e737199272b15c7a39f501d67e1530dc921007f1ecf90e923715387662",
+    "execution_status": "completed_receiving",
+    "ready_batches": 8,
+    "cases": 3072,
+    "set_outcomes": 33792,
+    "assembly_exit_code": 0,
+    "receiver_exit_code": 0,
+    "combined_exit_code": 0,
+    "interval_exit_code": 0,
+    "primary_status": "inconclusive",
+    "native_computed": 3072,
+    "native_attempted": 3072,
+    "missing_or_invalid": 0,
+    "receiver_failures": 0,
+    "recurrence_native_mismatched_terms": 14522,
+    "recurrence_assessment": "secondary_descriptive_unqualified",
+    "bounds_observation": {
+      "fixed_en07_attribution_complete": true,
+      "inputs_reverified": true,
+      "fixture_mathematical_comparison_passed": true,
+      "unresolved_classes": 0,
+      "legacy_p_mismatches": 10968,
+      "legacy_q_mismatches": 9125,
+      "decision_mismatches": 0,
+      "native_raw_p_above_one": 59
+    },
+    "batch_payload_scope": "Recorded sizes and hashes of all eight payload archives matched original provider metadata; payload archives were not downloaded again.",
+    "reviewer": "/root/native_profile_repair",
+    "scope": "Retained original public synthetic worker observations. Receipt/transport completion creates no new independent trials and does not qualify the actual empirical consumer or installed runtime.",
+    "scientific_admission": false,
+    "performance_acceptance": false,
+    "production_replacement": false,
+    "standalone_adoption": false,
+    "default_changed": false
+  },
+  "corrected_consumer_hosted_observation": {
+    "candidate_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+    "tested_merge_revision": "26c1e59e7c0cf7575e60d12c37f8b5ef2ccd7e8d",
+    "base_revision": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "focused": {
+      "run_id": 52771624808,
+      "job_id": 163337589133,
+      "conclusion": "success",
+      "focused_tests": 121,
+      "performance_regressions": 31,
+      "replay_regressions": 48,
+      "total_tests": 200,
+      "coverage_percent": 98,
+      "consumer_coverage_percent": 97,
+      "diagnostics_coverage_percent": 99,
+      "inputs_coverage_percent": 98,
+      "runtime_coverage_percent": 97,
+      "performance_helper_coverage_percent": 100,
+      "ruff": "passed",
+      "formatted_files": 14,
+      "pyright_errors": 0,
+      "pyright_warnings": 0,
+      "owned_paths": 37,
+      "t07_conflict_errors": [],
+      "t08_conflict_errors": [],
+      "artifact_id": 18251225039,
+      "artifact_bytes": 96031,
+      "artifact_verified_sha256": "243a2dbd1c069729f2f2c42ec9115b53082cd11e51670dd36e1bfcedb9b51e65",
+      "original_job_log_bytes": 80604,
+      "original_job_log_sha256": "181272afced4077261113ff8c5386adaf2e241814881e42b6d552dff77d030a9",
+      "reviewer": "/root/engineering_review"
+    },
+    "deterministic": {
+      "run_id": 52771624988,
+      "job_id": 163337581941,
+      "conclusion": "success",
+      "artifact_id": 18249657337,
+      "artifact_bytes": 43138,
+      "artifact_reported_sha256": "afa1fee4c11b48f43eca6e8ec45380d6c5e43235488277c8e3568106ecf1d5f5"
+    },
+    "repository_assurance": {
+      "run_id": 52771625368,
+      "successful_substantive_jobs": 10,
+      "conditional_diagnostic_skipped": 1
+    },
+    "strict": {
+      "run_id": 52771624824,
+      "job_id": 163337587300,
+      "conclusion": "failure",
+      "native_hook_checks_passed": 42,
+      "native_hook_checks_total": 44,
+      "failed_checks": [
+        "harness-tests",
+        "history-secrets"
+      ],
+      "standalone_strict_step": "skipped",
+      "harness_tests": 3951,
+      "harness_failures": 1,
+      "harness_skips": 5,
+      "harness_elapsed_seconds": 583.379,
+      "failing_test": "test_kabuki_input_ownership.InputOwnershipTests.test_route_scopes_cover_both_workflow_events",
+      "finding": "Six actual workflow dependency paths were absent from production ROUTE_PATHS; the existing exact event comparison failed.",
+      "python_types_errors": 0,
+      "publisher_tests_passed": 792,
+      "patch_coverage_percent": 97,
+      "patch_changed_lines": 961,
+      "patch_missing_lines": 24,
+      "artifact_id": 18252421150,
+      "artifact_bytes": 573473,
+      "artifact_verified_sha256": "a8e3d84e298d27dbc4e3f2ace4722adf51db91dec83018f2b7ae927165cf7c75",
+      "original_receipt_sha256": "1aed28b9c694187ba92d859f16273c840866077249e11eb75ee456e87171a45e"
+    },
+    "privacy": {
+      "job_id": 163337586853,
+      "conclusion": "failure",
+      "commit_range_blockers": 1,
+      "full_history_detections": 9,
+      "full_history_reviewed_nonsecrets": 8,
+      "full_history_blockers": 1,
+      "remaining_finding": "Previously recorded generic-api-key artifact-checksum finding at qualification.json line 171; central reviewed-producer receiving remains required.",
+      "presidio_selected_files": 37,
+      "presidio_findings": 0,
+      "dependency_review": "success"
+    },
+    "gate_reviewer": "/root/empirical_contract",
+    "local_project_execution": false
+  },
+  "route_scope_repair": {
+    "path": "scripts/kabuki_input_ownership.py",
+    "sha256": "047196784f61593b911008070144b4b98c54901e1698d467bafea2c33017fab4",
+    "exact_route_scopes": 23,
+    "added_paths": [
+      "scripts/kabuki_enrichment_diagnostics.py",
+      "scripts/performance_profile.py",
+      "scripts/tests/replay_technical_array_repair.py",
+      "scripts/tests/qualify_reference.R",
+      "scripts/tests/test_kabuki_enrichment_diagnostics.py",
+      "scripts/tests/test_kabuki_enrichment_resources.py"
+    ],
+    "unchanged_tests": "scripts/tests/test_kabuki_input_ownership.py",
+    "unchanged_test_sha256": "b327ef15d965ac78c24ff159178ec84bce922dbc29d22676e628d5064b450b30",
+    "test_methods": 5,
+    "reviewer": "/root/empirical_contract",
+    "source_review": "Both event path lists exactly match the 23 route scopes plus RECORD. Explicit active ownership, exact nonduplicated coverage and all record-transfer refusal rules are unchanged. Existing per-route refusal tests include the six additions without expectation changes.",
+    "focused_workflow_step": "Run the five existing ownership tests before exact ownership with frozen Python 3.15.2, pipefail, a one-minute bound and a separate always-retained log.",
+    "fresh_hosted_verification": "pending"
+  },
+  "native_setup_timeout_observation": {
+    "candidate_revision": "7508b24df81303a6e09000b5e124d453fecfe6cb",
+    "tested_merge_revision": "26c1e59e7c0cf7575e60d12c37f8b5ef2ccd7e8d",
+    "run_id": 52771624808,
+    "job_id": 163343465204,
+    "conclusion": "failure",
+    "artifact_id": 18250748667,
+    "artifact_bytes": 24499,
+    "artifact_verified_sha256": "413edebf0c52a93c0f7779dc538a5c1dad1d748699770847a53ff33838421a83",
+    "original_job_log_bytes": 43847,
+    "original_job_log_sha256": "66804e8f5ae7e8b05db1a500dde9b8bdb10e20bb3a376f7ff17a5bd70675b302",
+    "started_utc": "2026-12-30T14:53:46Z",
+    "elapsed_seconds": 810,
+    "exit_code": 124,
+    "both_setup_streams_complete": true,
+    "observed": "The timeout terminated an unfinished source installation of IlluminaHumanMethylationEPICv2anno.20a1.hg38. EPICv2 annotation and missMethyl lack DONE markers; these markers record installation progress only.",
+    "strict_probe": "skipped",
+    "runtime_artifact_created": false,
+    "installed_identity_verdict": "unobserved",
+    "compiled_closure_verdict": "unobserved",
+    "private_inputs_accessed": false,
+    "successful_p1_comparison": {
+      "run_id": 52754788624,
+      "job_id": 163283028443,
+      "driver_bytes": 65517,
+      "driver_sha256": "6b152e1a31e86d43a0c77aeffbf2d11051ccc6647309c0b3684a159250b735e9",
+      "ordered_requested_urls_matching": 133,
+      "ordered_repository_lines_matching": 7,
+      "headers_matching": [
+        "R 4.5.2",
+        "Bioconductor 3.22",
+        "BiocManager 1.30.27"
+      ],
+      "same_epicv2_source_tarball": true,
+      "successful_p1_done_markers": 133,
+      "current_done_markers": 131,
+      "interpretation": "No repository, requested-source URL or restored R-library cache difference was observed. The evidence establishes the provisioning timeout, not its underlying performance cause. P1 had explicit Docker resource caps; the job container did not have identical explicit caps."
+    },
+    "reviewer": "/root/native_profile_repair"
+  },
+  "private_runtime_wiring_source_audit": {
+    "reviewer": "/root/native_profile_repair",
+    "private_workflow_sha256": "70355e03bd07da324a129450f97c0330043e7826a6aced470aa19fdbae51617c",
+    "observed": "The private workflow currently provisions uv/Python only. The empirical helper requires same-filesystem Rscript and cargo, a strict R preflight, and a 600-second Rust 1.95.0 locked offline build.",
+    "reusable_routes": [
+      "Existing P1 public Rust installation/build",
+      "Existing pinned Reactome contract and bounded exact-identity fetch",
+      "Existing public reference installation and compiled R closure probe"
+    ],
+    "remaining": [
+      "Prospective public same-filesystem R/Rust/Python smoke qualification, including checkout trust and the offline build",
+      "Bind actual private compiled R identities to received qualification",
+      "Revise or reallocate the private job budget with its evidence lifecycle; current declared steps total 61 minutes within 65 before adding provisioning",
+      "Configure governed archive delivery and detailed private retention before activation"
+    ],
+    "private_workflow_changed": false,
+    "private_execution_enabled": false
+  },
+  "route_scope_budget_hosted_observation": {
+    "candidate_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+    "tested_merge_revision": "3791b7783060a67bd4c27b463a694f5589486132",
+    "base_revision": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "focused": {
+      "run_id": 52779322459,
+      "job_id": 163363879426,
+      "conclusion": "success",
+      "focused_tests": 121,
+      "performance_regressions": 31,
+      "replay_regressions": 48,
+      "ownership_scope_tests": 5,
+      "total_tests": 205,
+      "coverage_percent": 98,
+      "consumer_coverage_percent": 97,
+      "diagnostics_coverage_percent": 99,
+      "inputs_coverage_percent": 98,
+      "runtime_coverage_percent": 97,
+      "performance_helper_coverage_percent": 100,
+      "ruff": "passed",
+      "formatted_files": 14,
+      "pyright_errors": 0,
+      "pyright_warnings": 0,
+      "owned_paths": 37,
+      "t07_conflict_errors": [],
+      "t08_conflict_errors": [],
+      "artifact_id": 18253028668,
+      "artifact_bytes": 96449,
+      "artifact_verified_sha256": "e1150e77843816615013849779831fe56237f76c6f8199ea13031b1dd3fd0000",
+      "original_job_log_bytes": 82685,
+      "original_job_log_sha256": "4a30ac099822d03cc334a899476044b7be845a92b8409e5c88ab19fcde8296a6",
+      "reviewer": "/root/engineering_review"
+    },
+    "strict": {
+      "run_id": 52779322493,
+      "job_id": 163363879393,
+      "conclusion": "failure",
+      "native_hook_checks_passed": 43,
+      "native_hook_checks_total": 44,
+      "failed_checks": [
+        "history-secrets"
+      ],
+      "standalone_strict_step": "skipped",
+      "coverage_publication_step": "skipped",
+      "harness_tests": 3951,
+      "harness_failures": 0,
+      "harness_skips": 5,
+      "harness_elapsed_seconds": 497.628,
+      "repaired_route_scope_test": "passed",
+      "publisher_tests_passed": 792,
+      "publisher_elapsed_seconds": 350.223,
+      "native_hook_elapsed_seconds": 1151.537,
+      "patch_coverage_percent": 97,
+      "patch_changed_lines": 961,
+      "patch_missing_lines": 24,
+      "artifact_id": 18253818549,
+      "artifact_bytes": 573144,
+      "artifact_verified_sha256": "ef968a2d6c2029d79d73e2502d59e5ba07fb9c655ec945191a0e2ce0ef8fcf75",
+      "original_receipt_sha256": "c9c105a7e2bd079c882b30273022c07ab59a091992852d4af0d2be325d0cc10b",
+      "original_harness_log_sha256": "e5745b67654a17eef75d9d89f2e3c6dbbd7d288738214b62bd74a7cd857e297c"
+    },
+    "deterministic": {
+      "run_id": 52779322389,
+      "job_id": 163363877858,
+      "conclusion": "success",
+      "artifact_id": 18252128812,
+      "artifact_bytes": 43156,
+      "artifact_reported_sha256": "b9cc1aba48e9db45a48422d79d339a1fbcd0138dc8ce038c410f85eeb361919d"
+    },
+    "repository_assurance": {
+      "run_id": 52779323548,
+      "successful_substantive_jobs": 10,
+      "conditional_diagnostic_skipped": 1,
+      "universal_health_job_id": 163363882795,
+      "link_errors": 0
+    },
+    "privacy": {
+      "job_id": 163363879561,
+      "conclusion": "failure",
+      "commit_range_blockers": 1,
+      "full_history_detections": 9,
+      "full_history_reviewed_nonsecrets": 8,
+      "full_history_blockers": 1,
+      "historical_scan_log_sha256": "a258f7c417b9032af326861e4100c3786f1785a5e036ea7a036ec0b786714e76",
+      "presidio_selected_files": 37,
+      "presidio_findings": 0,
+      "dependency_review": "success"
+    },
+    "gate_reviewer": "/root/empirical_contract",
+    "local_project_execution": false,
+    "other_completed_workflows": [
+      {
+        "run_id": 52779322387,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52779322424,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52779322411,
+        "conclusion": "success"
+      },
+      {
+        "run_id": 52779322591,
+        "conclusion": "success"
+      }
+    ]
+  },
+  "installed_native_capacity_failure": {
+    "candidate_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+    "tested_merge_revision": "3791b7783060a67bd4c27b463a694f5589486132",
+    "run_id": 52779322459,
+    "job_id": 163367482355,
+    "conclusion": "failure",
+    "setup": {
+      "exit_code": 0,
+      "elapsed_seconds": 735,
+      "both_streams_complete": true,
+      "artifact_id": 18254641805,
+      "artifact_bytes": 27029,
+      "artifact_verified_sha256": "394977152b78022d0ffe3ef158c47d07442e75b9b1358f91eee4eb66027345d5"
+    },
+    "preflight": {
+      "exit_code": 1,
+      "elapsed_seconds": 8.742741249,
+      "stderr": "Error: length(paths) <= 63L is not TRUE\nExecution halted",
+      "failure_stage": "preflight",
+      "actual_non_builtin_dll_count": null,
+      "observed_count_bound": "greater than 63; exact count was not retained",
+      "artifact_id": 18254044166,
+      "artifact_bytes": 13028,
+      "artifact_verified_sha256": "216c693b0eb45da8982c86a6cafb6fd67bb26a09697cba0f41261541e262ef99"
+    },
+    "original_job_log": {
+      "bytes": 47141,
+      "sha256": "4075f578219560a9a97f35088678aca0661b5661a1190dc56d4d5882aa7751ed",
+      "encoding": "provider-returned UTF-8 text; no separate transport digest"
+    },
+    "direct_retained_evidence": {
+      "matching_package_versions": 7,
+      "present_expected_installed_paths": 13,
+      "matching_deparsed_function_payloads": 8,
+      "expected_inventory_sha256": "496bc39cbc6ef88a39e7ceb63f9108fe1fd95c9da12ad6701d1a214ee8de2b79",
+      "actual_installed_file_hash_comparison": "not executed after failed R preflight",
+      "compiled_library_inventory": "not collected",
+      "ldd_closure": "not collected"
+    },
+    "receipt_identity_inventories": "empty; direct retained-version/function comparisons do not change the failed receipt",
+    "probe_source_sha256": "0911cc03489fbff773986129802cbfd9e8b2676fb6212f6b739a3b5ca94cb6ca",
+    "installer_source_sha256": "6b152e1a31e86d43a0c77aeffbf2d11051ccc6647309c0b3684a159250b735e9",
+    "workflow_source_sha256": "24c15b77bd445c344f5e1bbf714be02dad7416a32c813c95a1206b1a3982e812",
+    "reviewers": [
+      "/root/native_profile_repair",
+      "/root/engineering_review",
+      "/root/capacity_review"
+    ],
+    "private_inputs_accessed": false,
+    "runtime_qualified": false,
+    "scientific_admission_changed": false,
+    "reference_pins_changed": false
+  },
+  "native_inventory_capacity_tests_first": {
+    "baseline_revision": "a64fb1c24060f2ac2d5a9e528a1da4fc66aa5b65",
+    "status": "original hosted red retained; narrow implementation independently reviewed; fresh hosted results pending",
+    "proposed_total_library_capacity": 128,
+    "proposed_non_builtin_library_capacity": 127,
+    "proposed_evidence_file_capacity": 512,
+    "maximum_success_evidence_files": 408,
+    "evidence_file_derivation": "21 fixed evidence files including early DLL count TSV, plus three files per ldd command for each of 128 libraries and the R executable",
+    "preserved_limits": [
+      "64 KiB per text evidence file",
+      "512 MiB per binary",
+      "2 GiB aggregate software identity",
+      "256 dependent libraries",
+      "128 paths per ldd output",
+      "proc maps bounds and identity rechecks",
+      "210-second outer probe timeout"
+    ],
+    "proposed_early_evidence": "dll-counts.tsv written before the R overflow refusal; actual builtin and non-builtin counts plus fixed capacities",
+    "source_writer": "/root/runtime_capacity_tests",
+    "independent_reviewer": "/root/capacity_review",
+    "local_project_execution": false,
+    "reference_pins_changed": false,
+    "scientific_thresholds_changed": false,
+    "test_path": "scripts/tests/test_kabuki_enrichment_runtime.py",
+    "test_sha256": "bfbc05bbba1ecf41d53dd51bf03e18eadc19fa56ddd53b81262d114483a832f9",
+    "added_test_methods": 5,
+    "total_runtime_test_methods": 23,
+    "implementation_sha256": "0911cc03489fbff773986129802cbfd9e8b2676fb6212f6b739a3b5ca94cb6ca",
+    "independent_review": "No blocking source findings. Tests isolate 128 inclusive libraries versus 129, exact 408-file real evidence shape, 512 versus 513 collector/receipt bounds, early counts and original failed execution. Static emitted-R and mocked controls do not establish actual R evaluation.",
+    "reviewer": "/root/capacity_review",
+    "local_formatter_applied_as_edit": true,
+    "red_execution": {
+      "candidate_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+      "tested_merge_revision": "a0379cbe8770ff255ef033ee6d7e66a1e9458f17",
+      "run_id": 52787556447,
+      "job_id": 163392064330,
+      "conclusion": "failure",
+      "tests": 126,
+      "failures": 1,
+      "errors": 2,
+      "elapsed_seconds": 14.199,
+      "failure_cases": [
+        "128-library success refused by existing 64 capacity",
+        "emitted R has no early count TSV",
+        "512 evidence files refused by existing 256 capacity"
+      ],
+      "native_job": "skipped",
+      "artifact_id": 18257516719,
+      "artifact_bytes": 4593,
+      "artifact_verified_sha256": "382b8299d69f50267a9286d20499246bf8f287f6160852eed43267f301011c13",
+      "original_synthetic_log_bytes": 26238,
+      "original_synthetic_log_sha256": "8e3326302de58361066d2573e983df212938b9c51e02a2a36a8e8d91179f2bd2",
+      "original_job_log_bytes": 58783,
+      "original_job_log_sha256": "113b3c7fd630999e1a98a50bb4f825af141f7c7c2d2bf693f998f5de6453f247",
+      "independent_evidence_reviewer": "/root/capacity_review"
+    },
+    "implementation_candidate": {
+      "path": "scripts/kabuki_hosted_runtime.py",
+      "sha256": "3c3796bd442e13534da0e35684a0ccabab4d5d96f53579a61d887ed7ac00d439",
+      "test_sha256_unchanged": "bfbc05bbba1ecf41d53dd51bf03e18eadc19fa56ddd53b81262d114483a832f9",
+      "reviewer": "/root/capacity_review",
+      "review": "No blocking findings. Only 128 inclusive DLL capacity, 512 evidence capacity, 127 ordinary DLL guard and early-count TSV changed. Counts precede filtering/refusal; explicit unique libR adds one. Other bounds, schema, false flags and reference pins remain unchanged.",
+      "actual_postrepair_runtime": "pending"
+    }
+  },
+  "central_checksum_successor_observation": {
+    "historical_handoff": "https://github.com/edithatogo/repository-standards/pull/805#issuecomment-8222114915",
+    "successor_pull_request": "https://github.com/edithatogo/repository-standards/pull/831",
+    "successor_head": "d98cf91d6f5e49cf02772e4ab28fbe413e69aa4e",
+    "received_main": "fa616623d9a2eb556326e57357ffe44c7640568c",
+    "finding_records_blob": "cd02fa8599ed94873dca22d0d0ccdaa996a7f918",
+    "merge_copy_records_blob": "f0315f6c659abba4e8b9647551500b2f9abec1ae",
+    "our_two_native_identities_present": false,
+    "received_producer_available": false,
+    "consumer_pin_unchanged": true,
+    "reviewer": "/root/receiving_watch",
+    "scope": "Exact two historical checksum identities still require central adoption, qualification and protected receiving; repinning to the currently observed producer alone would not resolve the finding.",
+    "forwarded_handoff": "https://github.com/edithatogo/repository-standards/pull/831#issuecomment-8226647166"
+  },
+  "public_shared_runtime_test_first": {
+    "baseline_revision": "99dfa3efa8d8ccdd9dea03d98988c01e46500e9b",
+    "workflow_path": ".github/workflows/kabuki-inputs-qualification.yml",
+    "workflow_sha256": "8ff9e76d95d184f7da02a2b9e2c3462b158d1fbbfacbe641a2be05338858dc31",
+    "source_writer": "/root/receiving_watch",
+    "independent_reviewer": "/root/capacity_review",
+    "status": "Actual hosted baseline failed because Cargo and rustup are absent; implementation remains separate from this preserved red.",
+    "existing_helper": "scripts/kabuki_empirical_enrichment.py::prepare_runtime",
+    "existing_helper_source_sha256": "72906d50a6d0e9daa3d1d18859cff2b8ee7c75677fce53abad9fa3771c20a5b7",
+    "observations": [
+      "actual Rscript/cargo/rustup/Python availability and paths",
+      "Python 3.15.2 and clean source/commit/tree before and after preparation",
+      "fresh default target; no alternate CARGO_TARGET_DIR",
+      "RUSTUP_AUTO_INSTALL=0; unchanged 180-second R preflight and 600-second offline Cargo build",
+      "separate probe/smoke outcomes; original outer exit/status retained"
+    ],
+    "outer_command_seconds": 810,
+    "kill_grace_seconds": 10,
+    "smoke_step_minutes": 14,
+    "evidence_step_minutes": 1,
+    "smoke_upload_step_minutes": 1,
+    "existing_step_caps_minutes": 42,
+    "declared_step_caps_minutes": 58,
+    "public_job_minutes": 60,
+    "strict_probe_seconds_unchanged": 210,
+    "max_source_evidence_files": 32,
+    "max_retained_evidence_files": 33,
+    "max_retained_bytes_per_file": 65536,
+    "retention_days": 14,
+    "native_artifact_layout_unchanged": true,
+    "host_docker_provisioning_implemented": false,
+    "candidate_executed": false,
+    "empirical_inputs_accessed": false,
+    "private_workflow_changed": false,
+    "local_project_execution": false,
+    "review": "No blocking findings. Successful install/setup conditions allow the smoke after probe failure; fresh target and disabled auto-install retain the baseline. Evidence capture preserves both outcomes and does not relabel build as execution.",
+    "execution": {
+      "candidate_revision": "1d6e09eee56ec0beaae833b178b3a87e87f06ca5",
+      "tested_merge_revision": "f763249e535299f7bcd97d5692c5990f755d15b0",
+      "run_id": 52791091221,
+      "job_id": 163410010808,
+      "status": "failed",
+      "stage": "runtime",
+      "elapsed_seconds": 0.7008785299999545,
+      "exit_code": 1,
+      "python_version": "3.15.2",
+      "Rscript_available": true,
+      "cargo_available": false,
+      "rustup_available": false,
+      "initial_source_verified": true,
+      "fresh_default_target": true,
+      "runtime_prepared": false,
+      "source_unchanged": false,
+      "final_source_recheck": "not reached; false is not an observation of source drift",
+      "r_preflight": "not reached in prepare_runtime",
+      "cargo_build": "not reached",
+      "candidate_executed": false,
+      "artifact_id": 18260405443,
+      "artifact_bytes": 1799,
+      "artifact_verified_sha256": "ccc941585cab5c8d7dd18cb5c3aabfa8249ca2ba391edd09e42a5e51fb80ad97",
+      "evidence_status": "complete; all four retained files untruncated; both original failed step outcomes retained",
+      "independent_reviewer": "/root/capacity_review",
+      "private_inputs_accessed": false
+    }
+  },
+  "capacity_repair_hosted_observation": {
+    "candidate_revision": "1d6e09eee56ec0beaae833b178b3a87e87f06ca5",
+    "candidate_tree": "66d9318d9c1d4184be56d01d28bcfc2e6d2072c7",
+    "tested_merge_revision": "f763249e535299f7bcd97d5692c5990f755d15b0",
+    "base_revision": "c242957ab42e2873a72521159a048ef3e2fffc2f",
+    "focused": {
+      "run_id": 52791091221,
+      "job_id": 163404217071,
+      "conclusion": "success",
+      "tests_passed": 210,
+      "groups": {
+        "focused": 126,
+        "performance": 31,
+        "replay": 48,
+        "route_scope": 5
+      },
+      "coverage_percent": 98,
+      "module_coverage_percent": {
+        "consumer": 97,
+        "diagnostics": 99,
+        "inputs": 98,
+        "runtime": 97,
+        "performance": 100
+      },
+      "ruff": "passed",
+      "formatted_files": 14,
+      "pyright_errors": 0,
+      "pyright_warnings": 0,
+      "pyright_information": 0,
+      "changed_paths": 37,
+      "ownership": "All changed paths T07; both T07/T08 conflict receipts have no errors",
+      "artifact_id": 18257289937,
+      "artifact_bytes": 96815,
+      "artifact_verified_sha256": "5d1ddebaaaecd2befb58bedbe334db6170cf69ecdb56d20c04c845789eb9a1b9",
+      "original_job_log_bytes": 83805,
+      "original_job_log_sha256": "568458c53017196c1e15616ed8d571cda3ea55a2ee3b0d08b3a679bdef197454"
+    },
+    "strict": {
+      "run_id": 52791091190,
+      "job_id": 163404404656,
+      "conclusion": "failure",
+      "installed_hook_checks": 44,
+      "installed_hook_passed": 43,
+      "sole_failed_hook_check": "history-secrets",
+      "shared_harness_tests": 3956,
+      "shared_harness_failures": 0,
+      "shared_harness_skipped": 5,
+      "shared_harness_seconds": 428.073,
+      "separate_groups_passed": [
+        12,
+        16
+      ],
+      "publisher_tests_passed": 792,
+      "publisher_seconds": 291.143,
+      "patch_coverage_percent": 97,
+      "patch_lines": 961,
+      "patch_missing_lines": 24,
+      "native_hook_seconds": 985.623,
+      "standalone_strict": "skipped",
+      "locked_inventory": "skipped",
+      "coverage_publication": "skipped",
+      "artifact_id": 18259866225,
+      "artifact_bytes": 573132,
+      "artifact_verified_sha256": "0df9f5f8a087618fb6aed83fdbb5aa27d5e6d7e85e077ed29b4e13539582ba18",
+      "receipt_bytes": 20480,
+      "receipt_sha256": "a779bcdd64bca2ddac78e447223c7d8192abdf6b30bf2a2c1c571490b8d9b4a6",
+      "history_log_sha256": "a258f7c417b9032af326861e4100c3786f1785a5e036ea7a036ec0b786714e76",
+      "source_tree_sha256": "2c5509329eee2525368d834742f13db142f59d0e2d389131622951828745a05d",
+      "receipt_binding": "Current base plus 37 staged paths in the installed-hook replay; not a main receiving receipt"
+    },
+    "privacy": {
+      "job_id": 163404404225,
+      "conclusion": "failure",
+      "historical_unresolved_findings": 1,
+      "presidio_findings": 0,
+      "selected_files": 37,
+      "original_job_log_bytes": 48981,
+      "original_job_log_sha256": "5120365b4205cacdca93e0436dc43c19476ace515f0b55244497e621cf7670e8"
+    },
+    "dependency_review": {
+      "job_id": 163404403528,
+      "conclusion": "success"
+    },
+    "deterministic": {
+      "run_id": 52791091376,
+      "conclusion": "success"
+    },
+    "repository_assurance": {
+      "run_id": 52791091792,
+      "conclusion": "success",
+      "substantive_jobs_passed": 10,
+      "conditional_diagnostic_skipped": 1
+    },
+    "other_completed_workflows": {
+      "52791091678": "success",
+      "52791091250": "success",
+      "52791091227": "success",
+      "52791091310": "success"
+    },
+    "p1_run_id": 52791091292,
+    "p1_state_at_observation": "pending",
+    "preceding_a64_p1": {
+      "run_id": 52779322446,
+      "conclusion": "success",
+      "jobs_passed": 15,
+      "receiving_job": 163401113311,
+      "scope": "Provider completion only; no independent trial or new scientific admission"
+    },
+    "independent_reviewer": "/root/capacity_review",
+    "local_project_execution": false,
+    "independent_review_scope": "Original focused, native and shared-runtime artifacts and installed-hook ZIP were independently received by /root/capacity_review. Privacy, deterministic, assurance and later P1 provider-status observations were received by the integrator; they were not independently re-received by that reviewer."
+  },
+  "installed_runtime_dependency_failure": {
+    "candidate_revision": "1d6e09eee56ec0beaae833b178b3a87e87f06ca5",
+    "tested_merge_revision": "f763249e535299f7bcd97d5692c5990f755d15b0",
+    "run_id": 52791091221,
+    "job_id": 163410010808,
+    "conclusion": "failure",
+    "setup": {
+      "exit_code": 0,
+      "elapsed_seconds": 1057,
+      "started_utc": "2026-12-30T16:35:56Z",
+      "both_logs_complete": true,
+      "artifact_id": 18259577305,
+      "artifact_bytes": 26921,
+      "artifact_verified_sha256": "9d43b52c807be22011889c343a6e4607ccc8a63453babb632027b213cfa9e3c3"
+    },
+    "r_preflight": {
+      "exit_code": 0,
+      "elapsed_seconds": 10.380047666,
+      "builtin_count": 1,
+      "non_builtin_count": 76,
+      "total_including_explicit_libR": 77,
+      "installed_file_matches": 13,
+      "native_function_matches": 8
+    },
+    "dependency_failure": {
+      "stage": "dependencies",
+      "rscript_ldd_exit_code": 0,
+      "first_dll_ldd_exit_code": 0,
+      "first_dll_target": "/usr/local/lib/R/library/methods/libs/methods.so",
+      "unresolved": "libR.so => not found",
+      "r_observed_libR": "/usr/local/lib/R/lib/libR.so",
+      "interpretation": "External ldd context did not resolve a library already loaded by R. The actual R LD_LIBRARY_PATH has not yet been captured; no guessed loader-path cause or dependency exemption is admitted.",
+      "complete_dependency_closure": "unrun",
+      "final_identity_rechecks": "unrun",
+      "accepted_evidence_collection": "unrun"
+    },
+    "runtime_artifact": {
+      "artifact_id": 18260625725,
+      "artifact_bytes": 23636,
+      "artifact_verified_sha256": "10b93ef5fd6589de626fc3244cf225859015e608d4ba5f0df638173671e09c42"
+    },
+    "original_job_log": {
+      "bytes": 86806,
+      "sha256": "91cad6580425439de5a1487b7728baefe6c97ff108a23e2135fb5bccd54ec48e"
+    },
+    "independent_reviewer": "/root/capacity_review",
+    "runtime_qualified": false,
+    "private_inputs_accessed": false,
+    "scientific_admission_changed": false,
+    "reference_pins_changed": false
+  },
+  "central_checksum_consolidated_observation": {
+    "consolidated_pull_request": 836,
+    "consolidated_merged": true,
+    "received_main": "df3b5b84294ae60b335ee0bc41d8e2fd9e0fe16d",
+    "finding_records_blob": "7a485468555aed3641b485cb6096a479fdc6da02",
+    "finding_records": 1006,
+    "merge_copy_records_blob": "1ff2715bb3166c4afd971ea9b9070adc716c1bb2",
+    "merge_copy_records": 568,
+    "our_two_native_identities_present": false,
+    "suitable_received_producer_available": false,
+    "consumer_pin_unchanged": true,
+    "forwarded_handoff": "https://github.com/edithatogo/repository-standards/pull/836#issuecomment-8228403261",
+    "scope": "Read-only source inspection after consolidation; the existing privacy integrator retains ownership. A version update alone cannot resolve the absent exact records."
+  },
+  "loader_context_tests_first": {
+    "baseline_revision": "1d6e09eee56ec0beaae833b178b3a87e87f06ca5",
+    "phase": "tests first; production helpers unchanged pending actual hosted red",
+    "observed_failure_run": 52791091221,
+    "observed_failure_job": 163410010808,
+    "runtime_test_path": "scripts/tests/test_kabuki_enrichment_runtime.py",
+    "runtime_test_sha256": "4336bc7030d7d0eee5cb92e7f8394df9a7cb607b9724b5123fe174691c1ab846",
+    "runtime_added_methods": 10,
+    "runtime_total_methods": 33,
+    "process_test_path": "scripts/tests/test_kabuki_empirical_enrichment_processes.py",
+    "process_test_sha256": "e39f924132021228f15aed3757a92c00baa8df5aa1a6f7e923a3ac8b17708cb2",
+    "process_added_methods": 4,
+    "process_total_methods": 9,
+    "unchanged_runtime_source_sha256": "3c3796bd442e13534da0e35684a0ccabab4d5d96f53579a61d887ed7ac00d439",
+    "unchanged_process_source_sha256": "72906d50a6d0e9daa3d1d18859cff2b8ee7c75677fce53abad9fa3771c20a5b7",
+    "scope": [
+      "Only observed R LD_LIBRARY_PATH is captured; no complete environment dump or guessed libR directory",
+      "Exact context order and duplicates preserved; nonempty, at most 4096 UTF-8 bytes and 64 existing absolute directories",
+      "Each ldd child receives the validated context explicitly; parent environment and later default children remain unchanged",
+      "Resolved libR SONAME must match the already observed canonical binary and content; aliases may resolve to that same file",
+      "Original missing-dependency rejection, context-file identity recheck and process failure/timeout cleanup remain enforced"
+    ],
+    "maximum_success_evidence_files": 409,
+    "evidence_file_derivation": "22 fixed files including one loader context TSV, plus three files for each of 129 ldd calls at 128 loaded libraries",
+    "evidence_file_ceiling_unchanged": 512,
+    "strict_probe_seconds_unchanged": 210,
+    "source_writers": {
+      "runtime_tests": "/root/runtime_capacity_tests",
+      "process_tests": "/root"
+    },
+    "independent_reviewer": "/root/capacity_review",
+    "review_status": "Independent design, frozen test-source and five-path composition review accepted; no blocking findings. Production helpers remain unchanged until actual hosted red.",
+    "process_review_repairs": [
+      "Full real environment comparisons use equality booleans with fixed failure messages",
+      "Receipt environment-absence checks and invalid-spawn checks cannot render the protected mapping on failure"
+    ],
+    "local_project_execution": false,
+    "private_inputs_accessed": false,
+    "reference_pins_changed": false,
+    "scientific_admission_changed": false,
+    "review_scope": "Reviewer independently inspected the runtime/process tests, preserved source pins and combined qualification/work-package/operational records. Full-environment assertion disclosure paths were repaired before acceptance.",
+    "red_execution": {
+      "candidate_revision": "2bf36629ea0d50d2392645e8aedcdb51022872f0",
+      "candidate_tree": "69acea688c20eaf1a86a847119f4abb5a8ebffc8",
+      "tested_merge_revision": "8419ce7a51d5099cbba450d78d1926633a593bea",
+      "run_id": 52800386773,
+      "job_id": 163436066144,
+      "conclusion": "failure",
+      "tests_executed": 140,
+      "elapsed_seconds": 15.149,
+      "failed_assertions": 31,
+      "errors": 17,
+      "observed": "Absent child_environment argument, missing R context capture and absent context/identity enforcement produced the reviewed expected red. Existing missing-dependency refusal remains. No implementation was included in this candidate.",
+      "artifact_id": 18262060893,
+      "artifact_bytes": 8682,
+      "artifact_verified_sha256": "96c23a8c395497ace6a2e32b4f0cc59981bcde707f9965d1ebbb4ac050abbdc2",
+      "original_test_log_bytes": 101936,
+      "original_test_log_sha256": "3d7d9aa91d94c52754fcb31d9f0ad036c3026acf601135f34469558695954723",
+      "original_job_log_bytes": 155563,
+      "original_job_log_sha256": "991d6a093ab4906edbf61cd69940a0dd661fea49286c9595a4d83319e769f0f6",
+      "native_job": 163436855340,
+      "native_conclusion": "skipped",
+      "independent_reviewer": "/root/capacity_review",
+      "review_scope": "Original ZIP member/CRC/hash, decoded log bytes and actual expected red classifications independently inspected; no local project execution."
+    },
+    "implementation_candidate": {
+      "runtime_path": "scripts/kabuki_hosted_runtime.py",
+      "runtime_sha256": "e976d7659355956f0baaaa0dbe98db6da7e94aef708cdb7aca67e527cf53181a",
+      "process_path": "scripts/kabuki_empirical_enrichment.py",
+      "process_sha256": "1393ebdef8bd328af9a7c18ca8df33864404283f3590ce2701ef02557d17fa32",
+      "tests_unchanged_from_red": true,
+      "scope": "Capture only R-observed LD_LIBRARY_PATH, validate bounded absolute directory context and preserve exact value; use explicit per-child environment; require SONAME libR canonical byte identity and recheck consumed context. Preserve one strict ldd parser, missing-dependency refusal and process cleanup.",
+      "process_source_review_repair": "Add the missing re import before publishing; treat the supplied value as untrusted object before runtime type validation while retaining the typed public argument.",
+      "independent_review": "Accepted exact frozen helpers after the missing import repair; no blocking source findings. Hosted focused and native execution remain required.",
+      "independent_reviewer": "/root/capacity_review",
+      "local_project_execution": false,
+      "private_inputs_accessed": false,
+      "reference_pins_changed": false,
+      "scientific_thresholds_changed": false
+    }
+  },
+  "public_shared_runtime_provisioning_candidate": {
+    "baseline_revision": "2bf36629ea0d50d2392645e8aedcdb51022872f0",
+    "observed_missing_tool_run": 52791091221,
+    "observed_missing_tool_job": 163410010808,
+    "workflow_path": ".github/workflows/kabuki-inputs-qualification.yml",
+    "workflow_sha256": "e92dd5d518a309ae14a7c18c2a4e9c4144c36c12bedb935cb1cdd17650388035",
+    "prior_frozen_workflow_sha256": "061d67be893439f22a50f5d15fb34aa8ff08272bcec8a485459e1c78739a884a",
+    "source_writer": "/root/receiving_watch",
+    "independent_reviewer": "/root/capacity_review",
+    "review_status": "Independent review accepted complete provisioning at the prior frozen hash and the exact final twenty-line event-filter delta; no blocking source findings. Budget, implementation and cleanup remain byte-identical across that final delta.",
+    "architecture": "Reuse existing P1 hosted preparation plus one pinned Docker container. Read-only checkout/software mounts and exact fresh writable target/evidence/task-state submounts. No host home or credential-directory mount.",
+    "rust_version": "1.95.0",
+    "rust_profile": "minimal",
+    "dependency_preparation": "cargo fetch --locked into fresh task CARGO_HOME; no prebuild; actual smoke remains locked/offline",
+    "python_version": "3.15.2",
+    "uv_version": "0.13.15",
+    "reactome": "Only the existing contract()/fetch() route with NoRedirect and exact contract/payload identities; no full receive() or unrelated acquisition",
+    "reactome_contract_sha256": "407b395d5fd5e491ee34b1d5dc4afbc82f1915baf77f9bbe2d31a6eb5f0abff3",
+    "read_only_checkout": true,
+    "fresh_default_target": "Created as an empty, verified task-local bind mount; existing/redirected/nonempty targets refused",
+    "RUSTUP_AUTO_INSTALL": "0",
+    "cpus": 2,
+    "pids_limit": 256,
+    "memory_limit": "85 percent of observed available memory, at least 6144 MiB, matching existing P1 route",
+    "command_seconds": {
+      "rust_install": 270,
+      "cargo_fetch": 90,
+      "python_prepare": 100,
+      "reactome": 150,
+      "image_pull": 120,
+      "reference_install": 1800,
+      "strict_probe": 210,
+      "shared_smoke": 810
+    },
+    "declared_step_caps_minutes": [
+      2,
+      2,
+      7,
+      2,
+      3,
+      3,
+      31,
+      1,
+      4,
+      14,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "declared_step_caps_total_minutes": 77,
+    "public_job_minutes": 80,
+    "prior_estimate_disposition": "Earlier 72/75 estimate superseded before execution; final accounting includes separate smoke evidence/upload, both cleanup operations and provisioning evidence/upload",
+    "software_evidence_max_source_files": 48,
+    "software_evidence_max_retained_files": 49,
+    "software_evidence_max_bytes_per_file": 65536,
+    "retention_days": 14,
+    "cleanup": "Always-run bounded container stop/removal, exact evidence ownership receiving, then task-state removal; original statuses retained and cleanup failures remain failures",
+    "private_workflow_changed": false,
+    "private_workflow_sha256": "70355e03bd07da324a129450f97c0330043e7826a6aced470aa19fdbae51617c",
+    "private_job_minutes_unchanged": 65,
+    "execution_opt_ins_enabled": false,
+    "candidate_executed": false,
+    "scientific_admission": false,
+    "local_project_execution": false,
+    "actual_execution": "pending"
+  },
+  "runtime_dependency_route_inventory": {
+    "module_path": "scripts/kabuki_input_ownership.py",
+    "module_sha256": "eb3bd3327c7db28f10498b6472308e734450b9c6fdca6f44f0a4d8bf39db3f54",
+    "previous_route_count": 23,
+    "current_route_count": 33,
+    "added_paths": [
+      "scripts/qualify_reference_inputs.py",
+      "scripts/tests/test_qualify_reference_inputs.py",
+      "scripts/acquisition_batch.py",
+      "scripts/qualify_preprocessing.py",
+      "scripts/qualify_limma.py",
+      "scripts/bootstrap.py",
+      "research/contracts/reactome-v98.json",
+      "tools/sesame-rs/",
+      "tools/hf-release/pyproject.toml",
+      "tools/hf-release/uv.lock"
+    ],
+    "scope": "Synchronize both event filters with new reference-acquisition and Rust/Python preparation dependencies in the mixed-runtime repair; retain exclusive record-handoff refusal for every route. No dependency file or writer allocation changes.",
+    "test_path": "scripts/tests/test_kabuki_input_ownership.py",
+    "test_sha256": "b327ef15d965ac78c24ff159178ec84bce922dbc29d22676e628d5064b450b30",
+    "test_methods_unchanged": 5,
+    "independent_review": "Accepted exact ten scope additions, matching both 34-entry event filters, unchanged routing/refusal implementation and unchanged five tests. WP context adds concrete dependency files without changing writer grants.",
+    "local_project_execution": false
+  }
+}

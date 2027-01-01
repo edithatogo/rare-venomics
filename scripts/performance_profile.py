@@ -96,6 +96,42 @@ def counter_delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, An
     return result
 
 
+def child_snapshot(usage: resource.struct_rusage) -> dict[str, Any]:
+    """Validate the distinct units in a serial RUSAGE_CHILDREN snapshot."""
+    times = {"user_cpu_seconds": usage.ru_utime, "system_cpu_seconds": usage.ru_stime}
+    counts = {
+        "filesystem_input_operations": usage.ru_inblock,
+        "filesystem_output_operations": usage.ru_oublock,
+        "lifetime_max_rss_kib_linux": usage.ru_maxrss,
+    }
+    if any(type(v) is not float for v in times.values()) or any(
+        type(v) is not int or v >= 2**64 for v in counts.values()
+    ):
+        raise ValueError("invalid waited-child resource type")
+    return {**times, **counts}
+
+
+def waited_child_observation(
+    before_usage: resource.struct_rusage | None,
+    after_usage: resource.struct_rusage | None,
+    *,
+    instrumented: bool = False,
+) -> dict[str, Any] | None:
+    """Describe supplied serial waited-child counters without owning a process."""
+    if type(instrumented) is not bool:
+        raise ValueError("invalid waited-child instrumentation flag")
+    if before_usage is None or after_usage is None:
+        return None
+    delta = counter_delta(child_snapshot(before_usage), child_snapshot(after_usage))
+    return {
+        "children_lifetime_max_rss_kib_linux": delta.pop("lifetime_max_rss_kib_linux"),
+        **delta,
+        "scope": "Serial waited-child counters. RSS is a lifetime high-water mark in KiB.",
+        "instrumented": instrumented,
+        "performance_acceptance": False,
+    }
+
+
 def process_window(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
     """A Linux /proc/PID/io total includes waited-for children."""
     pid = before.get("process_id")

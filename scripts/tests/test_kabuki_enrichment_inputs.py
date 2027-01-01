@@ -160,7 +160,10 @@ class PrivateInputReceiving(unittest.TestCase):
             "GITHUB_REPOSITORY_ID": "1467227964",
             "GITHUB_REF": "refs/heads/main",
             "GITHUB_EVENT_NAME": "workflow_dispatch",
-            "RUNNER_ENVIRONMENT": "self-hosted",
+            "GITHUB_WORKFLOW_REF": (
+                "edithatogo/rare-venomics/.github/workflows/kabuki-private-inputs.yml@refs/heads/main"
+            ),
+            "RUNNER_ENVIRONMENT": "github-hosted",
             "RUNNER_OS": "Linux",
             "RUNNER_ARCH": "X64",
             "GITHUB_SHA": "a" * 40,
@@ -345,6 +348,36 @@ class PrivateInputReceiving(unittest.TestCase):
             ("check-ignore", "--", "data/silver/kabuki-input-projection"),
         )
 
+    def test_owner_designated_hosted_route_receives_and_self_hosted_stops_before_reads(self):
+        with (
+            self.subTest(route="github-hosted"),
+            patch.dict(os.environ, {"RUNNER_ENVIRONMENT": "github-hosted"}),
+        ):
+            receipt = self.run_attempt("owner-hosted")
+            receiving.validate_public_receipt(receipt)
+            self.assertEqual(receipt["status"], "received")
+            self.assertEqual(receipt["source_revision"], self.environment["GITHUB_SHA"])
+            self.assertEqual(receipt["run_id"], self.environment["GITHUB_RUN_ID"])
+            self.assertEqual(receipt["families"], self.contract["families"])
+            self.assertEqual(
+                (self.root / "data/silver/owner-hosted/primary-universe.tsv").read_bytes(),
+                b"probe\ncg00000002\ncg00000001\n",
+            )
+            self.download.assert_called_once()
+
+        self.download.reset_mock()
+        self.source_mock.reset_mock()
+        with (
+            self.subTest(route="self-hosted"),
+            patch.dict(os.environ, {"RUNNER_ENVIRONMENT": "self-hosted"}),
+            patch.object(receiving, "archive_url", wraps=receiving.archive_url) as secret_read,
+        ):
+            self.assert_failure(self.run_attempt("wrong-host"), "guard")
+            secret_read.assert_not_called()
+            self.source_mock.assert_not_called()
+            self.download.assert_not_called()
+            self.assertFalse((self.root / "data/silver/wrong-host").exists())
+
     def test_wrong_route_is_rejected_before_secret_or_network(self):
         cases = {
             "GITHUB_ACTIONS": "false",
@@ -352,16 +385,23 @@ class PrivateInputReceiving(unittest.TestCase):
             "GITHUB_REPOSITORY_ID": "1",
             "GITHUB_REF": "refs/pull/1/merge",
             "GITHUB_EVENT_NAME": "push",
-            "RUNNER_ENVIRONMENT": "github-hosted",
+            "RUNNER_ENVIRONMENT": "self-hosted",
             "RUNNER_OS": "Windows",
             "RUNNER_ARCH": "ARM64",
             "GITHUB_SHA": "unknown",
             "GITHUB_WORKFLOW_SHA": "b" * 40,
             "GITHUB_RUN_ID": "arbitrary-text",
         }
+        wrong_workflows = (
+            "edithatogo/rare-venomics/.github/workflows/other.yml@refs/heads/main",
+            "edithatogo/rare-venomics/.github/workflows/kabuki-private-inputs.yml@refs/heads/candidate",
+            "",
+        )
         with patch.object(receiving, "archive_url") as secret_read:
-            for key, value in cases.items():
-                with self.subTest(key=key), patch.dict(os.environ, {key: value}):
+            for key, value in list(cases.items()) + [
+                ("GITHUB_WORKFLOW_REF", ref) for ref in wrong_workflows
+            ]:
+                with self.subTest(key=key, value=value), patch.dict(os.environ, {key: value}):
                     self.assert_failure(self.run_attempt(), "guard")
         secret_read.assert_not_called()
         self.download.assert_not_called()

@@ -1,0 +1,256 @@
+{
+  "schema_version": 2,
+  "review_id": "t07-empirical-consumer-r04-r06-repairs-2026-12-30",
+  "recorded_at_utc": "2026-12-30T11:22:24Z",
+  "candidate_revision": {
+    "base": "8bd359707be951416840888db37f2359d639400b",
+    "head": "eb749de30da39dea1bd79054dea864e293fe4a18",
+    "tree": "0f0629aab70f1852c904251fd2a22dbe34e3775a",
+    "tested_pull_request_merge": "e06ece4e59a8bbcc1442ce7682890ebee8a92e6d",
+    "tested_merge_tree": "0f0629aab70f1852c904251fd2a22dbe34e3775a",
+    "tested_merge_parents": [
+      "8bd359707be951416840888db37f2359d639400b",
+      "eb749de30da39dea1bd79054dea864e293fe4a18"
+    ],
+    "identity_observation": "Local HEAD/tree and committed source bytes were read independently. GitHub job logs identify the tested pull-request merge; the commit API confirms its tree equals the reviewed candidate tree."
+  },
+  "scope": [
+    "scripts/kabuki_empirical_enrichment.py",
+    "scripts/tests/test_kabuki_empirical_enrichment.py",
+    "scripts/tests/test_kabuki_empirical_enrichment_processes.py",
+    ".github/workflows/kabuki-private-inputs.yml",
+    ".github/workflows/kabuki-inputs-qualification.yml",
+    "research/contracts/kabuki-enrichment-empirical-v1.json",
+    "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md"
+  ],
+  "execution_mode": "One actual independent agent context applying R04 and R06 perspectives; independent source inspection and readback of original public GitHub Actions outputs, with no project tests run locally and no private data access. This is not two reviewers.",
+  "reviewers": [
+    {
+      "agent": "operational_reconciliation",
+      "roles": [
+        "R04",
+        "R06"
+      ],
+      "authored_scope_excluded": [
+        "research/qualification/t07-empirical-consumer-2026-12-30/baseline.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/operational-readiness.md",
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-initial.json",
+        "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-repairs.json"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "R06-01",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Private process termination and truthful cleanup",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py::run_private",
+        "scripts/tests/test_kabuki_empirical_enrichment_processes.py::EmpiricalProcessControls",
+        "synthetic.log in artifact 18235277865",
+        "https://github.com/edithatogo/rare-venomics/actions/runs/52738693816/job/163226168972"
+      ],
+      "observation": "The repaired helper starts an owned process session, performs bounded TERM/KILL group cleanup and direct-child waits, ignores repeated cancellation during cleanup, restores handlers, and emits a private execution receipt. The original hosted log records all five actual-process test methods passing, including timeout of a resistant child/grandchild, SIGINT and SIGTERM, repeated cancellation during cleanup, and outer/inner cancellation.",
+      "interpretation": "The original missing lifecycle implementation is repaired and the specified invented Linux Actions controls passed on the exact tested tree. The tests check that child and grandchild processes are no longer running before their cleanup fallback executes; a zombie is treated as stopped. They do not establish approved-host behavior, host-failure cleanup, or control of descendants that leave the owned process group.",
+      "recommended_action": "Retain the hosted controls and separate operational cleanup/reconciliation hold. Carry this resolution only to unchanged affected source; do not use it as private-execution authorization.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Actual command, outcome and elapsed-time provenance",
+      "evidence": [
+        "scripts/kabuki_empirical_enrichment.py::run_private",
+        "scripts/tests/test_kabuki_empirical_enrichment_processes.py::test_success_and_nonzero_have_private_execution_evidence",
+        "scripts/tests/test_kabuki_empirical_enrichment.py::test_complete_invented_attempt_uses_real_receiving_and_keeps_logs_private",
+        "scripts/tests/test_kabuki_empirical_enrichment.py::test_failed_or_timed_out_primary_does_not_discard_sensitivity",
+        "synthetic.log in artifact 18235277865"
+      ],
+      "observation": "Each private invocation now records the command, outcome, exit code, timeout, termination grace and elapsed wall time. Actual process controls and invented orchestration controls passed for success, nonzero exit, timeout and interruption. The controls also inspect private stream/receipt modes and handler restoration.",
+      "interpretation": "The generation and bounded disclosure of invocation evidence are qualified for the focused source scope. Detailed evidence is still deleted by workflow cleanup, so this does not resolve governed retention for later scientific review.",
+      "recommended_action": "Keep commands, logs and detailed receipts inside the approved private boundary. Resolve R06-04 before empirical activation.",
+      "status": "resolved"
+    },
+    {
+      "id": "R04-01",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Prospectively declared ranking assessment",
+      "evidence": [
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+        "research/contracts/kabuki-enrichment-empirical-v1.json",
+        "scripts/tests/test_kabuki_empirical_enrichment.py::test_contract_requires_current_pins_and_unchanged_scientific_policy",
+        "scripts/tests/test_kabuki_empirical_enrichment.py::test_complete_families_and_explicit_failure_required",
+        "synthetic.log in artifact 18235277865"
+      ],
+      "observation": "The pinned protocol now explicitly states that ranking assessment, resource profiling and paired performance comparison are unavailable. It retains the prospective average-rank handling of exact ties without a new acceptance threshold. The contract retains primary 385605/283 and sensitivity 401271/272 tested/selected counts, and its protocol digest matches the inspected bytes. Invented controls reject changed family, multiplicity, tolerance and decision settings.",
+      "interpretation": "The original mismatch between declared assessment and implemented output is resolved by narrowing the present claim. Ranking and performance have not been implemented or qualified; the focused Python controls are not an empirical numerical comparison.",
+      "recommended_action": "Retain ranking and performance as unavailable until a separately reviewed implementation and appropriate execution evidence exist. Do not infer scientific or replacement acceptance from diagnostic completion.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-03",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Qualification of empirical orchestration boundaries",
+      "evidence": [
+        "scripts/tests/test_kabuki_empirical_enrichment.py",
+        "scripts/tests/test_kabuki_empirical_enrichment_processes.py",
+        "synthetic.log in artifact 18235277865",
+        "coverage.txt in artifact 18235277865",
+        "https://github.com/edithatogo/rare-venomics/actions/runs/52738693816/job/163226168972"
+      ],
+      "observation": "The original artifact contains 51 passing test lines and a successful 51-test summary: 29 empirical orchestration tests, 5 actual-process tests and 17 existing receiver tests. The expanded orchestration module exercises real receiving of invented archive bytes, same-run/source/tree and frozen projection checks, runtime/reference inventory rejection, successful two-family orchestration, partial family failure, final source/input/reference rechecks, private permissions and fail-closed public receipts. The native R and Cargo responses in those orchestration tests are simulated. Reported coverage is 97% for the empirical consumer and 98% for the existing receiver.",
+      "interpretation": "The original four-test qualification gap is resolved for the bounded Python orchestration claim, with actual process controls covering the lifecycle behavior that mocks alone would not establish. Coverage percentage is supporting evidence, not proof of native numerical or empirical scientific validity.",
+      "recommended_action": "Preserve this focused qualification and require the separate Strict, P1/native and assurance gates and exact receiving checks before whole-PR acceptance. Review later source changes at affected scope.",
+      "status": "resolved"
+    },
+    {
+      "id": "R06-04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Governed preservation for empirical scientific review",
+      "evidence": [
+        "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md",
+        ".github/workflows/kabuki-private-inputs.yml"
+      ],
+      "observation": "The protocol explicitly holds activation until detailed private exchanges and invocation evidence can be retained and independently reviewed within an approved boundary before temporary removal. The current workflow still removes the entire private checkout and uploads only named aggregate receipts.",
+      "interpretation": "This remains an operational activation hold. Public aggregate counters cannot support later reconstruction or attribution of a detailed empirical discrepancy, and synthetic qualification does not supply an approved retention arrangement.",
+      "recommended_action": "Keep empirical execution disabled until an approved same-boundary retention/review and disposal arrangement is implemented and reviewed with the actual host, architecture, access and compiled native runtime closure.",
+      "status": "held"
+    }
+  ],
+  "decision": "conditional_focused_source_qualification: R06-01, R06-02, R04-01 and R06-03 resolved at the affected source/hosted-invented-control claim level; R06-04 and private activation remain held. No whole-PR, empirical scientific, replacement or private-execution acceptance.",
+  "acceptance_scope": {
+    "focused_python_source_and_invented_controls": "qualified on the identified tree",
+    "whole_pull_request": false,
+    "private_execution": false,
+    "empirical_numerical_equivalence": false,
+    "ranking_assessment": "unavailable",
+    "paired_performance_comparison": "unavailable",
+    "scientific_admission": false,
+    "native_replacement": false,
+    "production_adoption": false,
+    "publication": false
+  },
+  "remaining_conditions": [
+    "Separate full Strict, P1/native and assurance gates and exact receiving verification; these were reported pending when this affected review was requested and are not accepted or independently assessed by this receipt.",
+    "Actual approved host, architecture, execution identity, custodian and archive access within the recorded institutional scope.",
+    "Governed same-boundary retention/review of detailed private evidence before cleanup and an approved interruption/destruction reconciliation process.",
+    "Compiled native binary/build or immutable-image closure beyond the present DESCRIPTION/data and deparsed function pins.",
+    "Preinstalled offline R/Cargo/reference payload and separately verified local Reactome payload.",
+    "Separate KABUKI_EMPIRICAL_ENRICHMENT_ENABLED opt-in only after prerequisites; no activation is authorized by this review."
+  ],
+  "adversarial_findings": [
+    "R06-01",
+    "R06-02",
+    "R04-01",
+    "R06-03",
+    "R06-04"
+  ],
+  "strongest_alternative_explanation": "The invented Python receiving and actual process controls can pass while real native R/Rust numerical results, compiled library identity, approved-host interruption behavior and governed evidence retention remain unqualified. In particular, simulated native responses do not demonstrate empirical agreement or validate the independent diagnostic recurrence.",
+  "attempted_falsification": {
+    "mode": "Independent source inspection and readback of original hosted outputs; no local project execution",
+    "executed_project_tests_locally": false,
+    "private_data_access": false,
+    "source_challenges": [
+      "Invented orchestration bypasses input receiving or relies entirely on mocked orchestration.",
+      "Successful primary output masks a failed or missing sensitivity family.",
+      "A run, source tree, reference, projection or final recheck mismatch can retain success.",
+      "Public receipts accept arbitrary private fields or promote diagnostic output to replacement.",
+      "Process cleanup assertions run only after the test cleanup fallback and therefore hide surviving descendants.",
+      "Reported process tests are skipped rather than executed.",
+      "The focused workflow tested a different source tree from the stated candidate.",
+      "The downloaded artifact differs from the GitHub-retained artifact digest."
+    ],
+    "observed_outcomes": [
+      "The orchestration tests invoke actual receiving on invented archive bytes, then simulate only native runtime/build responses.",
+      "Source and passed controls preserve family failures and reject changed identities and post-run mutation.",
+      "Closed public receipt controls pass and all adoption flags remain false.",
+      "The process tests check descendant state before fallback cleanup; all five methods have actual ok lines with no skipped process tests.",
+      "The tested merge commit tree equals the candidate tree.",
+      "The locally calculated archive digest exactly matches the GitHub artifact API digest."
+    ],
+    "unexecuted_challenges": [
+      "Real restricted empirical input receiving and comparison.",
+      "Native numerical qualification or scientific equivalence.",
+      "Actual approved-host failure, process-group escape, storage destruction and governed evidence-retention behavior.",
+      "Ranking, resource profiling and paired performance comparison."
+    ]
+  },
+  "decision_impact": "The initial source review remains intact. The identified lifecycle, invocation-provenance, declared-ranking-scope and Python orchestration qualification defects now have bounded repair evidence on the exact candidate tree. This permits conditional focused source qualification while preserving all broader engineering gates and private/scientific holds.",
+  "limitations": [
+    "One actual separate agent context applies two role perspectives; this is not two independent reviewers.",
+    "Authored baseline, operational-readiness and review files were excluded from acceptance scope.",
+    "No project tests were run locally; all stated executed controls come from the original hosted Actions evidence.",
+    "Native R and Cargo outputs are simulated in the 29 orchestration tests; the five process tests use real invented Linux child processes.",
+    "The focused run is not P1/native qualification and does not validate R/Rust empirical numerical or scientific claims.",
+    "The separate Strict, P1/native and assurance gates are outside this receipt's accepted evidence.",
+    "The current working tree contained a later Rust edit during inspection; that edit is outside this exact-candidate affected review and requires its own review/qualification.",
+    "No private material, approved-host runtime, compiled native closure or governed detailed-evidence retention arrangement was inspected.",
+    "Later source revisions need affected review; a passing aggregate artifact alone does not transfer acceptance.",
+    "This is agent review, not human scientific peer review."
+  ],
+  "evidence": {
+    "prior_review": "research/qualification/t07-empirical-consumer-2026-12-30/reviews/r04-r06-initial.json",
+    "source_sha256": {
+      "scripts/kabuki_empirical_enrichment.py": "6dc1d31a8616a82479c34c06f8fa2b498e9fb4212f5c59ebd2c53a80ca8a37a0",
+      "scripts/tests/test_kabuki_empirical_enrichment.py": "1807c395c07fd0a69cb9a5d4ce4ec490f7a6e50093a6ffbb22144081def05b30",
+      "scripts/tests/test_kabuki_empirical_enrichment_processes.py": "60df685389649c81cd13125117d6bea586d64ae472f4d919b029e4c1f384ef9c",
+      ".github/workflows/kabuki-private-inputs.yml": "ee2b3fdad461cee9850b6037e3753efd2c5d9c4ebcec517752164fadbde2d9de",
+      ".github/workflows/kabuki-inputs-qualification.yml": "d50deab5290159edeb9895a4fd874351ef3fb4c2651fbd701e1d9efee67980c2",
+      "research/contracts/kabuki-enrichment-empirical-v1.json": "084f2acb177309d9d8ad72e0160d182a0af9e17ea5e366959ed0e1a78631bf77",
+      "research/qualification/t07-empirical-consumer-2026-12-30/protocol.md": "6b992ab89aa942072f3138c13bfd29ab556db85eb630307897426cfc89968180"
+    },
+    "hosted_run": {
+      "run_id": 52738693816,
+      "job_id": 163226168972,
+      "attempt": 1,
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52738693816",
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/52738693816/job/163226168972",
+      "commit_url": "https://github.com/edithatogo/rare-venomics/commit/e06ece4e59a8bbcc1442ce7682890ebee8a92e6d",
+      "observed_test_count": 51,
+      "observed_test_seconds": 13.063,
+      "observed_module_counts": {
+        "test_kabuki_empirical_enrichment": 29,
+        "test_kabuki_empirical_enrichment_processes": 5,
+        "test_kabuki_enrichment_inputs": 17
+      },
+      "coverage_percent": {
+        "scripts/kabuki_empirical_enrichment.py": 97,
+        "scripts/kabuki_enrichment_inputs.py": 98
+      },
+      "additional_original_log_results": {
+        "ruff_check": "All checks passed",
+        "ruff_format": "7 files already formatted",
+        "pyright": {
+          "errors": 0,
+          "warnings": 0,
+          "informations": 0
+        },
+        "ownership": "Both T07 and T08 conflict outputs have empty errors arrays; this is not remote-state verification or scientific acceptance."
+      }
+    },
+    "artifact": {
+      "id": 18235277865,
+      "name": "kabuki-input-route-qualification-52738693816-1",
+      "api_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/18235277865",
+      "sha256": "dc16182038b7a75dcc01edd03bb8d8cf91099580b12f9dfa98a3fcb8c28314d7",
+      "sha256_verified_against_original_download_and_api": true,
+      "member_sha256": {
+        "synthetic.log": "5dabd78049863c22db3ba41a1ee4007bcdca24e3271aa42478bfa013ae9d68b2",
+        "coverage.txt": "75269421a05afe0f05129c6c88b0e6771eea9e4b1e3a0cf7502578cb2d4ab6af",
+        "ownership.json": "5f9fdd03935a8e0964e56bf3ed3601207332e6d528876fbfd2292277f2ee015c",
+        "WP-T07-PERFORMANCE-RUST-01-conflicts.json": "2f1e02267af5e58a85dcf9ca880129008b89f2e7448f337f103892cbefadc811",
+        "WP-T08-MEDALLION-CONTRACTS-01-conflicts.json": "2f1e02267af5e58a85dcf9ca880129008b89f2e7448f337f103892cbefadc811",
+        "WP-T07-PERFORMANCE-RUST-01-context.json": "6c456d45942ca42767887b1ffc95d93d98b010169af386fdee2705563d610144",
+        "WP-T08-MEDALLION-CONTRACTS-01-context.json": "e3bc037a9a6505b454e9042772dd6b7fd3d47d2a140ce1a2703940f003323dd1"
+      }
+    }
+  }
+}
