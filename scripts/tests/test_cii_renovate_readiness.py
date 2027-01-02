@@ -589,6 +589,240 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
                     pinned,
                 )
 
+    def test_rust_crate_title_requires_matching_cargo_evidence(self) -> None:
+        title = "Update Rust crate flate2 to v1.2.0"
+        path = "tools/sesame-rs/Cargo.toml"
+        listing = f"""<details><summary>{path} (1)</summary>
+
+ - `flate2 =1.1.11` → [Updates: `=1.2.0`]
+
+</details>"""
+        for case, proposal, evidence in (
+            ("pinned", title, listing),
+            ("lock", title, listing.replace("Cargo.toml", "Cargo.lock")),
+            ("absent", title, ""),
+            ("no proposed version", title, listing.replace(" → [Updates: `=1.2.0`]", "")),
+            ("wrong target", title, listing.replace("=1.2.0", "=1.3.0")),
+            ("second target", title, listing.replace("]", "] [Updates: `=1.3.0`]")),
+            ("bad target prefix", title, listing.replace("=1.2.0", "==v1.2.0")),
+            ("bad current prefix", title, listing.replace("=1.1.11", "vv1.1.11")),
+            ("different package", title, listing.replace("flate2", "bytes")),
+            ("other ecosystem", title, listing.replace(path, "other/requirements.txt")),
+            ("same name", title, listing + "\n" + listing.replace(path, "other/Cargo.toml")),
+            ("group", title + " and another crate", listing),
+        ):
+            with self.subTest(case=case):
+                dashboard = f"""## Pending Approval
+
+ - [ ] <!-- approve-branch=renovate/reviewed-detection-runtime -->{proposal}
+
+## Detected Dependencies
+
+{evidence}
+"""
+                audit = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=dashboard)
+                (row,) = audit["updates"]
+                if case in {"pinned", "lock"}:
+                    self.assertEqual(row["package"], "flate2")
+                    self.assertEqual(row["current_version"], "1.1.11")
+                    self.assertEqual(row["target_version"], "1.2.0")
+                    source = path if case == "pinned" else path.replace("Cargo.toml", "Cargo.lock")
+                    self.assertEqual(row["source_files"], [source])
+                    self.assertEqual(row["category"], "cargo_dependency")
+                    self.assertEqual(row["disposition"], "held_pinned_contract")
+                    self.assertIn("review_cargo_manifest_and_lock", row["policy_triggers"])
+                    self.assertIn(
+                        "renovate_approval_gate:reviewed detection runtime", row["policy_triggers"]
+                    )
+                else:
+                    self.assertEqual(row["source_files"], [])
+                    self.assertEqual(row["disposition"], "held_dashboard_review")
+                    self.assertEqual(row["category"], "unresolved_update")
+                    self.assertIn("pending_dashboard_approval", row["policy_triggers"])
+
+    def test_cargo_lockfile_target_requires_an_exact_single_cargo_row(self) -> None:
+        dashboard = """## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/all-non-major -->Update Rust crate reqwest to v0.13.6
+
+## Detected Dependencies
+
+<details><summary>tools/catalogue/Cargo.toml (1)</summary>
+
+ - `reqwest 0.13.5` → [Updates: `lock file @ 0.13.6`]
+
+</details>
+"""
+        for case, text in (
+            ("lockfile", dashboard),
+            ("other source", dashboard.replace("Cargo.toml", "requirements.txt")),
+            ("other version", dashboard.replace("@ 0.13.6", "@ 0.13.7")),
+            ("bad prefix", dashboard.replace("@ 0.13.6", "@ =0.13.6")),
+            ("extra prefix", dashboard.replace("lock file", "=lock file")),
+            ("second target", dashboard.replace("6`]", "6`] [Updates: `0.13.7`]")),
+            ("partial version", dashboard.replace("0.13.5", "0.13")),
+            ("leading zero", dashboard.replace("0.13.6", "0.13.06")),
+            ("different crate", dashboard.replace("crate reqwest", "crate serde")),
+            ("absolute", dashboard.replace("tools/catalogue", "/tmp")),
+            ("noncanonical", dashboard.replace("tools/catalogue", "tools/../other")),
+            ("same release", dashboard.replace("0.13.5", "0.13.6")),
+            ("older target", dashboard.replace("0.13.5", "0.13.7")),
+            ("fixed manifest", dashboard.replace("0.13.5", "=0.13.5")),
+            ("compound", dashboard.replace("v0.13.6", "v0.13.6 and update sample to v3")),
+            ("plural", dashboard.replace("crate reqwest", "crates and update sample")),
+            (
+                "new section",
+                dashboard.replace(
+                    "\n - `reqwest", "\n<details><summary>cargo (1)</summary>\n - `reqwest"
+                ),
+            ),
+            (
+                "incomplete summary",
+                dashboard.replace(
+                    "\n - `reqwest", "\n<details><summary>other</summary>\n - `reqwest"
+                ),
+            ),
+            ("duplicate", dashboard + "\n" + dashboard[dashboard.index("<details>") :]),
+            (
+                "second path with parentheses",
+                dashboard
+                + "\n"
+                + dashboard[dashboard.index("<details>") :].replace(
+                    "catalogue/", "catalogue(old)/"
+                ),
+            ),
+            ("nonrelease", dashboard.replace("0.13.5", "0.13.5-rc.1")),
+            ("metadata", dashboard.replace("0.13.5", "0.13.5+local")),
+            ("oversized", dashboard.replace("0.13.6", "3" * 129 + ".13.6")),
+        ):
+            with self.subTest(case=case):
+                audit = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=text)
+                (row,) = audit["updates"]
+                self.assertEqual(row["disposition"], "held_dashboard_review")
+                if case == "lockfile":
+                    self.assertEqual(row["package"], "reqwest")
+                    self.assertEqual(row["source_files"], ["tools/catalogue/Cargo.toml"])
+                    self.assertEqual(row["current_version"], "0.13.5")
+                    self.assertEqual(row["target_version"], "0.13.6")
+                    self.assertEqual(row["category"], "cargo_dependency")
+                    self.assertIn("review_cargo_manifest_and_lock", row["policy_triggers"])
+                else:
+                    self.assertIsNone(row["package"])
+                    self.assertIsNone(row["target_version"])
+                    self.assertEqual(row["category"], "unresolved_update")
+                    self.assertEqual(row["source_files"], [])
+
+    def test_pending_checks_and_edited_branches_remain_held(self) -> None:
+        dashboard = """## Pending Status Checks
+
+ - [ ] <!-- unpend-branch=renovate/sample -->Update dependency sample to v1.0.2
+ - [x] <!-- unpend-branch=renovate/locked-cpu-projects -->Update locked CPU projects (`a`, `b`)
+ - [ ] <!-- unpend-branch=renovate/reviewed-publisher-environment -->Update dependency huggingface-hub to v2.9.0
+ - [ ] <!-- approve-all-pending-prs -->Approve all
+
+## PR Edited (Blocked)
+
+ - [ ] <!-- rebase-branch=renovate/all-non-major -->[Update Rust crate reqwest to v0.13.6](../pull/569)
+ - [ ] <!-- rebase-branch=renovate/edited -->Update dependency sample to v1.0.3
+
+## Unrelated Section
+
+ - [ ] <!-- rebase-branch=renovate/other -->Unrelated
+
+## Detected Dependencies
+
+<details><summary>other/pyproject.toml (1)</summary>
+
+ - `sample 1.0.1`
+
+</details>
+<details><summary>tools/hf-release/pyproject.toml (1)</summary>
+
+ - `huggingface-hub ==2.4.0` → [Updates: `==2.9.0`]
+
+</details>
+"""
+        audit = cii.evaluate_renovate_triage(REPO_ROOT, dashboard_markdown=dashboard)
+        self.assertEqual(audit["summary"]["total_updates"], 5)
+        self.assertEqual(
+            audit["summary"]["by_section"],
+            {
+                "pending_approval": 0,
+                "awaiting_schedule": 0,
+                "pending_status_checks": 3,
+                "pr_edited_blocked": 2,
+            },
+        )
+        minor, group, pinned, linked, edited = audit["updates"]
+        self.assertEqual(pinned["disposition"], "held_pinned_contract")
+        self.assertIn(
+            "renovate_approval_gate:reviewed publisher environment", pinned["policy_triggers"]
+        )
+        self.assertEqual(group["category"], "unresolved_update")
+        self.assertEqual(linked["branch"], "renovate/all-non-major")
+        self.assertIn("../pull/569", linked["title"])
+        self.assertIsNone(linked["package"])
+        self.assertIsNone(edited["package"])
+        self.assertEqual(edited["source_files"], [])
+        for row in (minor, group, linked, edited):
+            self.assertEqual(row["disposition"], "held_dashboard_review")
+        for row in audit["updates"]:
+            self.assertIn("dashboard_" + row["section"], row["policy_triggers"])
+
+    def test_dashboard_does_not_treat_a_pending_check_as_scheduled(self) -> None:
+        dashboard = """## Awaiting Schedule
+
+ - [ ] <!-- unpend-branch=renovate/minor -->Update dependency sample to v1.0.2
+"""
+        with self.assertRaisesRegex(ValueError, "awaiting_schedule"):
+            cii.parse_renovate_dashboard(dashboard)
+
+    def test_compound_titles_cannot_inherit_a_minor_update(self) -> None:
+        dashboard = """## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/group -->{title}
+
+## Detected Dependencies
+
+<details><summary>other/pyproject.toml (2)</summary>
+ - `sample 1.0.1`
+ - `second 1.0.1`
+</details>
+"""
+        minor = "Update dependency sample to v1.0.2"
+        for title in (
+            minor + " and Update dependency second to v2",
+            minor + " (`sample`, `second`)",
+            "Group other updates and " + minor,
+        ):
+            with self.subTest(title=title):
+                report = cii.evaluate_renovate_triage(
+                    REPO_ROOT, dashboard_markdown=dashboard.format(title=title)
+                )
+                (row,) = report["updates"]
+                self.assertEqual(row["disposition"], "held_dashboard_review")
+                self.assertIsNone(row["package"])
+                self.assertEqual(row["source_files"], [])
+
+    def test_dashboard_rejects_repeated_branch_controls(self) -> None:
+        scheduled = """## Awaiting Schedule
+
+ - [ ] <!-- unschedule-branch=renovate/minor -->Update dependency sample to v1.0.2
+"""
+        for section, action in (
+            ("Pending Status Checks", "unpend"),
+            ("PR Edited (Blocked)", "rebase"),
+            ("Awaiting Schedule", "unschedule"),
+        ):
+            duplicate = scheduled.replace("Awaiting Schedule", section).replace(
+                "unschedule-", action + "-"
+            )
+            with (
+                self.subTest(section=section),
+                self.assertRaisesRegex(ValueError, "Duplicate branch"),
+            ):
+                cii.parse_renovate_dashboard(duplicate + scheduled)
+
     def test_unpinned_minor_update_with_several_sources_requires_review(self) -> None:
         for other, category in (
             ("lib/Cargo.toml", "unresolved_update"),
