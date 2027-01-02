@@ -359,7 +359,34 @@ struct DetectionAssay<'a> {
     red: Vec<Option<u16>>,
 }
 
-fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()> {
+fn write_detection_times(
+    writer: &mut dyn Write,
+    assays: usize,
+    loci: usize,
+    controls: usize,
+    offsets: [u128; 4],
+) -> Result<()> {
+    if !offsets.is_sorted() {
+        return Err("detection stage offsets went backwards".into());
+    }
+    writeln!(writer, "assays\tloci\tcontrols\tstage\telapsed_ns")?;
+    let names = ["parse_signals", "join_controls", "detect", "export"];
+    for (stage, ns) in names.into_iter().zip(offsets) {
+        writeln!(writer, "{assays}\t{loci}\t{controls}\t{stage}\t{ns}")?;
+    }
+    writer.flush()?;
+    Ok(())
+}
+
+fn detect_mode(
+    signal_path: &str,
+    control_path: &str,
+    output: &str,
+    timing: Option<&mut dyn Write>,
+) -> Result<()> {
+    // Keep the clock and diagnostic I/O off the uninstrumented path.
+    let origin = timing.is_some().then(std::time::Instant::now);
+    let elapsed = || origin.map_or(0, |start| start.elapsed().as_nanos());
     let rows = table_text(
         signal_path,
         &[
@@ -405,6 +432,7 @@ fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()
             unmethylated: raw(row[4])?,
         });
     }
+    let parsed = elapsed();
     let controls = table_text(
         control_path,
         &["assay_id", "control_id", "green", "red"],
@@ -443,10 +471,12 @@ fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()
             return Err("full ordered assay feature/control axes disagree".into());
         }
     }
+    let joined = elapsed();
     let results = assays
         .iter()
         .map(|assay| detect_native(&assay.signals, &assay.green, &assay.red))
         .collect::<std::result::Result<Vec<_>, _>>()?;
+    let detected = elapsed();
     publish_outputs(output, |output| {
         let (mut detection, mut background) = detection_outputs(output)?;
         for (assay, result) in assays.iter().zip(&results) {
@@ -461,20 +491,34 @@ fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()
         detection.flush()?;
         background.flush()?;
         Ok(())
-    })
+    })?;
+    if let Some(writer) = timing {
+        let exported = elapsed();
+        write_detection_times(
+            writer,
+            assays.len(),
+            assays[0].probe_ids.len(),
+            assays[0].control_ids.len(),
+            [parsed, joined, detected, exported],
+        )?;
+    }
+    Ok(())
 }
 
 fn main() -> Result<()> {
     let arguments: Vec<_> = std::env::args().skip(1).collect();
     match arguments.as_slice() {
         [mode, signals, controls, output] if mode == "detect" => {
-            detect_mode(signals, controls, output)
+            detect_mode(signals, controls, output, None)
+        }
+        [mode, signals, controls, output, flag] if mode == "detect" && flag == "--stage-times" => {
+            detect_mode(signals, controls, output, Some(&mut std::io::stdout().lock()))
         }
         [mode, manifest, controls, pairs, output] if mode == "array" => {
             array_mode(manifest, controls, pairs, output)
         }
         _ => Err(
-            "usage: array_fixture detect SIGNALS NEGATIVES OUT | array_fixture array MANIFEST CONTROLS PAIRS OUT"
+            "usage: array_fixture detect SIGNALS NEGATIVES OUT [--stage-times] | array_fixture array MANIFEST CONTROLS PAIRS OUT"
                 .into(),
         ),
     }
@@ -681,7 +725,7 @@ mod tests {
                 )
             ),
         );
-        detect_mode(&signals, &controls, &directory.output()).unwrap();
+        detect_mode(&signals, &controls, &directory.output(), None).unwrap();
         assert_eq!(
             fs::read_to_string(directory.0.join("output/detection.tsv")).unwrap(),
             concat!(
@@ -704,6 +748,86 @@ mod tests {
                 "sample-a\tRed\t2.00000000000000000e2\t0.00000000000000000e0\t2\t0\n",
             )
         );
+        let timed = directory.0.join("timed");
+        let mut times = Vec::new();
+        detect_mode(
+            &signals,
+            &controls,
+            timed.to_str().unwrap(),
+            Some(&mut times),
+        )
+        .unwrap();
+        for name in ["detection.tsv", "background.tsv"] {
+            assert_eq!(
+                fs::read(directory.0.join("output").join(name)).unwrap(),
+                fs::read(timed.join(name)).unwrap()
+            );
+        }
+        let text = String::from_utf8(times).unwrap();
+        let mut rows = text.lines();
+        assert_eq!(
+            rows.next(),
+            Some("assays\tloci\tcontrols\tstage\telapsed_ns")
+        );
+        let mut previous = 0;
+        for name in ["parse_signals", "join_controls", "detect", "export"] {
+            let row = rows.next().unwrap();
+            let ns = row
+                .strip_prefix(&format!("2\t3\t2\t{name}\t"))
+                .unwrap()
+                .parse::<u128>()
+                .unwrap();
+            assert!(ns >= previous);
+            previous = ns;
+        }
+        assert_eq!(rows.next(), None);
+        let mut retry = Vec::new();
+        assert!(
+            detect_mode(
+                &signals,
+                &controls,
+                timed.to_str().unwrap(),
+                Some(&mut retry)
+            )
+            .is_err()
+        );
+        assert!(retry.is_empty());
+    }
+
+    #[test]
+    fn timing_accepts_ties_but_rejects_reversals_and_failed_writes() {
+        let mut bytes = Vec::new();
+        assert!(write_detection_times(&mut bytes, 1, 3, 2, [1, 2, 1, 4]).is_err());
+        assert!(bytes.is_empty());
+        write_detection_times(&mut bytes, 1, 3, 2, [0, 1, 1, 4]).unwrap();
+        assert!(bytes.ends_with(b"1\t3\t2\texport\t4\n"));
+        let mut full = &mut [0_u8; 10][..];
+        assert!(write_detection_times(&mut full, 1, 3, 2, [0, 1, 1, 4]).is_err());
+    }
+
+    #[test]
+    fn timing_flush_failure_preserves_the_committed_output_pair() {
+        struct FlushFailure;
+        impl Write for FlushFailure {
+            fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+                Ok(buf.len())
+            }
+            fn flush(&mut self) -> std::io::Result<()> {
+                Err(std::io::Error::other("timing flush failed"))
+            }
+        }
+        let directory = FixtureDirectory::new();
+        let signals = directory.write("signals.tsv", format!("{SIGNAL_HEADER}a\tp\tGrn\t50\t50\n"));
+        let controls = directory.write(
+            "controls.tsv",
+            format!("{CONTROL_HEADER}a\tc\t100\t200\na\td\t100\t200\n"),
+        );
+        let output = directory.output();
+        let error = detect_mode(&signals, &controls, &output, Some(&mut FlushFailure)).unwrap_err();
+        assert_eq!(error.to_string(), "timing flush failed");
+        assert!(Path::new(&output).join("detection.tsv").is_file());
+        assert!(Path::new(&output).join("background.tsv").is_file());
+        assert!(!staging_path(Path::new(&output)).exists());
     }
 
     #[test]
@@ -783,11 +907,19 @@ mod tests {
             let controls =
                 directory.write("controls.tsv", format!("{CONTROL_HEADER}{control_rows}"));
             assert_eq!(
-                detect_mode(&signals, &controls, &directory.output())
+                detect_mode(&signals, &controls, &directory.output(), None)
                     .unwrap_err()
                     .to_string(),
                 expected
             );
+            let mut times = Vec::new();
+            assert_eq!(
+                detect_mode(&signals, &controls, &directory.output(), Some(&mut times))
+                    .unwrap_err()
+                    .to_string(),
+                expected
+            );
+            assert!(times.is_empty());
             assert!(!Path::new(&directory.output()).exists());
         }
         let signals = directory.write(
@@ -795,7 +927,7 @@ mod tests {
             format!("{SIGNAL_HEADER}sample-z\tcg-z\tinvalid\t50\t50\n"),
         );
         assert_eq!(
-            detect_mode(&signals, "absent-controls.tsv", &directory.output())
+            detect_mode(&signals, "absent-controls.tsv", &directory.output(), None)
                 .unwrap_err()
                 .to_string(),
             "unrecognized native detection design"

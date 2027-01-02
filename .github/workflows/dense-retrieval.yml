@@ -6,6 +6,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/dense-retrieval.yml
+      - scripts/check_cpu_lock.py
+      - tools/biomed-litert/requirements-linux-x64-py312.lock
       - scripts/dense_retrieval.py
       - scripts/dense_encoder.py
       - scripts/tests/test_dense_retrieval.py
@@ -17,6 +19,8 @@ on:
     branches: [main]
     paths:
       - .github/workflows/dense-retrieval.yml
+      - scripts/check_cpu_lock.py
+      - tools/biomed-litert/requirements-linux-x64-py312.lock
       - scripts/dense_retrieval.py
       - scripts/dense_encoder.py
       - scripts/tests/test_dense_retrieval.py
@@ -55,7 +59,7 @@ jobs:
       - name: Set up isolated model Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: '3.15.3'
+          python-version: '3.12.16'
       - name: Verify the public wheel and exercise only CPU options
         shell: bash
         run: |
@@ -71,8 +75,10 @@ jobs:
           sha256sum "$lock" scripts/biomed_litert_smoke.py scripts/tests/test_biomed_litert_smoke.py \
             .github/workflows/dense-retrieval.yml > "$output/inputs.sha256"
           python -B -W error -m unittest scripts/tests/test_biomed_litert_smoke.py -v
+          python -IBS scripts/check_cpu_lock.py "$lock"
           python -m venv "$envdir"
           python="$envdir/bin/python"
+          "$python" -IBS scripts/check_cpu_lock.py "$lock"
           "$python" -I -m pip --isolated --disable-pip-version-check download --no-deps \
             --require-hashes --only-binary=:all: --dest "$wheels" -r "$lock"
           (cd "$wheels" && sha256sum ./*.whl) > "$output/wheel.sha256"
@@ -119,7 +125,7 @@ jobs:
       - name: Set up isolated model Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: '3.15.3'
+          python-version: '3.12.16'
       - name: Retain source and runtime manifest before execution
         shell: bash
         run: |
@@ -143,7 +149,9 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
+          python -IBS scripts/check_cpu_lock.py tools/triage-reranker/requirements-linux-x64-py312.lock
           python -m venv "$RUNNER_TEMP/dense-runtime"
+          "$RUNNER_TEMP/dense-runtime/bin/python" -IBS scripts/check_cpu_lock.py tools/triage-reranker/requirements-linux-x64-py312.lock
           "$RUNNER_TEMP/dense-runtime/bin/python" -m pip install \
             --require-hashes --only-binary=:all: --disable-pip-version-check \
             -r tools/triage-reranker/requirements-linux-x64-py312.lock \

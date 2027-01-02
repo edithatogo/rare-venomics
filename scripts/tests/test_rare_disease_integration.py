@@ -14,14 +14,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import bronze_registration
 import rare_disease_batch as batch
 import studies_orchestrator as orchestration
 
 ROOT = batch.ROOT
-CATALOGUE = (
-    ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json"
-)
+CATALOGUE = bronze_registration.workflow_catalogue(ROOT)
 # Historical whole-release evidence seeds an explicitly synthetic current-plan
 # fixture below. It remains unchanged and is never a fresh Hub observation.
 # Scoped current-checkout receipts have separate regressions.

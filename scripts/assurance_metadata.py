@@ -195,24 +195,76 @@ def croissant(value: Record, *, inventory_context: bool = False) -> Record:
             "admits_real_cohorts": False,
             "promotes_a08": False,
         }
-        # Give each project term its own IRI outside the Schema.org vocabulary.
-        terms = ("bioCroissant", *extension, *rights)
-        document["@context"] = {**CONTEXT, **{key: f"{HUB}#{key}" for key in terms}}
-        document["bioCroissant"] = extension
-        # Version the visible metadata. Operator annotations remain outside it.
-        body = json.dumps(document, sort_keys=True, separators=(",", ":")).encode()
-        document["version"] = "1.0.0+sha256." + pipeline.digest(body)
+        contextualize(document, extension)
+    return document
+
+
+def contextualize(document: Record, extension: Record) -> None:
+    """Keep project terms out of Schema.org and bind the version to the visible metadata."""
+    terms = (
+        "bioCroissant",
+        *extension,
+        *extension["rightsBoundary"],
+        *extension.get("organism", {}),
+    )
+    context: Record = {**CONTEXT, **{key: f"{HUB}#{key}" for key in terms}}
+    if "organism" in extension:
+        # The publication date and identifiers are independent of the default language.
+        xsd = "http://www.w3.org/2001/XMLSchema#"
+        context["datePublished"] = {"@id": "sc:datePublished", "@type": xsd + "date"}
+        for key in ("ncbiTaxonId", "scientificName", "codeLicense", "protocolReference"):
+            datatype = "anyURI" if key == "protocolReference" else "string"
+            context[key] = {"@id": context[key], "@type": xsd + datatype}
+    document["@context"] = context
+    document["bioCroissant"] = extension
+    document.pop("version", None)
+    body = json.dumps(document, sort_keys=True, separators=(",", ":")).encode()
+    document["version"] = "1.0.0+sha256." + pipeline.digest(body)
+
+
+def cell_line_metadata(root: Path) -> Record:
+    """Reissue only the reviewed GSE299394 table identities with explicit JSON-LD terms."""
+    root = root.resolve()
+    folder = "research/qualification/release-metadata-readback-2026-12-27/"
+
+    def checked(name: str, expected: str) -> bytes:
+        path = root / name
+        if not path.is_file() or path.resolve() != path:
+            raise pub.ReleaseError(f"missing or linked cell-line source: {name}")
+        raw = path.read_bytes()
+        if pipeline.digest(raw) != expected:
+            raise pub.ReleaseError(f"cell-line source changed: {name}")
+        return raw
+
+    review = pipeline.load_json(
+        checked(
+            folder + "cell-line-review.json",
+            "d766c552b8fcee892019316892cb7d5f1bbb6339a267eae60794b6485ce35c3f",
+        )
+    )
+    for name, digest in review["reviewed_inputs"].items():
+        checked(name, digest)
+    profile = folder + "cell-line-metadata.json"
+    document = pipeline.load_json(checked(profile, review["reviewed_sources"][profile]))
+    published = pipeline.load_json(
+        checked(
+            folder + "cell-line-publication-2027-01-01.json",
+            "0645522f27dcf93500efd50cada84a5155581b4e0f2f6673ea32f5dcd212724b",
+        )
+    )
+    document["datePublished"] = published["release_date"]
+    contextualize(document, document["bioCroissant"])
     return document
 
 
 def check_export(directory: Path, expected: dict[str, bytes]) -> None:
-    """Require the exact two-file export before using it as received evidence."""
+    """Require exactly the files and bytes produced by the selected export."""
     if (
         directory.is_symlink()
         or not directory.is_dir()
         or {p.name for p in directory.iterdir()} != expected.keys()
     ):
-        raise pub.ReleaseError("expected only the release inventory and Croissant document")
+        raise pub.ReleaseError("expected only the requested metadata files")
     for name, data in expected.items():
         path = directory / name
         if (
@@ -227,7 +279,13 @@ def check_export(directory: Path, expected: dict[str, bytes]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
-    parser.add_argument("--receipt", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--receipt", type=Path, help="Verified pipeline input inventory")
+    source.add_argument(
+        "--cell-line",
+        choices=("GSE299394",),
+        help="Export only the three reviewed Silver table identities for this cell line",
+    )
     parser.add_argument(
         "--inventory-context",
         action="store_true",
@@ -237,17 +295,17 @@ def main() -> None:
     mode.add_argument("--out", type=Path, help="Write and check a new metadata directory")
     mode.add_argument("--check", type=Path, help="Compare an existing export without writing")
     args = parser.parse_args()
-    value = inventory(args.root, pipeline.load_json(args.receipt.read_bytes()))
-    files = {
-        name: (json.dumps(document, indent=2) + "\n").encode()
-        for name, document in (
-            ("release-inventory.json", value),
-            (
-                "croissant.json",
-                croissant(value, inventory_context=args.inventory_context),
-            ),
-        )
-    }
+    if args.cell_line:
+        if args.inventory_context:
+            parser.error("--inventory-context requires --receipt")
+        documents = {"croissant.json": cell_line_metadata(args.root)}
+    else:
+        value = inventory(args.root, pipeline.load_json(args.receipt.read_bytes()))
+        documents = {
+            "release-inventory.json": value,
+            "croissant.json": croissant(value, inventory_context=args.inventory_context),
+        }
+    files = {name: (json.dumps(doc, indent=2) + "\n").encode() for name, doc in documents.items()}
     if args.check is not None:
         check_export(args.check, files)
         return

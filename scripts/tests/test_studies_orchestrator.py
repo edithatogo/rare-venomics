@@ -16,11 +16,13 @@ from unittest.mock import patch
 from huggingface_hub.hf_api import RepoFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import bronze_registration
 import cohort_input_inventory as cohort_inputs
 import cohort_qc_orchestration as preprocessing
 import kabuki_benchmark_replay as replay
 import kabuki_replay_outputs as replay_outputs
 import rare_disease_batch as batch
+import rare_disease_graph as evidence
 import studies_orchestrator as orchestration
 
 
@@ -387,6 +389,24 @@ class OrchestrationBoundary(unittest.TestCase):
         self.assertEqual(by_id["GSE191276"]["optional_for"], ["T03"])
         self.assertEqual(by_id["GSE74432"]["required_by"], ["T03"])
         self.assertNotIn(self.release_for["GSE126575"], releases)
+
+    def test_public_graph_rejects_duplicate_canonical_stage(self):
+        self.write(
+            self.root / evidence.sources.PLAN,
+            {"schema_version": 1, "source_revision": self.source_revision, "studies": []},
+        )
+        (self.root / "research/experiment-publication-plan.md").write_text(
+            "Invented plan for the public graph test.\n", encoding="utf-8"
+        )
+        self.stages.append(self.stage("E6", ["E3"], ["T01.admission"]))
+        self.write(self.root / orchestration.PLAN, self.plan)
+        stages = evidence.study_definitions(self.root)["stages"]
+        self.assertEqual([stage["id"] for stage in stages], list(evidence.CANONICAL_STAGES))
+
+        self.stages.append(copy.deepcopy(self.stages[1]))
+        self.write(self.root / orchestration.PLAN, self.plan)
+        with self.assertRaisesRegex(ValueError, "duplicate canonical stage"):
+            evidence.study_definitions(self.root)
 
     def test_freeze_is_deterministic_and_binds_sources_graph_rights_and_roles(self):
         inventory, _ = self.inventory()
@@ -1135,6 +1155,100 @@ class OrchestrationBoundary(unittest.TestCase):
         ):
             self.assertEqual(orchestration.main(), 1)
         self.assertNotIn("sensitive private path", errors.getvalue())
+
+
+class CatalogueVisitTests(unittest.TestCase):
+    """The public planning route keeps all six held stages and both source checks."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = evidence.ROOT
+        cls.path = bronze_registration.workflow_catalogue(cls.root)
+        cls.sha = evidence.ep.digest(cls.path.read_bytes())
+        cls.graph = evidence.build_graph(
+            json.loads(cls.path.read_bytes()), inventory_sha256=cls.sha
+        )
+        cls.definitions = evidence.study_definitions()
+
+    def test_catalogue_matches_all_six_independent_calls_and_rechecks_on_every_visit(self):
+        expected = {
+            stage["id"]: evidence.prepare_study(self.graph, stage)
+            for stage in self.definitions["stages"]
+        }
+        self.assertEqual(tuple(expected), evidence.CANONICAL_STAGES)
+        for _ in range(2):
+            with patch.object(evidence, "validate_graph", wraps=evidence.validate_graph) as check:
+                report = orchestration.catalogue_evidence(self.root, self.path, self.sha, [], {})
+            self.assertEqual(check.call_count, 2)
+            self.assertEqual(report["evidence_graph"], self.graph)
+            self.assertEqual(report["evidence_definitions"], self.definitions)
+            self.assertEqual(
+                evidence.ep.canonical(report["evidence_designs"]), evidence.ep.canonical(expected)
+            )
+            for design in report["evidence_designs"].values():
+                self.assertEqual(design["status"], "held")
+                self.assertIs(design["scientific_admission"], False)
+                self.assertEqual(design["eligible_samples"], [])
+
+    def test_changed_plan_missing_stage_and_untrusted_graph_fail_before_any_design(self):
+        changed = copy.deepcopy(self.definitions)
+        changed["stages"].pop()
+        wrong_type = {**self.definitions, "schema_version": True}
+        altered = {**self.graph, "scientific_admission": True}
+        for graph, definitions in (
+            (self.graph, changed),
+            (self.graph, wrong_type),
+            (altered, self.definitions),
+        ):
+            with patch.object(evidence, "project_rows") as project:
+                with self.assertRaises(ValueError):
+                    evidence.prepare_studies(graph, definitions)
+                project.assert_not_called()
+
+    def test_rehashed_graph_and_bindings_require_exact_json_scalar_types(self):
+        for field, key, value, reason in (
+            ("typed_graph", "schema_version", True, "typed graph source projection"),
+            ("typed_graph", "schema_version", 1.0, "typed graph source projection"),
+            ("catalogue_bindings", "scientific_admission", 0, "catalogue bindings differ"),
+        ):
+            with self.subTest(field=field, kind=type(value)):
+                changed = copy.deepcopy(self.graph)
+                changed[field][key] = value
+                self.assertEqual(changed, self.graph)  # Ordinary equality overlooks the edit.
+                del changed["graph_revision"]
+                changed["graph_revision"] = evidence.ep.digest(evidence.ep.canonical(changed))
+                with self.assertRaisesRegex(ValueError, reason):
+                    evidence.validate_graph(changed)
+
+    def test_shared_projection_rejects_equal_valued_type_change_before_return(self):
+        original = evidence.project_rows
+
+        def drift(checked, spec, stage_id):
+            rows = original(checked, spec, stage_id)
+            checked.document["schema_version"] = True
+            return rows
+
+        with patch.object(evidence, "project_rows", side_effect=drift):
+            with self.assertRaisesRegex(ValueError, "graph changed"):
+                evidence.prepare_studies(self.graph, self.definitions)
+
+    def test_changed_source_or_projection_during_preparation_rejects_the_whole_family(self):
+        changed = copy.deepcopy(self.definitions)
+        changed["stages"][-1]["hold_reason"] = "changed"
+        with patch.object(evidence, "study_definitions", side_effect=[self.definitions, changed]):
+            with self.assertRaisesRegex(ValueError, "definitions changed"):
+                evidence.prepare_studies(self.graph, self.definitions)
+
+        original = evidence.project_rows
+
+        def drift(checked, spec, stage_id):
+            rows = original(checked, spec, stage_id)
+            checked.outgoing["unexpected"] = []
+            return rows
+
+        with patch.object(evidence, "project_rows", side_effect=drift):
+            with self.assertRaisesRegex(ValueError, "graph changed"):
+                evidence.prepare_studies(self.graph, self.definitions)
 
 
 class HostedExecutionBoundary(unittest.TestCase):

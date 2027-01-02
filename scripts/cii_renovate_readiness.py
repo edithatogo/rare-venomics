@@ -81,11 +81,14 @@ MAJOR_PY313_WATCH_PACKAGES = frozenset({"diff-cover"})
 CATEGORY_SHORT_CODES: dict[str, str] = {
     "major_os_runner": "os",
     "major_python_dep": "py",
+    "cargo_dependency": "cargo",
     "minor_patch_tool": "tool",
     "pinned_ci_action": "ci",
+    "unresolved_update": "review",
 }
 DISPOSITION_SHORT_CODES: dict[str, str] = {
     "held_pinned_contract": "hold",
+    "held_dashboard_review": "hold",
     "safe_minor_candidate": "safe",
     "staged_major_test_required": "stage",
 }
@@ -211,6 +214,7 @@ class RenovateCandidate:
     target_version: str
     current_version: str | None
     source_files: tuple[str, ...]
+    possible_sources: tuple[tuple[str, str, str], ...] = ()
 
 
 def _sha256_bytes(raw: bytes) -> str:
@@ -1038,10 +1042,9 @@ def parse_renovate_dashboard(
             branch = item_match.group(2).strip()
             title = item_match.group(3).strip()
             title_match = TITLE_UPDATE_RE.search(title)
-            if title_match is None:
-                continue
-            package_name = title_match.group("pkg").strip()
-            target_version = title_match.group("target").strip()
+            # Grouped branches can lack a single package or target version.
+            package_name = title_match.group("pkg").strip() if title_match else ""
+            target_version = title_match.group("target").strip() if title_match else ""
             raw_items.append((section, branch, title, package_name, target_version))
         elif section == "detected_dependencies":
             file_match = DETAILS_FILE_RE.match(stripped)
@@ -1080,7 +1083,12 @@ def parse_renovate_dashboard(
         current_versions = sorted(
             {entry["current"] for entry in matching_entries if entry["current"]}
         )
-        resolved_current = current_versions[0] if current_versions else None
+        resolved_current = current_versions[0] if len(current_versions) == 1 else None
+        possible_sources = (
+            tuple(sorted({(r["file"], r["current"], r["update"]) for r in matching_entries}))
+            if len(files) > 1 or len(current_versions) > 1
+            else ()
+        )
         candidates.append(
             RenovateCandidate(
                 section=item_section,
@@ -1090,6 +1098,7 @@ def parse_renovate_dashboard(
                 target_version=target_version,
                 current_version=resolved_current,
                 source_files=files,
+                possible_sources=possible_sources,
             )
         )
     return candidates, detected_by_package
@@ -1139,11 +1148,14 @@ def _load_repo_dependency_policy(reader: _TreeReader) -> dict[str, Any]:
 
     approval_workflows: dict[str, str] = {}
     approval_packages: dict[str, str] = {}
+    requires_python_approval: str | None = None
     if renovate_obj is not None:
         rules = cast(list[dict[str, Any]], renovate_obj.get("packageRules", []))
         for rule in rules:
             if rule.get("dependencyDashboardApproval") is True:
                 group_name = str(rule.get("groupName", "approval-gated-workflow"))
+                if rule.get("matchDepTypes") == ["requires-python"]:
+                    requires_python_approval = group_name
                 for file_name in cast(list[str], rule.get("matchFileNames", [])):
                     approval_workflows[file_name] = group_name
                 for package in cast(list[str], rule.get("matchPackageNames", [])):
@@ -1172,6 +1184,7 @@ def _load_repo_dependency_policy(reader: _TreeReader) -> dict[str, Any]:
     return {
         "approval_workflows": dict(sorted(approval_workflows.items())),
         "approval_packages": dict(sorted(approval_packages.items())),
+        "requires_python_approval": requires_python_approval,
         "codeql_bundle_pinned": workflows["codeql_bundle_pinned"],
         "codeql_workflows": workflows["codeql_workflows"],
         "fair_hash_count": fair_hash_count,
@@ -1206,7 +1219,18 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
             source_files = ["rust-toolchain.toml"]
             current_version = current_version or str(policy["rust_toolchain_channel"])
 
-    gated_matches = [path for path in source_files if path in approval_workflows]
+    # The repository uses literal files and directory/** rules. Specific file
+    # rules follow the directory rules and keep their own review group.
+    gated_matches: list[str] = []
+    for path in source_files:
+        if path in approval_workflows:
+            gated_matches.append(path)
+        else:
+            gated_matches.extend(
+                pattern
+                for pattern in approval_workflows
+                if pattern.endswith("/**") and path.startswith(pattern[:-2])
+            )
     if not gated_matches:
         if (
             "reviewed-molecular-source-workflow" in candidate.branch
@@ -1223,28 +1247,59 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
     approval_packages = cast(dict[str, str], policy["approval_packages"])
     if package_lower in approval_packages:
         gates.add(approval_packages[package_lower])
+    # The dashboard names the PEP 621 interpreter constraint "python" too.
+    requires_python = policy.get("requires_python_approval")
+    if (
+        package_lower == "python"
+        and isinstance(requires_python, str)
+        and any(Path(path).name == "pyproject.toml" for path in source_files)
+    ):
+        gates.add(requires_python)
+    # The dashboard calls the setup-python input "python". Renovate selects
+    # the corresponding release package separately from the installer action.
+    if (
+        package_lower == "python"
+        and "actions/python-versions" in approval_packages
+        and any(
+            path.startswith((".github/workflows/", ".github/actions/"))
+            and path.endswith((".yml", ".yaml"))
+            for path in source_files
+        )
+    ):
+        gates.add(approval_packages["actions/python-versions"])
     approval_triggers = [f"renovate_approval_gate:{group}" for group in sorted(gates)]
 
-    current_tuple = _parse_version_tuple(current_version)
+    versions = {source[1] for source in candidate.possible_sources} or {current_version or ""}
+    current_tuples = [v for version in versions if (v := _parse_version_tuple(version)) is not None]
     target_tuple = _parse_version_tuple(candidate.target_version)
-    is_major_bump = (
-        current_tuple is not None
-        and target_tuple is not None
-        and target_tuple[0] > current_tuple[0]
-    )
+    # A possible breaking change still requires review. No single current
+    # version can stand in for multiple unrelated dashboard observations.
+    is_major_bump = target_tuple is not None and any(target_tuple[0] > v[0] for v in current_tuples)
     is_zero_x_breaking = (
-        current_tuple is not None
-        and target_tuple is not None
-        and current_tuple[0] == 0
+        target_tuple is not None
         and target_tuple[0] == 0
-        and target_tuple[1] > current_tuple[1]
+        and any(v[0] == 0 and target_tuple[1] > v[1] for v in current_tuples)
     )
-
+    version_label = current_version or "unresolved"
     triggers: list[str] = []
     python_floor_status = "not_applicable_non_python"
 
-    # 1. OS runner classification
-    if package_lower in OS_RUNNER_PACKAGES:
+    if not package_lower:
+        category = "unresolved_update"
+        triggers.append("unresolved_update_title")
+        disposition = "held_dashboard_review"
+        rationale = "Review the full branch. The title does not identify a single update."
+    elif any(Path(p).name in ("Cargo.toml", "Cargo.lock") for p in source_files):
+        category = (
+            "cargo_dependency"
+            if all(Path(p).name in ("Cargo.toml", "Cargo.lock") for p in source_files)
+            else "unresolved_update"
+        )
+        triggers.append("review_cargo_manifest_and_lock")
+        triggers.extend(approval_triggers)
+        disposition = "held_pinned_contract" if gates else "held_dashboard_review"
+        rationale = "Check the Rust workspace and lockfile together before updating the crate."
+    elif package_lower in OS_RUNNER_PACKAGES:
         category = "major_os_runner"
         triggers.append(f"runner_major_upgrade:{candidate.package}->{candidate.target_version}")
         if gates:
@@ -1332,7 +1387,7 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
             if category == "major_python_dep":
                 triggers.append(
                     "breaking_semver_bump_in_hash_locked_runtime:"
-                    f"{current_version}->{candidate.target_version}"
+                    f"{version_label}->{candidate.target_version}"
                 )
                 disposition = "held_pinned_contract"
                 rationale = (
@@ -1341,7 +1396,7 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
                 )
             else:
                 triggers.append(
-                    f"compatible_minor_patch_bump:{current_version}->{candidate.target_version}"
+                    f"compatible_minor_patch_bump:{version_label}->{candidate.target_version}"
                 )
                 disposition = "safe_minor_candidate"
                 rationale = (
@@ -1359,7 +1414,7 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
                     python_floor_status = "verify_py311_floor_compatibility"
                 disposition = "staged_major_test_required"
                 rationale = (
-                    f"Major Python dependency update ({current_version} -> "
+                    f"Major Python dependency update ({version_label} -> "
                     f"{candidate.target_version}) against {hf_floor} floor; stage with "
                     "uv.lock regeneration, >=3.11/>=3.13 compatibility check, and verify.py."
                 )
@@ -1387,18 +1442,42 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
             disposition = "held_pinned_contract"
             rationale = "This dependency update requires owner approval in renovate.json."
 
+    if candidate.possible_sources:
+        triggers.append("ambiguous_dashboard_sources")
+        rationale = (
+            "Several sources may apply. Approval triggers describe potential matches. "
+            "Confirm the branch files and effective group before proceeding."
+        )
+        if disposition == "safe_minor_candidate":
+            disposition = "held_dashboard_review"
+    if disposition == "safe_minor_candidate" and (
+        not source_files or not current_tuples or target_tuple is None
+    ):
+        triggers.append("missing_dashboard_evidence")
+        disposition = "held_dashboard_review"
+        rationale = "Verify the source and both versions before classifying this branch."
+    # A missing file match cannot release an item pending approval.
+    if candidate.section == "pending_approval" and disposition != "held_pinned_contract":
+        triggers.append("pending_dashboard_approval")
+        disposition = "held_dashboard_review"
+        rationale = "Renovate lists this branch as pending approval. Review before proceeding."
+
     return {
         "branch": candidate.branch,
         "category": category,
         "current_version": current_version,
         "disposition": disposition,
-        "package": candidate.package,
+        "package": candidate.package or None,
         "policy_triggers": triggers,
         "python_floor_status": python_floor_status,
         "rationale": rationale,
         "section": candidate.section,
-        "source_files": source_files,
-        "target_version": candidate.target_version,
+        "source_files": [] if candidate.possible_sources else source_files,
+        "possible_sources": [
+            {"file": file, "current": current, "update": update}
+            for file, current, update in candidate.possible_sources
+        ],
+        "target_version": candidate.target_version or None,
         "title": candidate.title,
     }
 
@@ -1458,11 +1537,14 @@ def evaluate_renovate_triage(
             "by_category": {
                 "major_os_runner": category_counts["major_os_runner"],
                 "major_python_dep": category_counts["major_python_dep"],
+                "cargo_dependency": category_counts["cargo_dependency"],
                 "minor_patch_tool": category_counts["minor_patch_tool"],
                 "pinned_ci_action": category_counts["pinned_ci_action"],
+                "unresolved_update": category_counts["unresolved_update"],
             },
             "by_disposition": {
                 "held_pinned_contract": disposition_counts["held_pinned_contract"],
+                "held_dashboard_review": disposition_counts["held_dashboard_review"],
                 "safe_minor_candidate": disposition_counts["safe_minor_candidate"],
                 "staged_major_test_required": disposition_counts["staged_major_test_required"],
             },
@@ -1490,6 +1572,28 @@ def render_readme(cii_report: dict[str, Any], triage_report: dict[str, Any]) -> 
     by_category = cast(dict[str, int], triage_summary["by_category"])
     policy = cast(dict[str, Any], triage_report["repository_policy"])
     rev_short = str(cii_report["source_revision"])[:12]
+    replay_notes: list[str] = []
+    replay_args = [f"--observed-date {triage_report['observed_date']}"]
+    if cii_report["audit_scope"] == "git_commit_tree":
+        replay_args.append(f"--source-revision {cii_report['source_revision']}")
+    else:
+        replay_notes.extend(["Use the same working tree, including any local changes.", ""])
+    dashboard = triage_report["dashboard"]
+    if dashboard["source_mode"] == "external_markdown_file":
+        replay_notes.extend(
+            [
+                "Save the original dashboard as `./dashboard.md` and verify its SHA-256.",
+                f"`{dashboard['markdown_sha256']}`",
+                "",
+            ]
+        )
+        replay_args.append("--renovate-dashboard ./dashboard.md")
+    replay_args.append("--out-dir /tmp/cii-renovate-check")
+    continuation = " \\"
+    replay_lines = [
+        "  " + arg + (continuation if i + 1 < len(replay_args) else "")
+        for i, arg in enumerate(replay_args)
+    ]
 
     lines: list[str] = [
         "# OpenSSF CII Passing Readiness and Renovate Issue #18 Triage",
@@ -1540,15 +1644,19 @@ def render_readme(cii_report: dict[str, Any], triage_report: dict[str, Any]) -> 
             f"  `{policy['hf_requires_python']}`.",
             f"- Categories: `major_os_runner={by_category['major_os_runner']}`,",
             f"  `major_python_dep={by_category['major_python_dep']}`,",
+            f"  `cargo_dependency={by_category['cargo_dependency']}`,",
             f"  `minor_patch_tool={by_category['minor_patch_tool']}`,",
-            f"  `pinned_ci_action={by_category['pinned_ci_action']}`.",
+            f"  `pinned_ci_action={by_category['pinned_ci_action']}`,",
+            f"  `unresolved_update={by_category['unresolved_update']}`.",
             f"- Dispositions: `safe_minor_candidate={by_disposition['safe_minor_candidate']}`,",
             f"  `staged_major_test_required={by_disposition['staged_major_test_required']}`,",
-            f"  `held_pinned_contract={by_disposition['held_pinned_contract']}`.",
+            f"  `held_pinned_contract={by_disposition['held_pinned_contract']}`,",
+            f"  `held_dashboard_review={by_disposition['held_dashboard_review']}`.",
             "",
             "Legend: Type (`os`=runner, `py`=Python major, `tool`=minor/patch,",
-            "`ci`=action); Action (`safe`=safe minor, `stage`=staged major test,",
-            "`hold`=pinned contract).",
+            "`ci`=action, `cargo`=Rust crate, `review`=unresolved update). Actions are",
+            "`safe` for a minor candidate, `stage` for major testing and `hold` for review",
+            "or a pinned contract.",
             "",
             "| Branch (`renovate/*`) | Change | Type | Action |",
             "| --- | --- | --- | --- |",
@@ -1556,9 +1664,10 @@ def render_readme(cii_report: dict[str, Any], triage_report: dict[str, Any]) -> 
     )
     for update_item in cast(list[dict[str, Any]], triage_report["updates"]):
         branch_raw = str(update_item["branch"])
-        branch_short = _truncate_cell(branch_raw.removeprefix("renovate/"), 42)
+        branch_short = _truncate_cell(branch_raw.removeprefix("renovate/"), 38)
         cur_raw = str(update_item["current_version"] or "n/a").split("@", 1)[0]
-        change_label = _truncate_cell(f"{cur_raw}->{update_item['target_version']}", 16)
+        target = update_item["target_version"]
+        change_label = _truncate_cell(f"{cur_raw}->{target}", 16) if target else "review branch"
         cat_code = CATEGORY_SHORT_CODES.get(str(update_item["category"]), "other")
         disp_code = DISPOSITION_SHORT_CODES.get(str(update_item["disposition"]), "hold")
         lines.append(f"| {branch_short} | {change_label} | {cat_code} | {disp_code} |")
@@ -1566,17 +1675,19 @@ def render_readme(cii_report: dict[str, Any], triage_report: dict[str, Any]) -> 
     lines.extend(
         [
             "",
+            "When several sources may apply, verify the branch files and effective",
+            "group. Review triggers include possible matches across these sources.",
             "Full package names, source files, and policy triggers are in",
             f"`{TRIAGE_ARTIFACT_NAME}`.",
             "",
             "## Deterministic Reproduction",
             "",
-            "Run against a clean target directory (existing files are refused):",
+            *replay_notes,
+            "Run in a clean target directory. The command refuses existing files.",
             "",
             "```sh",
-            "python3 scripts/cii_renovate_readiness.py \\",
-            "  --out-dir /tmp/cii-renovate-check \\",
-            f"  --source-revision {cii_report['source_revision']}",
+            "python3 scripts/cii_renovate_readiness.py" + continuation,
+            *replay_lines,
             "```",
             "",
             "## Scope and Non-Goals",
@@ -1672,7 +1783,7 @@ def main(argv: list[str] | None = None) -> int:
         if dashboard_path.is_symlink() or not dashboard_path.is_file():
             print(f"Error: Renovate dashboard file not found: {dashboard_path}", file=sys.stderr)
             return 2
-        dashboard_text = dashboard_path.read_text(encoding="utf-8")
+        dashboard_text = dashboard_path.read_bytes().decode("utf-8")
 
     try:
         cii_report = audit_cii_readiness(

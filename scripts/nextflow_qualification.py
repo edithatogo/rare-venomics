@@ -11,12 +11,18 @@ import platform
 import re
 import resource
 import shutil
+import signal
 import subprocess
 import sys
 import time
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import performance_profile as profile
+
+TIMEOUT_SECONDS = 180
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "tools/nextflow"
 FIXTURES = ROOT / "research/qualification/silver-contracts-2026-12-19"
@@ -91,6 +97,7 @@ def identity() -> Record:
                 PROJECT / "main.nf",
                 PROJECT / "nextflow.config",
                 Path(__file__).resolve(),
+                ROOT / "scripts/performance_profile.py",
                 ROOT / ".github/workflows/nextflow-qualification.yml",
                 ROOT / "scripts/silver_feature_lake.py",
                 ROOT / "scripts/dataset_backup_inventory.py",
@@ -102,31 +109,79 @@ def identity() -> Record:
     }
 
 
+def child_usage() -> resource.struct_rusage | None:
+    try:
+        return resource.getrusage(resource.RUSAGE_CHILDREN)
+    except OSError:
+        return None
+
+
 def measure(command: list[str], work: Path, output: Path | None = None) -> Record:
-    before = resource.getrusage(resource.RUSAGE_CHILDREN)
+    """Observe one serial launch. Retain the attempt even if its counters are invalid."""
+    parent = os.getpid()
+    before = child_usage()
     start = time.monotonic_ns()
     try:
-        result = subprocess.run(
-            command, cwd=work, timeout=180, check=False, stdout=subprocess.PIPE if output else None
+        child = subprocess.Popen(
+            command,
+            cwd=work,
+            stdout=subprocess.PIPE if output else None,
+            start_new_session=True,
         )
-    except (OSError, subprocess.TimeoutExpired) as exc:
+    except OSError as exc:
         return {
             "exit": None,
             "error_type": type(exc).__name__,
             "wall_ms": round((time.monotonic_ns() - start) / 1_000_000),
         }
-    after = resource.getrusage(resource.RUSAGE_CHILDREN)
+
+    stdout = b""
+    with child:
+        try:
+            stdout, _ = child.communicate(timeout=TIMEOUT_SECONDS)
+            result: Record = {"exit": child.returncode}
+        except (OSError, subprocess.TimeoutExpired, KeyboardInterrupt, SystemExit) as exc:
+            # This launch has a fresh session. Do not leave the executor running.
+            with suppress(ProcessLookupError):
+                os.killpg(child.pid, signal.SIGKILL)
+            child.wait()
+            if isinstance(exc, (KeyboardInterrupt, SystemExit)):
+                raise
+            result = {"exit": None, "error_type": type(exc).__name__}
     elapsed = time.monotonic_ns() - start
-    if output is not None and result.returncode == 0:
-        output.write_bytes(result.stdout)
-    return {
-        "exit": result.returncode,
-        "wall_ms": round(elapsed / 1_000_000),
-        "child_cpu_ms": round(
-            1000 * (after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime)
-        ),
-        "child_high_water_kib_to_date": after.ru_maxrss,
+    after = child_usage()
+    if (
+        parent != os.getpid()
+        or parent <= 0
+        or child.pid <= 0
+        or child.pid == parent
+        or elapsed <= 0
+        or sys.platform != "linux"
+    ):
+        return {**result, "measurement_error": "invalid_process_window"}
+
+    result["wall_ms"] = round(elapsed / 1_000_000)
+    try:
+        waited = profile.waited_child_observation(before, after)
+    except ValueError:
+        return {**result, "measurement_error": "invalid_process_window"}
+    if waited is None or before is None or after is None:
+        return {**result, "measurement_error": "missing_child_counters"}
+    result["process"] = {
+        "driver_pid": parent,
+        "child_pid": child.pid,
+        "elapsed_ns": elapsed,
+        "before": profile.child_snapshot(before),
+        "after": profile.child_snapshot(after),
+        "waited": waited,
     }
+    result["child_cpu_ms"] = round(
+        1000 * (waited["user_cpu_seconds"] + waited["system_cpu_seconds"])
+    )
+    result["child_high_water_kib_to_date"] = waited["children_lifetime_max_rss_kib_linux"]
+    if output is not None and result["exit"] == 0:
+        output.write_bytes(stdout)
+    return result
 
 
 def check_native(name: str, row: Record, revision: str) -> None:
@@ -211,6 +266,25 @@ def check_outputs(directory: Path, expected: dict[str, bytes] | None) -> None:
             raise ValueError("Nextflow output differs from the direct command")
 
 
+def check_serial_processes(record: Record) -> None:
+    """Require one driver and adjacent waited-child snapshots within this short job."""
+    children: set[int] = set()
+    previous = None
+    for attempt in (*record["native"].values(), *record["trials"].values()):
+        window = attempt.get("process")
+        # A recycled PID would also be ambiguous in this evidence.
+        if (
+            not window
+            or window["driver_pid"] != os.getpid()
+            or window["child_pid"] in children
+            or (previous is not None and window["before"] != previous)
+        ):
+            attempt["measurement_error"] = "inconsistent_process_sequence"
+            raise ValueError("Invalid serial process evidence")
+        children.add(window["child_pid"])
+        previous = window["after"]
+
+
 def qualify(work: Path, out: Path, source: Record) -> None:
     """Keep all expected failures visible, even if a later assertion fails."""
     record: Record = {"status": "failed", "scientific_admission": False, "native": {}, "trials": {}}
@@ -227,7 +301,7 @@ def qualify(work: Path, out: Path, source: Record) -> None:
             receipt = out / "native" / f"{name}.json"
             attempt = measure([sys.executable, "-I", "-B", str(script)], work, receipt)
             record["native"][name] = attempt
-            if attempt["exit"] != 0:
+            if attempt["exit"] != 0 or "measurement_error" in attempt:
                 raise ValueError(f"Native {name} check failed")
             raw = receipt.read_bytes()
             check_native(name, json.loads(raw), source["source_revision"])
@@ -275,7 +349,7 @@ def qualify(work: Path, out: Path, source: Record) -> None:
                 "control_sha256": digest(control.encode()),
                 "comparison_sha256": digest(comparison),
             }
-            if metrics["exit"] is None:
+            if metrics["exit"] is None or "measurement_error" in metrics:
                 raise ValueError(f"Could not finish Nextflow trial {trial}")
             hashes = check_trace(trace, trial, metrics["exit"])
             # The trace prefix identifies a task within this job. Output acceptance
@@ -288,6 +362,7 @@ def qualify(work: Path, out: Path, source: Record) -> None:
                     successful[kind] = hashes[kind]
             check_outputs(destination, reference if metrics["exit"] == 0 else None)
             record["trials"][trial]["trace_sha256"] = digest(trace.read_bytes())
+        check_serial_processes(record)
         shutil.copytree(work / "restart" / "verified", out / "verified")
         record["status"] = "verified"
     finally:

@@ -20,6 +20,124 @@
       "automerge": false
     },
     {
+      "description": "Hold automated workflow runtime bumps (including python-version inputs in 3.12-bound qualification workflows) until migrated intentionally with their lockfiles",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchFileNames": [
+        ".github/workflows/a05-fuzz-and-mutation.yml",
+        ".github/workflows/a07-gliner-shadow.yml",
+        ".github/workflows/a07-operational-telemetry.yml",
+        ".github/workflows/advisory-triage.yml",
+        ".github/workflows/colab-qualification-preflight.yml",
+        ".github/workflows/dense-retrieval.yml",
+        ".github/workflows/document-intake-qualification.yml"
+      ],
+      "groupName": "pinned workflow python versions",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Hold automated requires-python bumps until the matching workflows and uv.lock files are migrated together",
+      "matchDepTypes": [
+        "requires-python"
+      ],
+      "groupName": "pinned requires-python constraints",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Hold automated dependency bumps in 3.12-bound tools/ packages until migrated together with their uv.lock files",
+      "matchFileNames": [
+        "tools/document-intake/**",
+        "tools/triage-routing/**",
+        "tools/assurance-fair/howfairis-compat/**"
+      ],
+      "groupName": "python 3.12-bound tool dependencies",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Review the Python interpreter input separately from the installer action and check the pinned wheel and project versions",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDepTypes": [
+        "uses-with"
+      ],
+      "matchPackageNames": [
+        "actions/python-versions"
+      ],
+      "groupName": "pinned workflow Python runtime",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Keep the recorded storage experiment environment intact until a new observation has its own provenance",
+      "matchFileNames": [
+        "research/qualification/storage-evolution-2026-12-18/requirements-observed.txt"
+      ],
+      "groupName": "recorded storage environment",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Review the FAIR source overlay with its verified derivative wheel and hash lock",
+      "matchFileNames": [
+        "tools/assurance-fair/howfairis-compat/source-overlay/setup.py",
+        "tools/assurance-fair/requirements.txt"
+      ],
+      "groupName": "FAIR derivative runtime",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Check the project Python ranges against the CPU jobs and their frozen environments",
+      "matchFileNames": [
+        "tools/document-intake/pyproject.toml",
+        "tools/document-intake/uv.lock",
+        "tools/triage-routing/pyproject.toml",
+        "tools/triage-routing/uv.lock"
+      ],
+      "groupName": "locked CPU projects",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Check the complete GLiNER CPU dependency set before proposing a new hash lock",
+      "matchFileNames": [
+        "tools/triage-gliner/requirements.txt"
+      ],
+      "groupName": "GLiNER CPU runtime",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Review the publisher project and lock against the recorded independent execution review",
+      "matchFileNames": [
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock"
+      ],
+      "groupName": "reviewed publisher environment",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
+      "description": "Review the detection workload and its frozen baseline before updating the Rust lock",
+      "matchFileNames": [
+        "tools/sesame-rs/Cargo.toml",
+        "tools/sesame-rs/Cargo.lock",
+        "tools/sesame-rs/crates/meth-enrichment/Cargo.toml",
+        "tools/sesame-rs/crates/meth-io/Cargo.toml",
+        "tools/sesame-rs/crates/meth-preprocess/Cargo.toml",
+        "tools/sesame-rs/crates/meth-qc/Cargo.toml",
+        "tools/sesame-rs/crates/meth-types/Cargo.toml"
+      ],
+      "groupName": "reviewed detection runtime",
+      "dependencyDashboardApproval": true,
+      "automerge": false
+    },
+    {
       "description": "Review molecular-source workflow dependency changes before creating a PR that can execute source processing",
       "matchFileNames": [
         ".github/workflows/molecular-source.yml"
@@ -38,7 +156,7 @@
       "automerge": false
     },
     {
-      "description": "Hold automated updates to workflow files bound by frozen work-package SHA-256 digests (WP-ASSURANCE-01, WP-T08-MEDALLION-CONTRACTS-01, WP-T09-ENVENOMATION-INTAKE-01) until explicitly approved and re-bound",
+      "description": "Hold automated updates to workflow files bound by frozen work-package SHA-256 digests (WP-ASSURANCE-01, WP-T07-PERFORMANCE-RUST-01, WP-T08-MEDALLION-CONTRACTS-01, WP-T09-ENVENOMATION-INTAKE-01) until explicitly approved and re-bound",
       "matchFileNames": [
         ".github/workflows/ci.yml",
         ".github/workflows/medallion-graphrag-orchestrator.yml",
@@ -49,7 +167,23 @@
         ".github/workflows/catalogue-source-refresh.yml",
         ".github/workflows/rare-disease-foundations.yml",
         ".github/workflows/reusable-discovery-intake.yml",
-        ".github/workflows/rare-disease-orchestration.yml"
+        ".github/workflows/rare-disease-orchestration.yml",
+        ".github/workflows/colab-qualification-preflight.yml",
+        ".github/workflows/kabuki-inputs-qualification.yml",
+        ".github/workflows/kabuki-private-inputs.yml",
+        ".github/workflows/native-methylaid-qc.yml",
+        ".github/workflows/native-named-scale.yml",
+        ".github/workflows/native-reference.yml",
+        ".github/workflows/performance-rust-qualification.yml",
+        ".github/workflows/sesame-rs-exchange-qualification.yml",
+        ".github/workflows/t01-lysosomal-metadata-search.yml",
+        ".github/workflows/t01-t07-qualification.yml",
+        ".github/workflows/t02-selected40-bundle-check.yml",
+        ".github/workflows/t03-t04-qualification.yml",
+        ".github/workflows/t05-v01-v02-qualification.yml",
+        ".github/workflows/t06-cpic-source.yml",
+        ".github/workflows/t06-pgx-qualification.yml",
+        ".github/workflows/v01-public-source.yml"
       ],
       "groupName": "frozen work-package bound workflows",
       "dependencyDashboardApproval": true,

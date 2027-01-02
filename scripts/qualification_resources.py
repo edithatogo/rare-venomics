@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, NamedTuple, cast
 
 INTERVAL = 2
+PERIOD_NS = INTERVAL * 10**9
 PREFIX = "T07_RESOURCE_V1 "
 
 
@@ -114,11 +115,13 @@ def summarize(samples: list[Sample]) -> dict[str, int | bool]:
         ):
             raise ValueError("counter scope changed or counter went backwards")
         gaps.append(after.at - before.at)
+    if any(gap < PERIOD_NS for gap in gaps[:-1]):
+        raise ValueError("short scheduled sample interval")
     return {
         "samples": len(samples),
         "target_period_s": INTERVAL,
         "largest_gap_ns": max(gaps),
-        "gap_detected": max(gaps) > 2 * INTERVAL * 10**9,
+        "gap_detected": max(gaps) > 2 * PERIOD_NS,
         "interval_ns": last.at - first.at,
         "ticks_per_second": os.sysconf("SC_CLK_TCK"),
         "busy_ticks": sum(last.busy) - sum(first.busy),
@@ -222,6 +225,18 @@ def wait_for(path: Path) -> str:
     raise ValueError("no hosted sampler response")
 
 
+def possible_interval(samples: int, elapsed: int, largest_gap: int) -> bool:
+    """Check whether a sequence of scheduled reads and one final read could fit."""
+    if not 2 <= samples <= 1401 or not 0 < largest_gap <= elapsed:
+        return False
+    if samples == 2:
+        return elapsed == largest_gap
+    # All but the final gap include a full wait. The minimum puts the largest
+    # gap among those waits and leaves one nanosecond for the unslept read.
+    minimum = largest_gap + (samples - 3) * PERIOD_NS + 1
+    return largest_gap >= PERIOD_NS and minimum <= elapsed <= (samples - 1) * largest_gap
+
+
 def checked(content: str, binding: dict[str, str]) -> str:
     """Allow only numeric observations and the current, verified public identity."""
     raw: object = json.loads(content, object_pairs_hook=unique_fields)
@@ -263,16 +278,16 @@ def checked(content: str, binding: dict[str, str]) -> str:
         set(counters) != numbers | {"gap_detected", "root_storage_verified"}
         or type(counters["root_storage_verified"]) is not bool
         or any(type(counters[k]) is not int or not 0 <= counters[k] < 2**64 for k in numbers)
-        or not 2 <= counters["samples"] <= 1401
         or counters["device_count"] < 1
         or counters["target_period_s"] != INTERVAL
         or counters["ticks_per_second"] < 1
-        or not 0 < counters["largest_gap_ns"] <= counters["interval_ns"]
-        or counters["interval_ns"] > (counters["samples"] - 1) * counters["largest_gap_ns"]
+        or not possible_interval(
+            counters["samples"], counters["interval_ns"], counters["largest_gap_ns"]
+        )
         or counters["memory_used_max_bytes"] % 1024
         or counters["read_bytes"] % 512
         or counters["written_bytes"] % 512
-        or counters["gap_detected"] is not (counters["largest_gap_ns"] > 2 * INTERVAL * 10**9)
+        or counters["gap_detected"] is not (counters["largest_gap_ns"] > 2 * PERIOD_NS)
     ):
         raise ValueError("invalid hosted counters")
     return json.dumps(data, sort_keys=True, separators=(",", ":"))

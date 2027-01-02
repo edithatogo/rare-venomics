@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "observed_date": "2027-01-01",
+  "scope": "Verification of one historical public occurrence. No authority to admit staged matches, new source findings or datasets.",
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "pull_request": 885,
+    "head": "eed5926f3775e2c79f9683da01fb5ea1290b4ab2",
+    "main": "24656f4c4b4d73fd631d8949414ebc7b5fd3428d",
+    "tree": "c62e854b2b56e0b4724ec892c1c91204ee3ef440",
+    "parent": "d662ffd937edcb524887bf9a7fd77261035f25f4",
+    "head_guard": {
+      "run_id": 53138248013,
+      "workflow": ".github/workflows/privacy-guard-tests.yml",
+      "event": "pull_request",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    "main_guard": {
+      "run_id": 53138697351,
+      "workflow": ".github/workflows/privacy-guard-tests.yml",
+      "event": "push",
+      "attempt": 1,
+      "conclusion": "success"
+    },
+    "other_producer_job": {
+      "run_id": 53138248101,
+      "workflow": ".github/workflows/offline-image-qualification.yml",
+      "event": "pull_request",
+      "attempt": 1,
+      "conclusion": "failure",
+      "job_id": 164549915294,
+      "step": 9,
+      "disposition": "Separate offline image qualification remains failed."
+    },
+    "local_rechecks": {
+      "standards": {
+        "tests": 5410,
+        "skipped": 140,
+        "result": "passed"
+      },
+      "repository_specific": {
+        "tests": 16,
+        "skipped": 0,
+        "result": "passed"
+      },
+      "continuity": {
+        "tests": 6,
+        "skipped": 1,
+        "result": "passed"
+      }
+    }
+  },
+  "source_artifact": {
+    "repository": "edithatogo/rare-venomics",
+    "workflow_run": 52741208417,
+    "head": "5b979596c79fb4cc3926e58f66a2e775f8545766",
+    "artifact_id": 18236846804,
+    "bytes": 89500,
+    "scope": "Public ZIP identity. Keep the finding details and raw bytes out of this record."
+  },
+  "consumer": {
+    "pull_request": 566,
+    "main": "474b6999ac536ef29f30df4f8fdf0c1078100597",
+    "sha256": {
+      ".github/workflows/ci.yml": "bf6d2fa5b3d44f6537405fc9e52a2e894ab73cbad4f5bac85382a233423dffc2",
+      "scripts/hooks.py": "3bee137ae31ac85b5df9a59ba926c7b7eb8c0040c5b5a92cadffe58af1fb87e6"
+    },
+    "requires": [
+      "current source",
+      "staged candidate",
+      "commit range",
+      "complete history"
+    ]
+  }
+}

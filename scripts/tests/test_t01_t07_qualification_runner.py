@@ -7,11 +7,13 @@ import contextlib
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
@@ -420,6 +422,198 @@ class TestStageFailureAndEdgeCases(unittest.TestCase):
             )
             self.assertEqual(rc_empty, 1)
             self.assertFalse(receipt_empty["all_stages_passed"])
+
+
+class TestRegisteredControls(unittest.TestCase):
+    """Keep review decisions independent of counts supplied by a worker."""
+
+    def test_reviewed_reports_must_be_available_and_unchanged(self) -> None:
+        stage = "t07_inference_parity_audit"
+        path = Path("research/qualification/t07-inference-parity-2026-12-15/receipt.json")
+        raw = (REPO_ROOT / path).read_bytes()
+        receipt = json.loads(raw)
+        reports = {"receipt.json": receipt}
+        validate = runner.validate_stage_outcomes
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            target = root / path
+            target.parent.mkdir(parents=True)
+            self.assertIn(
+                f"stage_outcome_failed:{stage}:unavailable_reference:receipt.json",
+                validate(stage, reports, {}, repo_root=root),
+            )
+            target.write_bytes(raw)
+            self.assertEqual(validate(stage, reports, {}, repo_root=root), [])
+            self.assertIn(
+                f"stage_outcome_failed:{stage}:json_inventory",
+                validate(stage, {**reports, "extra.json": receipt}, {}, repo_root=root),
+            )
+            # The public validator also accepts already decoded inputs.
+            numeric = json.loads(raw)
+            controls = numeric["positive_controls"]["controls"]
+            control = controls["native_limma_parity_heterogeneous_prior"]
+            control["comparison"]["metrics"]["max_abs_t"] = float("inf")
+            self.assertIn(
+                f"stage_outcome_failed:{stage}:reviewed_controls:receipt.json",
+                validate(stage, {"receipt.json": numeric}, {}, repo_root=root),
+            )
+            # A coordinated change to the expected and observed report must fail.
+            receipt["seed"] += 1
+            target.write_text(json.dumps(receipt), encoding="utf-8")
+            self.assertIn(
+                f"stage_outcome_failed:{stage}:changed_reference:receipt.json",
+                validate(stage, reports, {}, repo_root=root),
+            )
+
+    def test_complete_controls_on_successful_exit(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            rc, original = runner.run_qualify(root / "original", repo_root=REPO_ROOT)
+            self.assertEqual(rc, 0, original)
+            for spec in runner.STAGE_SPECS:
+                self._exercise_stage(root, spec)
+
+    def _exercise_stage(self, root: Path, spec: runner.StageSpec) -> None:
+        stage = spec.name
+        inputs = {
+            p.name: p.read_bytes() for p in (root / "original" / stage).iterdir() if p.is_file()
+        }
+        main = (
+            "t07-backend-parity-qualification.json"
+            if stage == "t07_backend_parity_audit"
+            else "receipt.json"
+        )
+
+        def check(
+            case: str,
+            *changes: tuple[tuple[str | int, ...], object],
+            allowed: bool = False,
+            nested: bool = False,
+        ) -> None:
+            with self.subTest(stage=stage, case=case):
+                files = dict(inputs)
+                docs = {k: json.loads(b) for k, b in files.items() if k.endswith(".json")}
+                for path, value in changes:
+                    obj: Any = docs
+                    for step in path[:-1]:
+                        obj = obj[step]
+                    if value is None:
+                        obj.pop(path[-1])
+                    else:
+                        obj[path[-1]] = value
+                files.update({k: json.dumps(v, sort_keys=True).encode() for k, v in docs.items()})
+                if "review.json" in docs:
+                    # Even the altered receipts carry a matching review checksum.
+                    docs["review.json"]["receipt_sha256"] = runner.sha256_bytes(files[main])
+                    files["review.json"] = json.dumps(docs["review.json"]).encode()
+                if nested:
+                    files["z/" + main] = files[main]
+                    files[main] = b"{}"
+                output = root / stage / case
+
+                def worker(cmd: list[str], **_kwargs: Any) -> subprocess.CompletedProcess[str]:
+                    for name, raw in files.items():
+                        p = output / stage / name
+                        p.parent.mkdir(parents=True, exist_ok=True)
+                        p.write_bytes(raw)
+                    return subprocess.CompletedProcess(cmd, 0, "", "")
+
+                with patch.object(runner.subprocess, "run", side_effect=worker):
+                    item = runner.run_stage(spec, output, repo_root=REPO_ROOT)
+                self.assertEqual(item["exit_code"], 0)
+                self.assertEqual(item["status"], "passed" if allowed else "failed", item)
+                self.assertEqual(not item["violations"], allowed)
+
+        check("reformatted", allowed=True)
+        check("shadow", nested=True)
+        check("boolean_version", ((main, "schema_version"), True))
+        check("bad_scope", ((main, "extra"), {"admits_real_cohorts": True}))
+        if stage == "t01_multidisease_intake":
+            rows = json.loads(inputs["review.json"])["scenario_outcomes"]
+            review = ("review.json", "scenario_outcomes")
+            check("row_order", (review, list(reversed(rows))), allowed=True)
+            check("repeated_review", (review + (1,), rows[0]))
+            check(
+                "self_consistent_subset",
+                ((main, "scenario_count"), 4),
+                ((main, "passed_scenario_count"), 4),
+                ((main, "scenarios", rows[-1]["scenario"]), None),
+                (review + (4,), None),
+            )
+            case = (main, "scenarios", rows[-1]["scenario"])
+            check("missing_defect", (case + ("required_defect_codes",), []))
+        elif stage == "t07_backend_parity_audit":
+            case = (main, "scenarios", "fdr_boundary_discordance_blocked")
+            check("missing_case", (case, None))
+            check("altered_method", (("method-spec.json", "default_thresholds", "alpha"), 0.5))
+            metric = (
+                main,
+                "scenarios",
+                "qualified_cross_backend_parity",
+                "audit",
+                "metric_summaries",
+                "effect",
+                "max_abs_diff",
+            )
+            check("abs_above_limit", (metric, 1.0))
+            check("abs_at_limit", (metric, 1e-6), allowed=True)
+            check("abs_below_limit", (metric, 1e-10), allowed=True)
+            check("negative_error", (metric, -1e-10))
+            check("malformed_hash", (case + ("audit", "reference_table_sha256"), "no"))
+            check("fallback", (case + ("audit", "fallback_to_candidate_permitted"), True))
+            check(
+                "relabelled_case",
+                (case + ("expected_disposition",), "parity_qualified"),
+                (case + ("observed_disposition",), "parity_qualified"),
+                (case + ("audit", "disposition"), "parity_qualified"),
+            )
+        elif stage == "t07_inference_parity_audit":
+            neg = (main, "negative_controls")
+            check(
+                "trimmed_controls",
+                (neg + ("controls", "duplicate_feature_id"), None),
+                (neg + ("control_count",), 8),
+            )
+            positive = (main, "positive_controls", "controls")
+            held = positive + ("held_missing_probes_bh_denominator_retention",)
+            metrics = positive + (
+                "native_limma_parity_heterogeneous_prior",
+                "comparison",
+                "metrics",
+            )
+            check("inconsistent_jaccard", (metrics + ("rejection_jaccard_at_alpha",), 0.0))
+            check("impossible_correlation", (metrics + ("spearman_t",), 1.1))
+            check("valid_correlation", (metrics + ("spearman_t",), 0.9999999), allowed=True)
+            check(
+                "wrong_negative", (neg + ("controls", "logfc_drift_breach", "max_abs_logfc"), 0.0)
+            )
+            check("shortened_family", (held + ("bh_denominator",), 56))
+            check("different_oracle", ((main, "oracle_reference", "fixtures_sha256"), "0" * 64))
+        else:
+            self.assertEqual(stage, "t07_sesame_parity_audit")
+            retained = (main, "retained_technical_array_audit")
+            synthetic = (main, "synthetic_stage_comparison")
+            for prefix in ((main,), retained, synthetic):
+                check(
+                    "replacement_" + prefix[-1],
+                    (prefix + ("rust_replacement_authorized",), True),
+                )
+            check("dropped_stage", (retained + ("platforms", "EPIC", "stages", "QC"), None))
+            check("exact_stage_drift", (synthetic + ("stages", "Q", "max_abs_deviation"), 1e-4))
+            check(
+                "missing_negative",
+                (
+                    (
+                        main,
+                        "negative_controls",
+                        "controls",
+                        "dropped_stage_rejected",
+                        "violation_codes",
+                    ),
+                    [],
+                ),
+            )
+            check("false_match", (synthetic + ("overall_honest_status",), "passed"))
 
 
 class TestAuthoritativeOutcomeValidators(unittest.TestCase):
@@ -1025,6 +1219,16 @@ class TestWorkflowPathFilters(unittest.TestCase):
 
         self.assertEqual(section_paths["push"], section_paths["pull_request"])
         for event_name, paths in section_paths.items():
+            for source in (
+                "research/qualification/t01-multidisease-intake-2026-12-15/receipt.json",
+                "research/qualification/t01-multidisease-intake-2026-12-15/review.json",
+                "research/qualification/t07-backend-parity-2026-12-15/method-spec.json",
+                "research/qualification/t07-backend-parity-2026-12-15/"
+                "t07-backend-parity-qualification.json",
+                "research/qualification/t07-inference-parity-2026-12-15/receipt.json",
+                "research/qualification/t07-sesame-parity-audit-2026-12-15/receipt.json",
+            ):
+                self.assertIn(source, paths, f"Missing {source} in {event_name}.paths")
             self.assertIn(
                 "research/qualification/t07-inference-parity-2026-12-15/limma_reference_fixtures.json",
                 paths,

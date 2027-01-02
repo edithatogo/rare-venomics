@@ -3390,3 +3390,43 @@ No resource, production or platform qualification follows.
 
 [three-mapping]: ../../../tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs
 [three-method]: ../../../tools/sesame-rs/crates/meth-preprocess/src/mapping.rs
+
+### Measure serial launches in the synthetic Nextflow check
+
+P02 covers the driver and its serial waited-child measurements in this
+increment. Use the existing [Nextflow procedure](../../../tools/nextflow/README.md)
+on both the PR merge and main. Keep the two original Silver fixtures,
+six trials and their negative controls. Require byte agreement with
+each direct command after restart. Match the workflow, the
+[driver](../../../scripts/nextflow_qualification.py) and the
+[measurement helper](../../../scripts/performance_profile.py) to the
+digests in `identity.json` before using the report.
+
+Read the two `native` entries in `report.json`, then the six `trials`
+in execution order. The Linux driver waits for one child at a time.
+Check that each `process` record identifies the same driver within a job
+and that each closing snapshot matches the next opening snapshot.
+The child PID identifies the direct launch. It cannot identify individual
+Nextflow tasks or their workers. Hold a repeated PID for inspection
+because Linux can reuse process IDs.
+
+- Divide `elapsed_ns` by one million and round to recover `wall_ms`.
+  This includes launch, waiting and JVM startup. It excludes installation.
+- Compare `before` and `after` with `waited`. Both snapshots come from
+  `RUSAGE_CHILDREN`. Subtract user and system CPU seconds separately.
+  Add the two differences, multiply by 1,000 and round to recover
+  `child_cpu_ms`. Filesystem input and output count operations.
+- Read `child_high_water_kib_to_date` from the closing snapshot.
+  Linux reports a lifetime maximum in KiB across the driver's waited
+  children, including earlier runtime checks. A zero increase is valid.
+  The maximum cannot establish the memory used by an individual trial.
+
+A launch error has no child observation. On timeout the driver
+signals its new process group and reaps the direct child. Missing or
+inconsistent counters fail the check. Keep the exit status and bounded
+error category in the report. Distinguish a completed nonzero exit
+from a timeout or launch failure.
+The driver discards incomplete output. Brief tasks may have missing
+or zero sampled RSS in their TSV traces. A cache hit can repeat earlier
+task measurements. These observations carry no performance acceptance.
+The result index still governs reuse across runs.

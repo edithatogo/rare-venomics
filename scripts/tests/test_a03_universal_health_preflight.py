@@ -7,6 +7,7 @@ import contextlib
 import hashlib
 import io
 import json
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -390,6 +391,72 @@ class TestA03UniversalHealthPreflight(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 preflight.audit_repository(repo)
+
+    def test_reproduction_uses_original_audit_day_and_fresh_destination(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo, first, again = [Path(tmp, name) for name in ("repo", "first", "second")]
+            _make_clean_repo(repo)
+            receipt = preflight.write_audit_artifacts(repo, first, audit_date="2028-02-29")
+            report = (first / "README.md").read_text(encoding="utf-8")
+            command = report.split("```sh\n")[1].split("```")[0]
+            args = shlex.split(command.replace("\\\n", " "))[2:]
+            self.assertNotIn("--overwrite", args)
+            self.assertEqual(args[args.index("--audit-date") + 1], receipt["audit_date"])
+            args[args.index("--out-dir") + 1] = str(again)
+            with contextlib.chdir(repo):
+                self.assertEqual(preflight.main(args), 0)
+            for name in ("receipt.json", "review.json", "README.md"):
+                self.assertEqual((first / name).read_bytes(), (again / name).read_bytes())
+            for bad in ("2027-02-29", "20270101", "2027-01-01\n--overwrite"):
+                target = Path(tmp, "unused")
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    preflight.write_audit_artifacts(repo, target, audit_date=bad)
+                self.assertFalse(target.exists())
+                with self.assertRaises(ValueError):
+                    preflight.render_readme_markdown({**receipt, "audit_date": bad}, None)
+
+    def test_reproduction_is_portable_and_preserves_exact_paths_in_receipts(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            repo = base / "repo"
+            _make_clean_repo(repo)
+            name = "f" * 90 + ".txt"
+            directory = Path("d" * 78)
+            (repo / directory).mkdir()
+            (repo / directory / name).write_bytes(b"missing newline")
+            # Preserve the short parent for an overlong basename. A blank
+            # Markdown destination is local to the document.
+            (repo / "docs" / name).write_bytes(b"missing newline")
+            (repo / "docs" / "report.md").write_text("[here](  )\n", encoding="utf-8")
+            exempt = "e" * 90 + ".txt"
+            (repo / exempt).write_bytes(b"literal")
+            (repo / ".gitattributes").write_text(f"{exempt} -text\n", encoding="utf-8")
+            external = base / ("outside " * 10) / "report"
+            receipt = preflight.write_audit_artifacts(repo, external)
+            readme = (external / "README.md").read_text(encoding="utf-8")
+            self.assertIn((directory / name).as_posix(), [x["path"] for x in receipt["findings"]])
+            self.assertIn(exempt, receipt["gitattributes_non_text_exemptions"])
+            self.assertIn("  `docs/`", readme.splitlines())
+            self.assertEqual(receipt["summary"]["findings_by_code"], {"missing_eof_newline": 2})
+            self.assertNotIn(str(base), readme)
+            self.assertNotIn("outside ", readme)
+            self.assertIn('--out-dir "${AUDIT_OUT:?', readme)
+            self.assertTrue(all(len(line) <= 80 for line in readme.splitlines()))
+            self.assertEqual(json.loads((external / "receipt.json").read_bytes()), receipt)
+
+            fits = "r" * (80 - len("  --out-dir  \\"))
+            choices = [fits, "docs/reports", fits + "a", "audit folder", "-copy", "../tmp"]
+            for value in [*choices, "audit$DIR", "/external/path", "output's path"]:
+                with self.subTest(value=value):
+                    report = preflight.render_readme_markdown(receipt, value)
+                    self.assertTrue(all(len(line) <= 80 for line in report.splitlines()))
+                    if value in {fits, "docs/reports"}:
+                        self.assertIn(f"  --out-dir {value} \\", report)
+                        self.assertNotIn("AUDIT_OUT", report)
+                    else:
+                        self.assertIn("Set `AUDIT_OUT` to an absolute path", report)
+                        self.assertNotIn(value, report)
+                        self.assertIn('--out-dir "${AUDIT_OUT:?', report)
 
     def test_write_artifacts_readme_formatting_and_overwrite_refusal(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

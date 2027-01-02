@@ -14,6 +14,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import Any
 from unittest.mock import patch
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -119,6 +120,161 @@ class A05HostedVerificationRunnerTests(unittest.TestCase):
             self.assertTrue(receipt_file.is_file())
             reloaded = runner.loads_strict_json(receipt_file.read_text(encoding="utf-8"))
             self.assertEqual(reloaded, rec_all)
+
+    def test_hosted_receipts_require_the_checkout_and_complete_child_results(self) -> None:
+        """The worker can exit successfully while its recorded counts disagree."""
+        with tempfile.TemporaryDirectory(prefix="a05_records_") as tmp:
+            root = Path(tmp)
+            good = root / "reference"
+            rc, result = runner.run_qualify(good, seed=17, iterations=5, repo_root=REPO_ROOT)
+            self.assertEqual(rc, 0)
+            samples = {
+                Path(row["path"]).name: json.loads((good / row["path"]).read_bytes())
+                for row in result["artifact_digests"]
+            }
+            run = "a05-mutation-suite.json"
+            ctrl = "a05-verify-controls.json"
+            worker = "fuzz_qualification_parsers.json"
+            revision = subprocess.check_output(
+                ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, text=True
+            ).strip()
+            with self.subTest("checkout"):
+                self.assertEqual(samples[run]["source_revision"], revision)
+
+            cases: list[tuple[str, dict[str, object]]] = [
+                (run, {"source_revision": "0" * 40}),
+                (run, {"total_mutants": 0, "killed": 0, "mutants": []}),
+                (run, {"mutants": None}),
+                (run, {"mutants": [None] * 12}),
+                (run, {"mutants": [samples[run]["mutants"][0]] * 12}),
+                (run, {"total_mutants": 11, "killed": 11, "mutants": samples[run]["mutants"][:-1]}),
+                (run, {"mutants": [{**m, "status": "survived"} for m in samples[run]["mutants"]]}),
+                (
+                    run,
+                    {
+                        "mutants": [
+                            {**m, "mutated_sha256": "0" * 64} for m in samples[run]["mutants"]
+                        ]
+                    },
+                ),
+                (run, {"source_sha256_after": {}}),
+                (run, {"survived": False}),
+                (run, {"kill_rate": 10**400}),
+                (run, {"admits_real_cohorts": True}),
+                (run, {"honesty_boundary": {}}),
+                (ctrl, {"total_mutants": 1}),
+                (ctrl, {"killed": 1}),
+                (ctrl, {"kill_rate": 1.0}),
+                (run, {"all_controls_passed": True}),
+                (worker, {"entrypoint": "TestOneInput"}),
+                (worker, {"corpus_executed": True}),
+                ("fuzz_intake_and_manifest_parsers.json", {"corpus_executed": False}),
+                (ctrl, {"controls": {}}),
+                (ctrl, {"controls": None}),
+                (
+                    ctrl,
+                    {
+                        "controls": {
+                            **samples[ctrl]["controls"],
+                            "surviving_mutant_flagged": {"passed": True},
+                        }
+                    },
+                ),
+                (worker, {"target": "other.py"}),
+                (worker, {"entrypoint": None}),
+                (worker, {"iterations": 6}),
+                (worker, {"seed": True}),
+                (worker, {"inputs_executed": 1}),
+                (worker, {"crash_count": -1}),
+                (worker, {"non_finite_leakage_count": -1}),
+                (worker, {"crashes": [{}]}),
+            ]
+            original = subprocess.run
+
+            def reply(args: list[str], **kwargs: Any) -> subprocess.CompletedProcess[str]:
+                if args[0] == "git":
+                    return original(args, **kwargs)
+                output = Path(args[args.index("--output") + 1])
+                output.write_text(json.dumps(records[output.name]), encoding="utf-8")
+                return subprocess.CompletedProcess(args, 0, "", "")
+
+            records = dict(samples)
+            for index, (name, changes) in enumerate(cases):
+                with self.subTest(filename=name, fields=list(changes)):
+                    records = {**samples, name: {**samples[name], **changes}}
+                    with patch.object(subprocess, "run", side_effect=reply):
+                        rc, observed = runner.run_qualify(
+                            root / str(index), seed=17, iterations=5, repo_root=REPO_ROOT
+                        )
+                    self.assertFalse(observed["all_stages_passed"])
+                    self.assertEqual(rc, 1)
+                    self.assertFalse(observed["promotes_a05"])
+                    if name == ctrl:
+                        self.assertEqual(observed["mutation_summary"]["total_mutants"], 12)
+                        self.assertEqual(observed["mutation_summary"]["killed_mutants"], 12)
+
+            records = samples
+            with (
+                patch.object(subprocess, "run", side_effect=reply),
+                patch.object(runner.audit, "apply_in_memory_mutation", side_effect=ValueError),
+            ):
+                rc, observed = runner.run_qualify(
+                    root / "changed_source",
+                    suite="mutation",
+                    seed=17,
+                    iterations=5,
+                    repo_root=REPO_ROOT,
+                )
+            self.assertEqual(rc, 1)
+            self.assertIn(
+                "inconsistent_statistical_results", str(observed["mutation_summary"]["violations"])
+            )
+
+    def test_invalid_git_identity_stops_the_statistical_worker(self) -> None:
+        with patch.object(subprocess, "check_output", return_value="not-a-revision"):
+            with self.assertRaisesRegex(ValueError, "Invalid Git revision"):
+                runner._checkout_revision(REPO_ROOT)
+
+    def test_receipt_json_rejects_duplicate_properties_and_overflow(self) -> None:
+        for text in ('{"result":{"killed":0,"killed":12}}', '{"elapsed":1e900}'):
+            with self.subTest(text=text), self.assertRaises(ValueError):
+                runner.loads_strict_json(text)
+
+    def test_custom_worker_can_run_without_git_or_a_revision_argument(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="a05_custom_") as tmp:
+            base = Path(tmp)
+            repo = base / "source"
+            spec = runner.MutationStepSpec(
+                name="custom",
+                script_relpath="scripts/custom.py",
+                mode="run",
+                output_filename="custom.json",
+                required_true_flags=("all_checks_passed",),
+            )
+            _write_script(
+                repo / spec.script_relpath,
+                "import json,sys\nfrom pathlib import Path\n"
+                "assert '--source-revision' not in sys.argv\n"
+                "out = Path(sys.argv[sys.argv.index('--output')+1])\n"
+                "out.write_text(json.dumps({'all_checks_passed': True}), encoding='utf-8')\n",
+            )
+            rc, outcome = runner.run_qualify(
+                base / "out", suite="mutation", repo_root=repo, mutation_steps=(spec,)
+            )
+            self.assertEqual(rc, 0)
+            self.assertTrue(outcome["mutation_summary"]["passed"])
+
+    def test_unversioned_checkout_cannot_claim_a_historical_statistical_run(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="a05_no_base_") as tmp:
+            base = Path(tmp)
+            repo = base / "source"
+            spec = runner.DEFAULT_MUTATION_STEPS[1]
+            _write_script(repo / spec.script_relpath, "raise AssertionError('should not run')\n")
+            rc, outcome = runner.run_qualify(
+                base / "out", suite="mutation", repo_root=repo, mutation_steps=(spec,)
+            )
+            self.assertEqual(rc, 1)
+            self.assertIn("revision", str(outcome["mutation_summary"]["violations"]))
 
     def test_caller_cwd_outside_repo_root_with_relative_output_dir(self) -> None:
         with tempfile.TemporaryDirectory(prefix="a05_outside_cwd_") as outside_dir:

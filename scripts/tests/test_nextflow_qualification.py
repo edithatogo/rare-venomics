@@ -8,8 +8,10 @@ import re
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import yaml
@@ -103,34 +105,142 @@ class Qualification(unittest.TestCase):
                 "groupName": "pinned workflow uv runtime",
             },
         )
-        # Renovate merges matching rules in order. Only literal exclusions
-        # prove a later selector disjoint here. Leave patterns under review.
-        workflows = {p.relative_to(nf.ROOT).as_posix() for p in workflow.parent.iterdir()}
+        self.assert_review_retained(later, runtime)
+
+    def assert_review_retained(self, later, selectors):
+        # Renovate merges matching rules in order. Only disjoint literal
+        # selectors prove that a later exception cannot override a review.
+        protected = {k: v for k, v in selectors.items() if k.startswith("match")}
+        if "matchFileNames" not in protected and protected.get("matchManagers") == [
+            "github-actions"
+        ]:
+            protected["matchFileNames"] = {
+                p.relative_to(nf.ROOT).as_posix()
+                for folder in ("workflows", "actions")
+                for p in (nf.ROOT / ".github" / folder).rglob("*.y*ml")
+            }
 
         def disjoint(names, expected):
             # Renovate globs ignore case and collapse repeated path separators.
             return (
                 bool(names)
-                and all(re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*", n, re.ASCII) for n in names)
+                and all(
+                    re.fullmatch(r"[\w.-]+(?:/[\w.-]+)*", n, re.ASCII) for n in (*names, *expected)
+                )
                 and {e.casefold() for e in expected}.isdisjoint(n.casefold() for n in names)
             )
 
         self.assertFalse(disjoint(["ASTRAL-SH/UV"], {"astral-sh/uv"}))
         self.assertFalse(disjoint(["astral-sh//uv"], {"astral-sh/uv"}))
         self.assertTrue(disjoint(["astral-sh/setup-uv"], {"astral-sh/uv"}))
+        self.assertFalse(
+            disjoint(["tools/triage-routing/sub/requirements.txt"], {"tools/triage-routing/**"})
+        )
         for rule in later:
-            for field, expected in (
-                ("matchManagers", {"github-actions"}),
-                ("matchDepTypes", {"uses-with"}),
-                ("matchPackageNames", {"astral-sh/uv"}),
-                ("matchFileNames", workflows),
-            ):
+            for field, expected in protected.items():
                 names = rule.get(field, [])
                 if disjoint(names, expected):
                     break
             else:
-                self.assertIs(rule.get("dependencyDashboardApproval", True), True, rule)
-                self.assertIs(rule.get("automerge", False), False, rule)
+                for update in ("major", "minor", "patch", "pin", "digest", "pinDigest"):
+                    effective = {**rule, **rule.get(update, {})}
+                    self.assertIs(effective.get("dependencyDashboardApproval", True), True, rule)
+                    self.assertIs(effective.get("automerge", False), False, rule)
+
+    def test_review_retention_rejects_overrides_of_project_and_directory_rules(self):
+        for scope, path in (
+            ({"matchDepTypes": ["requires-python"]}, "tools/document-intake/pyproject.toml"),
+            (
+                {"matchFileNames": ["tools/triage-routing/**"]},
+                "tools/triage-routing/sub/requirements.txt",
+            ),
+        ):
+            with self.subTest(path=path), self.assertRaises(AssertionError):
+                self.assert_review_retained(
+                    [{"matchFileNames": [path], "dependencyDashboardApproval": False}], scope
+                )
+
+    def test_review_the_interpreter_and_locked_inputs_before_updates(self):
+        rules = json.loads((nf.ROOT / "renovate.json").read_bytes())["packageRules"]
+        # A workspace member can update the shared Cargo.lock. Cover both
+        # lockfile matches and dashboard entries that only name a manifest.
+        cargo = "tools/sesame-rs"
+        workspace = tomllib.loads((nf.ROOT / cargo / "Cargo.toml").read_text())["workspace"]
+        expected = {
+            "pinned workflow python versions": {
+                "matchManagers": ["github-actions"],
+                "matchFileNames": [
+                    ".github/workflows/a05-fuzz-and-mutation.yml",
+                    ".github/workflows/a07-gliner-shadow.yml",
+                    ".github/workflows/a07-operational-telemetry.yml",
+                    ".github/workflows/advisory-triage.yml",
+                    ".github/workflows/colab-qualification-preflight.yml",
+                    ".github/workflows/dense-retrieval.yml",
+                    ".github/workflows/document-intake-qualification.yml",
+                ],
+            },
+            "pinned requires-python constraints": {"matchDepTypes": ["requires-python"]},
+            "python 3.12-bound tool dependencies": {
+                "matchFileNames": [
+                    "tools/document-intake/**",
+                    "tools/triage-routing/**",
+                    "tools/assurance-fair/howfairis-compat/**",
+                ],
+            },
+            "pinned workflow Python runtime": {
+                "matchManagers": ["github-actions"],
+                "matchDepTypes": ["uses-with"],
+                "matchPackageNames": ["actions/python-versions"],
+            },
+            "recorded storage environment": {
+                "matchFileNames": [
+                    "research/qualification/storage-evolution-2026-12-18/requirements-observed.txt",
+                ],
+            },
+            "FAIR derivative runtime": {
+                "matchFileNames": [
+                    "tools/assurance-fair/howfairis-compat/source-overlay/setup.py",
+                    "tools/assurance-fair/requirements.txt",
+                ],
+            },
+            "locked CPU projects": {
+                "matchFileNames": [
+                    "tools/document-intake/pyproject.toml",
+                    "tools/document-intake/uv.lock",
+                    "tools/triage-routing/pyproject.toml",
+                    "tools/triage-routing/uv.lock",
+                ],
+            },
+            "GLiNER CPU runtime": {
+                "matchFileNames": ["tools/triage-gliner/requirements.txt"],
+            },
+            "reviewed publisher environment": {
+                "matchFileNames": ["tools/hf-release/pyproject.toml", "tools/hf-release/uv.lock"],
+            },
+            "reviewed detection runtime": {
+                "matchFileNames": [
+                    f"{cargo}/Cargo.toml",
+                    f"{cargo}/Cargo.lock",
+                    *(f"{cargo}/{m}/Cargo.toml" for m in sorted(workspace["members"])),
+                ],
+            },
+        }
+        for group, selectors in expected.items():
+            with self.subTest(group=group):
+                [rule] = [r for r in rules if r.get("groupName") == group]
+                self.assert_review_retained(rules[rules.index(rule) + 1 :], selectors)
+                self.assertIs(rule["dependencyDashboardApproval"], True)
+                self.assertIs(rule["automerge"], False)
+                self.assertEqual(
+                    {k: v for k, v in rule.items() if k not in {"groupName", "description"}},
+                    {**selectors, "dependencyDashboardApproval": True, "automerge": False},
+                )
+        groups = [rule.get("groupName") for rule in rules]
+        # A frozen workflow keeps its existing review group when both rules match.
+        self.assertLess(
+            groups.index("pinned workflow Python runtime"),
+            groups.index("frozen work-package bound workflows"),
+        )
 
     def test_setup_checks_uv_before_creating_the_runtime_or_downloading(self):
         setup = nf.PROJECT / "setup.sh"
@@ -268,6 +378,182 @@ class Qualification(unittest.TestCase):
                     self.assertEqual(result["sha256"]["nextflow"], nf.digest(b"sample"))
                     self.assertEqual(result["java"], good[1])
 
+    def test_waited_child_counter_units(self):
+        start = SimpleNamespace(
+            ru_utime=4.25, ru_stime=1.0, ru_inblock=12, ru_oublock=15, ru_maxrss=17000
+        )
+        end = SimpleNamespace(
+            ru_utime=4.625, ru_stime=1.125, ru_inblock=19, ru_oublock=44, ru_maxrss=31000
+        )
+        with (
+            patch.object(nf.resource, "getrusage", side_effect=[start, end]),
+            patch.object(nf.time, "monotonic_ns", side_effect=[1_000_000_000, 1_851_234_567]),
+        ):
+            row = nf.measure([sys.executable, "-c", "pass"], self.work)
+        self.assertEqual(row["exit"], 0)
+        self.assertEqual(row["wall_ms"], 851)
+        self.assertEqual(row["child_cpu_ms"], 500)
+        self.assertEqual(row["child_high_water_kib_to_date"], 31000)
+        counts = row["process"]["waited"]
+        self.assertEqual(counts["user_cpu_seconds"], 0.375)
+        self.assertEqual(counts["system_cpu_seconds"], 0.125)
+        self.assertEqual(counts["filesystem_input_operations"], 7)
+        self.assertEqual(counts["filesystem_output_operations"], 29)
+        self.assertEqual(counts["children_lifetime_max_rss_kib_linux"], 31000)
+
+    def test_child_resource_scope_and_units(self):
+        report = nf.measure([sys.executable, "-c", "raise SystemExit(3)"], self.work)
+        row = report["process"]
+        self.assertEqual(row["driver_pid"], os.getpid())
+        self.assertGreater(row["child_pid"], 0)
+        self.assertNotEqual(row["driver_pid"], row["child_pid"])
+        self.assertEqual(report["exit"], 3)
+        self.assertEqual(report["wall_ms"], round(row["elapsed_ns"] / 1_000_000))
+        self.assertIs(row["waited"]["instrumented"], False)
+        self.assertIs(row["waited"]["performance_acceptance"], False)
+        self.assertEqual(
+            row["waited"]["scope"],
+            "Serial waited-child counters. RSS is a lifetime high-water mark in KiB.",
+        )
+        for k in (
+            "user_cpu_seconds",
+            "system_cpu_seconds",
+            "filesystem_input_operations",
+            "filesystem_output_operations",
+        ):
+            self.assertEqual(row["after"][k] - row["before"][k], row["waited"][k])
+        total = row["waited"]["user_cpu_seconds"] + row["waited"]["system_cpu_seconds"]
+        self.assertEqual(report["child_cpu_ms"], round(1000 * total))
+        self.assertEqual(
+            row["after"]["lifetime_max_rss_kib_linux"], report["child_high_water_kib_to_date"]
+        )
+
+    def test_child_peak_is_cumulative_with_zero_increments(self):
+        usage = nf.resource.getrusage(nf.resource.RUSAGE_CHILDREN)
+        with patch.object(nf.resource, "getrusage", return_value=usage):
+            row = nf.measure([sys.executable, "-c", "pass"], self.work)
+        self.assertEqual(row["child_cpu_ms"], 0)
+        self.assertEqual(row["child_high_water_kib_to_date"], usage.ru_maxrss)
+        self.assertEqual(
+            row["process"]["waited"]["children_lifetime_max_rss_kib_linux"], usage.ru_maxrss
+        )
+
+    def test_invalid_resource_window_prevents_success_and_output(self):
+        sample = dict(ru_utime=0.125, ru_stime=1.25, ru_inblock=1, ru_oublock=2, ru_maxrss=300)
+        for key, value in (
+            ("ru_stime", float("nan")),
+            ("ru_utime", float("inf")),
+            ("ru_utime", 0.0625),
+            ("ru_inblock", True),
+            ("ru_oublock", -1),
+            ("ru_maxrss", 299),
+        ):
+            pair = [SimpleNamespace(**sample), SimpleNamespace(**{**sample, key: value})]
+            with (
+                self.subTest(field=key, value=value),
+                patch.object(nf.resource, "getrusage", side_effect=pair),
+            ):
+                target = self.work / "output"
+                result = nf.measure([sys.executable, "-c", "print(23)"], self.work, target)
+                self.assertEqual(result["exit"], 0)
+                self.assertEqual(result["measurement_error"], "invalid_process_window")
+                self.assertNotIn("process", result)
+                self.assertNotIn("child_cpu_ms", result)
+                self.assertFalse(target.exists())
+
+    def test_missing_counters_do_not_become_a_zero_measurement(self):
+        target = self.work / "incomplete"
+        with patch.object(nf.resource, "getrusage", return_value=None):
+            result = nf.measure([sys.executable, "-c", "print(23)"], self.work, target)
+        self.assertEqual(result["exit"], 0)
+        self.assertEqual(result["measurement_error"], "missing_child_counters")
+        self.assertNotIn("child_cpu_ms", result)
+        self.assertNotIn("process", result)
+        self.assertFalse(target.exists())
+
+    def test_unavailable_counters_preserve_the_failed_child_exit(self):
+        for timing in ("before", "after"):
+            usage = nf.resource.getrusage(nf.resource.RUSAGE_CHILDREN)
+            error = OSError("private detail")
+            pair = [usage, error] if timing == "after" else [error, usage]
+            with (
+                self.subTest(timing=timing),
+                patch.object(nf.resource, "getrusage", side_effect=pair),
+            ):
+                result = nf.measure([sys.executable, "-c", "raise SystemExit(17)"], self.work)
+                self.assertEqual(result["exit"], 17)
+                self.assertEqual(result["measurement_error"], "missing_child_counters")
+                self.assertNotIn("private detail", json.dumps(result))
+                self.assertNotIn("child_cpu_ms", result)
+
+    def test_interruption_reaps_the_direct_child_and_propagates(self):
+        with (
+            patch.object(subprocess.Popen, "communicate", side_effect=KeyboardInterrupt),
+            patch.object(os, "killpg", wraps=os.killpg) as kill,
+            self.assertRaises(KeyboardInterrupt),
+        ):
+            nf.measure([sys.executable, "-c", "import time; time.sleep(2)"], self.work)
+        kill.assert_called_once()
+        pid, _ = kill.call_args.args
+        self.assertNotEqual(pid, os.getpgrp())
+        with self.assertRaises(ChildProcessError):
+            os.waitpid(pid, os.WNOHANG)
+
+    def test_driver_and_clock_cannot_change(self):
+        for source, pair in [
+            ("getpid", [81, 82]),
+            ("getpid", [0, 0]),
+            ("monotonic_ns", [300, 299]),
+            ("monotonic_ns", [0, 0]),
+        ]:
+            with (
+                self.subTest(source=source, pair=pair),
+                patch.object(nf.os if source == "getpid" else nf.time, source, side_effect=pair),
+            ):
+                result = nf.measure([sys.executable, "-c", "pass"], self.work)
+                self.assertEqual(result["exit"], 0)
+                self.assertEqual(result["measurement_error"], "invalid_process_window")
+                self.assertNotIn("process", result)
+
+    def test_invalid_measurements_stay_visible_on_both_paths(self):
+        for role in ("native", "trials"):
+
+            def reject(command, work, output=None, role=role):
+                if role == "trials" and output:
+                    return self.simulated(command, work, output)
+                return {"exit": 0, "measurement_error": "invalid_process_window"}
+
+            with self.subTest(scope=role), tempfile.TemporaryDirectory() as location:
+                work = Path(location)
+                out = work / "evidence"
+                out.mkdir()
+                with patch.object(nf, "measure", side_effect=reject), self.assertRaises(ValueError):
+                    nf.qualify(work, out, {"source_revision": SHA})
+                result = json.loads((out / "report.json").read_text())
+                self.assertEqual(result["status"], "failed")
+                [attempt] = result[role].values()
+                self.assertEqual(attempt["measurement_error"], "invalid_process_window")
+                self.assertEqual(attempt["exit"], 0)
+                self.assertFalse((out / "verified").exists())
+
+    def test_measured_timeout_reaps_the_child_without_retaining_its_output(self):
+        target = self.work / "partial"
+        cmd = [sys.executable, "-c", "import signal; print('private detail'); signal.pause()"]
+        with patch.object(nf, "TIMEOUT_SECONDS", 0.05):
+            attempt = nf.measure(cmd, self.work, target)
+        self.assertEqual(attempt["error_type"], "TimeoutExpired")
+        self.assertIsNone(attempt["exit"])
+        self.assertFalse(target.exists())
+        self.assertNotIn("private detail", json.dumps(attempt))
+        with self.assertRaises(ChildProcessError):
+            os.waitpid(attempt["process"]["child_pid"], os.WNOHANG)
+
+    def test_shared_measurement_code_triggers_both_events(self):
+        workflow = nf.ROOT / ".github/workflows/nextflow-qualification.yml"
+        events = yaml.load(workflow.read_text(), Loader=yaml.BaseLoader)["on"]
+        for name in ("push", "pull_request"):
+            self.assertIn("scripts/performance_profile.py", events[name]["paths"])
+
     def test_measure_captures_only_successful_output(self):
         target = self.work / "out"
         nf.measure([sys.executable, "-c", "print(23)"], self.work, target)
@@ -309,8 +595,53 @@ class Qualification(unittest.TestCase):
         (destination / "checks.sha256").write_bytes(baseline)
         return {"exit": 0, "wall_ms": 5}
 
+    def measured_trials(self, fault=None):
+        # Keep the invented outputs and traces, but exercise real serial waits.
+        real = nf.measure
+        pids = []
+
+        def run(cmd, work, output=None):
+            status = self.simulated(cmd, work, output)["exit"]
+            result = real([sys.executable, "-c", f"raise SystemExit({status})"], work)
+            self.assertEqual(status, result["exit"])
+            process = result["process"]
+            pids.append(process["child_pid"])
+            if len(pids) == 8:
+                if fault == "missing":
+                    result.pop("process")
+                elif fault == "driver":
+                    process["driver_pid"] += 1
+                elif fault == "child":
+                    process["child_pid"] = pids[0]
+                elif fault == "gap":
+                    process["before"]["filesystem_output_operations"] += 1
+            return result
+
+        return run
+
+    def test_discontinuous_attempts_never_verify(self):
+        for fault in ("missing", "driver", "child", "gap"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as temp:
+                work = Path(temp)
+                self.out = work / "evidence"
+                self.out.mkdir()
+                with (
+                    patch.object(nf, "measure", side_effect=self.measured_trials(fault)),
+                    self.assertRaisesRegex(ValueError, "serial process"),
+                ):
+                    nf.qualify(work, self.out, {"source_revision": SHA})
+                report = json.loads((self.out / "report.json").read_text())
+                self.assertEqual(report["status"], "failed")
+                self.assertEqual(len(report["native"]), 2)
+                self.assertEqual(len(report["trials"]), 6)
+                self.assertEqual(
+                    report["trials"]["restart"]["measurement_error"],
+                    "inconsistent_process_sequence",
+                )
+                self.assertFalse((self.out / "verified").exists())
+
     def test_whole_experiment(self):
-        with patch.object(nf, "measure", side_effect=self.simulated):
+        with patch.object(nf, "measure", side_effect=self.measured_trials()):
             nf.qualify(self.work, self.out, {"source_revision": SHA})
         self.assertEqual(len(self.calls), 8)
         outcome = json.loads((self.out / "report.json").read_text())
@@ -352,14 +683,14 @@ class Qualification(unittest.TestCase):
                     nf.qualify(work, out, {"source_revision": SHA})
                 self.assertEqual(json.loads((out / "report.json").read_text())["status"], "failed")
 
-    def test_timeout_and_launch_error_keep_bounded_evidence(self):
-        for exc in [OSError("private detail"), subprocess.TimeoutExpired("private detail", 180)]:
+    def test_launch_errors_keep_bounded_evidence(self):
+        for exc in [OSError("private detail"), FileNotFoundError("private detail")]:
             with self.subTest(error=type(exc).__name__), tempfile.TemporaryDirectory() as temp:
                 work = Path(temp)
                 out = work / "evidence"
                 out.mkdir()
                 with (
-                    patch.object(subprocess, "run", side_effect=exc),
+                    patch.object(subprocess, "Popen", side_effect=exc),
                     self.assertRaises(ValueError),
                 ):
                     nf.qualify(work, out, {"source_revision": SHA})
@@ -376,8 +707,8 @@ class Qualification(unittest.TestCase):
         def interrupt(cmd, work, output=None):
             if output is not None:
                 return self.simulated(cmd, work, output)
-            with patch.object(subprocess, "run", side_effect=subprocess.TimeoutExpired(cmd, 180)):
-                return real(cmd, work)
+            with patch.object(nf, "TIMEOUT_SECONDS", 0.05):
+                return real([sys.executable, "-c", "import signal; signal.pause()"], work)
 
         with patch.object(nf, "measure", side_effect=interrupt), self.assertRaises(ValueError):
             nf.qualify(self.work, self.out, {"source_revision": SHA})
@@ -398,6 +729,7 @@ class Qualification(unittest.TestCase):
             with patch.object(nf, "runtime", return_value={"nextflow": "test"}):
                 identity = nf.identity()
             self.assertEqual(identity["source_revision"], sha)
+            self.assertIn("scripts/performance_profile.py", identity["inputs"])
             self.assertEqual(identity["run_id"], 31)
             self.assertEqual(identity["run_attempt"], 2)
             for key, value in {

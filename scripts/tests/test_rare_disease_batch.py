@@ -15,13 +15,11 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/hf-release"))
+import bronze_registration
 import publisher
 import rare_disease_batch as batch
 
-INVENTORY = (
-    batch.ROOT
-    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-metabolights-raw.json"
-)
+INVENTORY = bronze_registration.workflow_catalogue(batch.ROOT)
 
 
 class RareDiseaseBatchTests(unittest.TestCase):

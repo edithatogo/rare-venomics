@@ -8,6 +8,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest import mock
 
 import inspect_tables
@@ -35,6 +36,12 @@ class TestQualification(unittest.TestCase):
                 "shard": "test",
             },
         )
+
+        # Control only the qualifier's disk reading. Conversion and cleanup use real scratch.
+        self.disk = self.enterContext(
+            mock.patch.object(qualify, "shutil", autospec=True)
+        ).disk_usage
+        self.disk.return_value = SimpleNamespace(free=qualify.ms.RESERVE + 3 * len(self.raw) + 1)
 
     def response(self, status=200, data=None):
         obj = io.BytesIO(self.raw if data is None else data)
@@ -79,6 +86,68 @@ class TestQualification(unittest.TestCase):
         self.assertEqual(call.call_count, 1)
         self.assertFalse(self.file.exists())
 
+    def observe_scratch(self, before, after):
+        readings = iter((before, after))
+        observations = []
+
+        def measure(scratch):
+            empty = not any(scratch.iterdir())
+            converted = all((scratch / "out" / table).is_file() for table in qualify.matrix.TABLES)
+            observations.append((empty, converted))
+            return SimpleNamespace(free=next(readings))
+
+        self.disk.side_effect = measure
+        return observations
+
+    def test_scratch_reserve_before_and_after_conversion(self):
+        reserve = 2 * 1024**3
+        required = reserve + 3 * len(self.raw)
+        for before, after, stage in (
+            (required - 1, reserve, "space"),
+            (required, reserve - 1, "inventory"),
+            (required, reserve, None),
+            (required + 1, reserve + 1, None),
+        ):
+            with self.subTest(before=before, after=after):
+                self.disk.reset_mock()
+                observations = self.observe_scratch(before, after)
+                with mock.patch("urllib.request.urlopen", return_value=self.response()) as request:
+                    record = qualify.run_one(self.item, self.plan, self.root)
+                self.assertFalse(any(self.root.iterdir()))
+                self.assertEqual(record["free_bytes_before"], before)
+                self.assertFalse(record["publication_verified"])
+                self.assertFalse(record["scientific_admission"])
+                self.assertEqual(
+                    observations,
+                    [(True, False)] if stage == "space" else [(True, False), (False, True)],
+                )
+                scratch = self.disk.call_args_list[0].args[0]
+                self.assertEqual(scratch.parent, self.root)
+                self.assertFalse(scratch.exists())
+                if stage == "space":
+                    request.assert_not_called()
+                    self.disk.assert_called_once_with(scratch)
+                    self.assertNotIn("free_bytes_after", record)
+                else:
+                    request.assert_called_once()
+                    self.assertEqual(self.disk.call_args_list, [mock.call(scratch)] * 2)
+                    self.assertEqual(record["free_bytes_after"], after)
+                if stage:
+                    self.assertEqual(record["status"], "failed")
+                    self.assertEqual(record["failure_stage"], stage)
+                    self.assertTrue({"files", "features", "samples"}.isdisjoint(record))
+                    for value in ("PRIVATE_FOR_TEST", "0.12345678", "cg12345678"):
+                        self.assertNotIn(value, json.dumps(record))
+                else:
+                    self.assertEqual(record["status"], "verified")
+                    qualify.ms.validate_conversion(self.item, record)
+                    for key, minimum in (
+                        ("free_bytes_before", required),
+                        ("free_bytes_after", reserve),
+                    ):
+                        with self.assertRaises(ValueError):
+                            qualify.ms.validate_conversion(self.item, record | {key: minimum - 1})
+
     def test_no_source_labels_data_or_exception_leaks(self):
         with mock.patch("urllib.request.urlopen", return_value=self.response()):
             record = qualify.run_one(self.item, self.plan, self.root)
@@ -89,12 +158,16 @@ class TestQualification(unittest.TestCase):
         for raw in ["PRIVATE_FOR_TEST", "0.12345678", "cg12345678"]:
             self.assertNotIn(raw, json.dumps(record))
         with (
-            mock.patch.object(qualify, "fetch", side_effect=ValueError("PRIVATE_FOR_TEST")),
+            mock.patch.object(
+                qualify, "fetch", side_effect=ValueError("PRIVATE_FOR_TEST")
+            ) as fetch,
             contextlib.redirect_stdout(io.StringIO()) as out,
         ):
             record = qualify.run_one(self.item, self.plan, self.root)
         self.assertFalse(any(self.root.iterdir()))
         self.assertEqual(record["status"], "failed")
+        fetch.assert_called_once()
+        self.assertEqual(record["failure_stage"], "download")
         self.assertNotIn("PRIVATE_FOR_TEST", str(record) + out.getvalue())
 
     def test_unexpected_fields_and_errors_do_not_enter_receipts(self):
@@ -103,29 +176,93 @@ class TestQualification(unittest.TestCase):
         def extra(*args):
             return convert(*args) | {"unreviewed": "PRIVATE_FOR_TEST"}
 
-        for effect in (extra, qualify.matrix.ProjectionError("PRIVATE_FOR_TEST")):
+        for effect, stage, kind in (
+            (extra, "receipt", "technical"),
+            (qualify.matrix.ProjectionError("PRIVATE_FOR_TEST"), "convert", "projection"),
+            (MemoryError("PRIVATE_FOR_TEST"), "convert", "memory"),
+            (qualify.duckdb.OutOfMemoryException("PRIVATE_FOR_TEST"), "convert", "memory"),
+            (OSError("PRIVATE_FOR_TEST"), "convert", "io"),
+        ):
             with (
                 mock.patch("urllib.request.urlopen", return_value=self.response()),
-                mock.patch.object(qualify.matrix, "convert", side_effect=effect),
+                mock.patch.object(qualify.matrix, "convert", side_effect=effect) as call,
             ):
                 record = qualify.run_one(self.item, self.plan, self.root)
             self.assertFalse(any(self.root.iterdir()))
             self.assertEqual(record["status"], "failed")
+            call.assert_called_once()
+            self.assertEqual(record["failure_stage"], stage)
+            self.assertEqual(record["failure_type"], kind)
             self.assertNotIn("PRIVATE_FOR_TEST", json.dumps(record))
             self.assertNotIn("unreviewed", record)
+
+    def test_technical_success_keeps_a_public_hold(self):
+        # Exercise the preflight branch with invented bytes. Keep the real projection guard.
+        self.assertNotEqual(self.item["sha256"], qualify.public_projection.DIGEST)
+        with (
+            mock.patch("urllib.request.urlopen", return_value=self.response()),
+            mock.patch.object(qualify.ms, "PUBLIC_SOURCE", self.item["sha256"]),
+            mock.patch.object(
+                qualify.public_projection, "check", wraps=qualify.public_projection.check
+            ) as check,
+        ):
+            record = qualify.run_one(self.item, self.plan, self.root)
+        check.assert_called_once()
+        self.assertEqual(check.call_args.args[1:3], (self.plan, self.item))
+        self.assertEqual(record["status"], "verified")
+        self.assertEqual(record["public_preflight"], {"status": "held"})
+        self.assertFalse(record["publication_verified"])
+        self.assertFalse(record["scientific_admission"])
+        self.assertNotIn("PRIVATE_FOR_TEST", json.dumps(record))
+        self.assertFalse(any(self.root.iterdir()))
+
+    def test_shard_keeps_the_failure_and_checks_the_next_matrix(self):
+        self.item["profile"]["shard"] = "core"
+        blocked = self.item | {"filename": "blocked.gz", "sha256": "a" * 64}
+        plan = self.plan | {"objects": [blocked, self.item]}
+        reserve = qualify.ms.RESERVE
+        required = reserve + 3 * len(self.raw)
+        self.disk.side_effect = [SimpleNamespace(free=n) for n in (required - 1, required, reserve)]
+        with (
+            mock.patch("sys.argv", ["qualify", "--shard", "core"]),
+            mock.patch.dict("os.environ", self.run_env()),
+            mock.patch.object(qualify, "hosted"),
+            mock.patch.object(qualify.ms, "plan", return_value=plan),
+            mock.patch.object(qualify, "verify_metadata") as check,
+            mock.patch.object(qualify.pa, "set_cpu_count"),
+            mock.patch("urllib.request.urlopen", return_value=self.response()) as request,
+            contextlib.redirect_stdout(io.StringIO()) as out,
+        ):
+            self.assertEqual(qualify.main(), 1)
+            plan["objects"] = []
+            with self.assertRaisesRegex(ValueError, "empty_shard"):
+                qualify.main()
+        check.assert_called_once_with([blocked, self.item], plan["hub_revision"])
+        request.assert_called_once()
+        doc = json.loads(out.getvalue())
+        first, second = doc["tables"]
+        self.assertEqual((first["status"], first["failure_stage"]), ("failed", "space"))
+        self.assertEqual(first["source_sha256"], blocked["sha256"])
+        self.assertEqual(
+            (second["status"], second["source_sha256"]), ("verified", self.item["sha256"])
+        )
+        self.assertFalse(doc["participant_publication"])
+        self.assertFalse(doc["scientific_admission"])
+        self.assertNotIn("PRIVATE_FOR_TEST", out.getvalue())
+        self.assertFalse(any(self.root.iterdir()))
+
+    def run_env(self):
+        return {
+            "GITHUB_SHA": "a" * 40,
+            "GITHUB_RUN_ID": "123",
+            "GITHUB_RUN_ATTEMPT": "1",
+            "RUNNER_TEMP": str(self.root),
+        }
 
     def test_metadata_failure_is_sanitized_and_complete(self):
         with (
             mock.patch("sys.argv", ["qualify", "--shard", "core"]),
-            mock.patch.dict(
-                "os.environ",
-                {
-                    "GITHUB_SHA": "a" * 40,
-                    "GITHUB_RUN_ID": "123",
-                    "GITHUB_RUN_ATTEMPT": "1",
-                    "RUNNER_TEMP": str(self.root),
-                },
-            ),
+            mock.patch.dict("os.environ", self.run_env()),
             mock.patch.object(qualify, "hosted"),
             mock.patch.object(
                 qualify, "verify_metadata", side_effect=ValueError("PRIVATE_FOR_TEST")

@@ -400,6 +400,51 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
             self.assertFalse(target.exists())
             lookup.assert_not_called()
 
+    def test_public_study_links_require_source_support_even_without_citations(self):
+        snap = lhg.build_layered_graphrag(ROOT)
+        layer = snap["layers"]["layer_2_study_context"]
+        edge = next(e for e in layer["edges"] if e["relation"] == "in_cohort")
+        first = layer["nodes"][0]
+        other = next(
+            row["id"]
+            for row in layer["evidence"]
+            if row["id"] not in edge["evidence"] + first["evidence"]
+        )
+        node = edge["source"]
+        (hit,) = lhg.hybrid_query(snap, node, mode="identifier")
+        self.assertIn(edge["target"], hit["neighbors"])
+        self.assertNotIn("citations", hit)
+        reason = "Public study evidence differs from the reviewed catalogue"
+        with mock.patch.object(lhg, "STUDY_PLAN_SHA256", "0" * 64):
+            with self.subTest(key="pin"), self.assertRaisesRegex(ValueError, reason):
+                lhg.hybrid_query(snap, node, mode="identifier")
+        trusted_id = snap["snapshot_id"]
+        for record, key, value in (
+            (edge, "evidence", [other]),
+            (edge, "target", node),
+            (first, "evidence", [other]),
+            (layer["evidence"][0], "sha256", "0" * 64),
+            (layer, "edges", list(reversed(layer["edges"]))),
+            (layer, "evidence_count", float(layer["evidence_count"])),
+        ):
+            saved = record[key]
+            record[key] = value
+            snap["snapshot_id"] = lhg._canonical_sha256(
+                {k: snap[k] for k in ("schema_version", "hub_repository", "layers")}
+            )
+            self.assertNotEqual(trusted_id, snap["snapshot_id"])
+            with (
+                self.subTest(key=key, operation="query"),
+                self.assertRaisesRegex(ValueError, reason),
+            ):
+                lhg.hybrid_query(snap, node, mode="identifier")
+            with (
+                self.subTest(key=key, operation="merge"),
+                self.assertRaisesRegex(ValueError, reason),
+            ):
+                lhg.merge_gold_edges(snap, [])
+            record[key] = saved
+
     def test_resealed_search_indices_must_match_the_input_nodes(self):
         for learned in (False, True):
             original = self.learned_snapshot() if learned else lhg.build_layered_graphrag(ROOT)

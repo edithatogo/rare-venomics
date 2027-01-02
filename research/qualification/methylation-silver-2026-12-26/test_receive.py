@@ -103,6 +103,7 @@ class TestReceived(unittest.TestCase):
         self.read = self.enterContext(
             patch.object(receive.projection, "query", return_value=self.expected)
         )
+        self.controls = receive.read_controls
         self.index = self.enterContext(patch.object(receive, "read_controls", return_value=50))
 
     def test_fixed_reader_and_minimized_result(self):
@@ -149,25 +150,75 @@ class TestReceived(unittest.TestCase):
         self.assertFalse(result["participant_measurements"])
         self.assertFalse(result["scientific_admission"])
 
-    def test_actual_table_keys_not_the_catalogue_slug(self):
+    @staticmethod
+    def public_samples():
+        source = receive.projection.public_source(receive.projection.ms.plan())
+        return receive.projection.matrix.samples(
+            source, ["GPL21145"], [[i, i + 17] for i in range(17)]
+        )
+
+    def test_exact_public_sample_linkage(self):
+        samples = self.public_samples()
+        path = Path(self.temp) / "samples.parquet"
         with duckdb.connect() as db:
-            for i, (label, digest, count) in enumerate(
-                [
-                    ("GSE299394", receive.projection.DIGEST, 17),
-                    ("gse299394", receive.projection.DIGEST, 17),
-                    ("GSE299394", "a" * 64, 17),
-                    ("GSE299394", receive.projection.DIGEST, 18),
-                ]
-            ):
-                path = Path(self.temp) / f"samples-{i}.parquet"
-                table = receive.projection.pa.table(
-                    {"dataset_id": [label] * count, "source_sha256": [digest] * count}
-                )
-                pq.write_table(table, path)
-                if i == 0:
-                    receive.check_sample_scope(db, str(path))
-                else:
-                    with self.assertRaisesRegex(ValueError, "Different public source keys"):
+            for valid in (samples, samples.take(list(reversed(range(17))))):
+                pq.write_table(valid, path)
+                receive.check_sample_scope(db, str(path))
+
+    def test_read_controls_requires_pairs_before_index(self):
+        samples = self.public_samples()
+        sample_path = Path(self.temp) / "samples.parquet"
+        index_path = Path(self.temp) / "index.parquet"
+        index = receive.projection.source_index(receive.projection.ms.plan())
+        pq.write_table(index, index_path)
+        # Use real local Parquet queries and skip only HTTP extension setup.
+        with duckdb.connect() as db, patch.object(duckdb, "connect") as connect:
+            remote = connect.return_value.__enter__.return_value
+            remote.read_parquet.side_effect = db.read_parquet
+            pq.write_table(samples, sample_path)
+            self.assertEqual(self.controls(str(index_path), str(sample_path), self.temp), 50)
+            remote.read_parquet.reset_mock()
+            pq.write_table(samples.take([0] * 17), sample_path)
+            with self.assertRaisesRegex(ValueError, "Different public sample linkage"):
+                self.controls(str(index_path), str(sample_path), self.temp)
+            remote.read_parquet.assert_called_once_with(str(sample_path))
+
+    def test_changed_public_sample_table(self):
+        pa = receive.projection.pa
+        samples = self.public_samples()
+
+        def change(name, values, dtype=None):
+            index = samples.schema.get_field_index(name)
+            return samples.set_column(
+                index, name, pa.array(values, type=dtype or samples.schema.field(name).type)
+            )
+
+        positions = samples["source_columns"].to_pylist()
+        swapped = [[2, 20], [3, 19], *positions[2:]]
+        cases = {
+            "missing fields": samples.select(["dataset_id", "source_sha256"]),
+            "extra field": samples.append_column("extra", pa.nulls(17, pa.string())),
+            "missing row": samples.slice(1),
+            "extra row": samples.take([*range(17), 0]),
+            "duplicate row": samples.take([0, *range(16)]),
+            "case": change("dataset_id", ["gse299394"] * 17),
+            "source": change("source_sha256", ["a" * 64] * 17),
+            "ID": change("sample_id", samples["sample_id"].to_pylist()[::-1]),
+            "platform": change("platform", ["unknown"] * 17),
+            "status": change("linkage", ["unpaired_column"] * 17),
+            "partners": change("source_columns", swapped),
+            "channel order": change("source_columns", [[19, 2], *positions[1:]]),
+            "duplicate position": change("source_columns", [[2, 20], *positions[1:]]),
+            "null position": change("source_columns", [[2, None], *positions[1:]]),
+            "column type": change("source_columns", positions, pa.list_(pa.int64())),
+            **{k: change(k, ["x"] + [None] * 16) for k in ("tissue", "condition", "batch")},
+        }
+        path = Path(self.temp) / "samples.parquet"
+        with duckdb.connect() as db:
+            for name, table in cases.items():
+                with self.subTest(case=name):
+                    pq.write_table(table, path)
+                    with self.assertRaises(ValueError):
                         receive.check_sample_scope(db, str(path))
 
     def test_exact_index_in_duckdb(self):

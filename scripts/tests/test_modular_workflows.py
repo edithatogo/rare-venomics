@@ -23,6 +23,7 @@ if str(ROOT / "scripts") not in sys.path:
 
 import a02_supply_chain_audit as a02  # noqa: E402
 import a07_ops_telemetry_audit as a07  # noqa: E402
+import advisory_triage as triage  # noqa: E402
 import factorial_pipeline as fp  # noqa: E402
 import layered_hybrid_graphrag as lhg  # noqa: E402
 
@@ -64,6 +65,46 @@ PYTHON_QUALIFICATION_CALLERS: tuple[tuple[str, str, str, int, bool], ...] = (
 
 
 class TestModularWorkflows(unittest.TestCase):
+    def test_work_package_handoff_to_advisory_triage(self) -> None:
+        cases = ROOT / "research/qualification/advisory-reranker-2026-12-17/cases.json"
+        inputs = triage.prepare_dense_inputs(
+            triage.load_json(cases), ROOT, ROOT / "conductor/triage-candidates.json"
+        )
+        self.assertIsNotNone(inputs)
+        assert inputs is not None
+        corpus, _ = inputs
+        self.assertCountEqual(
+            (row["id"] for row in corpus["documents"] if row["kind"] == "package"),
+            (f"package:{path.stem}" for path in (ROOT / "conductor/work-packages").glob("*.json")),
+        )
+
+    def test_publisher_source_inventory_matches_tracked_modules(self):
+        review_path = ROOT / ".github/opengrep-reviewed-findings.json"
+        inventory = json.loads(review_path.read_bytes())
+        self.assertEqual(inventory["source_path"], "tools/hf-release")
+        tracked = subprocess.check_output(
+            [
+                "git",
+                "ls-files",
+                "-z",
+                "--",
+                "tools/hf-release/*.py",
+                ":(exclude)tools/hf-release/tests/",
+            ],
+            cwd=ROOT,
+            text=True,
+        ).split("\0")
+        expected = {}
+        for name in filter(None, tracked):
+            path = ROOT / name
+            self.assertFalse(path.is_symlink(), name)
+            expected[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.assertTrue(expected)
+        self.assertCountEqual((item["path"] for item in inventory["files"]), expected)
+        for item in inventory["files"]:
+            with self.subTest(path=item["path"]):
+                self.assertEqual(item["sha256"], expected[item["path"]])
+
     def test_consumers_share_exact_handoffs(self) -> None:
         jobs = yaml.safe_load((ROOT / MODULAR_WORKFLOWS[-1]).read_text())["jobs"]
         for producer, first, second in [
@@ -251,6 +292,8 @@ class TestModularWorkflows(unittest.TestCase):
         doc = yaml.safe_load(orch)
         paths = doc.get("on", doc.get(True))["pull_request"]["paths"]
         inputs = {
+            *fp.SOURCE_PATHS,
+            *fp.ep.ENVIRONMENT_PATHS,
             "research/experiments/pipeline.json",
             "scripts/graphrag_snapshot.py",
             "scripts/layered_hybrid_graphrag.py",

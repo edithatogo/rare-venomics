@@ -51,6 +51,12 @@ on:
       artifact:
         description: Immutable artifact containing the verified catalogue bundle
         value: ${{ jobs.discovery.outputs.artifact }}
+      artifact-id:
+        description: ID of the successful producer's immutable ZIP
+        value: ${{ jobs.discovery.outputs.artifact-id }}
+      artifact-digest:
+        description: SHA-256 of the uploaded ZIP
+        value: ${{ jobs.discovery.outputs.artifact-digest }}
 
 permissions:
   contents: read
@@ -150,6 +156,8 @@ jobs:
     timeout-minutes: 45
     outputs:
       artifact: ${{ steps.profile.outputs.artifact }}
+      artifact-id: ${{ steps.bundle.outputs.artifact-id }}
+      artifact-digest: ${{ steps.bundle.outputs.artifact-digest }}
     env:
       CARGO_BUILD_JOBS: '2'
       CARGO_PROFILE_DEV_DEBUG: '0'
@@ -167,7 +175,7 @@ jobs:
           set -euo pipefail
           revision=$(jq -er '.producer_revision | select(test("^[0-9a-f]{40}$"))' research/registries/searchright-catalogue-profile.json)
           printf 'producer_revision=%s\n' "$revision" >> "$GITHUB_OUTPUT"
-          printf 'artifact=searchright-catalogue-%s-%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
+          printf 'artifact=searchright-catalogue-%s-%s-%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
       - name: Check out the exact Searchright producer
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -209,6 +217,7 @@ jobs:
             tools/hf-release/catalogue.py --root . --bundle "$CATALOGUE_WORK/bundle" \
             --source-revision "$SOURCE_REVISION" --receipt "$CATALOGUE_WORK/dry-run.json"
       - name: Retain the exact catalogue bundle
+        id: bundle
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: ${{ steps.profile.outputs.artifact }}

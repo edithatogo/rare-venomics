@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/a07-gliner-shadow.yml
+      - scripts/check_cpu_lock.py
       - scripts/*gliner*.py
       - scripts/tests/*gliner*.py
       - scripts/triage_observer.py
@@ -15,6 +16,7 @@ on:
     branches: [main]
     paths:
       - .github/workflows/a07-gliner-shadow.yml
+      - scripts/check_cpu_lock.py
       - scripts/*gliner*.py
       - scripts/tests/*gliner*.py
       - scripts/triage_observer.py
@@ -62,7 +64,7 @@ jobs:
       - name: Set up the optional model Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: '3.15'
+          python-version: '3.12'
       - name: Set up the pinned resolver
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
@@ -82,7 +84,9 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
+          python -IBS scripts/check_cpu_lock.py tools/triage-gliner/requirements.txt
           uv venv --python python "$RUNNER_TEMP/gliner-runtime"
+          "$RUNNER_TEMP/gliner-runtime/bin/python" -IBS scripts/check_cpu_lock.py tools/triage-gliner/requirements.txt
           uv pip sync --python "$RUNNER_TEMP/gliner-runtime/bin/python" \
             --require-hashes --no-build --torch-backend cpu \
             tools/triage-gliner/requirements.txt

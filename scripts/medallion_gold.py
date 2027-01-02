@@ -503,7 +503,9 @@ def public_prefix(manifest: Record) -> str:
     return PREFIX + ep.sha(manifest["metadata_key"]) + "/" + ep.sha(manifest["content_id"]) + "/"
 
 
-def check_cache(ref: Catalogue, expected: Path, revision: str, content: str, hub: Any) -> None:
+def check_cache(
+    ref: Catalogue, expected: Path, projections: Record, revision: str, content: str, hub: Any
+) -> None:
     """Compare all cache-authoritative bytes to freshly derived, typed expectations."""
     publisher_path = str(ROOT / "tools/hf-release")
     if publisher_path not in sys.path:
@@ -522,6 +524,21 @@ def check_cache(ref: Catalogue, expected: Path, revision: str, content: str, hub
         and gold.digest({k: v for k, v in doc.items() if k != "content_id"}) == content,
         "Gold cache identity",
     )
+    # The variable replay table is specific to the earlier attempt. Only the
+    # four stable table summaries can be compared with this fresh projection.
+    summaries = ep.mapping(doc.get("tables"), set(COLUMNS))
+    same(
+        {name: summaries[name] for name in COLUMNS if name != FAMILIES},
+        projections,
+        "cache table summaries",
+    )
+    stable = {
+        "schema_version": 1,
+        "pyarrow": gold.PYARROW_VERSION,
+        "held_scientific_cells": len(ref.cold["cells"]),
+        "historical_families": len(ref.history),
+    }
+    same({key: doc.get(key) for key in stable}, stable, "cache stable counts and format")
     pins = {row["path"]: row for row in doc["objects"]}
     ep.require(
         len(pins) == len(doc["objects"]) and pins.keys() == set(FILES) - {MANIFEST},
@@ -576,8 +593,8 @@ def prepare_cache(directory: Path, run: Run) -> Record:
             raise ValueError("Gold cache prefix")
         content = ep.sha(folder.path.removeprefix(prefix + "/"))
         with tempfile.TemporaryDirectory() as tmp:
-            ref.write_metadata(Path(tmp))
-            check_cache(ref, Path(tmp), revision, content, hub)
+            projections = ref.write_metadata(Path(tmp))
+            check_cache(ref, Path(tmp), projections, revision, content, hub)
         replacement = directory / "restored-snapshot.json"
         science.save(replacement, ref.complete)
         replacement.replace(snapshot)
@@ -594,7 +611,7 @@ def prepare_cache(directory: Path, run: Run) -> Record:
 
 
 def plan_input(
-    directory: Path, run: Run, ref: Catalogue, expected: Path
+    directory: Path, run: Run, ref: Catalogue, expected: Path, projections: Record
 ) -> tuple[Record, Record, Record | None]:
     proof = None
     ids: list[str] = []
@@ -602,9 +619,7 @@ def plan_input(
         proof = load(directory, "gold-cache.json")
         revision = ep.sha(proof["hub_revision"], 40)
         content = proof["content_id"]
-        if content is not None:
-            check_cache(ref, expected, revision, content, public_hub())
-            ids = ref.eligible
+        ids = ref.eligible if content is not None else []
         same(
             proof,
             {
@@ -620,6 +635,8 @@ def plan_input(
             path.stat().st_size <= gold.MAX_INDEX_BYTES and path.read_bytes() == ep.canonical(ids),
             "cache cell list",
         )
+        if content is not None:
+            check_cache(ref, expected, projections, revision, content, public_hub())
     snapshot = ref.complete if ids else ref.start
     same(load(directory, "graphrag-snapshot.json"), snapshot, "graph handoff")
     plan = fp.plan_factorial_cells(
@@ -917,7 +934,7 @@ def build(
     ref = catalogue(graph_dir, run)
     output.mkdir()
     projections = ref.write_metadata(output)
-    snapshot, plan, cache = plan_input(graph_dir, run, ref, output)
+    snapshot, plan, cache = plan_input(graph_dir, run, ref, output, projections)
     metadata = receive_metadata(metadata_dir, run, snapshot, plan, ref)
     verified, families = receive_science(scientific_dir, run, plan, ref)
     projections[FAMILIES] = write_table(output, FAMILIES, families)

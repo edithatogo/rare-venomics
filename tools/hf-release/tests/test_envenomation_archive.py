@@ -522,7 +522,17 @@ class SourceBoundCoverageTests(unittest.TestCase):
             }
             for release in registered.releases
         }
-        self.assertEqual(len(registered.releases), 67)
+        registry = root / "research/registries/dataset-backup-inventory.json"
+        inventory = json.loads(registry.read_bytes())
+        frozen = json.loads((root / inventory["source_dispositions"]).read_bytes())
+        reviewed = (
+            frozen["registered_releases"] + inventory["disposition_index"]["additional_releases"]
+        )
+        self.assertGreaterEqual(len(reviewed), 67)
+        self.assertCountEqual(
+            [(r.id, r.path, pipeline.digest(r.content)) for r in registered.releases],
+            [(r["id"], r["manifest"], r["manifest_sha256"]) for r in reviewed],
+        )
         self.assertNotIn("2026-12-27-pxd016503-originals", gate.HOSTED_MANIFESTS)
         self.assertNotIn("2026-12-27-pxd016503-originals", {r.id for r in registered.releases})
         grouped_ids = {group["release_id"] for group in grouped_map["groups"]}

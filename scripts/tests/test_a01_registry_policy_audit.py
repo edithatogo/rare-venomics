@@ -6,6 +6,7 @@ import contextlib
 import hashlib
 import io
 import json
+import shlex
 import sys
 import tempfile
 import unittest
@@ -601,6 +602,61 @@ class TestRulesetValidator(unittest.TestCase):
 
 
 class TestCliAndControls(unittest.TestCase):
+    def test_generated_command_replays_original_day_without_touching_history(self) -> None:
+        for snapshot in (False, True):
+            with self.subTest(snapshot=snapshot), tempfile.TemporaryDirectory() as tmp:
+                base = Path(tmp)
+                repo = _make_clean_repo(base)
+                first, replay = base / "first", base / "fresh results"
+                rules = base / "current rules.json"
+                rules.write_text(json.dumps(_make_valid_ruleset()), encoding="utf-8")
+                receipt, code = audit.run_audit_repo(
+                    repo, first, audit_date="2028-02-29", ruleset_json=rules if snapshot else None
+                )
+                self.assertEqual(code, 0)
+                readme = (first / "README.md").read_text(encoding="utf-8")
+                self.assertTrue(all(len(line) <= 80 for line in readme.splitlines()))
+                command = readme.split("```sh\n")[1].split("```")[0]
+                self.assertNotIn("--overwrite", command)
+                self.assertNotIn("2026-12-15", command)
+                self.assertNotIn(rules.name, command)
+                args = shlex.split(command.replace("\\\n", " "))[2:]
+                self.assertEqual(args[args.index("--audit-date") + 1], receipt["audit_date"])
+                target = args.index("--out-dir") + 1
+                self.assertTrue(args[target].startswith("${AUDIT_OUT:?"))
+                args[target] = str(replay)
+                self.assertEqual("--ruleset-json" in args, snapshot)
+                if snapshot:
+                    option = args.index("--ruleset-json") + 1
+                    self.assertTrue(args[option].startswith("${RULESET_JSON:?"))
+                    args[option] = str(rules)
+                with contextlib.chdir(repo), contextlib.redirect_stdout(io.StringIO()):
+                    self.assertEqual(audit.main(args), 0)
+                for name in ("receipt.json", "review.json", "README.md"):
+                    self.assertEqual((first / name).read_bytes(), (replay / name).read_bytes())
+
+    def test_invalid_replay_day_writes_nothing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = _make_clean_repo(Path(tmp))
+            for i, bad in enumerate(("2027-02-29", "20270101", "2027-01-01\n--overwrite")):
+                out = Path(tmp, f"unused-{i}")
+                with self.subTest(bad=bad), contextlib.redirect_stderr(io.StringIO()):
+                    self.assertEqual(
+                        audit.main(
+                            [
+                                "audit-repo",
+                                "--repo-root",
+                                str(repo),
+                                "--audit-date",
+                                bad,
+                                "--out-dir",
+                                str(out),
+                            ]
+                        ),
+                        2,
+                    )
+                    self.assertFalse(out.exists())
+
     def test_audit_repo_cli_with_and_without_ruleset_and_overwrite(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

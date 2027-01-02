@@ -73,8 +73,20 @@ class TestMedallionLiveChecks(unittest.TestCase):
                 "layers": no_files["layers"],
             }
         )
-        with self.assertRaisesRegex(ValueError, "No public immutable HF file nodes"):
-            mlc.verify_hf_range_read(no_files, opener=fake_ok)
+        opener = mock.Mock(side_effect=AssertionError("unexpected range read"))
+        with self.assertRaisesRegex(ValueError, "study evidence"):
+            mlc.verify_hf_range_read(no_files, opener=opener)
+
+        # An unchanged source with no public files still reaches the selection check.
+        catalogue = lhg._study_context(ROOT)
+        for node in catalogue["nodes"]:
+            if node["kind"] == "file":
+                node["attrs"]["access"] = "restricted"
+        with mock.patch.object(lhg, "_study_context", return_value=catalogue):
+            restricted = lhg.build_layered_graphrag(ROOT)
+            with self.assertRaisesRegex(ValueError, "No public immutable HF file nodes"):
+                mlc.verify_hf_range_read(restricted, opener=opener)
+        opener.assert_not_called()
 
     def test_range_requires_server_proof(self) -> None:
         snap = lhg.build_layered_graphrag(ROOT)

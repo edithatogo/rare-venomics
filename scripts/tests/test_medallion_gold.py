@@ -750,6 +750,107 @@ class GoldCatalogueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "public Gold rows"):
             m.verify_public(self.out, revised)
 
+    def test_cache_summaries_must_agree_with_the_rebuilt_tables_before_reuse(self):
+        self.stage()
+        m.prepare_cache(self.g, RUN)
+        original = self.build()
+        cold = self.out
+        graph_path = self.g / "graphrag-snapshot.json"
+        initial = graph_path.read_bytes()
+        ref = m.catalogue(self.g, RUN)
+
+        def reset():
+            graph_path.write_bytes(initial)
+            for name in ("gold-cache.json", "existing-cells.json"):
+                (self.g / name).unlink(missing_ok=True)
+
+        def install(doc):
+            doc.pop("content_id")
+            doc["content_id"] = m.gold.digest(doc)
+            write_json(cold / m.MANIFEST, doc)
+            self.hub.install(doc, cold)
+
+        # A cache entry under an older key does not authorize any current reuse.
+        reset()
+        old = {**original, "metadata_key": "f" * 64}
+        install(old)
+        self.hub.read.clear()
+        miss = m.prepare_cache(self.g, RUN)
+        self.assertIsNone(miss["content_id"])
+        self.assertEqual(miss["reused_cells"], 0)
+        self.assertEqual(self.hub.read, [])
+        self.assertEqual(graph_path.read_bytes(), initial)
+
+        # Leave all payloads unchanged. Give each stale summary its own valid content ID.
+        stale = []
+        with patch.object(m, "catalogue", return_value=ref):
+            for field, key, value in (
+                (m.SILVER, "rows", 13),
+                (m.BRONZE, "rows", 6),
+                (m.STUDIES, "logical_rows_sha256", "0" * 64),
+                (m.INDEX, "status_counts", {"metadata_completed": 450}),
+                (None, "held_scientific_cells", 449),
+                (None, "historical_families", True),
+                (None, "schema_version", True),
+                (None, "pyarrow", "0.0.0"),
+            ):
+                with self.subTest(table=field, field=key):
+                    reset()
+                    changed = copy.deepcopy(original)
+                    target = changed["tables"][field] if field else changed
+                    target[key] = value
+                    install(changed)
+                    scope = "table summaries" if field else "stable counts and format"
+                    reason = f"Gold cache {scope} differs"
+                    stale.append((key, changed, reason))
+                    with self.assertRaisesRegex(ValueError, reason):
+                        m.prepare_cache(self.g, RUN)
+                    self.assertEqual(graph_path.read_bytes(), initial)
+                    self.assertFalse((self.g / "gold-cache.json").exists())
+                    self.assertFalse((self.g / "existing-cells.json").exists())
+
+        reset()
+        install(copy.deepcopy(original))
+        receipt = m.prepare_cache(self.g, RUN)
+        self.assertEqual(receipt["reused_cells"], 41)
+        # Supply a valid warm plan so that a failure cannot come from stale cold inputs.
+        restored = m.load(self.g, graph_path.name)
+        ids = json.loads((self.g / "existing-cells.json").read_bytes())
+        warm = m.fp.plan_factorial_cells(
+            restored, m.fp.load_analysis_tranches(), existing_cell_ids=set(ids)
+        )
+        self.assertEqual(warm["shards"], [])
+        shutil.rmtree(self.meta)
+        shutil.rmtree(self.science)
+        self.stage(warm, restored)
+        # The receiving build must check again, even with a complete local ID list.
+        prior = {**receipt, "metadata_key": old["metadata_key"], "content_id": old["content_id"]}
+        for case, proof, cells, reason in (
+            ("prior key", prior, ids, "Gold cache receipt differs"),
+            ("missing cell", receipt, ids[1:], "cache cell list"),
+        ):
+            with self.subTest(reconstruction=case):
+                self.out = self.dir / case
+                write_json(self.g / "gold-cache.json", proof)
+                write_json(self.g / "existing-cells.json", cells)
+                with patch.object(m, "public_hub", return_value=self.hub) as client:
+                    with self.assertRaisesRegex(ValueError, reason):
+                        self.build()
+                    client.assert_not_called()
+                self.assertFalse((self.out / m.MANIFEST).exists())
+        write_json(self.g / "existing-cells.json", ids)
+
+        with patch.object(m, "catalogue", return_value=ref):
+            for i, (key, changed, reason) in enumerate(stale):
+                with self.subTest(reconstruction=key, case=i):
+                    install(changed)
+                    proof = {**receipt, "content_id": changed["content_id"]}
+                    write_json(self.g / "gold-cache.json", proof)
+                    self.out = self.dir / f"recheck-{i}"
+                    with self.assertRaisesRegex(ValueError, reason):
+                        self.build()
+                    self.assertFalse((self.out / m.MANIFEST).exists())
+
     def test_public_report_selection_and_original_receipts_are_both_pinned(self):
         with (
             patch.object(m, "REPORTS_SHA256", "8" * 64),

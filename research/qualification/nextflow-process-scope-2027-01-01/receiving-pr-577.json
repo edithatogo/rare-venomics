@@ -1,0 +1,153 @@
+{
+  "repository": "edithatogo/rare-venomics",
+  "package": "WP-T07-PERFORMANCE-RUST-01",
+  "pull_request": 577,
+  "branch": "fix/observe-nextflow-process-scope-20270101",
+  "base": "236918c7489f83d39a0a4dd34d83a59a4f3df7f8",
+  "head": "de90faf7facbfcaaa18859b94262563d9fa39b2e",
+  "test_merge": "f214d90c47734f0b348e09d4234f5e7d1ee5a665",
+  "receiving_main": "c480f627ff6bf93b58c3bddc5af7a5d94b86b517",
+  "merged_at": "2027-01-01T23:31:38Z",
+  "tree": "2a33f431f13e7f49439ded71b1d7f60ff76d4327",
+  "changed_blobs_matched": 9,
+  "full_patch_sha256": "2ec4f1016168f64ea41f9d1bdb3c8c28e598439f6466a2420efbeb1042cc7211",
+  "verification_source_sha256": "a97513ed5494db8ab0520e0e344821133c666b33157af6570f56078925ad55c5",
+  "pr_strict": {
+    "run": 53214772583,
+    "attempt": 1,
+    "artifact": 18431916980,
+    "zip_sha256": "eefc54b113d82b379119f9eca0920da3e601c7d34b18553d2fb3d2a8666c1bb7",
+    "checks": 44,
+    "tests": {
+      "harness-tests": {
+        "skipped": 5,
+        "tests": 4095
+      },
+      "publisher-tests": {
+        "skipped": 0,
+        "tests": 821
+      }
+    }
+  },
+  "main_strict": {
+    "run": 53216718075,
+    "attempt": 1,
+    "artifact": 18432474881,
+    "zip_sha256": "279005121d9e45d461e6d83a935ad657f9749a3e6416ddc16d1f7d6520103248",
+    "checks": 44,
+    "tests": {
+      "harness-tests": {
+        "skipped": 5,
+        "tests": 4095
+      },
+      "publisher-tests": {
+        "skipped": 0,
+        "tests": 821
+      }
+    }
+  },
+  "main_publisher": {
+    "run": 53216718080,
+    "attempt": 1,
+    "artifacts": {
+      "bronze-reconciliation": {
+        "artifact": 18434380177,
+        "zip_sha256": "25bcc3d4029fa9984be87345cdaf7c4d98452276d46b7c2326b62847fe6651f2"
+      },
+      "hf-experiment-pipeline": {
+        "artifact": 18433716479,
+        "zip_sha256": "f2d982735ae7fe73c504f6d1ccf91f7467139fe7511979b0c58f1b57fb8cc580"
+      },
+      "publisher-strict-gate": {
+        "artifact": 18432946723,
+        "zip_sha256": "4e328d5940a77faae1abc313facc2efe131f303ecc52a7a092aabd9f05c21f04"
+      }
+    }
+  },
+  "scope": {
+    "scientific_admission": false,
+    "participant_value_release_authorized": false,
+    "milestones_promoted": [],
+    "synthetic_only": true,
+    "empirical_inputs": false,
+    "performance_accepted": false,
+    "benchmark_days_added": 0
+  },
+  "initial": {
+    "head": "902dd308e8f799f0d132b0bf65f385202e8649e8",
+    "tree": "dd9452926aba23f0e1f62b37f0223848e50aa12a",
+    "test_merge": "e8bd6719c471d70a3cdc7f1c9e3f674a24e06b88",
+    "strict": {
+      "run": 53212718052,
+      "attempt": 1,
+      "artifact": 18432160123,
+      "zip_sha256": "a77766f45642c72add3fbddc89a983da329c8737e16fa8b7d4ad55b3a457d2e8",
+      "checks": 44,
+      "tests": {
+        "harness-tests": {
+          "skipped": 5,
+          "tests": 4095
+        },
+        "publisher-tests": {
+          "skipped": 0,
+          "tests": 821
+        }
+      }
+    },
+    "nextflow": {
+      "run": 53212718042,
+      "attempt": 1,
+      "job": 164785089909,
+      "artifact": 18430623666,
+      "zip_bytes": 8119,
+      "zip_sha256": "966d3fb3a39643f9aea154ba2088c42fb3b93b76cac9fdd6906b1fd8d090dd49",
+      "identity_sha256": "742fc5ce3ba69da769eb7171e119981d563c1dca3e3e0d7f9781b0c3ba8cea35",
+      "report_sha256": "ff79bb331d0dd20c20d69fec5c6860a660989a57f7aa333fc2204bd5ae19801e"
+    }
+  },
+  "review": {
+    "field": "pull_request",
+    "unchanged_files": 8,
+    "bound_to": 577,
+    "scope": "Only the current PR number changed. The two synthetic drivers and their inputs are identical."
+  },
+  "nextflow": {
+    "pull_request": {
+      "run": 53214772497,
+      "attempt": 1,
+      "job": 164791591664,
+      "artifact": 18431367370,
+      "zip_bytes": 8123,
+      "zip_sha256": "891fd9f6519c2284e53e368c43028737dfc047ad445ab4a6cdda84506e36467d",
+      "identity_sha256": "159e3264c86a28bfb9dbcbd1bae8a749d388ae726d3bee87761391294b18a729",
+      "report_sha256": "201d4d3e87c919081e5211b77e3c759dfef2994b688021c8c63cfd8c6d84401e"
+    },
+    "main": {
+      "run": 53216718101,
+      "attempt": 1,
+      "job": 164797726730,
+      "artifact": 18432322014,
+      "zip_bytes": 8096,
+      "zip_sha256": "27ef26cbc6d2c0f6989fb75e7fbedfe8d494bde0e511af11652283964a6e0d86",
+      "identity_sha256": "4550e1f022f600badb7897533293b5ad03237584c03b5cf19eb63b6db0b7c45e",
+      "report_sha256": "67433490b00bb259b4ed0657b974dd7d10f17bb1af79ff465862aa870478054a"
+    },
+    "tracked_files": 17,
+    "runtime_inputs": 14,
+    "calls_per_run": 8,
+    "expected_stops_per_run": 3,
+    "alterations_rejected_per_run": 14,
+    "table_sha256": {
+      "glycomics": {
+        "feature_entity_map": "7dcff60d18e258a516da21afe5cd6a6b45aa4c648281925314e5e787e82df7ea",
+        "features": "a193c27246b043d3e4a8152703471df6228e48925f4f95c74819af9c08eeb6cf",
+        "sample_metadata": "890ec89a5d1ed136694013c10661ee82a3bc11a412aabba5d79a9e108e8eb70a"
+      },
+      "methylation": {
+        "feature_entity_map": "8cab3b8f29ca30d82b4d3f56f38830edb70fc51529716d36cf38bba75e506a52",
+        "features": "91a2e4608733662f4ee45e94da19ccc6fd7c6ca57ddafd5dd48c6da310cefbe2",
+        "sample_metadata": "607fa7c0e4bcee703fc999452362b6a7d061449c73f4fd667984800e4b72b7d2"
+      }
+    }
+  }
+}

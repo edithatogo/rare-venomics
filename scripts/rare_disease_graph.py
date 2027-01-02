@@ -27,6 +27,11 @@ def _hash(value: object) -> str:
     return ep.digest(ep.canonical(value))
 
 
+def _same_json(left: object, right: object) -> bool:
+    """Reject both shape drift and equal-valued substitutions such as True for 1."""
+    return left == right and ep.canonical(left) == ep.canonical(right)
+
+
 def _public_graph(root: Path) -> core.ValidatedGraph:
     return core.validate_graph(sources.build_public_graph(root), root)
 
@@ -236,12 +241,12 @@ def validate_graph(graph: Record, root: Path = ROOT) -> core.ValidatedGraph:
         "catalogue inventory content or source revision differs",
     )
     ep.require(
-        graph["catalogue_bindings"] == _catalogue_bindings(inventory, checked),
+        _same_json(graph["catalogue_bindings"], _catalogue_bindings(inventory, checked)),
         "catalogue bindings differ from retained inventory",
     )
     ep.require(
         graph["typed_graph"] == checked.document
-        and graph["typed_graph_sha256"] == _hash(checked.document)
+        and _hash(graph["typed_graph"]) == graph["typed_graph_sha256"] == _hash(checked.document)
         and graph["projection_plan_sha256"]
         == ep.digest(ep.regular(root, sources.PLAN).read_bytes()),
         "typed graph source projection differs",
@@ -290,6 +295,7 @@ def study_definitions(root: Path = ROOT) -> Record:
     ep.require(
         {stage["id"] for stage in stages} == set(CANONICAL_STAGES), "canonical stages missing"
     )
+    ep.require(len(stages) == len(CANONICAL_STAGES), "duplicate canonical stage")
     return {
         "schema_version": 1,
         "stages": stages,
@@ -349,6 +355,40 @@ def project_rows(graph: core.ValidatedGraph, spec: Record, stage_id: str) -> lis
 def prepare_study(graph: Record, definition: Record, root: Path = ROOT) -> Record:
     """Adapt shared projection diagnostics to the existing per-stage output API."""
     checked = validate_graph(graph, root)
+    return _prepare_study(graph, definition, checked, study_definitions(root))
+
+
+def prepare_studies(graph: Record, definitions: Record, root: Path = ROOT) -> Record:
+    """Share one validated public projection only within this complete catalogue visit."""
+    checked = validate_graph(graph, root)
+    revision = graph["graph_revision"]
+    canonical = study_definitions(root)
+    expected = _hash(canonical)
+    ep.require(_hash(definitions) == expected, "study definitions differ from canonical inputs")
+    designs = {
+        stage["id"]: _prepare_study(graph, stage, checked, canonical)
+        for stage in definitions["stages"]
+    }
+    # Detect changed inputs or shared in-memory indexes before returning any design.
+    fresh = validate_graph(graph, root)
+    ep.require(
+        graph["graph_revision"] == revision
+        and _same_json(
+            (checked.document, checked.nodes, checked.outgoing),
+            (fresh.document, fresh.nodes, fresh.outgoing),
+        ),
+        "public graph changed during preparation",
+    )
+    ep.require(
+        _hash(definitions) == expected == _hash(study_definitions(root)),
+        "study definitions changed during preparation",
+    )
+    return designs
+
+
+def _prepare_study(
+    graph: Record, definition: Record, checked: core.ValidatedGraph, canonical: Record
+) -> Record:
     stage_id = definition["id"]
     ep.require(stage_id in CANONICAL_STAGES, "unknown canonical study stage")
     ep.require(
@@ -360,11 +400,9 @@ def prepare_study(graph: Record, definition: Record, root: Path = ROOT) -> Recor
         definition["source"]["projection_plan_sha256"] == graph["projection_plan_sha256"],
         "projection plan binding differs",
     )
-    canonical_definition = next(
-        stage for stage in study_definitions(root)["stages"] if stage["id"] == stage_id
-    )
+    canonical_definition = next(stage for stage in canonical["stages"] if stage["id"] == stage_id)
     ep.require(
-        definition == canonical_definition,
+        _same_json(definition, canonical_definition),
         "study definition differs from canonical Conductor and projection inputs",
     )
     result: Record = {

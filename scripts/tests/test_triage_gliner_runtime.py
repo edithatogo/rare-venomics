@@ -27,8 +27,24 @@ def git_blob(payload):
     ).hexdigest()
 
 
+class GLiNERInterpreterTests(unittest.TestCase):
+    def test_python_for_the_model_job(self):
+        # Strict runs the offline suite with the publisher's separate Python.
+        # The dedicated job uses this interpreter for its isolated environment.
+        if os.environ.get("GITHUB_JOB") == "gliner-cpu":
+            runtime.require_model_python()
+        for version in ("3.12.0", "3.12.16"):
+            with (
+                self.subTest(version=version),
+                patch.object(runtime.platform, "python_version", return_value=version),
+            ):
+                runtime.require_model_python()
+
+
 class TriageGLiNERRuntimeTests(unittest.TestCase):
     def setUp(self):
+        # Keep synthetic CPU fixtures independent of the test harness Python.
+        self.enterContext(patch.object(runtime.platform, "python_version", return_value="3.12.16"))
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.directory = Path(temporary.name)
@@ -193,6 +209,24 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
             with self.subTest(contract=contract):
                 with self.assertRaises(runtime.RuntimeFailure):
                     runtime.verify_assets(self.model_dir, contract)
+
+    def test_incompatible_python_stops_before_download_or_inference(self):
+        destination = self.directory / "uncreated"
+        for version in ("3.11.9", "3.12.0rc1", "3.13.0", "3.15.2", "3.120.0"):
+            with (
+                self.subTest(version=version),
+                patch.object(runtime.platform, "python_version", return_value=version),
+                patch.object(runtime.urllib.request, "urlopen") as download,
+                patch.object(runtime, "_load_model") as load,
+            ):
+                with self.assertRaisesRegex(runtime.RuntimeFailure, "^model_requires_python_3_12$"):
+                    runtime.fetch_assets(destination, self.contract)
+                self.assertFalse(destination.exists())
+                download.assert_not_called()
+                with self.assertRaisesRegex(runtime.RuntimeFailure, "^model_requires_python_3_12$"):
+                    runtime.predict([self.title], self.model_dir, self.contract)
+                load.assert_not_called()
+                self.assertEqual(len(runtime.verify_assets(self.model_dir, self.contract)), 5)
 
     def test_fetch_uses_five_fixed_immutable_urls_and_reuses_verified_files(self):
         destination = self.directory / "downloaded"
@@ -535,6 +569,17 @@ native.fflush(None)
             self.assertEqual(runtime.main(["verify", *arguments]), 0)
             self.assertEqual(runtime.main(["fetch", *arguments]), 0)
         self.assertNotIn("synthetic bytes", output.getvalue())
+        with (
+            patch.object(runtime.platform, "python_version", return_value="3.15.2"),
+            redirect_stdout(io.StringIO()) as blocked_output,
+            redirect_stderr(io.StringIO()) as blocked_errors,
+        ):
+            self.assertEqual(runtime.main(["fetch", *arguments]), 2)
+            self.assertEqual(blocked_output.getvalue(), "")
+            self.assertEqual(
+                blocked_errors.getvalue(), "triage_gliner_runtime: asset_operation_failed\n"
+            )
+            self.assertEqual(runtime.main(["verify", *arguments]), 0)
         contract_path.write_text("SOURCE_SECRET", encoding="utf-8")
         errors = io.StringIO()
         with redirect_stderr(errors):

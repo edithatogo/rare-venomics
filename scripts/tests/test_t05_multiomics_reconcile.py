@@ -40,6 +40,31 @@ def make_result(url: str, body_bytes: bytes, status: int = 200) -> t05.FetchResu
 
 
 class T05ReconcileTests(unittest.TestCase):
+    def test_reviewed_membership_matches_the_registered_catalogue(self):
+        folder = t05.ROOT / "research/releases/2026-12-08-catalogue-refresh"
+        manifest = json.loads((folder / "manifest.json").read_bytes())
+        (entry,) = [o for o in manifest["objects"] if o["path_in_repo"].endswith("/assays.jsonl")]
+        data = (folder / "tables/assays.jsonl").read_bytes()
+        self.assertEqual(hashlib.sha256(data).hexdigest(), entry["sha256"])
+        parents = {
+            series: parent for _, meth, rna, parent in t05.COHORT_PAIRS for series in (meth, rna)
+        }
+        memberships = {gse: set() for gse in parents}
+        for line in data.splitlines():
+            row = json.loads(line)
+            series = row["dataset_accession"]
+            if series in memberships:
+                self.assertEqual(set(row["source_series_memberships"]), {series, parents[series]})
+                memberships[series].add(row["assay_accession"])
+        self.assertEqual({g: len(v) for g, v in memberships.items()}, t05.EXPECTED_GSM_TOTALS)
+        self.assertEqual(
+            {
+                g: hashlib.sha256(b"".join((x + "\n").encode() for x in sorted(ids))).hexdigest()
+                for g, ids in memberships.items()
+            },
+            t05.EXPECTED_GSM_MEMBERSHIP,
+        )
+
     def test_distinct_source_totals_gate_the_overlap_for_each_arm(self):
         baseline = json.loads(
             (t05.ROOT / t05.OUT_DIR_DEFAULT / "pairing-reconciliation.json").read_bytes()
@@ -52,8 +77,21 @@ class T05ReconcileTests(unittest.TestCase):
         self.assertEqual(
             series, {"GSE191276": 7, "GSE191274": 25, "GSE152427": 57, "GSE152421": 36}
         )
+        # Use a separate fixture reference. These invented links never use real assay IDs.
+        pins = {}
+        for n, (gse, count) in enumerate(series.items()):
+            lines = sorted(f"GSM{n * 100 + i}\n" for i in range(1, count + 1))
+            pins[gse] = hashlib.sha256("".join(lines).encode()).hexdigest()
         for changed in series:
-            for case in ("expected", "extra", "missing", "duplicate", "missing_link"):
+            for case in (
+                "expected",
+                "reordered",
+                "substituted",
+                "extra",
+                "missing",
+                "duplicate",
+                "missing_link",
+            ):
                 with (
                     self.subTest(changed=changed, case=case),
                     tempfile.TemporaryDirectory() as work,
@@ -65,7 +103,11 @@ class T05ReconcileTests(unittest.TestCase):
                         gse = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["acc"][0]
                         ids = list(range(1, series[gse] + 1))
                         if changed == gse:
-                            if case == "extra":
+                            if case == "reordered":
+                                ids.reverse()
+                            elif case == "substituted":
+                                ids[-1] = len(ids) + 1
+                            elif case == "extra":
                                 ids.append(len(ids) + 1)
                             elif case == "missing":
                                 ids.pop()
@@ -82,16 +124,19 @@ class T05ReconcileTests(unittest.TestCase):
                         return make_result(url, "".join(records).encode())
 
                     folder = Path(work) / "out"
-                    t05.run_reconciliation(Path(work), out_dir=folder, fetcher=fetch)
+                    with patch.dict(t05.EXPECTED_GSM_MEMBERSHIP, pins):
+                        t05.run_reconciliation(Path(work), out_dir=folder, fetcher=fetch)
                     raw = (folder / "pairing-reconciliation.json").read_text(encoding="utf-8")
                     summary = (folder / "README.md").read_text(encoding="utf-8")
                     self.assertNotRegex(raw + summary, r"GSM[0-9]|SAMN[0-9]")
                     self.assertEqual(
-                        "Review required" in summary, case in {"extra", "missing", "duplicate"}
+                        "Review required" in summary,
+                        case in {"extra", "missing", "duplicate", "substituted"},
                     )
                     for row, original in zip(json.loads(raw)["cohorts"], baseline, strict=True):
                         drift = False
                         partial = False
+                        substituted = False
                         for arm in ("methylation", "rna"):
                             gse = original[f"{arm}_gse"]
                             self.assertEqual(row[f"{arm}_gse"], gse)
@@ -102,6 +147,11 @@ class T05ReconcileTests(unittest.TestCase):
                                 delta = 1 if case == "extra" else -1
                             missing = gse == changed and case == "missing_link"
                             partial |= missing
+                            substituted |= gse == changed and case == "substituted"
+                            self.assertIs(
+                                row[f"{arm}_membership_match"],
+                                not (delta or (gse == changed and case == "substituted")),
+                            )
                             self.assertEqual(row[f"{arm}_gsm_count"], series[gse] + delta)
                             self.assertEqual(
                                 row[f"{arm}_gsms_with_biosample"],
@@ -109,7 +159,7 @@ class T05ReconcileTests(unittest.TestCase):
                             )
                         shared = int(original["cohort"] == "ADNP")
                         self.assertIs(row["source_total_review_required"], drift)
-                        held = drift or partial
+                        held = drift or partial or substituted
                         self.assertEqual(row["observed_shared_biosample_count"], shared)
                         self.assertEqual(row["shared_biosample_count"], None if held else shared)
                         if held:
@@ -171,7 +221,7 @@ class T05ReconcileTests(unittest.TestCase):
             pairing = json.loads(
                 (out_dir / "pairing-reconciliation.json").read_text(encoding="utf-8")
             )
-            self.assertEqual(pairing["schema_version"], 3)
+            self.assertEqual(pairing["schema_version"], 4)
             for row, count, state in zip(
                 pairing["cohorts"], (0, 1), ("unknown", "observed_shared_partial"), strict=True
             ):

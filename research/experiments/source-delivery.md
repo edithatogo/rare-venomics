@@ -95,6 +95,134 @@ The Kabuki clinical critical path remains with T01/T07/T02. Broader source
 preservation must not become a prerequisite for final assay adjudication,
 production-method qualification, protocol freeze or cohort admission.
 
+## How a new approval reaches Bronze
+
+In the same review, add the exact release and manifest hash to
+[the registered plan](pipeline.json) and its matching disposition to
+[`disposition_index.additional_releases`](../registries/dataset-backup-inventory.json).
+Specify `mode` on every entry. Use `publish` without a revision for approved
+new bytes or `reuse` with the full, nonzero Hub commit for existing bytes.
+Record the object count and the number of paths under `bronze/`. Keep the
+historical dispositions intact. A storage-only approval uses an empty
+`consumer_stages` list. A search hit, a manifest on disk or an issue decision
+alone leaves the publisher selection unchanged.
+
+Check the files that depend on the new registration. The current
+[study catalogue](../study-evidence/studies.json) records the SHA-256 of
+the plan and other sources. Update each changed current record, including
+the plan. Review the changes before updating `STUDY_PLAN_SHA256` in the
+[GraphRAG reader](../../scripts/layered_hybrid_graphrag.py) to match the
+catalogue. Keep historical snapshots and their original checksums intact.
+
+Refresh the matching evidence in the active work packages. T09 records
+the plan, inventory, study catalogue and reader. T08 also records the
+reader. Check the actual paths on the receiving branch for any additional
+references. Run the [deep checks](../../AGENTS.md#verify-and-receive)
+before and after the change. A changed input invalidates derived results
+that depend on it. Preserve the earlier receipts and verify the new outputs.
+
+### Preparing a storage-only registration for review
+
+For a reviewed new Bronze release, run the following from the repository root.
+Use the ID and manifest SHA-256 from the source review. Repeat `--add` in the
+desired order to prepare a batch. Each approval must cover redistribution of
+the entire manifest, including metadata, support files and originals, to
+the public dataset `edithatogo/rare-omics-atlas`. Keep participant values
+and other restricted material out of the public route.
+
+```sh
+review_file="$(mktemp)"
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/bronze_registration.py \
+  --add "$release_id" "$manifest_sha256" "$owner_milestone" > "$review_file" &&
+  git apply --check "$review_file"
+```
+
+The command prints a proposed diff. It reads the named manifests and current
+controls offline. It never writes the checkout, fetches payloads or calls
+the Hub. A declaration of `release_registered: true` or
+`preparation_status: source_qualified_awaiting_publication` makes the
+manifest eligible for this check. Only a completed source review authorises
+the proposal. Check for changed terms, withdrawn decisions and disclosure
+risks again before integration. The profile's `pending_review` field records
+preparation status. The protected review must precede merging the proposed
+publisher allowlist entry. Use the existing storage owner (`T09.hf_publication`,
+`T09.complete_dataset_backup`, `V01.source_metadata` or
+`V02.animal_evidence`). Reuse of existing bytes, nonempty consumer lists,
+source-specific acquisition rules or different owner scopes need their
+existing review path.
+
+The study selector also checks object accessions. The command refuses a
+manifest that shares an accession with an active study role, even when its
+consumer list is empty. Review those changes with the study owner.
+The study planner reads every registered manifest before it selects
+objects. Each manifest and the resulting plan must fit its 4 MiB limit.
+The publisher checks the 2 MiB inventory limit for input provenance and
+output manifests before uploading them. These bounds apply to JSON
+records. Source archives have separate checks.
+
+Give each download its own cache file. Check directory names as well as
+file names across the old and proposed manifests. References to one local
+source must agree on the exact path, byte count and SHA-256. The publisher
+verifies the actual bytes separately. Its historical GitHub repository URL
+must still resolve to the current source repository and revision.
+
+Inspect the diff alongside the approved release files. Include them in
+the same review. Check the object and disposition counts and every changed
+digest. Review the versioned planning catalogue, its receipt and the new
+publisher allowlist entry together. The observation, cohort file identities
+and study definitions must stay unchanged. The planning workflow and its
+documented command must select the same catalogue by path and hash. Retain
+the previous versions to verify older runs. Run the full before and after
+checks and confirm the publication and inventory receipts on main.
+A generated proposal grants no publication or scientific permission.
+
+### Receiving the approved registration
+
+The standard publisher reads the whole plan on eligible pushes to main and
+on its six-hour schedule. It requires passing Strict checks for the current
+main revision. No manual dispatch is needed. A publish entry can add verified
+bytes. A reuse entry checks its pinned revision. The separate hosted archive
+selection remains limited to its reviewed preservation releases.
+
+The catalogue and assurance jobs pass the uploaded artifact ID, name and
+SHA-256 to each receiver. The receiver checks the repository, main revision,
+workflow run and producer attempt before downloading by ID. An expired ZIP
+or a digest mismatch stops the handoff. A retry of failed jobs may use an
+earlier successful producer attempt from the same run.
+
+Check the publication and inventory receipts for the new release ID, then
+check the reconciliation against the reviewed dispositions. If a run stops
+early, the next eligible run checks existing bytes before adding anything.
+A verified release establishes only the registered transfer. The source
+inventory, disclosure review and scientific admission remain separate.
+
+Before enabling automatic merge, check for queued or running
+[discovery intake jobs](../../.github/workflows/reusable-discovery-intake.yml)
+that require the current main revision. Each job checks its revision when
+it starts. Coordinate the merge with the intake owner while those jobs run.
+If main advances, keep the original receipts and failures. Compare the
+source contract and inputs against current main before any new dispatch.
+A rerun of the old revision still uses its original commit.
+
+The four manual Bronze intake jobs check the requested revision before
+tool setup. If a check fails, the log names the first failed comparison.
+A failed Git command takes precedence over any text it returned.
+
+| Diagnostic | What to check |
+| --- | --- |
+| `request_format` | The workflow did not supply a full revision. |
+| `checkout_lookup` | Git could not read HEAD. |
+| `main_lookup` | Git could not read the remote main ref. |
+| `checkout_format` | HEAD lacks a full revision. |
+| `main_format` | Expected one full revision and the exact main ref. |
+| `checkout_mismatch` | HEAD differs. The job stops before reading main. |
+| `main_mismatch` | HEAD matches the request, but remote main differs. |
+
+These messages contain no Git output. They explain only that attempt.
+An older failure without a diagnostic remains unresolved. Keep the
+source checks inside each receiver even after a successful start.
+
 ## Serial publication within a package
 
 Use `publish-inputs` in the existing `publish-hf.yml` trusted identity. The
