@@ -248,6 +248,7 @@
         "research/qualification/assurance-badges-2026-12-15/review.json",
         "scripts/assurance_fair.py",
         "scripts/tests/test_assurance_fair.py",
+        "tools/assurance-fair/requirements.txt",
         "tools/assurance-fair/build-requirements.txt",
         "CONTRIBUTING.md",
         "SECURITY.md",
@@ -291,6 +292,7 @@
         "tools/assurance-fair/howfairis-compat/source-overlay/NOTICE",
         "tools/assurance-fair/howfairis-compat/source-overlay/howfairis/__version__.py",
         "tools/assurance-fair/howfairis-compat/source-overlay/howfairis/readme.py",
+        "tools/assurance-fair/howfairis-compat/source-overlay/setup.py",
         "tools/assurance-fair/howfairis-compat/test_build_derivative.py",
         "tools/assurance-fair/howfairis-compat/test_parser_compatibility.py",
         "tools/assurance-fair/howfairis-compat/qualified-build.json",
@@ -470,9 +472,7 @@
         "scripts/tests/test_triage_gliner.py",
         "scripts/tests/test_triage_gliner_runtime.py",
         "scripts/tests/test_triage_gliner_workflow.py",
-        "tools/triage-gliner/README.md",
-        "tools/triage-gliner/requirements.in",
-        "tools/triage-gliner/resolution.json",
+        "tools/triage-gliner/",
         "research/qualification/gliner-triage-2026-12-17"
       ]
     },
@@ -485,8 +485,7 @@
     {
       "owner": "routing_execution_review",
       "paths": [
-        "tools/triage-routing/README.md",
-        "tools/triage-routing/uv.lock",
+        "tools/triage-routing/",
         "conductor/triage-models.json"
       ]
     }
@@ -1360,6 +1359,7 @@
     "After receiving PR 575, root transfers the Nextflow synthetic tests to WP-T07-PERFORMANCE-RUST-01 for the serial resource check. The immutable runtime guide, setup and all unresolved assurance work stay here. Preserve the previous test source at its receiving commit.",
     "At 1d9ad98f70dc2d4429671f5348e5accd9885b23c the original Nextflow test file had SHA-256 a7b91a4e1c0126655e1bacd93abc02f88416a8854edf8ad79e04faa9cb3f95f1. Its live implementation binding moves with the file to T07.",
     "The four diagnostic files reserved in PR 575 now move to WP-T07-PERFORMANCE-RUST-01 under the same root writer. Assurance retains its accepted checks and unresolved work. The full audit must still pass before qualification.",
-    "For the recovery after PR 569, the T07 integrator restores the two FAIR inputs, the routing project and the GLiNER requirements file. The routing and GLiNER writers retain every other tracked file in their tool directories. Assurance keeps the review gates and the existing checks. No model or dependency upgrade is accepted here."
+    "For the recovery after PR 569, the T07 integrator restores the two FAIR inputs, the routing project and the GLiNER requirements file. The routing and GLiNER writers retain every other tracked file in their tool directories. Assurance keeps the review gates and the existing checks. No model or dependency upgrade is accepted here.",
+    "Root returns the two FAIR files and the routing and GLiNER reservations to the Assurance writers after PR 579. Preserve all ten pinned recovery records under T07. Use the reservations from c963c12916a29686fb71d33e373c6574ff914709 with a trailing slash on tools/triage-gliner/ so its writer owns the files in that directory. No dependency, approval or assurance result changes."
   ]
 }

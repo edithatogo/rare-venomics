@@ -15,7 +15,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 
-from a02_supply_chain_audit import classify_uses_scalar
+from a02_supply_chain_audit import CARGO_SEMVER_RE, MAX_VERSION_LENGTH, classify_uses_scalar
 
 SCHEMA_VERSION = 1
 REPOSITORY = "edithatogo/rare-venomics"
@@ -35,14 +35,25 @@ ACTION_USES_RE = re.compile(r"^[ \t]*-?[ \t]*uses:[ \t]*([^\s#]+)")
 SELF_WORKFLOW_RE = re.compile(r"\$/\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml")
 RUNS_ON_RE = re.compile(r"^[ \t]*runs-on:[ \t]*([^\s#]+)")
 UV_VERSION_LINE_RE = re.compile(r"^[ \t]+version:[ \t]*['\"]?([0-9.]+)['\"]?[ \t]*(?:#.*)?$")
+DASHBOARD_SECTIONS: dict[str, tuple[str, str | None]] = {
+    "pending approval": ("pending_approval", "approve"),
+    "awaiting schedule": ("awaiting_schedule", "unschedule"),
+    "pending status checks": ("pending_status_checks", "unpend"),
+    "pr edited (blocked)": ("pr_edited_blocked", "rebase"),
+    "detected dependencies": ("detected_dependencies", None),
+}
 DASHBOARD_ITEM_RE = re.compile(
-    r"^[ \t]*-[ \t]*\[[ xX]\][ \t]*<!--[ \t]*(approve|unschedule)-branch=([^\s>]+)[ \t]*-->[ \t]*(.+?)[ \t]*$"
+    r"^[ \t]*-[ \t]*\[[ xX]\][ \t]*<!--[ \t]*([a-z-]+)-branch=([^\s>]+)[ \t]*-->[ \t]*(.+?)[ \t]*$"
 )
 TITLE_UPDATE_RE = re.compile(
-    r"(?:update[ \t]+(?:dependency[ \t]+)?)(?P<pkg>[A-Za-z0-9_./-]+)(?:[ \t]+action)?[ \t]+to[ \t]+v?(?P<target>[0-9][0-9A-Za-z._-]*)",
-    re.IGNORECASE,
+    r"(?:(?:chore|fix)\(deps\):[ \t]*)?update[ \t]+(?:dependency[ \t]+)?"
+    r"(?P<pkg>[A-Za-z0-9_./-]+)(?:[ \t]+action)?[ \t]+to[ \t]+v?(?P<target>[0-9][0-9A-Za-z._-]*)",
+    re.IGNORECASE | re.ASCII,
 )
-DETAILS_FILE_RE = re.compile(r"^<details><summary>([^<(]+?)[ \t]*\(\d+\)</summary>[ \t]*$")
+RUST_CRATE_UPDATE_RE = re.compile(
+    r"update rust crate ([A-Za-z0-9_-]+) to v([0-9]+\.[0-9]+\.[0-9]+)", re.IGNORECASE | re.ASCII
+)
+DETAILS_FILE_RE = re.compile(r"^<details><summary>([^<]+)\(\d+\)</summary>[ \t]*$")
 DETECTED_DEP_RE = re.compile(
     r"^[ \t]*-[ \t]*`(?P<pkg>[A-Za-z0-9_./-]+)[ \t]+(?P<cur>[^`]+?)`(?:[ \t]*→[ \t]*\[Updates:[ \t]*`(?P<upd>[^`]+)`\])?"
 )
@@ -205,7 +216,7 @@ class FileAuditRecord:
 
 @dataclass(frozen=True)
 class RenovateCandidate:
-    """Single pending-approval or awaiting-schedule update from Issue #18."""
+    """One branch proposal from a recognized Issue #18 section."""
 
     section: str
     branch: str
@@ -1011,12 +1022,52 @@ def audit_cii_readiness(
     }
 
 
+def _cargo_release_target(
+    file: str,
+    line: str,
+    row: re.Match[str],
+) -> str | None:
+    """Read one literal release comparison, excluding ranges and partial matches."""
+    path = Path(file)
+    if (
+        path.name not in ("Cargo.toml", "Cargo.lock")
+        or path.is_absolute()
+        or path.as_posix() != file
+        or ".." in path.parts
+        or "\\" in file
+        or ":" in file
+        or row.end() != len(line.rstrip())
+    ):
+        return None
+
+    raw_current = row.group("cur")
+    raw_target = row.group("upd") or ""
+    if raw_current.startswith("=") and raw_target.startswith("lock file @ "):
+        return None
+    current = raw_current.removeprefix("=")
+    target = re.sub(r"^(?:=|lock file @ )", "", raw_target, count=1)
+    for value in (current, target):
+        if (
+            len(value) > MAX_VERSION_LENGTH
+            or not CARGO_SEMVER_RE.fullmatch(value)
+            or "-" in value
+            or "+" in value
+        ):
+            return None
+    if tuple(map(int, current.split("."))) >= tuple(map(int, target.split("."))):
+        return None
+    return target
+
+
 def parse_renovate_dashboard(
     markdown_text: str,
 ) -> tuple[list[RenovateCandidate], dict[str, list[dict[str, str]]]]:
-    """Parse Renovate Issue #18 Pending Approval, Awaiting Schedule, and Detected Dependencies."""
+    """Read branch proposals and detected dependencies from Renovate Issue #18."""
     section: str | None = None
-    raw_items: list[tuple[str, str, str, str, str]] = []
+    action: str | None = None
+    exact_cargo: dict[str, str] = {}
+    seen_branches: set[str] = set()
+    raw_items: list[tuple[str, str, str]] = []
     detected_by_package: dict[str, list[dict[str, str]]] = {}
     current_file: str | None = None
 
@@ -1024,42 +1075,36 @@ def parse_renovate_dashboard(
         stripped = line.strip()
         if stripped.startswith("## "):
             heading = stripped[3:].strip().lower()
-            if heading == "pending approval":
-                section = "pending_approval"
-            elif heading == "awaiting schedule":
-                section = "awaiting_schedule"
-            elif heading == "detected dependencies":
-                section = "detected_dependencies"
-            else:
-                section = None
+            section, action = DASHBOARD_SECTIONS.get(heading, (None, None))
             current_file = None
             continue
 
-        if section in {"pending_approval", "awaiting_schedule"}:
+        if section is not None and action is not None:
             item_match = DASHBOARD_ITEM_RE.match(line)
             if item_match is None:
                 continue
-            branch = item_match.group(2).strip()
-            title = item_match.group(3).strip()
-            title_match = TITLE_UPDATE_RE.search(title)
-            # Grouped branches can lack a single package or target version.
-            package_name = title_match.group("pkg").strip() if title_match else ""
-            target_version = title_match.group("target").strip() if title_match else ""
-            raw_items.append((section, branch, title, package_name, target_version))
+            if item_match.group(1) != action:
+                raise ValueError(f"Unexpected branch action in {section}")
+            branch = item_match.group(2)
+            if branch in seen_branches:
+                raise ValueError("Duplicate branch in Renovate dashboard")
+            seen_branches.add(branch)
+            raw_items.append((section, branch, item_match.group(3).strip()))
         elif section == "detected_dependencies":
-            file_match = DETAILS_FILE_RE.match(stripped)
-            if file_match is not None:
-                candidate_file = file_match.group(1).strip()
-                if "/" in candidate_file or "." in candidate_file:
-                    current_file = candidate_file
-                continue
-            if stripped == "</details>":
+            # Never inherit a path across a manager heading or malformed file block.
+            if stripped.startswith("<details") or stripped == "</details>":
                 current_file = None
+                if file_match := DETAILS_FILE_RE.fullmatch(stripped):
+                    candidate_file = file_match.group(1).strip()
+                    if "/" in candidate_file or "." in candidate_file:
+                        current_file = candidate_file
                 continue
             if current_file is not None:
                 dep_match = DETECTED_DEP_RE.match(line)
                 if dep_match is not None:
                     package_key = dep_match.group("pkg").strip().lower()
+                    if target := _cargo_release_target(current_file, line, dep_match):
+                        exact_cargo[package_key] = target
                     current_version = dep_match.group("cur").strip().lstrip("=v")
                     update_version = (
                         dep_match.group("upd").strip().lstrip("=v")
@@ -1075,7 +1120,17 @@ def parse_renovate_dashboard(
                     )
 
     candidates: list[RenovateCandidate] = []
-    for item_section, branch, title, package_name, target_version in raw_items:
+    for item_section, branch, title in raw_items:
+        package_name = target_version = ""
+        # Edited branch contents may differ from the title. Never infer a package.
+        if item_section != "pr_edited_blocked":
+            if crate := RUST_CRATE_UPDATE_RE.fullmatch(title):
+                name, target = crate.groups()
+                key = name.lower()
+                if len(detected_by_package.get(key, [])) == 1 and exact_cargo.get(key) == target:
+                    package_name, target_version = name, target
+            elif update := TITLE_UPDATE_RE.fullmatch(title):
+                package_name, target_version = update.group("pkg", "target")
         package_key = package_name.lower()
         entries = detected_by_package.get(package_key, [])
         matching_entries = _filter_entries_for_branch(branch, entries)
@@ -1456,6 +1511,11 @@ def _evaluate_candidate(candidate: RenovateCandidate, policy: dict[str, Any]) ->
         triggers.append("missing_dashboard_evidence")
         disposition = "held_dashboard_review"
         rationale = "Verify the source and both versions before classifying this branch."
+    if candidate.section in {"pending_status_checks", "pr_edited_blocked"}:
+        triggers.append(f"dashboard_{candidate.section}")
+        if disposition != "held_pinned_contract":
+            disposition = "held_dashboard_review"
+            rationale = "Review the pending checks or manual branch edits before proceeding."
     # A missing file match cannot release an item pending approval.
     if candidate.section == "pending_approval" and disposition != "held_pinned_contract":
         triggers.append("pending_dashboard_approval")
@@ -1548,10 +1608,7 @@ def evaluate_renovate_triage(
                 "safe_minor_candidate": disposition_counts["safe_minor_candidate"],
                 "staged_major_test_required": disposition_counts["staged_major_test_required"],
             },
-            "by_section": {
-                "awaiting_schedule": section_counts["awaiting_schedule"],
-                "pending_approval": section_counts["pending_approval"],
-            },
+            "by_section": {"awaiting_schedule": 0, "pending_approval": 0, **section_counts},
             "total_updates": len(triaged),
         },
         "updates": triaged,
