@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Check that reviewed registrations in the three streams reach the existing Bronze publisher. Reconcile the queue and original archive identities. Verify metadata and non-participant Silver readback, study links, and Gold reuse against the exact plan and inventory. Keep participant values private and preserve every scientific hold.",
+  "objective": "Verify Bronze in all three streams and reviewed Silver and Gold. Keep participant values private. Reconcile dependency review states.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -8,10 +8,11 @@
     "T08.factorial_analysis_pipeline",
     "T00.modular_workflows",
     "T09.complete_dataset_backup",
-    "T08.api_catalogue"
+    "T08.api_catalogue",
+    "A07.operational_maturity"
   ],
   "integrator": "root",
-  "branch": "fix/receive-reviewed-medallion-20270101",
+  "branch": "fix/receive-renovate-review-states-20270102",
   "acceptance": [
     "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.\nPublish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.\nBind historical Layer 3 result families to each fixed original manifest, N2, protocol, execution and complete output inventory. Source receivers read actual immutable bytes. Structural graph validation alone grants no fresh scientific admission or cache authority.\nQualify the pinned public biomedical ONNX CPU encoder on cold and offline-warm paths with complete asset hashes, exact input/model/runtime identity, finite unit vectors and replayed queries. Preserve independent relevance/numerical/clinical/scientific holds.\nGenerate the closed seven-object typed graph snapshot plus unchanged publisher manifest/provenance. Reconstruct and verify all nine immutable remote objects and the actual bounded node/vector DuckDB join; learned queries must use the exact indexed model and encoder/query code identity.\nBind factorial plan and cache identity to full immutable inputs, method/parameter/source/runtime contracts. Schedule every eligible whole-family shard within the existing resource cap, preserve attempts, and reject missing, failed, duplicate, contradictory or stale receipts during complete reconciliation. For the registered input loop, match the inventory command, checkout and plan. Require verified output identities at the same Hub revision and canonical experiment paths. Match the selected plan, retain valid older outputs and stop on inconsistent receipts before creating a result. Every source and environment path used by the factorial cache key must select the existing medallion pull request check. Bound reuse to 100 analyses. Group the existing listing without skipping manifest, object, identity or semantic checks.\nQualify producer/consumer source and artifact hashes on the actual locked hosted runtime; retain all held, null and failed dispositions. Pairwise scientific work remains held without reviewed specimen/biological linkage.\nReceive only after independent exact-source review, current-base installed native-hook replay, all applicable protected hosted/provider checks and receiving-main execution.",
     "Execute only the two original complete frozen consumers after an explicit manual workflow_dispatch opt-in. Enforce the actual current-main run, exact run attempt, artifact identity/time window, full output bytes and all original native scientific checks. Schedules and default/manual-without-opt-in calls remain held.",
@@ -73,7 +74,8 @@
     "Read the exact planning catalogue selected by the hosted workflow in public integration checks. Preserve each earlier catalogue control triple and reject mixed versions across future storage-only registrations.",
     "Require well-formed provider and source records for public planning evidence. Check all selected run identities before run lookup. Require an integer workflow ID and the same source revision across attempts, including excluded attempts. Require an explicit outcome or a recognized pending state before recording an exclusion. Preserve the approved scope and the existing publisher.",
     "Verify the producer attempt, artifact ID, name and SHA-256 for catalogue and assurance handoffs on current main. Require a matching provider hold for every retained planning recovery. Check capacity before adding a completed analysis at the pinned Hub parent and preserve existing retries and failed attempts.",
-    "Verify all 17 tracked publisher modules against the reviewed source inventory. Assure the restored advisory job uses the interpreter for its reviewed wheel lock. Retain the original failed PR 573 checks."
+    "Verify all 17 tracked publisher modules against the reviewed source inventory. Assure the restored advisory job uses the interpreter for its reviewed wheel lock. Retain the original failed PR 573 checks.",
+    "Retain pending checks and manual edits. Match Rust crate titles only to one precise Cargo proposal. Hold unresolved and grouped updates. Reject repeated branch controls. Keep approval decisions separate."
   ],
   "context": [
     "AGENTS.md",
@@ -316,7 +318,10 @@
         "scripts/experiment_pipeline.py",
         "scripts/tests/test_experiment_pipeline.py",
         "scripts/check_publisher_artifact.sh",
-        "scripts/tests/test_publisher_strict_gate.py"
+        "scripts/tests/test_publisher_strict_gate.py",
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "conductor/work-packages/WP-ASSURANCE-01.json"
       ]
     },
     {
@@ -1148,12 +1153,12 @@
     {
       "kind": "implementation",
       "path": "scripts/cii_renovate_readiness.py",
-      "sha256": "ec10f43ac657875f442117ec6f31c77c1ed584dddc33185576c9e30691635ded"
+      "sha256": "1a7f8e6e491fc03af060ae923c7213d94fbb8d1b084cbcb0f502145d35044091"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_cii_renovate_readiness.py",
-      "sha256": "75ea59feda427265ecb4cb37543f40c0ec4840c4ed4b109f41871de946c30bf4"
+      "sha256": "bb275f31f21bb6fdff8f9c71f5ee2c52ed0e4c645f6ff2678a759d2e228ff687"
     },
     {
       "kind": "execution",
@@ -1429,7 +1434,9 @@
     "Root maintains the strict gate test here after WP-T08-SEARCHRIGHT-CATALOGUE-01 was received. These checks grant no permission to release new data. Reusing a retained copy does not close a provider hold.",
     "The inventory correction updates three source digests and preserves the reviewed findings. Assurance contributes the inventory regression and restores the prior Python selector in advisory triage. This does not approve any finding or establish model performance.",
     "PR 573 merged at 552cffd960c05d6884ff5986a1de7d5c85154e54. Accept the 46 matching files and the registered transfers verified on main by Strict 53167639649 and publisher 53167639594. The PR checked technical Silver receipts. Source holds, private custody, Gold publication and scientific decisions remain separate. Retain the active paths for the remaining work.",
-    "Root contributes dependency triage checks and the T01 to T07 workflow binding to Assurance. Preserve the received catalogue audit and evidence. These review holds do not authorize dependency updates."
+    "Root contributes dependency triage checks and the T01 to T07 workflow binding to Assurance. Preserve the received catalogue audit and evidence. These review holds do not authorize dependency updates.",
+    "Retain the earlier objective. Check that reviewed registrations in the three streams reach the existing Bronze publisher. Reconcile the queue and original archive identities. Verify metadata and non-participant Silver readback, study links, and Gold reuse against the exact plan and inventory. Keep participant values private and preserve every scientific hold.",
+    "Root continues the review from PRs 573 and 575 after PR 579. Root receives the three package records from T07. The catalogue receipt remains historical. The review covers the recorded dashboard sections only. No change to dependencies, approval rules, automatic labels, workflows, data rights, publication or scientific admission."
   ],
-  "pull_request": 573
+  "pull_request": 582
 }

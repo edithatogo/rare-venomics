@@ -234,8 +234,6 @@
         "scripts/tests/test_qualify_reference_inputs.py",
         "tools/sesame-rs/crates/meth-enrichment/tests/qualification.rs",
         "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs",
-        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
         "tools/sesame-rs/crates/meth-enrichment/src/statistics.rs",
         "tools/sesame-rs/crates/meth-types/tests/observed_values.rs",
         "research/qualification/t07-measurement-2026-12-29/limma-window-update.json",
@@ -249,7 +247,6 @@
         "tools/sesame-rs/crates/meth-preprocess/src/dpb/parity_regressions.rs",
         "tools/sesame-rs/crates/meth-preprocess/tests/fixtures/dpb-stage-reference.tsv",
         "_typos.toml",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
         "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs",
         "scripts/tests/test_native_methylaid_workflow.py",
         "scripts/kabuki_empirical_enrichment.py",
@@ -276,15 +273,11 @@
         "scripts/tests/test_sesame_exchange_qualification.py",
         "research/qualification/nextflow-process-scope-2027-01-01/receiving-pr-577.json",
         "research/qualification/storage-evolution-2026-12-18/requirements-observed.txt",
-        "tools/assurance-fair/howfairis-compat/source-overlay/setup.py",
-        "tools/assurance-fair/requirements.txt",
         "tools/document-intake/pyproject.toml",
         "tools/hf-release/pyproject.toml",
         "tools/hf-release/uv.lock",
         "tools/sesame-rs/Cargo.lock",
-        "tools/sesame-rs/Cargo.toml",
-        "tools/triage-gliner/requirements.txt",
-        "tools/triage-routing/pyproject.toml"
+        "tools/sesame-rs/Cargo.toml"
       ]
     },
     {
@@ -962,7 +955,7 @@
     {
       "kind": "implementation",
       "path": "conductor/work-packages/WP-ASSURANCE-01.json",
-      "sha256": "bb68175782d06887cae6ee7bd6f4073c223119b03bd1c9316b00646744f02d43"
+      "sha256": "9a65634be768bb5109a8d4d1b2b0c77217043aadf03d0cc204f091090c3b6024"
     },
     {
       "kind": "acceptance",
@@ -1251,6 +1244,8 @@
     "Root carries forward PR 574 and its recorded receiving on main. This serial handoff records PR 575 and PR 576 and receives the Nextflow test from Assurance and the T02 package record from the regional writer. The original Nextflow package stays received. No participant data, network source, credential, publication change, empirical execution, speed claim or benchmark day.",
     "PR 577 merged at c480f627ff6bf93b58c3bddc5af7a5d94b86b517. The two hosted runs reproduced the six synthetic table hashes. The recorded process observations give no benchmark credit. Root receives the four files reserved by Assurance for this independent diagnostic. Keep the production lock, parser, type crate and reader unchanged. Preserve the chrono and paste findings. Do not execute the full candidate after a failed audit.",
     "The seven paths from PR 578 matched tree 31fb71fe51236e55a0a6a806cd92a4a709cedd49 on main at c963c12916a29686fb71d33e373c6574ff914709. Strict PR run 53230556013 passed. The full exchange audit in run 53230556065 failed on chrono and paste. Strict main run 53246781157 was cancelled and publisher 53246781287 stopped because its source was no longer current main. Keep the diagnostic files reserved and the exchange on hold.",
-    "PR 569 landed at b418ce9d25d78c4cb02db2e6287dc0936ce5933b. Strict run 53246830003 failed the contracts, harness and publisher tests. Publisher 53246829910 stopped at the prerequisite. Restore the dependency files together because the reviewed digests and locks span the same failing checks. Preserve the proposed changes in the original commit. No change to the dependency dashboard, workflow permissions, data release scope, method or scientific status."
+    "PR 569 landed at b418ce9d25d78c4cb02db2e6287dc0936ce5933b. Strict run 53246830003 failed the contracts, harness and publisher tests. Publisher 53246829910 stopped at the prerequisite. Restore the dependency files together because the reviewed digests and locks span the same failing checks. Preserve the proposed changes in the original commit. No change to the dependency dashboard, workflow permissions, data release scope, method or scientific status.",
+    "PR 579 restored the ten reviewed files at 849ea83c7b71c5375a49399f5a1562df163201b5. Main passed strict run 53261827059, publisher 53261827182 and performance run 53261827165. Keep the cancelled PR performance run 53259287851 and the failed cleanup in the first attempt of 53261827035. Cleanup passed on the second attempt. The exchange audit from PR 578 remains unresolved.",
+    "Root returns the four temporary Assurance reservations and hands the three package records to T08 for the dashboard review. The previous Assurance package at 849ea83c7b71c5375a49399f5a1562df163201b5 had SHA256 bb68175782d06887cae6ee7bd6f4073c223119b03bd1c9316b00646744f02d43. The ten restored files keep their existing provenance."
   ]
 }
