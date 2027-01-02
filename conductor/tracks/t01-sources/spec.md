@@ -36,6 +36,15 @@ priorities](../../../research/resources-hosting-reuse.md#ontology-and-annotation
 for subsequent gene, sequence-feature, pathway, regulatory, evidence, protein
 and metabolic consumers. Their activation depends on an actual analytical need.
 
+The [catalogue reader](../../../tools/catalogue/README.md#curated-ontology-context)
+must reject mixed reference editions within a dictionary. Its tests check
+the two archived reference files against their November receipts. The
+existing MONDO snapshot, direct HPO sources and HGNC generations keep
+their separate provenance.
+[Issue #580](https://github.com/edithatogo/rare-venomics/issues/580)
+still needs approved producer manifests and independent consumer receipts.
+This check admits no new source or distribution.
+
 ## Admission criteria
 
 - Resolve official source URLs, exact file bytes/hash, assay type and original

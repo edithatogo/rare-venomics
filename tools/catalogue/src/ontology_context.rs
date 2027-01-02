@@ -123,6 +123,7 @@ fn diseases(bytes: &[u8]) -> Result<Vec<Value>> {
     }
     let mut ids = BTreeSet::new();
     let mut omim_ids = BTreeSet::new();
+    let mut release = None;
     let mut rows = Vec::new();
     for line in lines {
         let fields: Vec<_> = line.split('\t').collect();
@@ -156,6 +157,12 @@ fn diseases(bytes: &[u8]) -> Result<Vec<Value>> {
         }
         digest(fields[10])?;
         https(fields[11])?;
+        // A dictionary declares one MONDO release, digest and location, plus
+        // one HPO release and HPOA annotation version. Those dates can differ.
+        let pin = (fields[9], fields[10], fields[11], fields[12], fields[13]);
+        if release.replace(pin).is_some_and(|previous| previous != pin) {
+            return Err("mixed disease reference releases".into());
+        }
         if !ids.insert(fields[3]) || !omim_ids.insert(fields[4]) {
             return Err("duplicate or conflicting disease identifier".into());
         }
