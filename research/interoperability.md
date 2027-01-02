@@ -337,3 +337,35 @@ qualification. Keep file-based exchange until direct link is qualified.
 Per-observation precision weights are separately calibrated M-scale data, not
 detection p or arbitrary posterior variance; current named v1 cannot consume
 them. No implicit FFI, mandatory heavy dependency or scientific contract change.
+
+## Local vocabulary rights and release checks
+
+For [issue #580](https://github.com/edithatogo/rare-venomics/issues/580),
+keep the [shared contract](https://github.com/edithatogo/repository-standards/issues/950)
+with the producer. The existing local preflight accepts a caller-supplied
+slice. It cannot verify a licence, authenticate a manifest or establish that
+the slice is complete. Before using any SNOMED CT, LOINC or RxNorm slice,
+the authorised local receiver must establish all of the following.
+
+1. Before opening a file, verify current local access for the intended
+   purpose and each contributing vocabulary, field and relationship.
+   Check mapping rights independently of the source and target terms. Stop
+   if a decision is missing, unclear, expired, withdrawn or excludes this
+   use. Check again on reuse even when the content digest matches.
+2. Match the producer's canonical source and release IDs, native code system,
+   edition, exact revision and manifest SHA-256. Check the selected file
+   roles, schema, byte lengths and digests. Preserve source version and
+   mapping provenance separately. Identical bytes can have different terms.
+3. Keep the original code, mapping evidence, date, domain, uncertainty
+   and validity intervals in the authorised environment. Check term and
+   relationship validity at the selected edition. Record the access
+   decision time separately from the clinical event date.
+4. Discovery metadata, Athena access and another project's licence confer
+   no distribution right. Keep restricted codes, labels, mappings, private
+   handles and local receipts off public services. Any eligible discovery
+   record still needs its own approval through the existing publisher.
+
+This contract grants no entitlement. The producer release, withdrawal
+checks and independent consumer replays remain open. The selected public
+[catalogue references](../tools/catalogue/README.md#curated-ontology-context)
+supply no clinical vocabulary approval.

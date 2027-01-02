@@ -411,6 +411,42 @@ fn invalid_reference_declarations_and_conflicting_mappings_fail_closed() {
 }
 
 #[test]
+fn selected_references_match_the_received_input_hashes() {
+    // Keep the source archive self-contained. Read the two approved fixtures
+    // already included above. The full qualification receipts stay in Git.
+    // ontology-context-2026-11-24.json / consumer.input_sha256.disease_crosswalk
+    assert_eq!(
+        hash(CROSSWALK.as_bytes()),
+        "98c15bca99e56e297fab1315b99fcad684dfe1bca16971616bc8209c60403d8f"
+    );
+    // hgnc-context-2026-11-25.json / consumer_replay.hgnc_input_sha256
+    assert_eq!(
+        hash(HGNC.as_bytes()),
+        "541d0d5c34e74287b86b96243011329502efa729ac53746c49de120b4eac8b86"
+    );
+}
+
+#[test]
+fn one_dictionary_cannot_mix_reference_releases() {
+    let input = encode(&[assay("GSM1", &[])]);
+    let mappings = serde_json::to_vec(&registry()).unwrap();
+    let lines: Vec<_> = CROSSWALK.lines().collect();
+    for (column, changed) in [
+        (9, "2026-07-07"),
+        (10, &"a".repeat(64)),
+        (11, "https://example.org/other"),
+        (12, "2026-09-02"),
+        (13, "2026-09-03"),
+    ] {
+        let mut row: Vec<_> = lines[2].split('\t').collect();
+        row[column] = changed;
+        let mixed = format!("{}\n{}\n{}\n", lines[0], lines[1], row.join("\t"));
+        let result = ontology_context(&input, mixed.as_bytes(), &mappings);
+        assert_eq!(result.unwrap_err(), "mixed disease reference releases");
+    }
+}
+
+#[test]
 fn invalid_disease_identity_and_hpoa_semantics_are_rejected() {
     let input = encode(&[assay("GSM1", &[])]);
     let mappings = serde_json::to_vec(&registry()).unwrap();

@@ -220,6 +220,25 @@ clearance. The original [MONDO/HPO
 receipt](../../research/qualification/ontology-source-receipt.md)
 continues to own disease-reference qualification.
 
+Each dictionary must use one MONDO release, SHA-256 digest and source URL,
+one HPO release and one HPOA annotation version across all its rows. The
+dates describe different things. For example, the selected HPO release is
+1 September 2026 and its HPOA header is dated 2 September. The CLI rejects
+mixed declarations in both modes. A consistent declaration can still be
+wrong. Each row's `mapping_status` comes from the input. The CLI accepts
+other structurally valid dictionaries and leaves source verification to
+the receiver.
+
+The Rust tests compare the two reference files in the source archive with
+the exact input digests in the
+[November context receipt](../../research/qualification/ontology-context-2026-11-24.json)
+and the
+[HGNC replay](../../research/qualification/hgnc-context-2026-11-25.json).
+A replacement requires a new source review and receipt. Keep the earlier
+receipts intact. Use a full checkout to replay the catalogue. The preview
+archive omits the assay inventory, mapping registry and these qualification
+receipts.
+
 This bounded metadata join uses the crate's existing Serde, SHA-2, Reqwest URL
 validation and Clap dependencies. It adds no graph engine, OBO/OWL parser,
 clinical phenotyping algorithm or new runtime package. Its regression tests
