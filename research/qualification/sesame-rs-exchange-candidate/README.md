@@ -1,5 +1,46 @@
 # SRS-02b — optional math and exchange dependency qualification
 
+## Rechecking the diagnostic on 31 December 2026
+
+The 9 December qualification below used a single `lib.rs` blob.
+Retain that identifier for the original experiment. Both jobs in the
+[exchange workflow][current-workflow] now check the entire `meth-types`
+tree at `c4aa807953d2a932a1e59b83e30e2d02ba0043c0`. They extract its five
+tracked files from the checkout into fresh working directories. Review
+a source or test change before refreshing that pin. The buffer job also
+checks the workspace manifest from which the crate inherits its settings.
+
+Each job creates its own artifact directory before recording evidence.
+If that directory already exists, the job fails and skips the upload.
+A later failure, including an audit rejection, still preserves the logs
+from the current job. The build directories must also be new.
+
+The first 14 full attempts reached the dependency check. The buffer
+job passed on runs 2 through 14. Both jobs in each of 21 later attempts
+had a stale source pin. Four cancellations supplied no checkout logs.
+The [last of those failures][last-exchange] occurred on 27 December.
+No full attempt passed.
+
+Only the small diagnostic uses [the reviewed diagnostic lock][buffer-lock].
+It includes the two local crates and 15 registry entries. For an update,
+generate the lock from the isolated buffer manifest with Cargo 1.95.0.
+Review the dependency tree, registry checksums, licences and advisories.
+Repeat both tests and Clippy with the lock before updating its workflow
+digest. Keep the diagnostics out of the production workspace.
+
+On 31 December the local buffer check passed with Arrow buffer 57.3.3.
+The separate full candidate resolved 134 packages. Its audit still
+rejected chrono 0.4.46 and paste 1.0.15 before tests. Keep that failure
+until the full dependency set passes the audit. The local checks used
+installed tools and a fixed advisory snapshot. They give no hosted,
+production, scientific or publication approval.
+
+[current-workflow]: ../../../.github/workflows/sesame-rs-exchange-qualification.yml
+[last-exchange]: https://github.com/edithatogo/rare-venomics/actions/runs/52178050272
+[buffer-lock]: buffer.lock
+
+## Original 9 December qualification
+
 9 December 2026. [Workspace contract](../../contracts/sesame-rs-workspace.md),
 [medallion](../../medallion-layout.md) and [system
 architecture](../../methylation-system-architecture.md). Owner-directed faer and
