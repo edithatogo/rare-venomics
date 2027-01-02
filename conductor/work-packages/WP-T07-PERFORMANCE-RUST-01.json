@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Qualify Linux resource observations from the existing synthetic Nextflow driver. Check serial process scope, units, source identity and the eight outcomes. Retain the existing runtime pins, six tables, timing budgets and scientific holds.",
+  "objective": "For the optional Rust exchange diagnostic, verify all five type files. Reject a changed workspace manifest or buffer lock. Require fresh build and artifact directories. Upload only fresh evidence. Test the locked buffer separately. Deny warnings in the full audit. Require passing hosted checks before receipt. Keep production and scientific use on hold.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,15 +10,15 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "fix/observe-nextflow-process-scope-20270101",
-  "pull_request": 577,
+  "branch": "fix/exchange-source-diagnostic-20270101",
+  "pull_request": null,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
     "Implement the actual missMethyl-compatible mapping, bias/weight, tail and complete-family receiving slice under explicit source licences. Preserve raw native tails and original tolerance; independently test any Rust replacement before accepting its supported domain.",
     "Execute Python, R and native diagnostics and representative uninstrumented paired workloads with predeclared resource, order, output and noise contracts. Retain all observations and failures; profiling cannot establish a speed claim.",
     "Execute the existing authoritative central schema validator, verify artifact/source closure, receive durable eligible evidence through the existing trusted publisher, and execute the inherited protocol in a separately owned second actual consumer.",
-    "Demonstrate targeted failure/mutation/property controls, supported compiler/feature/architecture variants, downstream shadow and rollback, plus a genuine update/requalification cycle. Sustained maturity requires its prospectively frozen observation window.",
+    "Demonstrate targeted failure/mutation/property controls, supported compiler/feature/architecture variants, downstream shadow and rollback, plus a genuine update/requalification cycle. Sustained maturity requires its prospectively frozen observation window. For the optional exchange diagnostic, check all five tracked type files and reject displaced sources, a mismatched workspace manifest, a missing or changed buffer lock and occupied build or artifact directories. Only upload results from a fresh artifact directory. Use the reviewed buffer lock for that job alone. Preserve the separate full audit with warnings denied. Require successful hosted checks before receiving. The buffer result cannot qualify the full candidate.",
     "Pass exact-current-base installed-hook replay, full strict/numerical/privacy/provider gates, independent changed-source review and receiving-main verification; retain concrete unavailable or external dependencies without promoting unsupported scopes.",
     "Qualify the complete frozen 24992-term disposition list using independently tested 80-digit outward tail and BH enclosures, actual Rust recurrence FDR exports, exact binary64 thresholds, original 1e-12 comparisons and bounded work. Preserve every unavailable state, native residual and original five-case diagnostic; a fixture result does not qualify a universal replacement.",
     "Receive the two existing named HM450 transport positions through the actual shared five-metric sample-screen parser, including native-to-Rust shadow and exact native restoration, complete detection denominators and meaningful failure/interruption controls. Receive this screen-only result with the same-run full QC source/array artifact; do not infer separate biological samples or cohort/default/scientific admission.",
@@ -269,7 +269,12 @@
         "scripts/tests/test_nextflow_qualification.py",
         "research/qualification/assurance-history-2027-01-01/receiving-pr-575.json",
         "research/qualification/t02-synthetic-dependence-2026-12-31/receiving.json",
-        "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json"
+        "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
+        ".github/workflows/sesame-rs-exchange-qualification.yml",
+        "research/qualification/sesame-rs-exchange-candidate/README.md",
+        "research/qualification/sesame-rs-exchange-candidate/buffer.lock",
+        "scripts/tests/test_sesame_exchange_qualification.py",
+        "research/qualification/nextflow-process-scope-2027-01-01/receiving-pr-577.json"
       ]
     },
     {
@@ -947,7 +952,7 @@
     {
       "kind": "implementation",
       "path": "conductor/work-packages/WP-ASSURANCE-01.json",
-      "sha256": "9f4ead3fee1e24cbcf4fa7d6935fdc7e5cfc47afa02cb19972e2127a6b6da356"
+      "sha256": "ce16cf549d1fe6d4999ddc0123783a762eb7ecd73996b03915a9e949b414d98c"
     },
     {
       "kind": "acceptance",
@@ -1043,6 +1048,31 @@
       "kind": "implementation",
       "path": "scripts/tests/test_nextflow_qualification.py",
       "sha256": "761cadafb135accb820bdca0f77861ed9bff13840d67369d3ad23632e6756169"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/sesame-rs-exchange-qualification.yml",
+      "sha256": "a053f1747c6493c83e1731a41c3e134be63e2aa7c9fe5ed06208df5ee27a94d4"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/sesame-rs-exchange-candidate/README.md",
+      "sha256": "8537e23b1b0aed7d8c0d399285faf4053607535bac596d2cb39a9ecf0e1b16f0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/sesame-rs-exchange-candidate/buffer.lock",
+      "sha256": "7fe1d96bf950d095abe033f08d2661e886c4c82e42dd1f09637c58a602444d77"
+    },
+    {
+      "kind": "acceptance",
+      "path": "scripts/tests/test_sesame_exchange_qualification.py",
+      "sha256": "02df093e8ded766fcf6f2ce9f45f36314acaa45dc744d97987599a7c90ce6d1d"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/nextflow-process-scope-2027-01-01/receiving-pr-577.json",
+      "sha256": "db062cef919d4fe9317ed657ecedf455664d9bafd37599da5986d792e3108dd8"
     }
   ],
   "exclusions": [
@@ -1148,6 +1178,7 @@
     "PR 566 merged at 474b6999ac536ef29f30df4f8fdf0c1078100597. Its input qualification stopped at ownership on both PR and main. Preserve those results. Root receives scripts/performance_profile.py from empirical_contract for the synthetic checks and scripts/tests/test_kabuki_enrichment_runtime.py from runtime_capacity_tests for the loader fixture. No change to the empirical protocol, runner eligibility or publication decisions. Require fresh protected receipts.",
     "Root records the linked Assurance and dense retrieval repairs after PR 571. The interpreter and dependency audit changes leave the input route, benchmark budget, empirical gate and all study decisions unchanged.",
     "PR 574 merged at bd57ec0d87a21149694dfd6361a79f17b9327d29. Accept the 15 matching files, ownership checks and public software verification. Strict 53180075536 and publisher 53180075366 passed on main. Keep unresolved T07 scope reserved. No performance or scientific approval follows from the synthetic work.",
-    "Root carries forward PR 574 and its recorded receiving on main. This serial handoff records PR 575 and PR 576 and receives the Nextflow test from Assurance and the T02 package record from the regional writer. The original Nextflow package stays received. No participant data, network source, credential, publication change, empirical execution, speed claim or benchmark day."
+    "Root carries forward PR 574 and its recorded receiving on main. This serial handoff records PR 575 and PR 576 and receives the Nextflow test from Assurance and the T02 package record from the regional writer. The original Nextflow package stays received. No participant data, network source, credential, publication change, empirical execution, speed claim or benchmark day.",
+    "PR 577 merged at c480f627ff6bf93b58c3bddc5af7a5d94b86b517. The two hosted runs reproduced the six synthetic table hashes. The recorded process observations give no benchmark credit. Root receives the four files reserved by Assurance for this independent diagnostic. Keep the production lock, parser, type crate and reader unchanged. Preserve the chrono and paste findings. Do not execute the full candidate after a failed audit."
   ]
 }

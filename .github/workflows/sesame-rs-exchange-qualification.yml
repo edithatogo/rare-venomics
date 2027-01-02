@@ -31,10 +31,16 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
+      - name: Require a fresh evidence directory
+        id: fresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          mkdir artifacts/sesame-exchange
       - name: Reuse pinned verification tools
         run: |
           set -euo pipefail
-          mkdir -p artifacts/sesame-exchange
           git rev-parse HEAD > artifacts/sesame-exchange/source-revision.txt
           uv sync --project tools/hf-release --frozen --python 3.15.2
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/bootstrap.py --hosted-prebuilt
@@ -45,9 +51,11 @@ jobs:
           out="$GITHUB_WORKSPACE/artifacts/sesame-exchange"
           overlay="$GITHUB_WORKSPACE/research/qualification/sesame-rs-exchange-candidate"
           work="$RUNNER_TEMP/sesame-exchange"
+          mkdir "$work"
           mkdir -p "$work/crates/meth-io/src" "$work/crates/meth-io/tests"
-          test "$(git hash-object tools/sesame-rs/crates/meth-types/src/lib.rs)" = 83626324f2498b308a127aa72e766b05e190d17d
-          cp -a tools/sesame-rs/crates/meth-types "$work/crates/"
+          # Include every tracked module and test, without copying local build products.
+          test "$(git rev-parse HEAD:tools/sesame-rs/crates/meth-types)" = c4aa807953d2a932a1e59b83e30e2d02ba0043c0
+          git archive --format=tar --prefix=crates/meth-types/ HEAD:tools/sesame-rs/crates/meth-types | tar -xf - -C "$work"
           cp "$overlay/workspace.toml" "$work/Cargo.toml"
           cp "$overlay/meth-types.toml" "$work/crates/meth-types/Cargo.toml"
           cp "$overlay/faer_view.rs" "$work/crates/meth-types/src/faer_view.rs"
@@ -129,7 +137,7 @@ jobs:
           cmp "$work/Cargo.lock" "$out/candidate/Cargo.lock"
           printf '{"schema_version":1,"candidate_tests_passed":true,"workspace_adopted":false,"reader_qualified":false,"scientific_admission":false}\n' > "$out/receipt.json"
       - name: Preserve lock resolution and actual qualification results
-        if: always()
+        if: always() && steps.fresh.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: sesame-exchange-${{ github.sha }}
@@ -152,6 +160,13 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
+      - name: Require a fresh evidence directory
+        id: fresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts
+          mkdir artifacts/sesame-buffer
       - name: Qualify only the Arrow buffer boundary
         shell: bash
         run: |
@@ -159,12 +174,15 @@ jobs:
           out="$GITHUB_WORKSPACE/artifacts/sesame-buffer"
           overlay="$GITHUB_WORKSPACE/research/qualification/sesame-rs-exchange-candidate"
           work="$RUNNER_TEMP/sesame-buffer"
-          mkdir -p "$out" "$work/crates/meth-buffer-qualification/tests" "$work/crates/meth-buffer-qualification/src"
           git rev-parse HEAD > "$out/source-revision.txt"
-          test "$(git hash-object tools/sesame-rs/crates/meth-types/src/lib.rs)" = 83626324f2498b308a127aa72e766b05e190d17d
-          cp -a tools/sesame-rs/crates/meth-types "$work/crates/"
+          mkdir "$work"
+          mkdir -p "$work/crates/meth-buffer-qualification/tests" "$work/crates/meth-buffer-qualification/src"
+          # Include every tracked module and test, without copying local build products.
+          test "$(git rev-parse HEAD:tools/sesame-rs/crates/meth-types)" = c4aa807953d2a932a1e59b83e30e2d02ba0043c0
+          git archive --format=tar --prefix=crates/meth-types/ HEAD:tools/sesame-rs/crates/meth-types | tar -xf - -C "$work"
           # Preserve inherited package declarations from the accepted workspace.
-          cp tools/sesame-rs/Cargo.toml "$work/Cargo.toml"
+          git show HEAD:tools/sesame-rs/Cargo.toml > "$work/Cargo.toml"
+          (cd "$work" && echo '38177b18025b2edd40875e5a9c4e77b5c27f8614aea6ed83c8a90cb082caab79  Cargo.toml' | sha256sum --check --strict)
           cp "$overlay/buffer.toml" "$work/crates/meth-buffer-qualification/Cargo.toml"
           cp "$overlay/buffer.rs" "$work/crates/meth-buffer-qualification/tests/buffer.rs"
           printf '#![forbid(unsafe_code)]\n' > "$work/crates/meth-buffer-qualification/src/lib.rs"
@@ -173,8 +191,9 @@ jobs:
           export PATH="$GITHUB_WORKSPACE/artifacts/tools/bin:$PATH"
           export CARGO_TARGET_DIR="$work/target"
           manifest="$work/crates/meth-buffer-qualification/Cargo.toml"
-          cargo +1.95.0 generate-lockfile --manifest-path "$manifest" > "$out/resolve.log" 2>&1
-          cp "$work/crates/meth-buffer-qualification/Cargo.lock" "$out/Cargo.lock"
+          cp "$overlay/buffer.lock" "$out/Cargo.lock"
+          (cd "$out" && echo '7fe1d96bf950d095abe033f08d2661e886c4c82e42dd1f09637c58a602444d77  Cargo.lock' | sha256sum --check --strict)
+          cp "$out/Cargo.lock" "$work/crates/meth-buffer-qualification/Cargo.lock"
           cargo +1.95.0 audit --file "$out/Cargo.lock" --deny warnings > "$out/advisories.log" 2>&1
           cargo +1.95.0 metadata --manifest-path "$manifest" --locked --format-version 1 --filter-platform x86_64-unknown-linux-gnu > "$out/metadata.json"
           cargo +1.95.0 tree --manifest-path "$manifest" --locked -e normal,build > "$out/tree.txt"
@@ -198,7 +217,7 @@ jobs:
           cmp "$out/Cargo.lock" "$work/crates/meth-buffer-qualification/Cargo.lock"
           printf '{"schema_version":1,"buffer_tests_passed":true,"workspace_adopted":false,"full_exchange_accepted":false,"scientific_admission":false}\n' > "$out/receipt.json"
       - name: Preserve buffer-only evidence
-        if: always()
+        if: always() && steps.fresh.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: sesame-buffer-${{ github.sha }}

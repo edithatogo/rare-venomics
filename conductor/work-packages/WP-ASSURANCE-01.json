@@ -234,7 +234,6 @@
         ".github/workflows/local-qualification.yml",
         ".github/workflows/native-reference.yml",
         ".github/workflows/scorecard.yml",
-        ".github/workflows/sesame-rs-exchange-qualification.yml",
         "conductor/work-packages/WP-V01-CLINICAL-INFORMATION-01.json",
         "research/qualification/dependency-refresh-2026-12-13/",
         "scripts/t02_regional_covariance_audit.py",
@@ -411,9 +410,6 @@
         "scripts/tests/test_a04_a06_fair_release_audit.py",
         "scripts/a05_hosted_verification_runner.py",
         "scripts/tests/test_a05_hosted_verification_runner.py",
-        "research/qualification/sesame-rs-exchange-candidate/README.md",
-        "research/qualification/sesame-rs-exchange-candidate/buffer.lock",
-        "scripts/tests/test_sesame_exchange_qualification.py",
         "scripts/tests/test_cell_line_export.py",
         "research/qualification/release-metadata-readback-2026-12-27/cell-line-publication-2027-01-01.json",
         "research/qualification/release-metadata-readback-2026-12-27/cell-line-context-2027-01-01.md",
@@ -1361,6 +1357,7 @@
     "Root receives the A01 replay command and tests with the A03 audit repair. Preserve the 15 December execution, review and qualification files and PR 335. The offline commands confer no authority over repository settings or milestones.",
     "PR 575 merged at 1d9ad98f70dc2d4429671f5348e5accd9885b23c. Accept the 46 matching files and the recorded software and public metadata checks. Strict 53195318670 and publisher 53195318817 passed on main. Keep unresolved assurance and scientific work reserved. No permission for private execution, model promotion or participant release follows.",
     "After receiving PR 575, root transfers the Nextflow synthetic tests to WP-T07-PERFORMANCE-RUST-01 for the serial resource check. The immutable runtime guide, setup and all unresolved assurance work stay here. Preserve the previous test source at its receiving commit.",
-    "At 1d9ad98f70dc2d4429671f5348e5accd9885b23c the original Nextflow test file had SHA-256 a7b91a4e1c0126655e1bacd93abc02f88416a8854edf8ad79e04faa9cb3f95f1. Its live implementation binding moves with the file to T07."
+    "At 1d9ad98f70dc2d4429671f5348e5accd9885b23c the original Nextflow test file had SHA-256 a7b91a4e1c0126655e1bacd93abc02f88416a8854edf8ad79e04faa9cb3f95f1. Its live implementation binding moves with the file to T07.",
+    "The four diagnostic files reserved in PR 575 now move to WP-T07-PERFORMANCE-RUST-01 under the same root writer. Assurance retains its accepted checks and unresolved work. The full audit must still pass before qualification."
   ]
 }
