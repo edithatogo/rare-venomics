@@ -46,12 +46,12 @@ setup(
         "beautifulsoup4 == 4.*",
         "click == 7.*",
         "colorama == 0.*",
-        "docutils ==0.23.2",
+        "docutils == 0.23.1",
         "pygments == 2.*",
         "ratelimit == 2.*",
         "requests == 2.*",
-        "ruamel.yaml ==0.19.*",
-        "voluptuous ==0.16.*"
+        "ruamel.yaml == 0.16.*",
+        "voluptuous == 0.11.*"
     ],
     setup_requires=[
     ],
