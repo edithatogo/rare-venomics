@@ -16,12 +16,6 @@ venvPath = "tools/hf-release"
 venv = ".venv"
 extraPaths = ["tools/hf-release", "scripts"]
 
-[tool.ty.environment]
-python-platform = "linux"
-
-[tool.ty.rules]
-import-not-found = "ignore"
-
 [tool.coverage.run]
 branch = true
 source = [".github/actions/publisher-runtime-sbom", "scripts", "tools/hf-release", "research/releases/2026-11-22/hub-staging"]
