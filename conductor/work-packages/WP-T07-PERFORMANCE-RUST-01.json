@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "For the optional Rust exchange diagnostic, verify all five type files. Reject a changed workspace manifest or buffer lock. Require fresh build and artifact directories. Upload only fresh evidence. Test the locked buffer separately. Deny warnings in the full audit. Require passing hosted checks before receipt. Keep production and scientific use on hold.",
+  "objective": "Restore the ten dependency and historical evidence files changed by PR 569 to their exact contents before the update. Check the CPU, FAIR, publisher and Rust inputs together. Retain the exchange audit failure and require successful checks on the candidate and on main.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,15 +10,15 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "fix/exchange-source-diagnostic-20270101",
-  "pull_request": 578,
+  "branch": "fix/restore-reviewed-dependencies-20270102",
+  "pull_request": 579,
   "acceptance": [
     "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
     "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
     "Implement the actual missMethyl-compatible mapping, bias/weight, tail and complete-family receiving slice under explicit source licences. Preserve raw native tails and original tolerance; independently test any Rust replacement before accepting its supported domain.",
     "Execute Python, R and native diagnostics and representative uninstrumented paired workloads with predeclared resource, order, output and noise contracts. Retain all observations and failures; profiling cannot establish a speed claim.",
     "Execute the existing authoritative central schema validator, verify artifact/source closure, receive durable eligible evidence through the existing trusted publisher, and execute the inherited protocol in a separately owned second actual consumer.",
-    "Demonstrate targeted failure/mutation/property controls, supported compiler/feature/architecture variants, downstream shadow and rollback, plus a genuine update/requalification cycle. Sustained maturity requires its prospectively frozen observation window. For the optional exchange diagnostic, check all five tracked type files and reject displaced sources, a mismatched workspace manifest, a missing or changed buffer lock and occupied build or artifact directories. Only upload results from a fresh artifact directory. Use the reviewed buffer lock for that job alone. Preserve the separate full audit with warnings denied. Require successful hosted checks before receiving. The buffer result cannot qualify the full candidate.",
+    "Demonstrate targeted failure/mutation/property controls, supported compiler/feature/architecture variants, downstream shadow and rollback, plus a genuine update/requalification cycle. Sustained maturity requires its prospectively frozen observation window. For the optional exchange diagnostic, check all five tracked type files and reject displaced sources, a mismatched workspace manifest, a missing or changed buffer lock and occupied build or artifact directories. Only upload results from a fresh artifact directory. Use the reviewed buffer lock for that job alone. Preserve the separate full audit with warnings denied. Require successful hosted checks before receiving. The buffer result cannot qualify the full candidate. For the PR 569 recovery, compare all ten restored Git objects with the parent of the update. Keep the original storage record, both interpreter locks, the FAIR build, the CPU lock, the independent publisher review and the Rust baseline intact. Require the installed hook, protected checks, applicable hosted workflows and receiving checks on main. Later upgrades need their own evidence.",
     "Pass exact-current-base installed-hook replay, full strict/numerical/privacy/provider gates, independent changed-source review and receiving-main verification; retain concrete unavailable or external dependencies without promoting unsupported scopes.",
     "Qualify the complete frozen 24992-term disposition list using independently tested 80-digit outward tail and BH enclosures, actual Rust recurrence FDR exports, exact binary64 thresholds, original 1e-12 comparisons and bounded work. Preserve every unavailable state, native residual and original five-case diagnostic; a fixture result does not qualify a universal replacement.",
     "Receive the two existing named HM450 transport positions through the actual shared five-metric sample-screen parser, including native-to-Rust shadow and exact native restoration, complete detection denominators and meaningful failure/interruption controls. Receive this screen-only result with the same-run full QC source/array artifact; do not infer separate biological samples or cohort/default/scientific admission.",
@@ -274,7 +274,17 @@
         "research/qualification/sesame-rs-exchange-candidate/README.md",
         "research/qualification/sesame-rs-exchange-candidate/buffer.lock",
         "scripts/tests/test_sesame_exchange_qualification.py",
-        "research/qualification/nextflow-process-scope-2027-01-01/receiving-pr-577.json"
+        "research/qualification/nextflow-process-scope-2027-01-01/receiving-pr-577.json",
+        "research/qualification/storage-evolution-2026-12-18/requirements-observed.txt",
+        "tools/assurance-fair/howfairis-compat/source-overlay/setup.py",
+        "tools/assurance-fair/requirements.txt",
+        "tools/document-intake/pyproject.toml",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock",
+        "tools/sesame-rs/Cargo.lock",
+        "tools/sesame-rs/Cargo.toml",
+        "tools/triage-gliner/requirements.txt",
+        "tools/triage-routing/pyproject.toml"
       ]
     },
     {
@@ -952,7 +962,7 @@
     {
       "kind": "implementation",
       "path": "conductor/work-packages/WP-ASSURANCE-01.json",
-      "sha256": "ce16cf549d1fe6d4999ddc0123783a762eb7ecd73996b03915a9e949b414d98c"
+      "sha256": "bb68175782d06887cae6ee7bd6f4073c223119b03bd1c9316b00646744f02d43"
     },
     {
       "kind": "acceptance",
@@ -1073,6 +1083,66 @@
       "kind": "receiving",
       "path": "research/qualification/nextflow-process-scope-2027-01-01/receiving-pr-577.json",
       "sha256": "db062cef919d4fe9317ed657ecedf455664d9bafd37599da5986d792e3108dd8"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/requirements-observed.txt",
+      "sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/assurance-fair/howfairis-compat/source-overlay/setup.py",
+      "sha256": "914c5b59107cbe2303b947cfb25c7bd71d60a2ab39b79402da0611acfe6701fc",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/assurance-fair/requirements.txt",
+      "sha256": "ce597d942d498a31ca5a27d135dbe401c9377a3f37432c5665aca2335e76accb",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/document-intake/pyproject.toml",
+      "sha256": "9a609f3833c0b06e13a93864cd4bc30a0c40cee1b7fab0ea87220668f41b17b7",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/pyproject.toml",
+      "sha256": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/uv.lock",
+      "sha256": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/sesame-rs/Cargo.lock",
+      "sha256": "db522ec7826eb6fdd883537b232bb4abfb274e0f571e706addb5a05be00b08fa",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/sesame-rs/Cargo.toml",
+      "sha256": "38177b18025b2edd40875e5a9c4e77b5c27f8614aea6ed83c8a90cb082caab79",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/triage-gliner/requirements.txt",
+      "sha256": "244afd121bb75f6e8d94b05faeac1401f9125c2568c5b0ddd0a4a94af28b7967",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/triage-routing/pyproject.toml",
+      "sha256": "d3cc13b919e98130dbcd89c6c0fb4c865a330083b786871e95ef9426c20756b2",
+      "source_sha": "c963c12916a29686fb71d33e373c6574ff914709"
     }
   ],
   "exclusions": [
@@ -1179,6 +1249,8 @@
     "Root records the linked Assurance and dense retrieval repairs after PR 571. The interpreter and dependency audit changes leave the input route, benchmark budget, empirical gate and all study decisions unchanged.",
     "PR 574 merged at bd57ec0d87a21149694dfd6361a79f17b9327d29. Accept the 15 matching files, ownership checks and public software verification. Strict 53180075536 and publisher 53180075366 passed on main. Keep unresolved T07 scope reserved. No performance or scientific approval follows from the synthetic work.",
     "Root carries forward PR 574 and its recorded receiving on main. This serial handoff records PR 575 and PR 576 and receives the Nextflow test from Assurance and the T02 package record from the regional writer. The original Nextflow package stays received. No participant data, network source, credential, publication change, empirical execution, speed claim or benchmark day.",
-    "PR 577 merged at c480f627ff6bf93b58c3bddc5af7a5d94b86b517. The two hosted runs reproduced the six synthetic table hashes. The recorded process observations give no benchmark credit. Root receives the four files reserved by Assurance for this independent diagnostic. Keep the production lock, parser, type crate and reader unchanged. Preserve the chrono and paste findings. Do not execute the full candidate after a failed audit."
+    "PR 577 merged at c480f627ff6bf93b58c3bddc5af7a5d94b86b517. The two hosted runs reproduced the six synthetic table hashes. The recorded process observations give no benchmark credit. Root receives the four files reserved by Assurance for this independent diagnostic. Keep the production lock, parser, type crate and reader unchanged. Preserve the chrono and paste findings. Do not execute the full candidate after a failed audit.",
+    "The seven paths from PR 578 matched tree 31fb71fe51236e55a0a6a806cd92a4a709cedd49 on main at c963c12916a29686fb71d33e373c6574ff914709. Strict PR run 53230556013 passed. The full exchange audit in run 53230556065 failed on chrono and paste. Strict main run 53246781157 was cancelled and publisher 53246781287 stopped because its source was no longer current main. Keep the diagnostic files reserved and the exchange on hold.",
+    "PR 569 landed at b418ce9d25d78c4cb02db2e6287dc0936ce5933b. Strict run 53246830003 failed the contracts, harness and publisher tests. Publisher 53246829910 stopped at the prerequisite. Restore the dependency files together because the reviewed digests and locks span the same failing checks. Preserve the proposed changes in the original commit. No change to the dependency dashboard, workflow permissions, data release scope, method or scientific status."
   ]
 }
